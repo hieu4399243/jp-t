@@ -1,0 +1,182 @@
+import { useState } from 'react';
+import { ChoiceQuiz } from '../components/ChoiceQuiz';
+import { Flashcards } from '../components/Flashcards';
+import { Link } from '../components/Link';
+import { ProgressBar } from '../components/ProgressBar';
+import { TypingQuiz } from '../components/TypingQuiz';
+import { VoiceNotice } from '../components/VoiceNotice';
+import { WordList } from '../components/WordList';
+import type { VocabSet, Word } from '../data/types';
+import { allSets, allWords, findSet } from '../data/vocab';
+import { countKnown, recordScore, useProgress } from '../lib/progress';
+import { buildVocabQuestions, vocabQuizModes, type ChoiceQuestion, type VocabQuizMode } from '../lib/quiz';
+import { sample } from '../lib/random';
+import type { VocabMode } from '../lib/router';
+import { NotFound } from './NotFound';
+
+const modes: { id: VocabMode; label: string }[] = [
+  { id: 'danh-sach', label: '📋 Danh sách' },
+  { id: 'flashcard', label: '🃏 Flashcard' },
+  { id: 'trac-nghiem', label: '✅ Trắc nghiệm' },
+];
+
+export function VocabSetPage({ slug, mode }: { slug: string; mode: VocabMode }) {
+  const set = findSet(slug);
+  const progress = useProgress();
+  if (!set) return <NotFound what="bộ từ vựng" />;
+
+  const known = countKnown(
+    progress,
+    set.words.map((w) => w.id),
+  );
+  const best = progress.best[`tv:${set.slug}`];
+  const siblings = allSets.filter((s) => s.group === set.group && s.slug !== set.slug);
+
+  return (
+    <>
+      <nav className="breadcrumb" aria-label="Vị trí">
+        <Link to={{ page: 'hub', tab: 'tu-vung', script: 'hiragana' }}>Góc học tập</Link>
+        <span aria-hidden="true">›</span>
+        <Link to={{ page: 'hub', tab: 'tu-vung', script: 'hiragana' }}>Từ vựng</Link>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">{set.title}</span>
+      </nav>
+
+      <header className="page-head">
+        <span className="set-icon big" aria-hidden="true">
+          {set.icon}
+        </span>
+        <div className="page-head-text">
+          <h1>
+            {set.title} <span className="jp muted">{set.titleJp}</span>
+          </h1>
+          <p className="muted">{set.description}</p>
+          <div className="page-head-stats">
+            <span>
+              {set.words.length} từ · Đã thuộc {known}/{set.words.length}
+            </span>
+            <ProgressBar value={known} max={set.words.length} label="Đã thuộc" />
+            {best !== undefined && <span className="tag">Trắc nghiệm cao nhất {best}%</span>}
+          </div>
+        </div>
+      </header>
+
+      <nav className="tabs" aria-label="Chế độ học">
+        {modes.map((m) => (
+          <Link
+            key={m.id}
+            to={{ page: 'vocab', slug: set.slug, mode: m.id }}
+            className={mode === m.id ? 'tab active' : 'tab'}
+            aria-current={mode === m.id ? 'page' : undefined}
+            replace
+            keepScroll
+          >
+            {m.label}
+          </Link>
+        ))}
+      </nav>
+
+      <VoiceNotice />
+
+      {mode === 'danh-sach' && <WordList words={set.words} />}
+      {mode === 'flashcard' && <Flashcards key={set.slug} words={set.words} />}
+      {mode === 'trac-nghiem' && <VocabQuiz key={set.slug} set={set} />}
+
+      {siblings.length > 0 && (
+        <section className="siblings">
+          <h2 className="group-title">Học tiếp</h2>
+          <div className="chips">
+            {siblings.map((s) => (
+              <Link key={s.slug} to={{ page: 'vocab', slug: s.slug, mode }} className="chip">
+                {s.icon} {s.title}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+    </>
+  );
+}
+
+type QuizMode = VocabQuizMode | 'go-tu';
+
+interface Run {
+  id: number;
+  mode: QuizMode;
+  /** Lượt làm đầy đủ thì mới lưu điểm; lượt "ôn câu sai" thì không. */
+  full: boolean;
+  questions: ChoiceQuestion[];
+  words: Word[];
+}
+
+function VocabQuiz({ set }: { set: VocabSet }) {
+  const [mode, setMode] = useState<QuizMode>('jp-vi');
+  const [count, setCount] = useState(10);
+  const [run, setRun] = useState<Run | null>(null);
+
+  function start(m: QuizMode, onlyIds: string[] | null) {
+    const source = onlyIds ? set.words.filter((w) => onlyIds.includes(w.id)) : set.words;
+    const n = onlyIds ? source.length : Math.min(count, source.length);
+    const next: Run = { id: (run?.id ?? 0) + 1, mode: m, full: !onlyIds, questions: [], words: [] };
+    if (m === 'go-tu') next.words = sample(source, n);
+    // Đáp án nhiễu vẫn lấy từ cả bộ (và kho chung) dù chỉ ôn lại câu sai.
+    else next.questions = buildVocabQuestions(source, [...set.words, ...allWords], m, n);
+    setRun(next);
+  }
+
+  function complete(correct: number, total: number) {
+    if (run?.full) recordScore(`tv:${set.slug}`, (correct / total) * 100);
+  }
+
+  if (run) {
+    const label = vocabQuizModes.find((m) => m.id === run.mode)?.label;
+    return (
+      <div className="card">
+        <div className="quiz-head">
+          <strong>Trắc nghiệm: {label}</strong>
+          <button type="button" className="link-btn" onClick={() => setRun(null)}>
+            ← Đổi kiểu bài
+          </button>
+        </div>
+        {run.mode === 'go-tu' ? (
+          <TypingQuiz key={run.id} words={run.words} onComplete={complete} onRestart={(ids) => start(run.mode, ids)} />
+        ) : (
+          <ChoiceQuiz key={run.id} questions={run.questions} onComplete={complete} onRestart={(ids) => start(run.mode, ids)} />
+        )}
+      </div>
+    );
+  }
+
+  const counts = [10, 20, set.words.length].filter((n, i, a) => n <= set.words.length && a.indexOf(n) === i);
+
+  return (
+    <div className="card setup">
+      <fieldset>
+        <legend>Kiểu bài</legend>
+        <div className="mode-grid">
+          {vocabQuizModes.map((m) => (
+            <label key={m.id} className={`mode-option ${mode === m.id ? 'active' : ''}`}>
+              <input type="radio" name="quiz-mode" checked={mode === m.id} onChange={() => setMode(m.id)} />
+              <strong>{m.label}</strong>
+              <span className="small muted">{m.desc}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Số câu</legend>
+        <div className="segmented" role="group">
+          {counts.map((n) => (
+            <button key={n} type="button" className={count === n ? 'active' : ''} onClick={() => setCount(n)}>
+              {n === set.words.length ? `Tất cả (${n})` : `${n} câu`}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+      <button type="button" className="btn btn-primary btn-lg" onClick={() => start(mode, null)}>
+        Bắt đầu
+      </button>
+      <p className="muted small">Mẹo: dùng phím 1–4 để chọn đáp án và Enter để sang câu tiếp.</p>
+    </div>
+  );
+}

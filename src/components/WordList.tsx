@@ -1,0 +1,122 @@
+import { useState, type ReactNode } from 'react';
+import type { Word } from '../data/types';
+import { setKnown, useProgress } from '../lib/progress';
+import { findInSentence } from '../lib/text';
+import { SpeakButton } from './SpeakButton';
+
+type Filter = 'all' | 'unknown' | 'known';
+
+interface Props {
+  words: Word[];
+  /** Ẩn thanh công cụ (dùng cho kết quả tìm kiếm) */
+  compact?: boolean;
+  /** Nhãn phụ cho mỗi từ, ví dụ tên bộ từ vựng */
+  extra?: (w: Word) => ReactNode;
+}
+
+export function WordList({ words, compact, extra }: Props) {
+  const progress = useProgress();
+  const [filter, setFilter] = useState<Filter>('all');
+  const [hideMeaning, setHideMeaning] = useState(false);
+  const [revealed, setRevealed] = useState<Record<string, boolean>>({});
+
+  const shown = words.filter((w) => (filter === 'all' ? true : filter === 'known' ? progress.known[w.id] : !progress.known[w.id]));
+  const knownCount = words.filter((w) => progress.known[w.id]).length;
+
+  return (
+    <div>
+      {!compact && (
+        <div className="toolbar">
+          <div className="segmented" role="group" aria-label="Lọc từ">
+            <button type="button" className={filter === 'all' ? 'active' : ''} onClick={() => setFilter('all')}>
+              Tất cả ({words.length})
+            </button>
+            <button type="button" className={filter === 'unknown' ? 'active' : ''} onClick={() => setFilter('unknown')}>
+              Chưa thuộc ({words.length - knownCount})
+            </button>
+            <button type="button" className={filter === 'known' ? 'active' : ''} onClick={() => setFilter('known')}>
+              Đã thuộc ({knownCount})
+            </button>
+          </div>
+          <label className="check">
+            <input
+              type="checkbox"
+              checked={hideMeaning}
+              onChange={(e) => {
+                setHideMeaning(e.target.checked);
+                setRevealed({});
+              }}
+            />{' '}
+            Ẩn nghĩa để tự kiểm tra
+          </label>
+        </div>
+      )}
+
+      {shown.length === 0 && <p className="empty">Không có từ nào trong mục này.</p>}
+
+      <ul className="words">
+        {shown.map((w) => {
+          const known = Boolean(progress.known[w.id]);
+          const masked = hideMeaning && !revealed[w.id];
+          return (
+            <li key={w.id} className={`word ${known ? 'is-known' : ''}`}>
+              <div className="word-main">
+                <div className="word-head">
+                  <span className="jp word-text">{w.word}</span>
+                  <SpeakButton text={w.kana} size="sm" />
+                  <span className={`level level-${w.level.toLowerCase()}`}>{w.level}</span>
+                </div>
+                {w.word !== w.kana && <div className="jp word-kana">{w.kana}</div>}
+                <div className="word-romaji">{w.romaji}</div>
+              </div>
+
+              <div className="word-body">
+                {masked ? (
+                  <button type="button" className="reveal" onClick={() => setRevealed((r) => ({ ...r, [w.id]: true }))}>
+                    Bấm để xem nghĩa
+                  </button>
+                ) : (
+                  <>
+                    <div className="word-meaning">
+                      {w.meaning}
+                      {w.hanviet && <span className="hanviet">{w.hanviet}</span>}
+                    </div>
+                    {w.example && (
+                      <div className="example">
+                        <div className="jp">
+                          <span>
+                            <Highlighted sentence={w.example.jp} word={w.word} />
+                          </span>
+                          <SpeakButton text={w.example.jp} size="sm" label="Nghe câu ví dụ" />
+                        </div>
+                        <div className="muted small">{w.example.vi}</div>
+                      </div>
+                    )}
+                  </>
+                )}
+                {extra && <div className="word-extra">{extra(w)}</div>}
+              </div>
+
+              <label className="known-toggle" title="Đánh dấu đã thuộc">
+                <input type="checkbox" checked={known} onChange={(e) => setKnown(w.id, e.target.checked)} />
+                <span>{known ? 'Đã thuộc' : 'Chưa thuộc'}</span>
+              </label>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+function Highlighted({ sentence, word }: { sentence: string; word: string }) {
+  const m = findInSentence(sentence, word);
+  if (!m) return <>{sentence}</>;
+  return (
+    <>
+      {sentence.slice(0, m.start)}
+      <mark>{sentence.slice(m.start, m.end)}</mark>
+      {sentence.slice(m.end)}
+    </>
+  );
+}
