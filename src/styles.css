@@ -877,24 +877,6 @@ a.card:hover {
   font-style: italic;
 }
 
-.level {
-  padding: 0 7px;
-  border-radius: 6px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  line-height: 1.6;
-}
-
-.level-n5 {
-  background: var(--ok-soft);
-  color: var(--ok);
-}
-
-.level-n4 {
-  background: var(--indigo-soft);
-  color: var(--indigo);
-}
-
 .word-meaning {
   font-weight: 600;
   font-size: 1.05rem;
@@ -2097,4 +2079,283 @@ a.card:hover {
 
 .basic-sets {
   margin-bottom: 32px;
+}
+
+/* ===== Cấp độ: trang chủ chọn cấp, nhãn cấp trên header ===== */
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.level-pill {
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: var(--indigo);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.level-pill:hover {
+  background: color-mix(in srgb, var(--indigo) 82%, #000);
+}
+
+@media (max-width: 720px) {
+  .header-brand {
+    justify-content: space-between;
+  }
+}
+
+/* ===== Trang chủ: lộ trình N5 → N1 (như tuyến tàu, mỗi cấp là một trạm) ===== */
+.home-head {
+  max-width: 760px;
+  margin: 12px 0 28px;
+}
+
+.home-head h1 {
+  font-size: clamp(1.9rem, 1.3rem + 2.4vw, 2.8rem);
+  letter-spacing: -0.01em;
+}
+
+.roadmap {
+  --node: 60px;
+  --gap: 24px;
+  --track: #d9d1c1;
+  display: flex;
+  gap: var(--gap);
+  margin: 0;
+  padding: 32px 28px;
+  list-style: none;
+  border-radius: calc(var(--radius) + 6px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.stop {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.stop.is-open {
+  flex-grow: 1.8;
+}
+
+/* Đoạn đường nối sang trạm sau: liền khi trạm sau đã mở, nét đứt khi chưa. */
+.stop::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--node) / 2 - 1.5px);
+  left: calc(var(--node) + 6px);
+  right: calc(6px - var(--gap));
+  border-top: 3px dashed var(--track);
+}
+
+.stop.next-open::after {
+  border-top-style: solid;
+  border-color: var(--primary);
+}
+
+.stop:last-child::after {
+  display: none;
+}
+
+.stop-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--radius);
+}
+
+.stop-node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--node);
+  height: var(--node);
+  border-radius: 50%;
+  background: var(--surface-2);
+  border: 3px solid var(--track);
+  color: var(--muted);
+  font-size: 1.15rem;
+  font-weight: 800;
+  transition: transform 0.15s ease;
+}
+
+.stop.is-open .stop-node {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  box-shadow: 0 0 0 6px var(--primary-soft);
+}
+
+/* Vòng sóng quanh trạm đang mở */
+.stop.is-open .stop-node::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  animation: stop-pulse 2.4s ease-out infinite;
+}
+
+@keyframes stop-pulse {
+  from {
+    box-shadow: 0 0 0 0 rgb(200 64 47 / 40%);
+  }
+  to {
+    box-shadow: 0 0 0 18px rgb(200 64 47 / 0%);
+  }
+}
+
+a.stop-link:hover .stop-node {
+  transform: scale(1.06);
+}
+
+a.stop-link:hover .stop-cta {
+  background: var(--primary-ink);
+  border-color: var(--primary-ink);
+}
+
+.stop-body {
+  display: grid;
+  gap: 6px;
+  margin-top: 18px;
+}
+
+.stop-step {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.stop.is-open .stop-step {
+  color: var(--primary-ink);
+}
+
+.stop-title {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.stop-title span {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.stop.is-soon .stop-title {
+  color: var(--muted);
+}
+
+.stop-summary {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.stop-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stop-stats li {
+  display: grid;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.stop-stats strong {
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+.stop-stats span {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.stop-progress {
+  display: grid;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 0.86rem;
+}
+
+.stop-cta {
+  justify-self: start;
+  margin-top: 8px;
+}
+
+.stop-soon {
+  justify-self: start;
+  margin: 4px 0 0;
+}
+
+/* Màn hình hẹp: lộ trình chạy dọc, trạm bên trái, nội dung bên phải. */
+@media (max-width: 900px) {
+  .roadmap {
+    --node: 48px;
+    flex-direction: column;
+    gap: 0;
+    padding: 24px 18px;
+  }
+
+  .stop {
+    padding-bottom: 26px;
+  }
+
+  .stop:last-child {
+    padding-bottom: 0;
+  }
+
+  .stop-link {
+    display: grid;
+    grid-template-columns: var(--node) minmax(0, 1fr);
+    gap: 0 16px;
+  }
+
+  .stop-node {
+    font-size: 1rem;
+  }
+
+  .stop-body {
+    margin-top: 2px;
+  }
+
+  .stop::after {
+    top: calc(var(--node) + 6px);
+    bottom: 6px;
+    left: calc(var(--node) / 2 - 1.5px);
+    right: auto;
+    border-top: 0;
+    border-left: 3px dashed var(--track);
+  }
+
+  .stop.next-open::after {
+    border-left-style: solid;
+    border-color: var(--primary);
+  }
+
+  .stop-cta {
+    justify-self: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stop.is-open .stop-node::before {
+    animation: none;
+  }
 }

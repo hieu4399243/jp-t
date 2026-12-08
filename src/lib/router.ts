@@ -3,12 +3,14 @@ import type { Script } from '../data/kana';
 
 /**
  * Định tuyến bằng tham số query giống trang "góc học tập" tham khảo:
- *   ?muc=co-ban | chu-han | tu-vung | ngu-phap | phan-tich   (&bang=katakana ở mục cơ bản)
- *   ?tv=<bộ từ vựng>&che-do=danh-sach|flashcard|trac-nghiem
- *   ?kj=<bộ chữ Hán>&che-do=...
- *   ?bt=tat-ca|thuong-gap          bảng bộ thủ
- *   ?np=<phần ngữ pháp>            ví dụ ?np=the-te
- *   ?pt=<bài phân tích>            ví dụ ?pt=phan-biet-wa-ga
+ *   (không có tham số)                    trang chủ: chọn cấp độ
+ *   ?cap=n5&muc=co-ban | chu-han | tu-vung | ngu-phap | phan-tich   (&bang=katakana ở mục cơ bản)
+ *   ?cap=n5&tv=<bộ từ vựng>&che-do=danh-sach|flashcard|trac-nghiem
+ *   ?cap=n5&kj=<bộ chữ Hán>&che-do=...
+ *   ?cap=n5&bt=tat-ca|thuong-gap          bảng bộ thủ
+ *   ?cap=n5&np=<phần ngữ pháp>            ví dụ ?cap=n5&np=the-te
+ *   ?cap=n5&pt=<bài phân tích>            ví dụ ?cap=n5&pt=phan-biet-wa-ga
+ * Đường dẫn cũ (trước khi chia cấp độ) không có `cap` thì hiểu là N5.
  * Chỉ dùng query nên chạy được trên mọi static hosting mà không cần cấu hình rewrite.
  */
 
@@ -16,16 +18,31 @@ export type HubTab = 'co-ban' | 'chu-han' | 'tu-vung' | 'ngu-phap' | 'phan-tich'
 export type VocabMode = 'danh-sach' | 'flashcard' | 'trac-nghiem';
 export type RadicalFilter = 'tat-ca' | 'thuong-gap';
 
-export type Route =
-  | { page: 'hub'; tab: HubTab; script: Script }
-  | { page: 'vocab'; slug: string; mode: VocabMode }
-  | { page: 'kanji'; slug: string; mode: VocabMode }
-  | { page: 'radicals'; filter: RadicalFilter }
-  | { page: 'grammar'; id: string }
-  | { page: 'analysis'; id: string };
+export type LevelRoute =
+  | { page: 'hub'; level: string; tab: HubTab; script: Script }
+  | { page: 'vocab'; level: string; slug: string; mode: VocabMode }
+  | { page: 'kanji'; level: string; slug: string; mode: VocabMode }
+  | { page: 'radicals'; level: string; filter: RadicalFilter }
+  | { page: 'grammar'; level: string; id: string }
+  | { page: 'analysis'; level: string; id: string };
+
+export type Route = { page: 'home' } | LevelRoute;
 
 export const hubTabs: HubTab[] = ['co-ban', 'chu-han', 'tu-vung', 'ngu-phap', 'phan-tich'];
+
+export const tabInfo: Record<HubTab, { label: string; short: string; jp: string }> = {
+  'co-ban': { label: 'Kiến thức cơ bản', short: 'Cơ bản', jp: '基本' },
+  'chu-han': { label: 'Chữ Hán', short: 'Chữ Hán', jp: '漢字' },
+  'tu-vung': { label: 'Từ vựng', short: 'Từ vựng', jp: '単語' },
+  'ngu-phap': { label: 'Ngữ pháp', short: 'Ngữ pháp', jp: '文法' },
+  'phan-tich': { label: 'Phân tích chuyên sâu', short: 'Phân tích', jp: '比較' },
+};
+
 const vocabModes: VocabMode[] = ['danh-sach', 'flashcard', 'trac-nghiem'];
+
+/** Cấp độ cho đường dẫn cũ, khi trang chỉ có N5. */
+const LEGACY_LEVEL = 'n5';
+const levelParams = ['muc', 'tv', 'kj', 'bt', 'np', 'pt'];
 
 /** Đường dẫn cũ vẫn mở được. */
 const legacyTabs: Record<string, HubTab> = { 'bang-chu-cai': 'co-ban' };
@@ -37,23 +54,30 @@ function modeOf(q: URLSearchParams): VocabMode {
 
 export function parseRoute(search: string): Route {
   const q = new URLSearchParams(search);
+  const cap = q.get('cap')?.trim().toLowerCase();
+  if (!cap && !levelParams.some((p) => q.has(p))) return { page: 'home' };
+  const level = cap || LEGACY_LEVEL;
+
   const tv = q.get('tv');
-  if (tv) return { page: 'vocab', slug: tv, mode: modeOf(q) };
+  if (tv) return { page: 'vocab', level, slug: tv, mode: modeOf(q) };
   const kj = q.get('kj');
-  if (kj) return { page: 'kanji', slug: kj, mode: modeOf(q) };
+  if (kj) return { page: 'kanji', level, slug: kj, mode: modeOf(q) };
   const bt = q.get('bt');
-  if (bt !== null) return { page: 'radicals', filter: bt === 'thuong-gap' ? 'thuong-gap' : 'tat-ca' };
+  if (bt !== null) return { page: 'radicals', level, filter: bt === 'thuong-gap' ? 'thuong-gap' : 'tat-ca' };
   const np = q.get('np');
-  if (np) return { page: 'grammar', id: np };
+  if (np) return { page: 'grammar', level, id: np };
   const pt = q.get('pt');
-  if (pt) return { page: 'analysis', id: pt };
+  if (pt) return { page: 'analysis', level, id: pt };
   const muc = q.get('muc') ?? '';
   const tab = hubTabs.includes(muc as HubTab) ? (muc as HubTab) : (legacyTabs[muc] ?? 'tu-vung');
-  return { page: 'hub', tab, script: q.get('bang') === 'katakana' ? 'katakana' : 'hiragana' };
+  return { page: 'hub', level, tab, script: q.get('bang') === 'katakana' ? 'katakana' : 'hiragana' };
 }
 
+/** Phần query của đường dẫn; trang chủ là chuỗi rỗng. */
 export function routeToSearch(route: Route): string {
+  if (route.page === 'home') return '';
   const q = new URLSearchParams();
+  q.set('cap', route.level);
   switch (route.page) {
     case 'hub':
       q.set('muc', route.tab);
@@ -77,12 +101,13 @@ export function routeToSearch(route: Route): string {
   return `?${q.toString()}`;
 }
 
+/** Giá trị href của liên kết. Trang chủ trỏ về đường dẫn hiện tại, bỏ phần query. */
 export function href(route: Route): string {
-  return routeToSearch(route);
+  return routeToSearch(route) || (typeof window === 'undefined' ? './' : window.location.pathname);
 }
 
 /** Mục trên thanh điều hướng ứng với một trang. */
-export function tabOf(route: Route): HubTab {
+export function tabOf(route: LevelRoute): HubTab {
   switch (route.page) {
     case 'hub':
       return route.tab;
@@ -98,8 +123,8 @@ export function tabOf(route: Route): HubTab {
   }
 }
 
-export function hubRoute(tab: HubTab): Route {
-  return { page: 'hub', tab, script: 'hiragana' };
+export function hubRoute(level: string, tab: HubTab): LevelRoute {
+  return { page: 'hub', level, tab, script: 'hiragana' };
 }
 
 const listeners = new Set<() => void>();
@@ -114,8 +139,8 @@ function subscribe(cb: () => void) {
 }
 
 export function navigate(route: Route, opts: { replace?: boolean; keepScroll?: boolean } = {}) {
-  const url = routeToSearch(route);
-  if (url === window.location.search) return;
+  if (routeToSearch(route) === window.location.search) return;
+  const url = href(route);
   if (opts.replace) window.history.replaceState(null, '', url);
   else window.history.pushState(null, '', url);
   if (!opts.keepScroll) window.scrollTo({ top: 0 });

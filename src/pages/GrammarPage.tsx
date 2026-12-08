@@ -1,41 +1,37 @@
 import { useState } from 'react';
+import { Breadcrumb } from '../components/Breadcrumb';
 import { ChoiceQuiz } from '../components/ChoiceQuiz';
 import { Link } from '../components/Link';
 import { RichText } from '../components/RichText';
 import { SpeakButton } from '../components/SpeakButton';
 import { VoiceNotice } from '../components/VoiceNotice';
-import { findSection, grammarParts, grammarSections, sectionsOf } from '../data/grammar';
-import type { Example, GrammarSection, Table } from '../data/types';
-import { recordScore, useProgress } from '../lib/progress';
+import { findSection, sectionsOf } from '../data/level';
+import type { Example, GrammarSection, Level, Table } from '../data/types';
+import { recordScore, scoreKey, useProgress } from '../lib/progress';
 import { buildGrammarQuestions, grammarModesFor, type ChoiceQuestion, type GrammarQuizMode } from '../lib/quiz';
-import { hubRoute } from '../lib/router';
 import { NotFound } from './NotFound';
 
-export function GrammarPage({ id }: { id: string }) {
-  const section = findSection(id);
+export function GrammarPage({ level, id }: { level: Level; id: string }) {
+  const section = findSection(level, id);
   if (!section) return <NotFound what="bài ngữ pháp" />;
   // key: đổi bài thì làm mới trạng thái bài tập.
-  return <Section key={section.id} section={section} />;
+  return <Section key={section.id} level={level} section={section} />;
 }
 
-function Section({ section }: { section: GrammarSection }) {
+function Section({ level, section }: { level: Level; section: GrammarSection }) {
   const progress = useProgress();
-  const best = progress.best[`np:${section.id}`];
-  const part = grammarParts.find((p) => p.id === section.part);
-  const idx = grammarSections.indexOf(section);
-  const prev = grammarSections[idx - 1];
-  const next = grammarSections[idx + 1];
+  const best = progress.best[scoreKey(level.id, 'np', section.id)];
+  const part = level.grammarParts.find((p) => p.id === section.part);
+  const idx = level.grammarSections.indexOf(section);
+  const prev = level.grammarSections[idx - 1];
+  const next = level.grammarSections[idx + 1];
   const hasExamples = section.patterns.some((p) => p.examples.length > 0);
 
   return (
     <>
-      <nav className="breadcrumb" aria-label="Vị trí">
-        <Link to={hubRoute('tu-vung')}>Góc học tập</Link>
-        <span aria-hidden="true">›</span>
-        <Link to={hubRoute('ngu-phap')}>Ngữ pháp</Link>
-        <span aria-hidden="true">›</span>
-        <span aria-current="page">{section.title}</span>
-      </nav>
+      <Breadcrumb level={level} tab="ngu-phap">
+        {section.title}
+      </Breadcrumb>
 
       <header className="page-head">
         <span className="lesson-no big jp">{section.tag}</span>
@@ -88,13 +84,13 @@ function Section({ section }: { section: GrammarSection }) {
       {hasExamples && (
         <section className="card">
           <h2>Luyện tập</h2>
-          <GrammarQuiz section={section} />
+          <GrammarQuiz level={level} section={section} />
         </section>
       )}
 
       <nav className="pager" aria-label="Chuyển bài">
         {prev ? (
-          <Link to={{ page: 'grammar', id: prev.id }} className="card pager-link">
+          <Link to={{ page: 'grammar', level: level.id, id: prev.id }} className="card pager-link">
             <span className="muted small">← Bài trước</span>
             <strong>{prev.title}</strong>
           </Link>
@@ -102,7 +98,7 @@ function Section({ section }: { section: GrammarSection }) {
           <span />
         )}
         {next ? (
-          <Link to={{ page: 'grammar', id: next.id }} className="card pager-link right">
+          <Link to={{ page: 'grammar', level: level.id, id: next.id }} className="card pager-link right">
             <span className="muted small">Bài tiếp →</span>
             <strong>{next.title}</strong>
           </Link>
@@ -169,11 +165,11 @@ function Examples({ examples }: { examples: Example[] }) {
   );
 }
 
-function GrammarQuiz({ section }: { section: GrammarSection }) {
+function GrammarQuiz({ level, section }: { level: Level; section: GrammarSection }) {
   const modes = grammarModesFor(section);
   const [mode, setMode] = useState<GrammarQuizMode>(modes[0].id);
   const [run, setRun] = useState<{ id: number; mode: GrammarQuizMode; full: boolean; questions: ChoiceQuestion[] } | null>(null);
-  const partSections = sectionsOf(section.part);
+  const partSections = sectionsOf(level, section.part);
 
   function start(m: GrammarQuizMode, keys: string[] | null) {
     const all = buildGrammarQuestions(section, partSections, m, 1000);
@@ -193,7 +189,7 @@ function GrammarQuiz({ section }: { section: GrammarSection }) {
         <ChoiceQuiz
           key={run.id}
           questions={run.questions}
-          onComplete={(c, n) => run.full && recordScore(`np:${section.id}`, (c / n) * 100)}
+          onComplete={(c, n) => run.full && recordScore(scoreKey(level.id, 'np', section.id), (c / n) * 100)}
           onRestart={(keys) => start(run.mode, keys)}
         />
       </>

@@ -1,5 +1,5 @@
 /**
- * Đọc các file dữ liệu dạng văn bản trong src/data/n5/. Định dạng từng file được ghi ở
+ * Đọc các file dữ liệu dạng văn bản của từng cấp (src/data/n5/...). Định dạng từng file được ghi ở
  * các dòng "#" đầu file. Giữ dữ liệu ở dạng văn bản để dễ chép thêm từ sách mà không phải viết code.
  */
 import { toRomaji } from '../lib/romaji';
@@ -36,7 +36,16 @@ function fail(what: string, line: string): never {
 
 type RowKind = 'word' | 'katakana' | 'verb' | 'letter';
 
-export interface VocabParseOptions {
+/** Mã cấp độ ("n5") đặt trước mã từ, mã chữ Hán để tiến độ các cấp không lẫn vào nhau. */
+export interface IdOptions {
+  level?: string;
+}
+
+function idOf(opts: IdOptions, id: string): string {
+  return opts.level ? `${opts.level}:${id}` : id;
+}
+
+export interface VocabParseOptions extends IdOptions {
   /** Mô tả cho từng bộ (theo slug) */
   descriptions?: Record<string, string>;
   /** Tính âm Hán Việt của một từ, trả undefined nếu không tính được */
@@ -75,13 +84,12 @@ export function parseVocab(text: string, opts: VocabParseOptions = {}): VocabSet
     if (!word || !meaning) fail('từ vựng', line);
     kana = kana || word;
     set.words.push({
-      id: `${set.slug}-${String(set.words.length + 1).padStart(2, '0')}`,
+      id: idOf(opts, `${set.slug}-${String(set.words.length + 1).padStart(2, '0')}`),
       word,
       kana,
       romaji: toRomaji(kana),
       meaning,
       hanviet: opts.hanviet?.(word),
-      level: 'N5',
       note: note || undefined,
       masu: masu || undefined,
       origin: origin || undefined,
@@ -95,7 +103,7 @@ export function parseVocab(text: string, opts: VocabParseOptions = {}): VocabSet
  * Bảng số đếm: tiêu đề `## id|tên|ghi chú|nhóm|mẫu nghĩa`, dòng `nhãn|cách viết|cách đọc`.
  * Mỗi bảng thành một bộ từ.
  */
-export function parseCounters(text: string): VocabSet[] {
+export function parseCounters(text: string, opts: IdOptions = {}): VocabSet[] {
   const sets: VocabSet[] = [];
   let template = '{n}';
   for (const line of contentLines(text)) {
@@ -122,12 +130,11 @@ export function parseCounters(text: string): VocabSet[] {
     if (/\d/.test(label)) set.readingOnly = true;
     const meaning = label === '?' ? `${template.replace('{n}', 'mấy')}?` : template.replace('{n}', label);
     set.words.push({
-      id: `${set.slug}-${String(set.words.length + 1).padStart(2, '0')}`,
+      id: idOf(opts, `${set.slug}-${String(set.words.length + 1).padStart(2, '0')}`),
       word,
       kana,
       romaji: toRomaji(kana),
       meaning: meaning.charAt(0).toUpperCase() + meaning.slice(1),
-      level: 'N5',
     });
   }
   return sets;
@@ -154,12 +161,12 @@ function splitList(s: string): string[] {
 }
 
 /** Dòng: `số|chữ|Hán Việt|On|Kun|từ;kana;nghĩa // ...` */
-export function parseKanji(text: string): Kanji[] {
+export function parseKanji(text: string, opts: IdOptions = {}): Kanji[] {
   return contentLines(text).map((line) => {
     const [no, char, hv, on, kun, words] = cells(line);
     if (!/^\d+$/.test(no) || !char) fail('chữ Hán', line);
     return {
-      id: `kj-${no}`,
+      id: idOf(opts, `kj-${no}`),
       no: Number(no),
       char,
       hanviet: hv === '—' ? '' : hv,

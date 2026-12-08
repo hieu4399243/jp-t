@@ -1,0 +1,33 @@
+/**
+ * Danh sách cấp độ và lộ trình trên trang chủ. Thêm cấp mới (ví dụ N4):
+ *   1. Tạo thư mục src/data/n4/ với các file văn bản và index.ts giống src/data/n5/.
+ *   2. Thêm cấp đó vào `levels`. Trạm N4 trên lộ trình sẽ tự mở.
+ */
+import { n5 } from './n5';
+import type { Level } from './types';
+
+/** Các cấp đã có nội dung. */
+export const levels: Level[] = [n5];
+
+export function findLevel(id: string): Level | undefined {
+  return levels.find((l) => l.id === id);
+}
+
+export interface RoadmapStop {
+  id: string;
+  label: string;
+  name: string;
+  /** Mức năng lực của cấp, theo mô tả của kỳ thi JLPT */
+  summary: string;
+  /** Có nội dung thì trạm mở, không thì "Sắp có" */
+  level?: Level;
+}
+
+/** Lộ trình JLPT từ dễ đến khó, hiện trên trang chủ. */
+export const roadmap: RoadmapStop[] = [
+  { id: 'n5', label: 'N5', name: 'Sơ cấp', summary: 'Đọc hiểu câu cơ bản viết bằng hiragana, katakana và chữ Hán đơn giản.' },
+  { id: 'n4', label: 'N4', name: 'Sơ cấp', summary: 'Hiểu tiếng Nhật cơ bản dùng trong sinh hoạt hằng ngày.' },
+  { id: 'n3', label: 'N3', name: 'Trung cấp', summary: 'Hiểu tiếng Nhật trong các tình huống hằng ngày ở mức nhất định.' },
+  { id: 'n2', label: 'N2', name: 'Trung cao cấp', summary: 'Hiểu tiếng Nhật hằng ngày và cả tin tức, bài báo về nhiều chủ đề.' },
+  { id: 'n1', label: 'N1', name: 'Cao cấp', summary: 'Hiểu tiếng Nhật trong nhiều tình huống đa dạng, kể cả văn bản phức tạp.' },
+].map((stop) => ({ ...stop, level: findLevel(stop.id) }));

@@ -1,0 +1,75 @@
+/** Tra cứu trong dữ liệu của một cấp độ. Mọi trang đều nhận cấp độ đang học và tra qua các hàm này. */
+import type { HubTab } from '../lib/router';
+import type { Analysis, GrammarPart, GrammarSection, Kanji, KanjiSet, Level, VocabPart, VocabSet } from './types';
+
+export function setsOf(level: Level, part: VocabPart): VocabSet[] {
+  return level.vocabSets.filter((s) => s.part === part);
+}
+
+export function findSet(level: Level, slug: string): VocabSet | undefined {
+  return level.vocabSets.find((s) => s.slug === slug);
+}
+
+export function setOfWord(level: Level, id: string): VocabSet | undefined {
+  return level.vocabSets.find((s) => s.words.some((w) => w.id === id));
+}
+
+export function findKanjiSet(level: Level, slug: string): KanjiSet | undefined {
+  return level.kanjiSets.find((s) => s.slug === slug);
+}
+
+export function findSection(level: Level, id: string): GrammarSection | undefined {
+  return level.grammarSections.find((s) => s.id === id);
+}
+
+export function sectionsOf(level: Level, part: GrammarPart): GrammarSection[] {
+  return level.grammarSections.filter((s) => s.part === part);
+}
+
+export function findAnalysis(level: Level, id: string): Analysis | undefined {
+  return level.analyses.find((a) => a.id === id);
+}
+
+export function patternCount(level: Level): number {
+  return level.grammarSections.reduce((n, s) => n + s.patterns.length, 0);
+}
+
+/** Các mục có nội dung của một cấp, theo thứ tự trong sách. */
+export function levelTabs(level: Level): HubTab[] {
+  const has: Record<HubTab, boolean> = {
+    'co-ban': setsOf(level, 'co-ban').length > 0,
+    'chu-han': level.kanji.length > 0 || level.radicals.length > 0,
+    'tu-vung': level.vocabSets.some((s) => s.part !== 'co-ban'),
+    'ngu-phap': level.grammarSections.length > 0,
+    'phan-tich': level.analyses.length > 0,
+  };
+  return (Object.keys(has) as HubTab[]).filter((t) => has[t]);
+}
+
+/** Mục mở ra khi vào một cấp: Từ vựng nếu có, không thì mục đầu tiên. */
+export function defaultTab(level: Level): HubTab {
+  const tabs = levelTabs(level);
+  return tabs.includes('tu-vung') ? 'tu-vung' : (tabs[0] ?? 'tu-vung');
+}
+
+function pad(n: number) {
+  return String(n).padStart(3, '0');
+}
+
+/** Chia chữ Hán thành các bộ học theo số thứ tự trong sách (001–020, 021–040, ...). */
+export function makeKanjiSets(list: Kanji[], size = 20): KanjiSet[] {
+  if (list.length === 0) return [];
+  const last = Math.max(...list.map((k) => k.no));
+  const sets: KanjiSet[] = [];
+  for (let from = 1; from <= last; from += size) {
+    // Bộ cuối gom luôn phần lẻ để không có bộ quá ít chữ.
+    const to = last - from < size * 1.5 ? last : from + size - 1;
+    sets.push({
+      slug: `${pad(from)}-${pad(to)}`,
+      title: `Chữ Hán ${pad(from)}–${pad(to)}`,
+      kanji: list.filter((k) => k.no >= from && k.no <= to),
+    });
+    if (to === last) break;
+  }
+  return sets;
+}

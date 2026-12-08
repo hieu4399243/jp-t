@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Breadcrumb } from '../components/Breadcrumb';
 import { kanjiCard } from '../components/cards';
 import { ChoiceQuiz } from '../components/ChoiceQuiz';
 import { Flashcards } from '../components/Flashcards';
@@ -6,11 +7,11 @@ import { Link } from '../components/Link';
 import { ProgressBar } from '../components/ProgressBar';
 import { SpeakButton } from '../components/SpeakButton';
 import { VoiceNotice } from '../components/VoiceNotice';
-import { findKanjiSet, kanjiList, kanjiSets } from '../data/kanji';
-import type { Kanji, KanjiSet } from '../data/types';
-import { countKnown, recordScore, setKnown, useProgress } from '../lib/progress';
+import { findKanjiSet } from '../data/level';
+import type { Kanji, KanjiSet, Level } from '../data/types';
+import { countKnown, recordScore, scoreKey, setKnown, useProgress } from '../lib/progress';
 import { buildKanjiQuestions, kanjiQuizModes, type ChoiceQuestion, type KanjiQuizMode } from '../lib/quiz';
-import { hubRoute, type VocabMode } from '../lib/router';
+import type { VocabMode } from '../lib/router';
 import { NotFound } from './NotFound';
 
 const modes: { id: VocabMode; label: string }[] = [
@@ -19,25 +20,22 @@ const modes: { id: VocabMode; label: string }[] = [
   { id: 'trac-nghiem', label: '✅ Trắc nghiệm' },
 ];
 
-export function KanjiSetPage({ slug, mode }: { slug: string; mode: VocabMode }) {
-  const set = findKanjiSet(slug);
+export function KanjiSetPage({ level, slug, mode }: { level: Level; slug: string; mode: VocabMode }) {
+  const set = findKanjiSet(level, slug);
   const progress = useProgress();
   if (!set) return <NotFound what="bộ chữ Hán" />;
 
   const ids = set.kanji.map((k) => k.id);
   const known = countKnown(progress, ids);
-  const best = progress.best[`kj:${set.slug}`];
+  const best = progress.best[scoreKey(level.id, 'kj', set.slug)];
+  const { kanjiSets } = level;
   const idx = kanjiSets.indexOf(set);
 
   return (
     <>
-      <nav className="breadcrumb" aria-label="Vị trí">
-        <Link to={hubRoute('tu-vung')}>Góc học tập</Link>
-        <span aria-hidden="true">›</span>
-        <Link to={hubRoute('chu-han')}>Chữ Hán</Link>
-        <span aria-hidden="true">›</span>
-        <span aria-current="page">{set.title}</span>
-      </nav>
+      <Breadcrumb level={level} tab="chu-han">
+        {set.title}
+      </Breadcrumb>
 
       <header className="page-head">
         <span className="set-icon big jp" aria-hidden="true">
@@ -62,7 +60,7 @@ export function KanjiSetPage({ slug, mode }: { slug: string; mode: VocabMode }) 
         {modes.map((m) => (
           <Link
             key={m.id}
-            to={{ page: 'kanji', slug: set.slug, mode: m.id }}
+            to={{ page: 'kanji', level: level.id, slug: set.slug, mode: m.id }}
             className={mode === m.id ? 'tab active' : 'tab'}
             aria-current={mode === m.id ? 'page' : undefined}
             replace
@@ -77,11 +75,11 @@ export function KanjiSetPage({ slug, mode }: { slug: string; mode: VocabMode }) 
 
       {mode === 'danh-sach' && <KanjiList kanji={set.kanji} />}
       {mode === 'flashcard' && <KanjiFlashcards key={set.slug} set={set} />}
-      {mode === 'trac-nghiem' && <KanjiQuiz key={set.slug} set={set} />}
+      {mode === 'trac-nghiem' && <KanjiQuiz key={set.slug} level={level} set={set} />}
 
       <nav className="pager" aria-label="Chuyển bộ">
         {idx > 0 ? (
-          <Link to={{ page: 'kanji', slug: kanjiSets[idx - 1].slug, mode }} className="card pager-link">
+          <Link to={{ page: 'kanji', level: level.id, slug: kanjiSets[idx - 1].slug, mode }} className="card pager-link">
             <span className="muted small">← Bộ trước</span>
             <strong>{kanjiSets[idx - 1].title}</strong>
           </Link>
@@ -89,7 +87,7 @@ export function KanjiSetPage({ slug, mode }: { slug: string; mode: VocabMode }) 
           <span />
         )}
         {idx < kanjiSets.length - 1 ? (
-          <Link to={{ page: 'kanji', slug: kanjiSets[idx + 1].slug, mode }} className="card pager-link right">
+          <Link to={{ page: 'kanji', level: level.id, slug: kanjiSets[idx + 1].slug, mode }} className="card pager-link right">
             <span className="muted small">Bộ tiếp →</span>
             <strong>{kanjiSets[idx + 1].title}</strong>
           </Link>
@@ -152,14 +150,14 @@ function KanjiFlashcards({ set }: { set: KanjiSet }) {
   return <Flashcards cards={cards} unit="chữ" />;
 }
 
-function KanjiQuiz({ set }: { set: KanjiSet }) {
+function KanjiQuiz({ level, set }: { level: Level; set: KanjiSet }) {
   const [mode, setMode] = useState<KanjiQuizMode>('han-viet');
   const [run, setRun] = useState<{ id: number; mode: KanjiQuizMode; full: boolean; questions: ChoiceQuestion[] } | null>(null);
 
   function start(m: KanjiQuizMode, onlyKeys: string[] | null) {
-    // Câu sai có khoá dạng "kj-012" hoặc "kj-012-3": lấy lại đúng các chữ đó.
+    // Câu sai có khoá dạng "n5:kj-012" hoặc "n5:kj-012-3": lấy lại đúng các chữ đó.
     const source = onlyKeys ? set.kanji.filter((k) => onlyKeys.some((key) => key === k.id || key.startsWith(`${k.id}-`))) : set.kanji;
-    const questions = buildKanjiQuestions(source, [...set.kanji, ...kanjiList], m, source.length);
+    const questions = buildKanjiQuestions(source, [...set.kanji, ...level.kanji], m, source.length);
     setRun({ id: (run?.id ?? 0) + 1, mode: m, full: !onlyKeys, questions });
   }
 
@@ -175,7 +173,7 @@ function KanjiQuiz({ set }: { set: KanjiSet }) {
         <ChoiceQuiz
           key={run.id}
           questions={run.questions}
-          onComplete={(c, n) => run.full && recordScore(`kj:${set.slug}`, (c / n) * 100)}
+          onComplete={(c, n) => run.full && recordScore(scoreKey(level.id, 'kj', set.slug), (c / n) * 100)}
           onRestart={(keys) => start(run.mode, keys)}
         />
       </div>

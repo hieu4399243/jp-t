@@ -13,7 +13,8 @@ const scriptInfo: Record<Script, { label: string; jp: string; desc: string }> = 
 
 const tableLabels: Record<KanaTable['id'], string> = { basic: 'Âm cơ bản', dakuten: 'Âm đục', youon: 'Âm ghép' };
 
-export function KanaPanel({ script }: { script: Script }) {
+/** Bảng chữ cái nằm trong mục Kiến thức cơ bản của một cấp (`level`); điểm luyện tập không thuộc cấp nào. */
+export function KanaPanel({ level, script }: { level: string; script: Script }) {
   const progress = useProgress();
   const [active, setActive] = useState<string | null>(null);
   const [picked, setPicked] = useState<KanaTable['id'][]>(['basic']);
@@ -43,7 +44,7 @@ export function KanaPanel({ script }: { script: Script }) {
           {(['hiragana', 'katakana'] as Script[]).map((s) => (
             <Link
               key={s}
-              to={{ page: 'hub', tab: 'co-ban', script: s }}
+              to={{ page: 'hub', level, tab: 'co-ban', script: s }}
               className={s === script ? 'active' : ''}
               aria-current={s === script ? 'page' : undefined}
               replace

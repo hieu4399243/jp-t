@@ -1,5 +1,3 @@
-export type JlptLevel = 'N5' | 'N4';
-
 export interface Example {
   /** Câu tiếng Nhật */
   jp: string;
@@ -12,7 +10,7 @@ export interface Example {
 }
 
 export interface Word {
-  /** Mã duy nhất, dạng `<slug-bộ>-<số>` */
+  /** Mã duy nhất, dạng `<cấp>:<slug-bộ>-<số>`, ví dụ `n5:danh-tu-12` */
   id: string;
   /** Cách viết thông dụng (kanji hoặc kana). Nhiều cách viết ngăn bằng "/". */
   word: string;
@@ -24,7 +22,6 @@ export interface Word {
   meaning: string;
   /** Âm Hán Việt (nếu mọi chữ Hán trong từ đều có trong danh sách chữ Hán) */
   hanviet?: string;
-  level: JlptLevel;
   /** Ghi chú cách dùng */
   note?: string;
   /** Động từ: thể ます */
@@ -141,4 +138,36 @@ export interface Analysis {
   title: string;
   columns: [AnalysisColumn, AnalysisColumn];
   rows: AnalysisRow[];
+}
+
+export interface GrammarPartInfo {
+  id: GrammarPart;
+  title: string;
+  description: string;
+}
+
+/**
+ * Một cấp độ (N5, N4...): toàn bộ nội dung học của cấp đó.
+ * Phần nào để trống (ví dụ cấp không có bài phân tích) thì mục tương ứng không hiện.
+ */
+export interface Level {
+  /** Dùng trong URL (`?cap=n5`) và làm tiền tố mã tiến độ (`n5:...`) */
+  id: string;
+  /** Tên ngắn: "N5" */
+  label: string;
+  /** "Sơ cấp", "Trung cấp"... */
+  name: string;
+  /** Sách nguồn của nội dung */
+  book: string;
+  /** Tiêu đề và đoạn giới thiệu ở đầu trang cấp độ */
+  heading: string;
+  intro: string;
+  vocabSets: VocabSet[];
+  words: Word[];
+  radicals: Radical[];
+  kanji: Kanji[];
+  kanjiSets: KanjiSet[];
+  grammarParts: GrammarPartInfo[];
+  grammarSections: GrammarSection[];
+  analyses: Analysis[];
 }

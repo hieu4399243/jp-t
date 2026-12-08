@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { plainText } from '../components/RichText';
-import { grammarSections, sectionsOf } from '../data/grammar';
 import { allKana } from '../data/kana';
-import { kanjiList, kanjiSets, radicals } from '../data/kanji';
-import { parseAnalysis, parseCounters, parseGrammar, parseVocab } from '../data/parse';
-import { allWords, findSet, vocabSets } from '../data/vocab';
+import { defaultTab, findSet as findSetIn, levelTabs, makeKanjiSets, sectionsOf as sectionsIn } from '../data/level';
+import { n5 } from '../data/n5';
+import { parseAnalysis, parseCounters, parseGrammar, parseKanji, parseVocab } from '../data/parse';
+import type { Level } from '../data/types';
 import { checkReading, normalizeRomaji } from '../lib/answer';
 import {
   buildGrammarQuestions,
@@ -20,9 +20,14 @@ import {
   type ChoiceQuestion,
 } from '../lib/quiz';
 import { toRomaji } from '../lib/romaji';
+import { migrateV1 } from '../lib/progress';
 import { parseRoute, routeToSearch, type Route } from '../lib/router';
 import { speechText } from '../lib/speech';
 import { findInSentence, fold } from '../lib/text';
+
+const { vocabSets, words: allWords, kanji: kanjiList, kanjiSets, radicals, grammarSections } = n5;
+const findSet = (slug: string) => findSetIn(n5, slug);
+const sectionsOf = (part: Parameters<typeof sectionsIn>[1]) => sectionsIn(n5, part);
 
 /** Bộ sinh số ngẫu nhiên cố định để test lặp lại được. */
 function seeded(seed: number) {
@@ -235,26 +240,76 @@ describe('đọc dữ liệu', () => {
 
 describe('định tuyến', () => {
   const routes: Route[] = [
-    { page: 'hub', tab: 'tu-vung', script: 'hiragana' },
-    { page: 'hub', tab: 'co-ban', script: 'katakana' },
-    { page: 'hub', tab: 'phan-tich', script: 'hiragana' },
-    { page: 'vocab', slug: 'danh-tu', mode: 'danh-sach' },
-    { page: 'vocab', slug: 'chao-hoi', mode: 'flashcard' },
-    { page: 'kanji', slug: '001-020', mode: 'trac-nghiem' },
-    { page: 'radicals', filter: 'thuong-gap' },
-    { page: 'grammar', id: 'the-te' },
-    { page: 'analysis', id: 'phan-biet-wa-ga' },
+    { page: 'home' },
+    { page: 'hub', level: 'n5', tab: 'tu-vung', script: 'hiragana' },
+    { page: 'hub', level: 'n5', tab: 'co-ban', script: 'katakana' },
+    { page: 'hub', level: 'n4', tab: 'phan-tich', script: 'hiragana' },
+    { page: 'vocab', level: 'n5', slug: 'danh-tu', mode: 'danh-sach' },
+    { page: 'vocab', level: 'n5', slug: 'chao-hoi', mode: 'flashcard' },
+    { page: 'kanji', level: 'n5', slug: '001-020', mode: 'trac-nghiem' },
+    { page: 'radicals', level: 'n5', filter: 'thuong-gap' },
+    { page: 'grammar', level: 'n5', id: 'the-te' },
+    { page: 'analysis', level: 'n5', id: 'phan-biet-wa-ga' },
   ];
 
-  it.each(routes.map((r) => [routeToSearch(r), r] as const))('%s tạo và đọc lại khớp nhau', (search, r) => {
-    expect(parseRoute(search)).toEqual(r);
+  it.each(routes.map((r) => [routeToSearch(r) || '(trang chủ)', r] as const))('%s tạo và đọc lại khớp nhau', (_search, r) => {
+    expect(parseRoute(routeToSearch(r))).toEqual(r);
   });
 
-  it('URL lạ quay về trang Từ vựng, URL cũ vẫn mở được', () => {
-    expect(parseRoute('')).toEqual({ page: 'hub', tab: 'tu-vung', script: 'hiragana' });
-    expect(parseRoute('?muc=abc')).toEqual({ page: 'hub', tab: 'tu-vung', script: 'hiragana' });
-    expect(parseRoute('?muc=bang-chu-cai&bang=katakana')).toEqual({ page: 'hub', tab: 'co-ban', script: 'katakana' });
-    expect(parseRoute('?tv=danh-tu&che-do=xyz')).toEqual({ page: 'vocab', slug: 'danh-tu', mode: 'danh-sach' });
+  it('không có tham số là trang chủ, chỉ có cấp độ thì mở mục Từ vựng', () => {
+    expect(parseRoute('')).toEqual({ page: 'home' });
+    expect(parseRoute('?cap=')).toEqual({ page: 'home' });
+    expect(parseRoute('?abc=1')).toEqual({ page: 'home' });
+    expect(parseRoute('?cap=N5')).toEqual({ page: 'hub', level: 'n5', tab: 'tu-vung', script: 'hiragana' });
+    expect(parseRoute('?cap=n5&muc=abc')).toEqual({ page: 'hub', level: 'n5', tab: 'tu-vung', script: 'hiragana' });
+    expect(routeToSearch({ page: 'vocab', level: 'n5', slug: 'danh-tu', mode: 'flashcard' })).toBe('?cap=n5&tv=danh-tu&che-do=flashcard');
+  });
+
+  it('URL cũ (chưa có cấp độ) mở vào N5', () => {
+    expect(parseRoute('?muc=abc')).toEqual({ page: 'hub', level: 'n5', tab: 'tu-vung', script: 'hiragana' });
+    expect(parseRoute('?muc=bang-chu-cai&bang=katakana')).toEqual({ page: 'hub', level: 'n5', tab: 'co-ban', script: 'katakana' });
+    expect(parseRoute('?tv=danh-tu&che-do=xyz')).toEqual({ page: 'vocab', level: 'n5', slug: 'danh-tu', mode: 'danh-sach' });
+    expect(parseRoute('?np=the-te')).toEqual({ page: 'grammar', level: 'n5', id: 'the-te' });
+    expect(parseRoute('?bt=')).toEqual({ page: 'radicals', level: 'n5', filter: 'tat-ca' });
+  });
+});
+
+describe('cấp độ', () => {
+  const empty: Level = { ...n5, id: 'x', vocabSets: [], words: [], radicals: [], kanji: [], kanjiSets: [], grammarSections: [], analyses: [] };
+
+  it('chỉ hiện mục có nội dung; mở đầu bằng Từ vựng nếu có', () => {
+    expect(defaultTab(n5)).toBe('tu-vung');
+    const grammarOnly: Level = { ...empty, grammarSections: n5.grammarSections };
+    expect(levelTabs(grammarOnly)).toEqual(['ngu-phap']);
+    expect(defaultTab(grammarOnly)).toBe('ngu-phap');
+    // Chỉ có bộ chào hỏi (thuộc Kiến thức cơ bản) thì chưa có mục Từ vựng.
+    expect(levelTabs({ ...empty, vocabSets: [findSet('chao-hoi')!] })).toEqual(['co-ban']);
+  });
+
+  it('chia bộ chữ Hán, bộ cuối gom phần lẻ', () => {
+    const list = parseKanji(Array.from({ length: 45 }, (_, i) => `${String(i + 1).padStart(3, '0')}|字|TỰ|ジ||字;じ;chữ`).join('\n'), {
+      level: 'n4',
+    });
+    expect(list[0].id).toBe('n4:kj-001');
+    expect(makeKanjiSets(list).map((s) => [s.slug, s.kanji.length])).toEqual([
+      ['001-020', 20],
+      ['021-045', 25],
+    ]);
+    expect(makeKanjiSets([])).toEqual([]);
+  });
+
+  it('tiến độ cũ (v1) chuyển sang mã có tiền tố n5, trừ điểm bảng chữ cái', () => {
+    const migrated = migrateV1({
+      known: { 'danh-tu-01': true, 'kj-001': true },
+      best: { 'tv:chao-hoi': 90, 'np:the-te': 70, 'kana:hiragana': 100 },
+    });
+    expect(migrated).toEqual({
+      known: { 'n5:danh-tu-01': true, 'n5:kj-001': true },
+      best: { 'n5:tv:chao-hoi': 90, 'n5:np:the-te': 70, 'kana:hiragana': 100 },
+    });
+    // Mã mới khớp với dữ liệu: từ đầu tiên của bộ danh từ.
+    expect(findSet('danh-tu')!.words[0].id).toBe('n5:danh-tu-01');
+    expect(migrateV1({})).toEqual({ known: {}, best: {} });
   });
 });
 

@@ -1,6 +1,6 @@
 # JP-T · Góc học tiếng Nhật
 
-Trang web ôn tiếng Nhật N5 cho người Việt, tổ chức theo kiểu "góc học tập". Nội dung chép từ sách **"Tổng ôn sơ cấp N5"** và xếp theo đúng cấu trúc của sách: Kiến thức cơ bản, Chữ Hán, Từ vựng, Ngữ pháp, Phân tích chuyên sâu. Có flashcard, trắc nghiệm, phát âm và lưu tiến độ.
+Trang web ôn tiếng Nhật cho người Việt, tổ chức theo kiểu "góc học tập" và chia theo cấp độ JLPT. Trang chủ để chọn cấp; mỗi cấp là một trang riêng (`?cap=n5`). Hiện có **N5**, nội dung chép từ sách **"Tổng ôn sơ cấp N5"** và xếp theo đúng cấu trúc của sách: Kiến thức cơ bản, Chữ Hán, Từ vựng, Ngữ pháp, Phân tích chuyên sâu. N4–N1 hiện "Sắp có". Có flashcard, trắc nghiệm, phát âm và lưu tiến độ.
 
 > **Bản quyền:** nội dung trong `src/data/n5/` được chép từ một cuốn sách thương mại. Chỉ nên dùng cá nhân (chạy trên máy, hoặc deploy ở chế độ riêng tư). Cần xin phép tác giả/nhà xuất bản trước khi đưa lên mạng công khai.
 
@@ -8,16 +8,18 @@ Trang web ôn tiếng Nhật N5 cho người Việt, tổ chức theo kiểu "g�
 
 | Mục | Nội dung |
 | --- | --- |
-| **Kiến thức cơ bản** (`?muc=co-ban`) | 24 câu chào hỏi kèm hoàn cảnh dùng, cách đọc chữ cái Latinh, bảng Hiragana/Katakana (bấm để nghe, có bài nhận mặt chữ). |
-| **Chữ Hán** (`?muc=chu-han`) | 185 bộ thủ (lọc bộ thường gặp ★, tìm kiếm, trắc nghiệm). Chữ Hán N5 chia bộ 20 chữ: âm Hán Việt, On, Kun, từ ví dụ. Có flashcard và 4 kiểu trắc nghiệm. |
-| **Từ vựng** (`?muc=tu-vung`) | Phần 1 theo chủ đề: số đếm và lượng từ, thứ/ngày/tháng/giờ/phút, từ để hỏi, こそあど, cơ thể, màu sắc, quốc gia, nghề nghiệp. Phần 2 theo từ loại: danh từ, tính từ い/な, katakana (kèm từ gốc), động từ nhóm 1/2/3 (kèm thể ます), phó từ. |
-| Học một bộ từ (`?tv=<slug>`) | **Danh sách**: lọc đã/chưa thuộc, ẩn nghĩa. **Flashcard**: lật thẻ, đánh dấu đã nhớ, xáo thẻ. **Trắc nghiệm**: Nhật → Việt, Việt → Nhật, Chọn cách đọc, Nghe, Gõ cách đọc. Bảng số đếm chỉ luyện Gõ và Nghe. |
-| **Ngữ pháp** (`?np=<id>`) | 3 phần: động từ (8 thể), tính từ – danh từ, trợ từ. Mỗi bài có bảng chia, các mẫu câu kèm ví dụ có phát âm, và luyện tập: Câu → Mẫu, Dịch câu, Mẫu → Nghĩa. |
-| **Phân tích chuyên sâu** (`?pt=<id>`) | 10 bài so sánh các mẫu dễ nhầm (見られる/見える, 得意/上手, たら/た後で, て/てから, は/が, に/へ, と/に, で作る/から作る, だけ/しか, あげる/くれる), trình bày hai cột như trong sách. |
+| **Trang chủ** (không có tham số) | Lộ trình N5 → N1 dạng các trạm nối nhau. Trạm đã có nội dung (N5) hiện số liệu, tiến độ và bấm vào để học; trạm chưa có hiện "Sắp có". |
+| **Kiến thức cơ bản** (`?cap=n5&muc=co-ban`) | 24 câu chào hỏi kèm hoàn cảnh dùng, cách đọc chữ cái Latinh, bảng Hiragana/Katakana (bấm để nghe, có bài nhận mặt chữ). |
+| **Chữ Hán** (`?cap=n5&muc=chu-han`) | 185 bộ thủ (lọc bộ thường gặp ★, tìm kiếm, trắc nghiệm). Chữ Hán N5 chia bộ 20 chữ: âm Hán Việt, On, Kun, từ ví dụ. Có flashcard và 4 kiểu trắc nghiệm. |
+| **Từ vựng** (`?cap=n5&muc=tu-vung`) | Phần 1 theo chủ đề: số đếm và lượng từ, thứ/ngày/tháng/giờ/phút, từ để hỏi, こそあど, cơ thể, màu sắc, quốc gia, nghề nghiệp. Phần 2 theo từ loại: danh từ, tính từ い/な, katakana (kèm từ gốc), động từ nhóm 1/2/3 (kèm thể ます), phó từ. |
+| Học một bộ từ (`?cap=n5&tv=<slug>`) | **Danh sách**: lọc đã/chưa thuộc, ẩn nghĩa. **Flashcard**: lật thẻ, đánh dấu đã nhớ, xáo thẻ. **Trắc nghiệm**: Nhật → Việt, Việt → Nhật, Chọn cách đọc, Nghe, Gõ cách đọc. Bảng số đếm chỉ luyện Gõ và Nghe. |
+| **Ngữ pháp** (`?cap=n5&np=<id>`) | 3 phần: động từ (8 thể), tính từ – danh từ, trợ từ. Mỗi bài có bảng chia, các mẫu câu kèm ví dụ có phát âm, và luyện tập: Câu → Mẫu, Dịch câu, Mẫu → Nghĩa. |
+| **Phân tích chuyên sâu** (`?cap=n5&pt=<id>`) | 10 bài so sánh các mẫu dễ nhầm (見られる/見える, 得意/上手, たら/た後で, て/てから, は/が, に/へ, と/に, で作る/から作る, だけ/しか, あげる/くれる), trình bày hai cột như trong sách. |
 
 - Romaji được sinh tự động từ kana, âm Hán Việt của từ được ghép từ danh sách chữ Hán.
 - Phát âm dùng Web Speech API của trình duyệt (giọng `ja-JP`), nên không cần file âm thanh.
-- Tiến độ (từ/chữ đã nhớ, điểm cao nhất) lưu trong `localStorage`, không cần tài khoản.
+- Tiến độ (từ/chữ đã nhớ, điểm cao nhất) lưu trong `localStorage`, không cần tài khoản. Mã tiến độ có tiền tố cấp độ (`n5:danh-tu-12`) nên các cấp không lẫn vào nhau. Tiến độ cũ (trước khi chia cấp) tự chuyển sang N5.
+- Đường dẫn cũ không có `cap` (ví dụ `?tv=danh-tu`) vẫn mở vào N5.
 - Phím tắt: `1–4` chọn đáp án, `Enter` sang câu tiếp, `Space` lật flashcard, `←/→` chuyển thẻ.
 
 ## Chạy dự án
@@ -41,7 +43,7 @@ Các lệnh khác:
 
 ## Triển khai (deploy)
 
-Bản build là web tĩnh, và định tuyến chỉ dùng query string (`?tv=...`), nên **không cần cấu hình rewrite**. Có thể đưa thư mục `dist/` lên bất kỳ dịch vụ nào (xem lưu ý bản quyền ở trên):
+Bản build là web tĩnh, và định tuyến chỉ dùng query string (`?cap=n5&tv=...`), nên **không cần cấu hình rewrite**. Có thể đưa thư mục `dist/` lên bất kỳ dịch vụ nào (xem lưu ý bản quyền ở trên):
 
 - **Vercel / Netlify / Cloudflare Pages**: build command `npm run build`, output `dist`.
 - **GitHub Pages**: đẩy nội dung `dist/` lên nhánh `gh-pages`, hoặc dùng action `actions/deploy-pages`. Vite đã đặt `base: './'` nên chạy được cả ở đường dẫn con.
@@ -51,18 +53,27 @@ Bản build là web tĩnh, và định tuyến chỉ dùng query string (`?tv=..
 ```
 src/
   data/
-    n5/         Nội dung N5 dạng văn bản (chép từ sách), xem "Sửa và thêm nội dung"
+    n5/         Nội dung N5: các file văn bản (chép từ sách) và index.ts gom thành một cấp độ
+    levels.ts   Danh sách cấp độ đã có và sắp có
+    level.ts    Hàm tra cứu trong một cấp (tìm bộ từ, bài ngữ pháp...)
     parse.ts    Đọc các file văn bản thành dữ liệu
-    vocab.ts, kanji.ts, grammar.ts, analysis.ts, kana.ts, types.ts
+    kana.ts, types.ts
   lib/          Logic thuần: router, progress (localStorage), quiz, romaji, chấm đáp án, phát âm
   components/   Flashcards, ChoiceQuiz, TypingQuiz, WordList, RichText, Layout...
-  pages/        HubPage (5 mục), VocabSetPage, KanjiSetPage, RadicalsPage, GrammarPage, AnalysisPage, KanaPanel
+  pages/        HomePage (chọn cấp), HubPage (5 mục của một cấp), VocabSetPage, KanjiSetPage, RadicalsPage, GrammarPage, AnalysisPage, KanaPanel
   __tests__/    Test dữ liệu và logic (vitest)
 ```
 
+## Thêm cấp độ mới (ví dụ N4)
+
+1. Tạo thư mục `src/data/n4/` với các file văn bản cùng định dạng như `src/data/n5/` (thiếu phần nào thì bỏ file đó; mục tương ứng sẽ tự ẩn).
+2. Chép `src/data/n5/index.ts` sang `src/data/n4/index.ts`, đổi `LEVEL = 'n4'`, tên sách, lời giới thiệu, mô tả các bộ.
+3. Trong `src/data/levels.ts`: thêm `n4` vào `levels`. Trạm N4 trên lộ trình ở trang chủ sẽ tự mở.
+4. Chạy `npm test`: test dữ liệu tự chạy cho mọi cấp.
+
 ## Sửa và thêm nội dung
 
-Toàn bộ nội dung nằm trong các file văn bản ở `src/data/n5/`. Không cần viết code: mở file, sửa hoặc thêm dòng theo định dạng ghi ở đầu file (các dòng bắt đầu bằng `#`).
+Toàn bộ nội dung N5 nằm trong các file văn bản ở `src/data/n5/`. Không cần viết code: mở file, sửa hoặc thêm dòng theo định dạng ghi ở đầu file (các dòng bắt đầu bằng `#`).
 
 | File | Nội dung | Một dòng ví dụ |
 | --- | --- | --- |

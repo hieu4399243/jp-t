@@ -1,30 +1,31 @@
 import { useMemo, useState } from 'react';
+import { Breadcrumb } from '../components/Breadcrumb';
 import { ChoiceQuiz } from '../components/ChoiceQuiz';
 import { Link } from '../components/Link';
 import { SpeakButton } from '../components/SpeakButton';
-import { radicals } from '../data/kanji';
-import { recordScore, useProgress } from '../lib/progress';
+import type { Level } from '../data/types';
+import { recordScore, scoreKey, useProgress } from '../lib/progress';
 import { buildRadicalQuestions, type ChoiceQuestion } from '../lib/quiz';
-import { hubRoute, type RadicalFilter } from '../lib/router';
+import type { RadicalFilter } from '../lib/router';
 import { fold } from '../lib/text';
 
-const filters: { id: RadicalFilter; label: string }[] = [
-  { id: 'tat-ca', label: `Tất cả (${radicals.length})` },
-  { id: 'thuong-gap', label: `★ Thường gặp (${radicals.filter((r) => r.common).length})` },
-];
-
-export function RadicalsPage({ filter }: { filter: RadicalFilter }) {
+export function RadicalsPage({ level, filter }: { level: Level; filter: RadicalFilter }) {
+  const { radicals } = level;
+  const filters: { id: RadicalFilter; label: string }[] = [
+    { id: 'tat-ca', label: `Tất cả (${radicals.length})` },
+    { id: 'thuong-gap', label: `★ Thường gặp (${radicals.filter((r) => r.common).length})` },
+  ];
   const progress = useProgress();
   const [query, setQuery] = useState('');
   const [quiz, setQuiz] = useState<{ id: number; questions: ChoiceQuestion[]; full: boolean } | null>(null);
 
-  const list = useMemo(() => (filter === 'thuong-gap' ? radicals.filter((r) => r.common) : radicals), [filter]);
+  const list = useMemo(() => (filter === 'thuong-gap' ? radicals.filter((r) => r.common) : radicals), [radicals, filter]);
   const shown = useMemo(() => {
     const q = fold(query.trim());
     if (!q) return list;
     return list.filter((r) => r.chars.includes(query.trim()) || r.names.includes(query.trim()) || fold(r.hanviet).includes(q) || fold(r.meaning).includes(q));
   }, [list, query]);
-  const best = progress.best[`bt:${filter}`];
+  const best = progress.best[scoreKey(level.id, 'bt', filter)];
 
   function start(keys: string[] | null) {
     const source = keys ? list.filter((r) => keys.includes(`bt-${r.chars}`)) : list;
@@ -33,13 +34,9 @@ export function RadicalsPage({ filter }: { filter: RadicalFilter }) {
 
   return (
     <>
-      <nav className="breadcrumb" aria-label="Vị trí">
-        <Link to={hubRoute('tu-vung')}>Góc học tập</Link>
-        <span aria-hidden="true">›</span>
-        <Link to={hubRoute('chu-han')}>Chữ Hán</Link>
-        <span aria-hidden="true">›</span>
-        <span aria-current="page">Bộ thủ</span>
-      </nav>
+      <Breadcrumb level={level} tab="chu-han">
+        Bộ thủ
+      </Breadcrumb>
 
       <header className="page-head">
         <span className="set-icon big jp" aria-hidden="true">
@@ -59,7 +56,7 @@ export function RadicalsPage({ filter }: { filter: RadicalFilter }) {
       <div className="toolbar">
         <nav className="segmented" aria-label="Lọc bộ thủ">
           {filters.map((f) => (
-            <Link key={f.id} to={{ page: 'radicals', filter: f.id }} className={filter === f.id ? 'active' : ''} replace keepScroll>
+            <Link key={f.id} to={{ page: 'radicals', level: level.id, filter: f.id }} className={filter === f.id ? 'active' : ''} replace keepScroll>
               {f.label}
             </Link>
           ))}
@@ -80,7 +77,7 @@ export function RadicalsPage({ filter }: { filter: RadicalFilter }) {
           <ChoiceQuiz
             key={quiz.id}
             questions={quiz.questions}
-            onComplete={(c, n) => quiz.full && recordScore(`bt:${filter}`, (c / n) * 100)}
+            onComplete={(c, n) => quiz.full && recordScore(scoreKey(level.id, 'bt', filter), (c / n) * 100)}
             onRestart={start}
           />
         </div>

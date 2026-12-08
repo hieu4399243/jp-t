@@ -1,28 +1,24 @@
+import { Breadcrumb } from '../components/Breadcrumb';
 import { Link } from '../components/Link';
 import { RichText } from '../components/RichText';
 import { SpeakButton } from '../components/SpeakButton';
 import { VoiceNotice } from '../components/VoiceNotice';
-import { analyses, findAnalysis } from '../data/analysis';
-import type { Analysis, AnalysisBlock, AnalysisColumn } from '../data/types';
-import { hubRoute } from '../lib/router';
+import { findAnalysis } from '../data/level';
+import type { Analysis, AnalysisBlock, AnalysisColumn, Level } from '../data/types';
 import { NotFound } from './NotFound';
 
-export function AnalysisPage({ id }: { id: string }) {
-  const a = findAnalysis(id);
+export function AnalysisPage({ level, id }: { level: Level; id: string }) {
+  const a = findAnalysis(level, id);
   if (!a) return <NotFound what="bài phân tích" />;
-  const idx = analyses.indexOf(a);
-  const prev = analyses[idx - 1];
-  const next = analyses[idx + 1];
+  const idx = level.analyses.indexOf(a);
+  const prev = level.analyses[idx - 1];
+  const next = level.analyses[idx + 1];
 
   return (
     <>
-      <nav className="breadcrumb" aria-label="Vị trí">
-        <Link to={hubRoute('tu-vung')}>Góc học tập</Link>
-        <span aria-hidden="true">›</span>
-        <Link to={hubRoute('phan-tich')}>Phân tích chuyên sâu</Link>
-        <span aria-hidden="true">›</span>
-        <span aria-current="page">Bài {a.no}</span>
-      </nav>
+      <Breadcrumb level={level} tab="phan-tich">
+        Bài {a.no}
+      </Breadcrumb>
 
       <header className="page-head">
         <span className="lesson-no big">{a.no}</span>
@@ -38,7 +34,7 @@ export function AnalysisPage({ id }: { id: string }) {
 
       <nav className="pager" aria-label="Chuyển bài">
         {prev ? (
-          <Link to={{ page: 'analysis', id: prev.id }} className="card pager-link">
+          <Link to={{ page: 'analysis', level: level.id, id: prev.id }} className="card pager-link">
             <span className="muted small">← Bài trước</span>
             <strong className="jp-mixed">{prev.title}</strong>
           </Link>
@@ -46,7 +42,7 @@ export function AnalysisPage({ id }: { id: string }) {
           <span />
         )}
         {next ? (
-          <Link to={{ page: 'analysis', id: next.id }} className="card pager-link right">
+          <Link to={{ page: 'analysis', level: level.id, id: next.id }} className="card pager-link right">
             <span className="muted small">Bài tiếp →</span>
             <strong className="jp-mixed">{next.title}</strong>
           </Link>

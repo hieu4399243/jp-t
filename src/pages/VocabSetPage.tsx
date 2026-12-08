@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Breadcrumb } from '../components/Breadcrumb';
 import { ChoiceQuiz } from '../components/ChoiceQuiz';
 import { wordCard } from '../components/cards';
 import { Flashcards } from '../components/Flashcards';
@@ -7,12 +8,12 @@ import { ProgressBar } from '../components/ProgressBar';
 import { TypingQuiz } from '../components/TypingQuiz';
 import { VoiceNotice } from '../components/VoiceNotice';
 import { WordList } from '../components/WordList';
-import type { VocabSet, Word } from '../data/types';
-import { allSets, allWords, findSet } from '../data/vocab';
-import { countKnown, recordScore, useProgress } from '../lib/progress';
+import { findSet } from '../data/level';
+import type { Level, VocabSet, Word } from '../data/types';
+import { countKnown, recordScore, scoreKey, useProgress } from '../lib/progress';
 import { buildVocabQuestions, vocabModeLabel, vocabQuizModes, type ChoiceQuestion, type VocabQuizMode } from '../lib/quiz';
 import { sample } from '../lib/random';
-import { hubRoute, type VocabMode } from '../lib/router';
+import type { VocabMode } from '../lib/router';
 import { NotFound } from './NotFound';
 
 const modes: { id: VocabMode; label: string }[] = [
@@ -21,8 +22,8 @@ const modes: { id: VocabMode; label: string }[] = [
   { id: 'trac-nghiem', label: '✅ Trắc nghiệm' },
 ];
 
-export function VocabSetPage({ slug, mode }: { slug: string; mode: VocabMode }) {
-  const set = findSet(slug);
+export function VocabSetPage({ level, slug, mode }: { level: Level; slug: string; mode: VocabMode }) {
+  const set = findSet(level, slug);
   const progress = useProgress();
   if (!set) return <NotFound what="bộ từ vựng" />;
 
@@ -30,19 +31,14 @@ export function VocabSetPage({ slug, mode }: { slug: string; mode: VocabMode }) 
     progress,
     set.words.map((w) => w.id),
   );
-  const best = progress.best[`tv:${set.slug}`];
-  const siblings = allSets.filter((s) => s.part === set.part && s.slug !== set.slug);
-  const basic = set.part === 'co-ban';
+  const best = progress.best[scoreKey(level.id, 'tv', set.slug)];
+  const siblings = level.vocabSets.filter((s) => s.part === set.part && s.slug !== set.slug);
 
   return (
     <>
-      <nav className="breadcrumb" aria-label="Vị trí">
-        <Link to={hubRoute('tu-vung')}>Góc học tập</Link>
-        <span aria-hidden="true">›</span>
-        <Link to={hubRoute(basic ? 'co-ban' : 'tu-vung')}>{basic ? 'Kiến thức cơ bản' : 'Từ vựng'}</Link>
-        <span aria-hidden="true">›</span>
-        <span aria-current="page">{set.title}</span>
-      </nav>
+      <Breadcrumb level={level} tab={set.part === 'co-ban' ? 'co-ban' : 'tu-vung'}>
+        {set.title}
+      </Breadcrumb>
 
       <header className="page-head">
         <span className="set-icon big" aria-hidden="true">
@@ -67,7 +63,7 @@ export function VocabSetPage({ slug, mode }: { slug: string; mode: VocabMode }) 
         {modes.map((m) => (
           <Link
             key={m.id}
-            to={{ page: 'vocab', slug: set.slug, mode: m.id }}
+            to={{ page: 'vocab', level: level.id, slug: set.slug, mode: m.id }}
             className={mode === m.id ? 'tab active' : 'tab'}
             aria-current={mode === m.id ? 'page' : undefined}
             replace
@@ -82,14 +78,14 @@ export function VocabSetPage({ slug, mode }: { slug: string; mode: VocabMode }) 
 
       {mode === 'danh-sach' && <WordList words={set.words} />}
       {mode === 'flashcard' && <SetFlashcards key={set.slug} set={set} />}
-      {mode === 'trac-nghiem' && <VocabQuiz key={set.slug} set={set} />}
+      {mode === 'trac-nghiem' && <VocabQuiz key={set.slug} level={level} set={set} />}
 
       {siblings.length > 0 && (
         <section className="siblings">
           <h2 className="group-title">Học tiếp</h2>
           <div className="chips">
             {siblings.map((s) => (
-              <Link key={s.slug} to={{ page: 'vocab', slug: s.slug, mode }} className="chip">
+              <Link key={s.slug} to={{ page: 'vocab', level: level.id, slug: s.slug, mode }} className="chip">
                 {s.icon} {s.title}
               </Link>
             ))}
@@ -115,7 +111,7 @@ interface Run {
   words: Word[];
 }
 
-function VocabQuiz({ set }: { set: VocabSet }) {
+function VocabQuiz({ level, set }: { level: Level; set: VocabSet }) {
   const quizModes = vocabQuizModes(set);
   const [mode, setMode] = useState<VocabQuizMode>(quizModes[0].id);
   const [count, setCount] = useState(10);
@@ -127,12 +123,12 @@ function VocabQuiz({ set }: { set: VocabSet }) {
     const next: Run = { id: (run?.id ?? 0) + 1, mode: m, full: !onlyIds, questions: [], words: [] };
     if (m === 'go-tu') next.words = sample(source, n);
     // Đáp án nhiễu vẫn lấy từ cả bộ (và kho chung) dù chỉ ôn lại câu sai.
-    else next.questions = buildVocabQuestions(source, [...set.words, ...allWords], m, n);
+    else next.questions = buildVocabQuestions(source, [...set.words, ...level.words], m, n);
     setRun(next);
   }
 
   function complete(correct: number, total: number) {
-    if (run?.full) recordScore(`tv:${set.slug}`, (correct / total) * 100);
+    if (run?.full) recordScore(scoreKey(level.id, 'tv', set.slug), (correct / total) * 100);
   }
 
   if (run) {

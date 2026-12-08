@@ -1,54 +1,89 @@
 import { useEffect } from 'react';
 import { Layout } from './components/Layout';
-import { findAnalysis } from './data/analysis';
-import { findSection } from './data/grammar';
-import { findKanjiSet } from './data/kanji';
-import { findSet } from './data/vocab';
-import { useRoute, type Route } from './lib/router';
 import { plainText } from './components/RichText';
+import { findAnalysis, findKanjiSet, findSection, findSet } from './data/level';
+import { findLevel, roadmap } from './data/levels';
+import type { Level } from './data/types';
+import { tabInfo, useRoute, type LevelRoute, type Route } from './lib/router';
 import { AnalysisPage } from './pages/AnalysisPage';
 import { GrammarPage } from './pages/GrammarPage';
-import { HubPage, tabInfo } from './pages/HubPage';
+import { HomePage } from './pages/HomePage';
+import { HubPage } from './pages/HubPage';
 import { KanjiSetPage } from './pages/KanjiSetPage';
+import { NotFound } from './pages/NotFound';
 import { RadicalsPage } from './pages/RadicalsPage';
 import { VocabSetPage } from './pages/VocabSetPage';
 
-function titleFor(route: Route): string {
+const SITE = 'JP-T Góc học tiếng Nhật';
+
+function pageTitle(route: LevelRoute, level: Level): string {
   switch (route.page) {
     case 'hub':
-      return tabInfo[route.tab].label;
+      return `${tabInfo[route.tab].label} ${level.label}`;
     case 'vocab':
-      return findSet(route.slug)?.title ?? 'Không tìm thấy';
+      return findSet(level, route.slug)?.title ?? 'Không tìm thấy';
     case 'kanji':
-      return findKanjiSet(route.slug)?.title ?? 'Không tìm thấy';
+      return findKanjiSet(level, route.slug)?.title ?? 'Không tìm thấy';
     case 'radicals':
       return 'Bộ thủ';
     case 'grammar': {
-      const s = findSection(route.id);
+      const s = findSection(level, route.id);
       return s ? `Ngữ pháp: ${s.title}` : 'Không tìm thấy';
     }
     case 'analysis': {
-      const a = findAnalysis(route.id);
+      const a = findAnalysis(level, route.id);
       return a ? plainText(a.title) : 'Không tìm thấy';
     }
   }
 }
 
+function titleFor(route: Route, level: Level | undefined): string {
+  if (route.page === 'home') return SITE;
+  if (!level) return `Không tìm thấy · ${SITE}`;
+  const title = pageTitle(route, level);
+  return route.page === 'hub' ? `${title} · ${SITE}` : `${title} · ${level.label} · ${SITE}`;
+}
+
+function LevelPage({ route, level }: { route: LevelRoute; level: Level }) {
+  switch (route.page) {
+    case 'hub':
+      return <HubPage level={level} tab={route.tab} script={route.script} />;
+    case 'vocab':
+      return <VocabSetPage level={level} slug={route.slug} mode={route.mode} />;
+    case 'kanji':
+      return <KanjiSetPage level={level} slug={route.slug} mode={route.mode} />;
+    case 'radicals':
+      return <RadicalsPage level={level} filter={route.filter} />;
+    case 'grammar':
+      return <GrammarPage level={level} id={route.id} />;
+    case 'analysis':
+      return <AnalysisPage level={level} id={route.id} />;
+  }
+}
+
+/** Cấp chưa có nội dung (N4...) hoặc mã cấp sai. */
+function MissingLevel({ id }: { id: string }) {
+  const soon = roadmap.find((s) => s.id === id);
+  if (!soon) return <NotFound what="cấp độ" />;
+  return (
+    <NotFound
+      title={`${soon.label} đang được soạn`}
+      message={`Nội dung ${soon.label} sẽ được thêm sau. Trong lúc chờ, bạn có thể ôn các cấp đã có.`}
+    />
+  );
+}
+
 export function App() {
   const route = useRoute();
+  const level = route.page === 'home' ? undefined : findLevel(route.level);
 
   useEffect(() => {
-    document.title = `${titleFor(route)} · JP-T Góc học tiếng Nhật`;
-  }, [route]);
+    document.title = titleFor(route, level);
+  }, [route, level]);
 
   return (
-    <Layout route={route}>
-      {route.page === 'hub' && <HubPage tab={route.tab} script={route.script} />}
-      {route.page === 'vocab' && <VocabSetPage slug={route.slug} mode={route.mode} />}
-      {route.page === 'kanji' && <KanjiSetPage slug={route.slug} mode={route.mode} />}
-      {route.page === 'radicals' && <RadicalsPage filter={route.filter} />}
-      {route.page === 'grammar' && <GrammarPage id={route.id} />}
-      {route.page === 'analysis' && <AnalysisPage id={route.id} />}
+    <Layout route={route} level={level}>
+      {route.page === 'home' ? <HomePage /> : level ? <LevelPage route={route} level={level} /> : <MissingLevel id={route.level} />}
     </Layout>
   );
 }

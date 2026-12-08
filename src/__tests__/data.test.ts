@@ -1,18 +1,31 @@
 import { describe, expect, it } from 'vitest';
-import { analyses } from '../data/analysis';
-import { grammarParts, grammarSections } from '../data/grammar';
 import { allKana, kanaTables, toKatakana } from '../data/kana';
-import { hanvietOf, kanjiList, kanjiSets, radicals } from '../data/kanji';
-import { allWords, findSet, vocabSets } from '../data/vocab';
+import { findSet, levelTabs } from '../data/level';
+import { levels, roadmap } from '../data/levels';
+import { hanvietOf, n5 } from '../data/n5';
 
 const kanaOnly = /^[ぁ-ゖァ-ヺー～]+(\/[ぁ-ゖァ-ヺー～]+)*$/;
 const hiraganaReading = /^[ぁ-ゖ・]+$/;
 const katakanaReading = /^[ァ-ヺー]+$/;
 
-describe('từ vựng', () => {
-  it('mã từ không trùng', () => {
-    const ids = allWords.map((w) => w.id);
+describe('cấp độ', () => {
+  it('lộ trình đủ N5 → N1, mọi cấp đã có đều nằm trên lộ trình', () => {
+    expect(roadmap.map((s) => s.label)).toEqual(['N5', 'N4', 'N3', 'N2', 'N1']);
+    for (const l of levels) expect(roadmap.find((s) => s.id === l.id)?.level).toBe(l);
+  });
+
+  it('mã từ, mã chữ Hán có tiền tố cấp độ và không trùng giữa các cấp', () => {
+    const ids = levels.flatMap((l) => [...l.words, ...l.kanji].map((x) => x.id));
     expect(new Set(ids).size).toBe(ids.length);
+    for (const l of levels) for (const x of [...l.words, ...l.kanji]) expect(x.id.startsWith(`${l.id}:`), x.id).toBe(true);
+  });
+});
+
+describe.each(levels.map((l) => [l.label, l] as const))('%s', (_label, level) => {
+  const { vocabSets, words: allWords, kanji: kanjiList, kanjiSets, radicals, grammarParts, grammarSections, analyses } = level;
+
+  it('có ít nhất một mục học', () => {
+    expect(levelTabs(level).length).toBeGreaterThan(0);
   });
 
   it('slug bộ từ không trùng', () => {
@@ -36,38 +49,7 @@ describe('từ vựng', () => {
     for (const s of vocabSets) expect(new Set(s.words.map((w) => w.meaning)).size, s.slug).toBeGreaterThanOrEqual(4);
   });
 
-  it('động từ có thể ます, từ katakana có từ gốc', () => {
-    for (const slug of ['dong-tu-1', 'dong-tu-2', 'dong-tu-3']) {
-      for (const w of findSet(slug)!.words) expect(w.masu, w.word).toMatch(/ます$/);
-    }
-    const kata = findSet('katakana')!.words;
-    expect(kata.filter((w) => w.origin).length).toBeGreaterThan(kata.length * 0.9);
-  });
-
-  it('đủ các phần như trong sách', () => {
-    expect(findSet('chao-hoi')!.words).toHaveLength(24);
-    for (const part of ['co-ban', 'chu-de', 'tu-loai', 'so-dem', 'thoi-gian'] as const) {
-      expect(vocabSets.some((s) => s.part === part), part).toBe(true);
-    }
-  });
-
-  it('bảng số đếm chỉ luyện cách đọc, bảng thứ trong tuần luyện cả nghĩa', () => {
-    expect(findSet('do-vat')!.readingOnly).toBe(true);
-    expect(findSet('thu')!.readingOnly).toBeUndefined();
-    expect(findSet('do-vat')!.words[0].meaning).toBe('Mấy cái?');
-    expect(findSet('thon-dai')!.words.find((w) => w.word === '3本')).toMatchObject({ kana: 'さんぼん', meaning: '3 cái (vật thon dài)' });
-  });
-
-  it('âm Hán Việt ghép từ danh sách chữ Hán', () => {
-    expect(hanvietOf('学生')).toBe('Học Sinh');
-    expect(hanvietOf('食べる')).toBe('Thực');
-    expect(hanvietOf('すし')).toBeUndefined();
-    expect(allWords.find((w) => w.word === '学生')?.hanviet).toBe('Học Sinh');
-  });
-});
-
-describe('chữ Hán', () => {
-  it('số thứ tự không trùng, tăng dần, mỗi chữ là một ký tự', () => {
+  it('chữ Hán: số thứ tự không trùng, tăng dần, mỗi chữ là một ký tự', () => {
     const nos = kanjiList.map((k) => k.no);
     expect(nos).toEqual([...nos].sort((a, b) => a - b));
     expect(new Set(nos).size).toBe(nos.length);
@@ -82,32 +64,28 @@ describe('chữ Hán', () => {
     for (const w of k.words) expect(w.kana).toMatch(kanaOnly);
   });
 
-  it('các bộ học phủ đủ mọi chữ, mỗi chữ một lần', () => {
+  it('các bộ chữ Hán phủ đủ mọi chữ, mỗi chữ một lần', () => {
     const ids = kanjiSets.flatMap((s) => s.kanji.map((k) => k.id));
     expect(ids).toEqual(kanjiList.map((k) => k.id));
     for (const s of kanjiSets) expect(s.kanji.length).toBeGreaterThanOrEqual(10);
   });
 
-  it('bộ thủ đủ trường, có đánh dấu bộ thường gặp', () => {
-    expect(radicals.length).toBeGreaterThanOrEqual(180);
-    expect(radicals.filter((r) => r.common).length).toBeGreaterThan(30);
+  it('bộ thủ đủ trường, không trùng', () => {
     for (const r of radicals) {
       expect(r.hanviet, r.chars).not.toBe('');
       expect(r.meaning, r.chars).not.toBe('');
     }
     expect(new Set(radicals.map((r) => r.chars)).size).toBe(radicals.length);
   });
-});
 
-describe('ngữ pháp', () => {
-  it('mã bài không trùng và thuộc một phần hợp lệ', () => {
+  it('ngữ pháp: mã bài không trùng và thuộc một phần hợp lệ', () => {
     const ids = grammarSections.map((s) => s.id);
     expect(new Set(ids).size).toBe(ids.length);
     const parts = grammarParts.map((p) => p.id);
     for (const s of grammarSections) expect(parts).toContain(s.part);
   });
 
-  it.each(grammarSections.map((s) => [s.id, s] as const))('%s: bảng và mẫu câu hợp lệ', (_id, s) => {
+  it.each(grammarSections.map((s) => [s.id, s] as const))('ngữ pháp %s: bảng và mẫu câu hợp lệ', (_id, s) => {
     for (const t of s.tables) {
       expect(t.rows.length, t.title).toBeGreaterThan(1);
       for (const row of t.rows) expect(row, t.title).toHaveLength(t.rows[0].length);
@@ -122,10 +100,8 @@ describe('ngữ pháp', () => {
       }
     }
   });
-});
 
-describe('phân tích chuyên sâu', () => {
-  it.each(analyses.map((a) => [a.id, a] as const))('%s: đủ hai cột và nội dung', (_id, a) => {
+  it.each(analyses.map((a) => [a.id, a] as const))('phân tích %s: đủ hai cột và nội dung', (_id, a) => {
     expect(a.columns[0].title).not.toBe('');
     expect(a.columns[1].title).not.toBe('');
     expect(a.rows.length).toBeGreaterThan(0);
@@ -136,8 +112,56 @@ describe('phân tích chuyên sâu', () => {
     }
   });
 
-  it('số bài liên tục từ 1', () => {
+  it('số bài phân tích liên tục từ 1', () => {
     expect(analyses.map((a) => a.no)).toEqual(analyses.map((_, i) => i + 1));
+  });
+});
+
+describe('N5 theo sách', () => {
+  const set = (slug: string) => findSet(n5, slug)!;
+
+  it('đủ năm mục và các phần như trong sách', () => {
+    expect(levelTabs(n5)).toEqual(['co-ban', 'chu-han', 'tu-vung', 'ngu-phap', 'phan-tich']);
+    expect(set('chao-hoi').words).toHaveLength(24);
+    for (const part of ['co-ban', 'chu-de', 'tu-loai', 'so-dem', 'thoi-gian'] as const) {
+      expect(
+        n5.vocabSets.some((s) => s.part === part),
+        part,
+      ).toBe(true);
+    }
+  });
+
+  it('động từ có thể ます, từ katakana có từ gốc', () => {
+    for (const slug of ['dong-tu-1', 'dong-tu-2', 'dong-tu-3']) {
+      for (const w of set(slug).words) expect(w.masu, w.word).toMatch(/ます$/);
+    }
+    const kata = set('katakana').words;
+    expect(kata.filter((w) => w.origin).length).toBeGreaterThan(kata.length * 0.9);
+  });
+
+  it('bảng số đếm chỉ luyện cách đọc, bảng thứ trong tuần luyện cả nghĩa', () => {
+    expect(set('do-vat').readingOnly).toBe(true);
+    expect(set('thu').readingOnly).toBeUndefined();
+    expect(set('do-vat').words[0].meaning).toBe('Mấy cái?');
+    expect(set('thon-dai').words.find((w) => w.word === '3本')).toMatchObject({
+      id: 'n5:thon-dai-04',
+      kana: 'さんぼん',
+      meaning: '3 cái (vật thon dài)',
+    });
+  });
+
+  it('âm Hán Việt ghép từ danh sách chữ Hán', () => {
+    expect(hanvietOf('学生')).toBe('Học Sinh');
+    expect(hanvietOf('食べる')).toBe('Thực');
+    expect(hanvietOf('すし')).toBeUndefined();
+    expect(n5.words.find((w) => w.word === '学生')?.hanviet).toBe('Học Sinh');
+  });
+
+  it('bộ thủ có đánh dấu bộ thường gặp, chữ Hán chia bộ 20 chữ', () => {
+    expect(n5.radicals.length).toBeGreaterThanOrEqual(180);
+    expect(n5.radicals.filter((r) => r.common).length).toBeGreaterThan(30);
+    expect(n5.kanji[0].id).toBe('n5:kj-001');
+    expect(n5.kanjiSets[0].slug).toBe('001-020');
   });
 });
 

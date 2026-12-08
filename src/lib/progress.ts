@@ -2,23 +2,51 @@ import { useSyncExternalStore } from 'react';
 
 /**
  * Tiến độ học lưu trong localStorage của trình duyệt (không cần tài khoản).
- * - known: các từ đã đánh dấu "đã nhớ"
- * - best: điểm cao nhất (%) theo khóa, ví dụ "tv:chao-hoi", "np:3", "kana:hiragana"
+ * - known: các từ, chữ Hán đã đánh dấu "đã nhớ", theo mã có tiền tố cấp độ ("n5:danh-tu-12")
+ * - best: điểm cao nhất (%) theo khóa, ví dụ "n5:tv:chao-hoi", "n5:np:the-te";
+ *   riêng bảng chữ cái không thuộc cấp nào: "kana:hiragana"
  */
 export interface Progress {
   known: Record<string, true>;
   best: Record<string, number>;
 }
 
-const STORAGE_KEY = 'jpt-progress-v1';
+/** Loại điểm: tv bộ từ vựng, kj bộ chữ Hán, bt bộ thủ, np bài ngữ pháp. */
+export type ScoreKind = 'tv' | 'kj' | 'bt' | 'np';
+
+export function scoreKey(level: string, kind: ScoreKind, id: string): string {
+  return `${level}:${kind}:${id}`;
+}
+
+const STORAGE_KEY = 'jpt-progress-v2';
+/** Bản v1 có từ khi trang chỉ có N5, mã chưa có tiền tố cấp độ. */
+const V1_KEY = 'jpt-progress-v1';
 const empty: Progress = { known: {}, best: {} };
+
+/** Chuyển tiến độ v1 sang v2: mọi mã thêm tiền tố "n5:", trừ điểm bảng chữ cái. */
+export function migrateV1(data: Partial<Progress>): Progress {
+  const known: Progress['known'] = {};
+  for (const id of Object.keys(data.known ?? {})) known[`n5:${id}`] = true;
+  const best: Progress['best'] = {};
+  for (const [key, value] of Object.entries(data.best ?? {})) best[key.startsWith('kana:') ? key : `n5:${key}`] = value;
+  return { known, best };
+}
+
+function read(key: string): Partial<Progress> | null {
+  const raw = localStorage.getItem(key);
+  return raw ? (JSON.parse(raw) as Partial<Progress>) : null;
+}
 
 function load(): Progress {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return empty;
-    const data = JSON.parse(raw) as Partial<Progress>;
-    return { known: data.known ?? {}, best: data.best ?? {} };
+    const data = read(STORAGE_KEY);
+    if (data) return { known: data.known ?? {}, best: data.best ?? {} };
+    const old = read(V1_KEY);
+    if (!old) return empty;
+    // Giữ nguyên bản v1 trong máy, chỉ ghi thêm bản v2.
+    const migrated = migrateV1(old);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+    return migrated;
   } catch {
     return empty;
   }
@@ -72,8 +100,17 @@ export function recordScore(key: string, percent: number) {
   commit({ ...state, best: { ...state.best, [key]: p } });
 }
 
-export function resetProgress() {
-  commit({ known: {}, best: {} });
+/** Xoá tiến độ của một cấp độ (các mã bắt đầu bằng "<cấp>:"). */
+export function resetLevelProgress(level: string) {
+  const prefix = `${level}:`;
+  const keep = <T>(obj: Record<string, T>) => Object.fromEntries(Object.entries(obj).filter(([k]) => !k.startsWith(prefix)));
+  commit({ known: keep(state.known) as Progress['known'], best: keep(state.best) });
+}
+
+/** Có tiến độ nào của cấp độ này không. */
+export function hasLevelProgress(progress: Progress, level: string): boolean {
+  const prefix = `${level}:`;
+  return [...Object.keys(progress.known), ...Object.keys(progress.best)].some((k) => k.startsWith(prefix));
 }
 
 export function countKnown(progress: Progress, wordIds: string[]): number {

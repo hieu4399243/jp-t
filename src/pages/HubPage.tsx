@@ -4,53 +4,50 @@ import { ProgressBar } from '../components/ProgressBar';
 import { RichText } from '../components/RichText';
 import { VoiceNotice } from '../components/VoiceNotice';
 import { WordList } from '../components/WordList';
-import { analyses } from '../data/analysis';
-import { grammarParts, grammarSections, sectionsOf } from '../data/grammar';
 import type { Script } from '../data/kana';
-import { kanjiList, kanjiSets, radicals } from '../data/kanji';
-import type { KanjiSet, VocabSet } from '../data/types';
-import { allWords, setOfWord, setsOf } from '../data/vocab';
+import { defaultTab, levelTabs, patternCount, sectionsOf, setOfWord, setsOf } from '../data/level';
+import type { KanjiSet, Level, VocabSet } from '../data/types';
 import { normalizeRomaji } from '../lib/answer';
-import { countKnown, resetProgress, useProgress, type Progress } from '../lib/progress';
-import type { HubTab } from '../lib/router';
+import { countKnown, hasLevelProgress, resetLevelProgress, scoreKey, useProgress, type Progress } from '../lib/progress';
+import { tabInfo, type HubTab } from '../lib/router';
 import { fold } from '../lib/text';
 import { KanaPanel } from './KanaPanel';
 import { KanjiList } from './KanjiSetPage';
 
-export const tabInfo: Record<HubTab, { label: string; jp: string }> = {
-  'co-ban': { label: 'Kiến thức cơ bản', jp: '基本' },
-  'chu-han': { label: 'Chữ Hán', jp: '漢字' },
-  'tu-vung': { label: 'Từ vựng', jp: '単語' },
-  'ngu-phap': { label: 'Ngữ pháp', jp: '文法' },
-  'phan-tich': { label: 'Phân tích chuyên sâu', jp: '比較' },
-};
+/** Số liệu của một cấp, bỏ mục trống. */
+export function levelStats(level: Level): { value: number; label: string }[] {
+  return [
+    { value: level.words.length, label: 'từ vựng' },
+    { value: level.kanji.length, label: 'chữ Hán' },
+    { value: patternCount(level), label: 'mẫu ngữ pháp' },
+    { value: level.analyses.length, label: 'bài phân tích' },
+  ].filter((s) => s.value > 0);
+}
 
-const tabs = Object.keys(tabInfo) as HubTab[];
-const patternCount = grammarSections.reduce((n, s) => n + s.patterns.length, 0);
-
-export function HubPage({ tab, script }: { tab: HubTab; script: Script }) {
+/** Trang riêng của một cấp độ: các mục học của cấp đó. */
+export function HubPage({ level, tab: requested, script }: { level: Level; tab: HubTab; script: Script }) {
+  const tabs = levelTabs(level);
+  const tab = tabs.includes(requested) ? requested : defaultTab(level);
   return (
     <>
+      <nav className="breadcrumb" aria-label="Vị trí">
+        <Link to={{ page: 'home' }}>Trang chủ</Link>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">{level.label}</span>
+      </nav>
+
       <section className="hero">
-        <span className="badge">Tổng ôn sơ cấp N5 · Miễn phí</span>
-        <h1>Ôn trọn kiến thức N5: chữ Hán, từ vựng, ngữ pháp</h1>
-        <p className="lead">
-          Nội dung xếp theo sách “Tổng ôn sơ cấp N5”: kiến thức cơ bản, chữ Hán, từ vựng, ngữ pháp và phân tích các mẫu dễ nhầm. Có flashcard,
-          trắc nghiệm và phát âm. Tiến độ tự lưu trên máy bạn.
-        </p>
+        <span className="badge">
+          {level.label} · {level.book}
+        </span>
+        <h1>{level.heading}</h1>
+        <p className="lead">{level.intro}</p>
         <ul className="stats">
-          <li>
-            <strong>{allWords.length}</strong> từ vựng
-          </li>
-          <li>
-            <strong>{kanjiList.length}</strong> chữ Hán
-          </li>
-          <li>
-            <strong>{patternCount}</strong> mẫu ngữ pháp
-          </li>
-          <li>
-            <strong>{analyses.length}</strong> bài phân tích
-          </li>
+          {levelStats(level).map((s) => (
+            <li key={s.label}>
+              <strong>{s.value}</strong> {s.label}
+            </li>
+          ))}
         </ul>
       </section>
 
@@ -58,7 +55,7 @@ export function HubPage({ tab, script }: { tab: HubTab; script: Script }) {
         {tabs.map((t) => (
           <Link
             key={t}
-            to={{ page: 'hub', tab: t, script }}
+            to={{ page: 'hub', level: level.id, tab: t, script }}
             className={tab === t ? 'tab active' : 'tab'}
             aria-current={tab === t ? 'page' : undefined}
             replace
@@ -71,18 +68,18 @@ export function HubPage({ tab, script }: { tab: HubTab; script: Script }) {
 
       <VoiceNotice />
 
-      {tab === 'co-ban' && <BasicHub script={script} />}
-      {tab === 'chu-han' && <KanjiHub />}
-      {tab === 'tu-vung' && <VocabHub />}
-      {tab === 'ngu-phap' && <GrammarHub />}
-      {tab === 'phan-tich' && <AnalysisHub />}
+      {tab === 'co-ban' && <BasicHub level={level} script={script} />}
+      {tab === 'chu-han' && <KanjiHub level={level} />}
+      {tab === 'tu-vung' && <VocabHub level={level} />}
+      {tab === 'ngu-phap' && <GrammarHub level={level} />}
+      {tab === 'phan-tich' && <AnalysisHub level={level} />}
     </>
   );
 }
 
 // ─── Kiến thức cơ bản ───────────────────────────────────────────────────────
 
-function BasicHub({ script }: { script: Script }) {
+function BasicHub({ level, script }: { level: Level; script: Script }) {
   const progress = useProgress();
   return (
     <>
@@ -94,22 +91,22 @@ function BasicHub({ script }: { script: Script }) {
           </div>
         </div>
         <div className="grid">
-          {setsOf('co-ban').map((s) => (
-            <SetCard key={s.slug} set={s} progress={progress} />
+          {setsOf(level, 'co-ban').map((s) => (
+            <SetCard key={s.slug} level={level} set={s} progress={progress} />
           ))}
         </div>
       </section>
-      <KanaPanel key={script} script={script} />
+      <KanaPanel key={script} level={level.id} script={script} />
     </>
   );
 }
 
 // ─── Chữ Hán ────────────────────────────────────────────────────────────────
 
-function kanjiMatches(query: string) {
+function kanjiMatches(level: Level, query: string) {
   const raw = query.trim();
   const q = fold(raw);
-  return kanjiList.filter(
+  return level.kanji.filter(
     (k) =>
       k.char === raw ||
       fold(k.hanviet) === q ||
@@ -119,13 +116,14 @@ function kanjiMatches(query: string) {
   );
 }
 
-function KanjiHub() {
+function KanjiHub({ level }: { level: Level }) {
   const progress = useProgress();
   const [query, setQuery] = useState('');
-  const results = useMemo(() => (query.trim() ? kanjiMatches(query) : []), [query]);
+  const results = useMemo(() => (query.trim() ? kanjiMatches(level, query) : []), [level, query]);
+  const { kanji, kanjiSets, radicals } = level;
   const known = countKnown(
     progress,
-    kanjiList.map((k) => k.id),
+    kanji.map((k) => k.id),
   );
 
   return (
@@ -133,13 +131,15 @@ function KanjiHub() {
       <div className="section-head">
         <div>
           <h2 id="kanji-title">Chữ Hán</h2>
-          <p className="muted">Bắt đầu với bộ thủ, rồi học {kanjiList.length} chữ Hán N5 theo thứ tự trong sách.</p>
+          <p className="muted">
+            {radicals.length > 0 ? 'Bắt đầu với bộ thủ, rồi học' : 'Học'} {kanji.length} chữ Hán {level.label} theo thứ tự trong sách.
+          </p>
         </div>
         <div className="overall">
           <span>
-            Đã nhớ <strong>{known}</strong>/{kanjiList.length} chữ
+            Đã nhớ <strong>{known}</strong>/{kanji.length} chữ
           </span>
-          <ProgressBar value={known} max={kanjiList.length} label="Tổng số chữ Hán đã nhớ" />
+          <ProgressBar value={known} max={kanji.length} label="Tổng số chữ Hán đã nhớ" />
         </div>
       </div>
 
@@ -160,34 +160,40 @@ function KanjiHub() {
         </div>
       ) : (
         <>
-          <h3 className="group-title">Bộ thủ</h3>
-          <div className="grid">
-            <Link to={{ page: 'radicals', filter: 'tat-ca' }} className="card set-card">
-              <div className="set-top">
-                <span className="set-icon jp" aria-hidden="true">
-                  部
-                </span>
-                <span className="set-count">{radicals.length} bộ</span>
+          {radicals.length > 0 && (
+            <>
+              <h3 className="group-title">Bộ thủ</h3>
+              <div className="grid">
+                <Link to={{ page: 'radicals', level: level.id, filter: 'tat-ca' }} className="card set-card">
+                  <div className="set-top">
+                    <span className="set-icon jp" aria-hidden="true">
+                      部
+                    </span>
+                    <span className="set-count">{radicals.length} bộ</span>
+                  </div>
+                  <h4>Bảng bộ thủ</h4>
+                  <p className="small muted">Âm Hán Việt, tên gọi tiếng Nhật và ý nghĩa của từng bộ. Có trắc nghiệm.</p>
+                </Link>
+                <Link to={{ page: 'radicals', level: level.id, filter: 'thuong-gap' }} className="card set-card">
+                  <div className="set-top">
+                    <span className="set-icon" aria-hidden="true">
+                      ★
+                    </span>
+                    <span className="set-count">{radicals.filter((r) => r.common).length} bộ</span>
+                  </div>
+                  <h4>Bộ thủ thường gặp</h4>
+                  <p className="small muted">Các bộ được đánh dấu ★ trong sách: nên học trước.</p>
+                </Link>
               </div>
-              <h4>Bảng bộ thủ</h4>
-              <p className="small muted">Âm Hán Việt, tên gọi tiếng Nhật và ý nghĩa của từng bộ. Có trắc nghiệm.</p>
-            </Link>
-            <Link to={{ page: 'radicals', filter: 'thuong-gap' }} className="card set-card">
-              <div className="set-top">
-                <span className="set-icon" aria-hidden="true">
-                  ★
-                </span>
-                <span className="set-count">{radicals.filter((r) => r.common).length} bộ</span>
-              </div>
-              <h4>Bộ thủ thường gặp</h4>
-              <p className="small muted">Các bộ được đánh dấu ★ trong sách: nên học trước.</p>
-            </Link>
-          </div>
+            </>
+          )}
 
-          <h3 className="group-title">{kanjiList.length} chữ Hán N5</h3>
+          <h3 className="group-title">
+            {kanji.length} chữ Hán {level.label}
+          </h3>
           <div className="grid">
             {kanjiSets.map((s) => (
-              <KanjiSetCard key={s.slug} set={s} progress={progress} />
+              <KanjiSetCard key={s.slug} level={level} set={s} progress={progress} />
             ))}
           </div>
         </>
@@ -196,14 +202,14 @@ function KanjiHub() {
   );
 }
 
-function KanjiSetCard({ set, progress }: { set: KanjiSet; progress: Progress }) {
+function KanjiSetCard({ level, set, progress }: { level: Level; set: KanjiSet; progress: Progress }) {
   const known = countKnown(
     progress,
     set.kanji.map((k) => k.id),
   );
-  const best = progress.best[`kj:${set.slug}`];
+  const best = progress.best[scoreKey(level.id, 'kj', set.slug)];
   return (
-    <Link to={{ page: 'kanji', slug: set.slug, mode: 'danh-sach' }} className="card set-card">
+    <Link to={{ page: 'kanji', level: level.id, slug: set.slug, mode: 'danh-sach' }} className="card set-card">
       <div className="set-top">
         <span className="jp kanji-preview" aria-hidden="true">
           {set.kanji
@@ -235,11 +241,11 @@ function KanjiSetCard({ set, progress }: { set: KanjiSet; progress: Progress }) 
 
 // ─── Từ vựng ────────────────────────────────────────────────────────────────
 
-function matches(query: string) {
+function matches(level: Level, query: string) {
   const raw = query.trim();
   const q = fold(raw);
   const qRomaji = normalizeRomaji(query);
-  return allWords.filter(
+  return level.words.filter(
     (w) =>
       w.word.includes(raw) ||
       w.kana.includes(raw) ||
@@ -249,13 +255,14 @@ function matches(query: string) {
   );
 }
 
-function VocabHub() {
+function VocabHub({ level }: { level: Level }) {
   const progress = useProgress();
   const [query, setQuery] = useState('');
-  const results = useMemo(() => (query.trim() ? matches(query) : []), [query]);
+  const results = useMemo(() => (query.trim() ? matches(level, query) : []), [level, query]);
+  const words = level.words;
   const totalKnown = countKnown(
     progress,
-    allWords.map((w) => w.id),
+    words.map((w) => w.id),
   );
 
   return (
@@ -267,18 +274,18 @@ function VocabHub() {
         </div>
         <div className="overall">
           <span>
-            Đã thuộc <strong>{totalKnown}</strong>/{allWords.length} từ
+            Đã thuộc <strong>{totalKnown}</strong>/{words.length} từ
           </span>
-          <ProgressBar value={totalKnown} max={allWords.length} label="Tổng số từ đã thuộc" />
-          {(Object.keys(progress.known).length > 0 || Object.keys(progress.best).length > 0) && (
+          <ProgressBar value={totalKnown} max={words.length} label="Tổng số từ đã thuộc" />
+          {hasLevelProgress(progress, level.id) && (
             <button
               type="button"
               className="link-btn"
               onClick={() => {
-                if (window.confirm('Xoá toàn bộ tiến độ học (từ, chữ Hán đã nhớ và điểm trắc nghiệm)?')) resetProgress();
+                if (window.confirm(`Xoá toàn bộ tiến độ học ${level.label} (từ, chữ Hán đã nhớ và điểm trắc nghiệm)?`)) resetLevelProgress(level.id);
               }}
             >
-              Đặt lại tiến độ
+              Đặt lại tiến độ {level.label}
             </button>
           )}
         </div>
@@ -303,9 +310,9 @@ function VocabHub() {
             words={results.slice(0, 40)}
             compact
             extra={(w) => {
-              const s = setOfWord(w.id);
+              const s = setOfWord(level, w.id);
               return s ? (
-                <Link to={{ page: 'vocab', slug: s.slug, mode: 'danh-sach' }} className="small">
+                <Link to={{ page: 'vocab', level: level.id, slug: s.slug, mode: 'danh-sach' }} className="small">
                   {s.icon} {s.title}
                 </Link>
               ) : null;
@@ -320,24 +327,26 @@ function VocabHub() {
               title="Số đếm và lượng từ"
               icon="🔢"
               desc="Số đếm và cách đếm đồ vật, con vật, người… (個・つ・枚・台・本・歳・匹・頭・杯・人)."
-              sets={setsOf('so-dem')}
+              level={level}
+              sets={setsOf(level, 'so-dem')}
               progress={progress}
             />
             <TableGroupCard
               title="Thứ, ngày, tháng, giờ, phút"
               icon="📅"
               desc="Cách đọc thứ trong tuần, ngày, tháng, giờ và phút."
-              sets={setsOf('thoi-gian')}
+              level={level}
+              sets={setsOf(level, 'thoi-gian')}
               progress={progress}
             />
-            {setsOf('chu-de').map((s) => (
-              <SetCard key={s.slug} set={s} progress={progress} />
+            {setsOf(level, 'chu-de').map((s) => (
+              <SetCard key={s.slug} level={level} set={s} progress={progress} />
             ))}
           </div>
           <h3 className="group-title">Phần 2: Từ vựng theo từ loại</h3>
           <div className="grid">
-            {setsOf('tu-loai').map((s) => (
-              <SetCard key={s.slug} set={s} progress={progress} />
+            {setsOf(level, 'tu-loai').map((s) => (
+              <SetCard key={s.slug} level={level} set={s} progress={progress} />
             ))}
           </div>
         </>
@@ -346,14 +355,14 @@ function VocabHub() {
   );
 }
 
-function SetCard({ set, progress }: { set: VocabSet; progress: Progress }) {
+function SetCard({ level, set, progress }: { level: Level; set: VocabSet; progress: Progress }) {
   const known = countKnown(
     progress,
     set.words.map((w) => w.id),
   );
-  const best = progress.best[`tv:${set.slug}`];
+  const best = progress.best[scoreKey(level.id, 'tv', set.slug)];
   return (
-    <Link to={{ page: 'vocab', slug: set.slug, mode: 'danh-sach' }} className="card set-card">
+    <Link to={{ page: 'vocab', level: level.id, slug: set.slug, mode: 'danh-sach' }} className="card set-card">
       <div className="set-top">
         <span className="set-icon" aria-hidden="true">
           {set.icon}
@@ -375,8 +384,9 @@ function SetCard({ set, progress }: { set: VocabSet; progress: Progress }) {
 }
 
 /** Thẻ gom nhiều bảng nhỏ (số đếm, thời gian): mỗi bảng là một liên kết. */
-function TableGroupCard(props: { title: string; icon: string; desc: string; sets: VocabSet[]; progress: Progress }) {
-  const { title, icon, desc, sets, progress } = props;
+function TableGroupCard(props: { title: string; icon: string; desc: string; level: Level; sets: VocabSet[]; progress: Progress }) {
+  const { title, icon, desc, level, sets, progress } = props;
+  if (sets.length === 0) return null;
   const ids = sets.flatMap((s) => s.words.map((w) => w.id));
   const known = countKnown(progress, ids);
   return (
@@ -391,7 +401,7 @@ function TableGroupCard(props: { title: string; icon: string; desc: string; sets
       <p className="small muted">{desc}</p>
       <div className="chips">
         {sets.map((s) => (
-          <Link key={s.slug} to={{ page: 'vocab', slug: s.slug, mode: 'danh-sach' }} className="chip">
+          <Link key={s.slug} to={{ page: 'vocab', level: level.id, slug: s.slug, mode: 'danh-sach' }} className="chip">
             {s.title.replace(/^Đếm /, '')}
           </Link>
         ))}
@@ -408,26 +418,26 @@ function TableGroupCard(props: { title: string; icon: string; desc: string; sets
 
 // ─── Ngữ pháp ───────────────────────────────────────────────────────────────
 
-function GrammarHub() {
+function GrammarHub({ level }: { level: Level }) {
   const progress = useProgress();
   return (
     <section aria-labelledby="grammar-title">
       <div className="section-head">
         <div>
-          <h2 id="grammar-title">Ngữ pháp N5</h2>
+          <h2 id="grammar-title">Ngữ pháp {level.label}</h2>
           <p className="muted">Mỗi bài gồm bảng chia, các mẫu câu kèm ví dụ có phát âm và bài luyện tập.</p>
         </div>
       </div>
-      {grammarParts.map((part) => (
+      {level.grammarParts.map((part) => (
         <div key={part.id} className="grammar-part">
           <h3 className="group-title">{part.title}</h3>
           <p className="muted small">{part.description}</p>
           <ol className="lesson-list">
-            {sectionsOf(part.id).map((s) => {
-              const best = progress.best[`np:${s.id}`];
+            {sectionsOf(level, part.id).map((s) => {
+              const best = progress.best[scoreKey(level.id, 'np', s.id)];
               return (
                 <li key={s.id}>
-                  <Link to={{ page: 'grammar', id: s.id }} className="card lesson-card">
+                  <Link to={{ page: 'grammar', level: level.id, id: s.id }} className="card lesson-card">
                     <span className="lesson-no jp">{s.tag}</span>
                     <div className="lesson-info">
                       <strong>{s.title}</strong>
@@ -454,7 +464,7 @@ function GrammarHub() {
 
 // ─── Phân tích chuyên sâu ───────────────────────────────────────────────────
 
-function AnalysisHub() {
+function AnalysisHub({ level }: { level: Level }) {
   return (
     <section aria-labelledby="analysis-title">
       <div className="section-head">
@@ -464,9 +474,9 @@ function AnalysisHub() {
         </div>
       </div>
       <ol className="lesson-list">
-        {analyses.map((a) => (
+        {level.analyses.map((a) => (
           <li key={a.id}>
-            <Link to={{ page: 'analysis', id: a.id }} className="card lesson-card">
+            <Link to={{ page: 'analysis', level: level.id, id: a.id }} className="card lesson-card">
               <span className="lesson-no">{a.no}</span>
               <div className="lesson-info">
                 <strong className="jp-mixed">
