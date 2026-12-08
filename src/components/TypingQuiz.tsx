@@ -9,6 +9,8 @@ interface Props {
   words: Word[];
   onComplete?: (correct: number, total: number) => void;
   onRestart: (wrongKeys: string[] | null) => void;
+  /** Gọi sau mỗi câu trả lời */
+  onAnswer?: (key: string, correct: boolean) => void;
 }
 
 const messages: Record<TypedResult, string> = {
@@ -18,7 +20,7 @@ const messages: Record<TypedResult, string> = {
 };
 
 /** Nhìn từ + nghĩa, gõ cách đọc bằng romaji (không dấu cách) hoặc bằng bộ gõ tiếng Nhật. */
-export function TypingQuiz({ words, onComplete, onRestart }: Props) {
+export function TypingQuiz({ words, onComplete, onRestart, onAnswer }: Props) {
   const [index, setIndex] = useState(0);
   const [input, setInput] = useState('');
   const [result, setResult] = useState<TypedResult | null>(null);
@@ -40,6 +42,7 @@ export function TypingQuiz({ words, onComplete, onRestart }: Props) {
     setResult(r);
     // "Gần đúng" vẫn tính là sai để người học chú ý trường âm.
     if (r !== 'correct') setWrongKeys((k) => [...k, w.id]);
+    onAnswer?.(w.id, r === 'correct');
     speak(w.kana);
   }
 

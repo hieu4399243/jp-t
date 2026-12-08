@@ -12,11 +12,13 @@ interface Props {
   onComplete?: (correct: number, total: number) => void;
   /** wrongKeys = null: làm bài mới; ngược lại: chỉ làm lại các câu sai. */
   onRestart: (wrongKeys: string[] | null) => void;
+  /** Gọi sau mỗi câu trả lời */
+  onAnswer?: (key: string, correct: boolean) => void;
 }
 
 const optionKeys = ['1', '2', '3', '4'];
 
-export function ChoiceQuiz({ questions, onComplete, onRestart }: Props) {
+export function ChoiceQuiz({ questions, onComplete, onRestart, onAnswer }: Props) {
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [wrongKeys, setWrongKeys] = useState<string[]>([]);
@@ -34,6 +36,7 @@ export function ChoiceQuiz({ questions, onComplete, onRestart }: Props) {
     if (answered || !q) return;
     setPicked(i);
     if (i !== q.answer) setWrongKeys((w) => [...w, q.key]);
+    onAnswer?.(q.key, i === q.answer);
     if (q.speakText && !q.listening) speak(q.speakText);
   }
 

@@ -93,3 +93,42 @@ export function toggleWordNote(w: Word) {
   if (found) removeNote(found.id);
   else addNote({ word: w.word, kana: w.kana, meaning: w.meaning, note: w.note, source: w.id });
 }
+
+// ─── Tự lưu từ chưa nhớ ─────────────────────────────────────────────────────
+
+const AUTO_KEY = 'jpt-notebook-auto';
+let auto = typeof localStorage !== 'undefined' && localStorage.getItem(AUTO_KEY) === '1';
+const autoListeners = new Set<() => void>();
+
+function subscribeAuto(cb: () => void) {
+  autoListeners.add(cb);
+  return () => {
+    autoListeners.delete(cb);
+  };
+}
+
+/** Bật thì từ làm sai trong trắc nghiệm được tự thêm vào sổ tay. */
+export function useAutoNote(): boolean {
+  return useSyncExternalStore(subscribeAuto, () => auto);
+}
+
+export function setAutoNote(on: boolean) {
+  auto = on;
+  try {
+    localStorage.setItem(AUTO_KEY, on ? '1' : '0');
+  } catch {
+    // Không lưu được thì vẫn giữ trong phiên hiện tại.
+  }
+  autoListeners.forEach((l) => l());
+}
+
+/** Thêm một từ vựng vào sổ tay (đã có thì thôi). */
+export function saveWordNote(w: Word) {
+  if (noteOfWord(state, w.id)) return;
+  addNote({ word: w.word, kana: w.kana, meaning: w.meaning, note: w.note, source: w.id });
+}
+
+/** Thêm từ vào sổ tay nếu đang bật tự lưu (dùng cho câu trắc nghiệm làm sai). */
+export function noteIfAuto(w: Word) {
+  if (auto) saveWordNote(w);
+}

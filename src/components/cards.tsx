@@ -21,6 +21,7 @@ export function wordCard(w: Word): FlashCard {
   );
   return {
     id: w.id,
+    word: w,
     speak: w.kana,
     jp: (
       <div className="side">

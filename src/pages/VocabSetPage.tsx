@@ -4,12 +4,14 @@ import { ChoiceQuiz } from '../components/ChoiceQuiz';
 import { wordCard } from '../components/cards';
 import { Flashcards } from '../components/Flashcards';
 import { Link } from '../components/Link';
+import { AutoNoteToggle } from '../components/NoteButton';
 import { ProgressBar } from '../components/ProgressBar';
 import { TypingQuiz } from '../components/TypingQuiz';
 import { VoiceNotice } from '../components/VoiceNotice';
 import { WordList } from '../components/WordList';
 import { findSet } from '../data/level';
 import type { Level, VocabSet, Word } from '../data/types';
+import { noteIfAuto } from '../lib/notebook';
 import { countKnown, recordScore, scoreKey, useProgress } from '../lib/progress';
 import { buildVocabQuestions, vocabModeLabel, vocabQuizModes, type ChoiceQuestion, type VocabQuizMode } from '../lib/quiz';
 import { sample } from '../lib/random';
@@ -127,6 +129,11 @@ function VocabQuiz({ level, set }: { level: Level; set: VocabSet }) {
     setRun(next);
   }
 
+  function answered(key: string, correct: boolean) {
+    const w = correct ? undefined : set.words.find((x) => x.id === key);
+    if (w) noteIfAuto(w);
+  }
+
   function complete(correct: number, total: number) {
     if (run?.full) recordScore(scoreKey(level.id, 'tv', set.slug), (correct / total) * 100);
   }
@@ -142,9 +149,9 @@ function VocabQuiz({ level, set }: { level: Level; set: VocabSet }) {
           </button>
         </div>
         {run.mode === 'go-tu' ? (
-          <TypingQuiz key={run.id} words={run.words} onComplete={complete} onRestart={(ids) => start(run.mode, ids)} />
+          <TypingQuiz key={run.id} words={run.words} onComplete={complete} onRestart={(ids) => start(run.mode, ids)} onAnswer={answered} />
         ) : (
-          <ChoiceQuiz key={run.id} questions={run.questions} onComplete={complete} onRestart={(ids) => start(run.mode, ids)} />
+          <ChoiceQuiz key={run.id} questions={run.questions} onComplete={complete} onRestart={(ids) => start(run.mode, ids)} onAnswer={answered} />
         )}
       </div>
     );
@@ -176,6 +183,7 @@ function VocabQuiz({ level, set }: { level: Level; set: VocabSet }) {
           ))}
         </div>
       </fieldset>
+      <AutoNoteToggle />
       <button type="button" className="btn btn-primary btn-lg" onClick={() => start(mode, null)}>
         Bắt đầu
       </button>

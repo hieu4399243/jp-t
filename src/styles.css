@@ -2685,6 +2685,24 @@ a.card:hover {
   gap: 10px;
 }
 
+.auto-note {
+  justify-self: start;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px dashed var(--border);
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+
+.auto-note.is-on {
+  border-style: solid;
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary-ink);
+}
+
 /* ===== Trang sổ tay ===== */
 button.tab {
   border: 0;

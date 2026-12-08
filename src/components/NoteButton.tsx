@@ -1,5 +1,5 @@
 import type { Word } from '../data/types';
-import { noteOfWord, toggleWordNote, useNotebook } from '../lib/notebook';
+import { noteOfWord, setAutoNote, toggleWordNote, useAutoNote, useNotebook } from '../lib/notebook';
 
 /** Nút lưu một từ vào Sổ tay từ khó (bấm lần nữa để bỏ). */
 export function NoteButton({ word }: { word: Word }) {
@@ -28,5 +28,15 @@ export function NoteButton({ word }: { word: Word }) {
       </svg>
       <span>{saved ? 'Đã lưu' : 'Lưu'}</span>
     </button>
+  );
+}
+
+/** Ô tick: tự đưa từ làm sai trong trắc nghiệm vào sổ tay. Ghi nhớ cho mọi bộ từ. */
+export function AutoNoteToggle() {
+  const on = useAutoNote();
+  return (
+    <label className={`check auto-note ${on ? 'is-on' : ''}`} title="Câu nào làm sai thì từ đó tự vào Sổ tay từ khó">
+      <input type="checkbox" checked={on} onChange={(e) => setAutoNote(e.target.checked)} /> 📒 Tự lưu từ làm sai vào sổ tay
+    </label>
   );
 }

@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import type { Word } from '../data/types';
+import { saveWordNote } from '../lib/notebook';
 import { setKnown, useProgress } from '../lib/progress';
 import { shuffle } from '../lib/random';
 import { speak } from '../lib/speech';
@@ -18,6 +20,8 @@ export interface FlashCard {
   vi: ReactNode;
   /** Mặt sau khi mặt trước là tiếng Việt */
   viBack: ReactNode;
+  /** Từ vựng của thẻ: có thì bấm "Chưa nhớ" sẽ lưu từ vào sổ tay */
+  word?: Word;
 }
 
 interface Props {
@@ -65,6 +69,8 @@ export function Flashcards({ cards, unit = 'từ' }: Props) {
   function mark(known: boolean) {
     if (!card) return;
     setKnown(card.id, known);
+    // Chưa nhớ thì đưa luôn vào sổ tay để ôn riêng.
+    if (!known && card.word) saveWordNote(card.word);
     go(1);
   }
 
@@ -166,8 +172,13 @@ export function Flashcards({ cards, unit = 'từ' }: Props) {
             <button type="button" className="btn" onClick={() => go(-1)} disabled={index === 0} aria-label="Thẻ trước">
               ←
             </button>
-            <button type="button" className="btn btn-bad" onClick={() => mark(false)}>
-              <kbd>1</kbd> Chưa nhớ
+            <button
+              type="button"
+              className="btn btn-bad"
+              onClick={() => mark(false)}
+              title={card.word ? 'Chưa nhớ: lưu từ này vào Sổ tay từ khó' : undefined}
+            >
+              <kbd>1</kbd> Chưa nhớ{card.word && ' · 📒'}
             </button>
             <button type="button" className="btn btn-ok" onClick={() => mark(true)}>
               <kbd>2</kbd> Đã nhớ
