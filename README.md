@@ -46,7 +46,8 @@ Các lệnh khác:
 
 Bản build là web tĩnh, và định tuyến chỉ dùng query string (`?cap=n5&tv=...`), nên **không cần cấu hình rewrite**. Có thể đưa thư mục `dist/` lên bất kỳ dịch vụ nào (xem lưu ý bản quyền ở trên):
 
-- **Vercel / Netlify / Cloudflare Pages**: build command `npm run build`, output `dist`.
+- **Vercel** (đang dùng): vào vercel.com → Add New → Project → Import repo `jp-t` → Deploy. Cấu hình đã có trong `vercel.json`. Mỗi lần push lên `main`, Vercel tự build lại. `vercel.json` gửi header `X-Robots-Tag: noindex` để công cụ tìm kiếm không đưa trang vào kết quả (vì lý do bản quyền). Bỏ khối `headers` nếu muốn trang được tìm thấy.
+- **Netlify / Cloudflare Pages**: build command `npm run build`, output `dist`.
 - **GitHub Pages**: đẩy nội dung `dist/` lên nhánh `gh-pages`, hoặc dùng action `actions/deploy-pages`. Vite đã đặt `base: './'` nên chạy được cả ở đường dẫn con.
 
 ## Cấu trúc
