@@ -3,6 +3,7 @@ import type { ChoiceQuestion } from '../lib/quiz';
 import { speak } from '../lib/speech';
 import { ProgressBar } from './ProgressBar';
 import { QuizResult } from './QuizResult';
+import { RichText } from './RichText';
 import { SpeakButton } from './SpeakButton';
 
 interface Props {
@@ -108,7 +109,9 @@ export function ChoiceQuiz({ questions, onComplete, onRestart }: Props) {
           </div>
         ) : (
           <>
-            <div className={q.promptJp ? 'jp prompt-text' : 'prompt-text prompt-vi'}>{q.prompt}</div>
+            <div className={`${q.promptJp ? 'jp prompt-text' : 'prompt-text prompt-vi'} ${q.promptLong ? 'prompt-long' : ''}`}>
+              <RichText text={q.prompt} />
+            </div>
             {q.hint && <div className="jp prompt-hint">{q.hint}</div>}
             {q.speakText && !q.listening && <SpeakButton text={q.speakText} />}
           </>
@@ -126,7 +129,9 @@ export function ChoiceQuiz({ questions, onComplete, onRestart }: Props) {
           return (
             <button key={i} type="button" className={`option ${state} ${q.optionsJp ? 'jp' : ''}`} onClick={() => choose(i)} disabled={answered}>
               <kbd>{i + 1}</kbd>
-              <span>{opt}</span>
+              <span>
+                <RichText text={opt} />
+              </span>
             </button>
           );
         })}
@@ -135,7 +140,12 @@ export function ChoiceQuiz({ questions, onComplete, onRestart }: Props) {
       {answered && (
         <div className={`feedback ${isCorrect ? 'ok' : 'bad'}`} role="status">
           <div>
-            <strong>{isCorrect ? 'Chính xác!' : 'Chưa đúng.'}</strong> {q.explain && <span className="jp-mixed">{q.explain}</span>}
+            <strong>{isCorrect ? 'Chính xác!' : 'Chưa đúng.'}</strong>{' '}
+            {q.explain && (
+              <span className="jp-mixed">
+                <RichText text={q.explain} />
+              </span>
+            )}
           </div>
           <button type="button" className="btn btn-primary" onClick={next} autoFocus>
             {index + 1 >= questions.length ? 'Xem kết quả' : 'Câu tiếp'} <kbd>Enter</kbd>

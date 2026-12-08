@@ -43,7 +43,7 @@ export function KanaPanel({ script }: { script: Script }) {
           {(['hiragana', 'katakana'] as Script[]).map((s) => (
             <Link
               key={s}
-              to={{ page: 'hub', tab: 'bang-chu-cai', script: s }}
+              to={{ page: 'hub', tab: 'co-ban', script: s }}
               className={s === script ? 'active' : ''}
               aria-current={s === script ? 'page' : undefined}
               replace

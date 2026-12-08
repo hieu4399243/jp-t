@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { ChoiceQuiz } from '../components/ChoiceQuiz';
+import { wordCard } from '../components/cards';
 import { Flashcards } from '../components/Flashcards';
 import { Link } from '../components/Link';
 import { ProgressBar } from '../components/ProgressBar';
@@ -9,9 +10,9 @@ import { WordList } from '../components/WordList';
 import type { VocabSet, Word } from '../data/types';
 import { allSets, allWords, findSet } from '../data/vocab';
 import { countKnown, recordScore, useProgress } from '../lib/progress';
-import { buildVocabQuestions, vocabQuizModes, type ChoiceQuestion, type VocabQuizMode } from '../lib/quiz';
+import { buildVocabQuestions, vocabModeLabel, vocabQuizModes, type ChoiceQuestion, type VocabQuizMode } from '../lib/quiz';
 import { sample } from '../lib/random';
-import type { VocabMode } from '../lib/router';
+import { hubRoute, type VocabMode } from '../lib/router';
 import { NotFound } from './NotFound';
 
 const modes: { id: VocabMode; label: string }[] = [
@@ -30,14 +31,15 @@ export function VocabSetPage({ slug, mode }: { slug: string; mode: VocabMode }) 
     set.words.map((w) => w.id),
   );
   const best = progress.best[`tv:${set.slug}`];
-  const siblings = allSets.filter((s) => s.group === set.group && s.slug !== set.slug);
+  const siblings = allSets.filter((s) => s.part === set.part && s.slug !== set.slug);
+  const basic = set.part === 'co-ban';
 
   return (
     <>
       <nav className="breadcrumb" aria-label="Vị trí">
-        <Link to={{ page: 'hub', tab: 'tu-vung', script: 'hiragana' }}>Góc học tập</Link>
+        <Link to={hubRoute('tu-vung')}>Góc học tập</Link>
         <span aria-hidden="true">›</span>
-        <Link to={{ page: 'hub', tab: 'tu-vung', script: 'hiragana' }}>Từ vựng</Link>
+        <Link to={hubRoute(basic ? 'co-ban' : 'tu-vung')}>{basic ? 'Kiến thức cơ bản' : 'Từ vựng'}</Link>
         <span aria-hidden="true">›</span>
         <span aria-current="page">{set.title}</span>
       </nav>
@@ -50,7 +52,7 @@ export function VocabSetPage({ slug, mode }: { slug: string; mode: VocabMode }) 
           <h1>
             {set.title} <span className="jp muted">{set.titleJp}</span>
           </h1>
-          <p className="muted">{set.description}</p>
+          {set.description && <p className="muted">{set.description}</p>}
           <div className="page-head-stats">
             <span>
               {set.words.length} từ · Đã thuộc {known}/{set.words.length}
@@ -79,7 +81,7 @@ export function VocabSetPage({ slug, mode }: { slug: string; mode: VocabMode }) 
       <VoiceNotice />
 
       {mode === 'danh-sach' && <WordList words={set.words} />}
-      {mode === 'flashcard' && <Flashcards key={set.slug} words={set.words} />}
+      {mode === 'flashcard' && <SetFlashcards key={set.slug} set={set} />}
       {mode === 'trac-nghiem' && <VocabQuiz key={set.slug} set={set} />}
 
       {siblings.length > 0 && (
@@ -98,11 +100,15 @@ export function VocabSetPage({ slug, mode }: { slug: string; mode: VocabMode }) 
   );
 }
 
-type QuizMode = VocabQuizMode | 'go-tu';
+function SetFlashcards({ set }: { set: VocabSet }) {
+  // Giữ nguyên mảng thẻ giữa các lần vẽ để Flashcards không xáo lại bộ thẻ.
+  const cards = useMemo(() => set.words.map(wordCard), [set]);
+  return <Flashcards cards={cards} />;
+}
 
 interface Run {
   id: number;
-  mode: QuizMode;
+  mode: VocabQuizMode;
   /** Lượt làm đầy đủ thì mới lưu điểm; lượt "ôn câu sai" thì không. */
   full: boolean;
   questions: ChoiceQuestion[];
@@ -110,11 +116,12 @@ interface Run {
 }
 
 function VocabQuiz({ set }: { set: VocabSet }) {
-  const [mode, setMode] = useState<QuizMode>('jp-vi');
+  const quizModes = vocabQuizModes(set);
+  const [mode, setMode] = useState<VocabQuizMode>(quizModes[0].id);
   const [count, setCount] = useState(10);
   const [run, setRun] = useState<Run | null>(null);
 
-  function start(m: QuizMode, onlyIds: string[] | null) {
+  function start(m: VocabQuizMode, onlyIds: string[] | null) {
     const source = onlyIds ? set.words.filter((w) => onlyIds.includes(w.id)) : set.words;
     const n = onlyIds ? source.length : Math.min(count, source.length);
     const next: Run = { id: (run?.id ?? 0) + 1, mode: m, full: !onlyIds, questions: [], words: [] };
@@ -129,7 +136,7 @@ function VocabQuiz({ set }: { set: VocabSet }) {
   }
 
   if (run) {
-    const label = vocabQuizModes.find((m) => m.id === run.mode)?.label;
+    const label = vocabModeLabel(run.mode);
     return (
       <div className="card">
         <div className="quiz-head">
@@ -154,7 +161,7 @@ function VocabQuiz({ set }: { set: VocabSet }) {
       <fieldset>
         <legend>Kiểu bài</legend>
         <div className="mode-grid">
-          {vocabQuizModes.map((m) => (
+          {quizModes.map((m) => (
             <label key={m.id} className={`mode-option ${mode === m.id ? 'active' : ''}`}>
               <input type="radio" name="quiz-mode" checked={mode === m.id} onChange={() => setMode(m.id)} />
               <strong>{m.label}</strong>

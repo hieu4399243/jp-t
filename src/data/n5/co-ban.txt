@@ -1,0 +1,57 @@
+# Kiến thức cơ bản — chép từ sách "Tổng ôn sơ cấp N5".
+# Tiêu đề bộ:  ## slug|tên|tên tiếng Nhật|biểu tượng|phần|kiểu
+# Dòng: câu|kana (trống nếu giống câu)|nghĩa|ghi chú
+
+## chao-hoi|Câu chào hỏi thông dụng|あいさつ|👋|co-ban|word
+おはようございます||Chào buổi sáng.|||
+こんにちは||Chào buổi trưa/ chiều.|||
+こんばんは||Chào buổi tối.|||
+おやすみなさい||Chúc ngủ ngon.|||
+ありがとうございます||Cảm ơn.|||
+すみません||Xin lỗi.|Dùng để xin sự tha thứ từ người khác khi mình mắc lỗi; hoặc dùng để mở đầu lời nói khi có việc phải làm phiền tới người khác.||
+ごめんなさい||Xin lỗi.|Cách nói thân mật hơn.||
+お元気で|おげんきで|Giữ gìn sức khoẻ nhé.|Dùng để nói với người sẽ không gặp nhau trong một thời gian dài.||
+はじめまして||Rất vui được gặp bạn.|||
+よろしくお願いします|よろしくおねがいします|Rất mong được bạn giúp đỡ.|||
+お疲れ様です|おつかれさまです|Xin chào/ Bạn vất vả rồi.|Dùng để chào hỏi đồng nghiệp.||
+お先に失礼します|おさきにしつれいします|Xin phép về trước/ đi trước.|||
+失礼します|しつれいします|Xin thất lễ.|Dùng khi chuẩn bị làm gì đó mà mình cho là thất lễ.||
+失礼しました|しつれいしました|Xin lỗi vì đã thất lễ.|Dùng sau khi đã làm việc được cho là thất lễ.||
+お邪魔します|おじゃまします|Xin lỗi vì làm phiền.|Lời nói khi chuẩn bị vào phòng, làm phiền đến không gian riêng tư của người khác.||
+お邪魔しました|おじゃましました|Xin lỗi vì đã làm phiền.|Lời nói khi chuẩn bị ra khỏi phòng, hoặc sau khi đã làm phiền đến không gian riêng tư của người khác.||
+いってきます||Tôi đi nhé.|Lời nói khi chuẩn bị ra ngoài, đi rồi lại quay lại.||
+いってらっしゃい||Đi cẩn thận nhé.|Lời nói với người chuẩn bị đi ra ngoài.||
+ただいま||Tôi về rồi.|Lời nói khi về nhà, khi quay trở lại.||
+おかえりなさい||Chào mừng bạn trở về.|Lời nói với người vừa trở về nhà hoặc quay trở lại.||
+いただきます||Tôi xin ạ.|Lời nói khi chuẩn bị ăn, uống; hoặc khi nhận được đồ người khác cho, tặng mình.||
+ごちそうさまでした||Cảm ơn vì bữa ăn ngon.|Lời nói sau khi ăn xong.||
+お久しぶりです|おひさしぶりです|Lâu rồi mới gặp lại./ Lâu lắm không gặp bạn.|||
+お大事に|おだいじに|Giữ gìn sức khỏe.|Dùng để nói với người đang bị bệnh.||
+
+## chu-cai-latinh|Cách đọc chữ cái Latinh|アルファベット|🔠|co-ban|letter
+A|エー|chữ A|||
+B|ビー|chữ B|||
+C|シー|chữ C|||
+D|ディー|chữ D|||
+E|イー|chữ E|||
+F|エフ|chữ F|||
+G|ジー|chữ G|||
+H|エイチ|chữ H|||
+I|アイ|chữ I|||
+J|ジェイ|chữ J|||
+K|ケー|chữ K|||
+L|エル|chữ L|||
+M|エム|chữ M|||
+N|エヌ|chữ N|||
+O|オー|chữ O|||
+P|ピー|chữ P|||
+Q|キュー|chữ Q|||
+R|アール|chữ R|||
+S|エス|chữ S|||
+T|ティー|chữ T|||
+U|ユー|chữ U|||
+V|ブイ|chữ V|||
+W|ダブリュー|chữ W|||
+X|エックス|chữ X|||
+Y|ワイ|chữ Y|||
+Z|ゼット|chữ Z|||

@@ -5,24 +5,37 @@ export interface Example {
   jp: string;
   /** Nghĩa tiếng Việt */
   vi: string;
+  /** Nhãn hiển thị trước câu, ví dụ ①, ○, × */
+  label?: string;
+  /** Ghi chú thêm (hiện nhỏ, sau nghĩa) */
+  note?: string;
 }
 
 export interface Word {
   /** Mã duy nhất, dạng `<slug-bộ>-<số>` */
   id: string;
-  /** Cách viết thông dụng (kanji hoặc kana) */
+  /** Cách viết thông dụng (kanji hoặc kana). Nhiều cách viết ngăn bằng "/". */
   word: string;
-  /** Cách đọc bằng hiragana/katakana */
+  /** Cách đọc bằng hiragana/katakana. Nhiều cách đọc ngăn bằng "/". */
   kana: string;
-  /** Phiên âm Hepburn, trường âm viết "ou", "uu"... như khi gõ bàn phím */
+  /** Phiên âm Hepburn, sinh tự động từ kana; trường âm viết "ou", "uu"... như khi gõ bàn phím */
   romaji: string;
   /** Nghĩa tiếng Việt */
   meaning: string;
-  /** Âm Hán Việt (nếu có kanji) */
+  /** Âm Hán Việt (nếu mọi chữ Hán trong từ đều có trong danh sách chữ Hán) */
   hanviet?: string;
   level: JlptLevel;
+  /** Ghi chú cách dùng */
+  note?: string;
+  /** Động từ: thể ます */
+  masu?: string;
+  /** Từ katakana: từ gốc tiếng nước ngoài */
+  origin?: string;
   example?: Example;
 }
+
+/** Phần trong sách: Kiến thức cơ bản, Từ vựng theo chủ đề, theo từ loại, số đếm, thời gian */
+export type VocabPart = 'co-ban' | 'chu-de' | 'tu-loai' | 'so-dem' | 'thoi-gian';
 
 export interface VocabSet {
   slug: string;
@@ -30,26 +43,102 @@ export interface VocabSet {
   titleJp: string;
   description: string;
   icon: string;
-  group: 'topic' | 'level';
+  part: VocabPart;
+  /** true: chỉ luyện cách đọc (bảng số đếm...), vì các đáp án nghĩa quá dễ đoán */
+  readingOnly?: boolean;
   words: Word[];
 }
 
-export interface GrammarQuestion {
-  /** Câu có chỗ trống, đánh dấu bằng ＿＿ */
-  question: string;
-  options: string[];
-  /** Chỉ số đáp án đúng trong options */
-  answer: number;
-  explain: string;
+export interface Radical {
+  /** Chữ bộ thủ, có thể gồm các biến thể viết liền nhau, ví dụ 人亻 */
+  chars: string;
+  hanviet: string;
+  /** Tên gọi tiếng Nhật */
+  names: string;
+  meaning: string;
+  /** Bộ thủ thường gặp (đánh dấu ★ trong sách) */
+  common: boolean;
 }
 
-export interface GrammarLesson {
-  id: number;
+export interface KanjiWord {
+  word: string;
+  /** Có thể có nhiều cách đọc ngăn bằng "/" */
+  kana: string;
+  meaning: string;
+}
+
+export interface Kanji {
+  /** Mã dạng `kj-001` */
+  id: string;
+  /** Số thứ tự trong sách */
+  no: number;
+  char: string;
+  /** Âm Hán Việt; trống với chữ Nhật tự tạo (quốc tự) */
+  hanviet: string;
+  on: string[];
+  kun: string[];
+  words: KanjiWord[];
+}
+
+export interface KanjiSet {
+  slug: string;
   title: string;
+  kanji: Kanji[];
+}
+
+/** Bảng: dòng đầu là tiêu đề cột */
+export interface Table {
+  title: string;
+  rows: string[][];
+}
+
+export interface GrammarPattern {
+  /** Số thứ tự trong sách, ví dụ "12", "28.1", "に-3" */
+  no: string;
   pattern: string;
   meaning: string;
-  level: JlptLevel;
-  notes: string[];
+  note?: string;
   examples: Example[];
-  quiz: GrammarQuestion[];
+}
+
+export type GrammarPart = 'dong-tu' | 'tinh-tu-danh-tu' | 'tro-tu';
+
+export interface GrammarSection {
+  id: string;
+  title: string;
+  /** Nhãn ngắn hiển thị trên thẻ, ví dụ "Vて" */
+  tag: string;
+  part: GrammarPart;
+  intro: string[];
+  tables: Table[];
+  patterns: GrammarPattern[];
+}
+
+export interface AnalysisBlock {
+  kind: 'text' | 'example';
+  text: string;
+  /** Ví dụ: nhãn ○ × ・ ① ... */
+  mark?: string;
+  vi?: string;
+  note?: string;
+}
+
+export interface AnalysisRow {
+  /** Hàng chung cho cả hai cột */
+  shared?: AnalysisBlock[];
+  left: AnalysisBlock[];
+  right: AnalysisBlock[];
+}
+
+export interface AnalysisColumn {
+  title: string;
+  subtitle: string;
+}
+
+export interface Analysis {
+  id: string;
+  no: number;
+  title: string;
+  columns: [AnalysisColumn, AnalysisColumn];
+  rows: AnalysisRow[];
 }

@@ -1,18 +1,34 @@
-import { useEffect, useMemo, useState } from 'react';
-import type { Word } from '../data/types';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { setKnown, useProgress } from '../lib/progress';
 import { shuffle } from '../lib/random';
 import { speak } from '../lib/speech';
 import { ProgressBar } from './ProgressBar';
-import { SpeakButton } from './SpeakButton';
+
+/** Một thẻ: nội dung hai mặt khi mặt trước là tiếng Nhật hoặc tiếng Việt. */
+export interface FlashCard {
+  /** Mã dùng để lưu "đã nhớ" */
+  id: string;
+  /** Văn bản tự phát âm khi mặt tiếng Nhật hiện ra */
+  speak?: string;
+  /** Mặt tiếng Nhật (khi là mặt trước) */
+  jp: ReactNode;
+  /** Mặt sau khi mặt trước là tiếng Nhật */
+  jpBack: ReactNode;
+  /** Mặt tiếng Việt (khi là mặt trước) */
+  vi: ReactNode;
+  /** Mặt sau khi mặt trước là tiếng Việt */
+  viBack: ReactNode;
+}
 
 interface Props {
-  words: Word[];
+  cards: FlashCard[];
+  /** Danh từ chỉ đơn vị học: "từ", "chữ" */
+  unit?: string;
 }
 
 type Front = 'jp' | 'vi';
 
-export function Flashcards({ words }: Props) {
+export function Flashcards({ cards, unit = 'từ' }: Props) {
   const progress = useProgress();
   const [front, setFront] = useState<Front>('jp');
   const [onlyUnknown, setOnlyUnknown] = useState(false);
@@ -23,9 +39,9 @@ export function Flashcards({ words }: Props) {
 
   // Chốt danh sách thẻ khi bắt đầu một lượt, để việc đánh dấu "đã nhớ" không làm thẻ biến mất giữa chừng.
   const deck = useMemo(() => {
-    const pool = onlyUnknown ? words.filter((w) => !progress.known[w.id]) : words;
+    const pool = onlyUnknown ? cards.filter((c) => !progress.known[c.id]) : cards;
     return seed === 0 ? pool : shuffle(pool);
-  }, [words, onlyUnknown, seed]);
+  }, [cards, onlyUnknown, seed]);
 
   const card = deck[index];
   const finished = index >= deck.length;
@@ -38,7 +54,7 @@ export function Flashcards({ words }: Props) {
   // Phát âm khi mặt tiếng Nhật hiện ra.
   useEffect(() => {
     if (!card || !autoSpeak) return;
-    if ((front === 'jp' && !flipped) || (front === 'vi' && flipped)) speak(card.kana);
+    if (card.speak && ((front === 'jp' && !flipped) || (front === 'vi' && flipped))) speak(card.speak);
   }, [card, flipped, front, autoSpeak]);
 
   function go(delta: number) {
@@ -84,7 +100,7 @@ export function Flashcards({ words }: Props) {
           </button>
         </div>
         <label className="check">
-          <input type="checkbox" checked={onlyUnknown} onChange={(e) => setOnlyUnknown(e.target.checked)} /> Chỉ từ chưa nhớ
+          <input type="checkbox" checked={onlyUnknown} onChange={(e) => setOnlyUnknown(e.target.checked)} /> Chỉ {unit} chưa nhớ
         </label>
         <label className="check">
           <input type="checkbox" checked={autoSpeak} onChange={(e) => setAutoSpeak(e.target.checked)} /> Tự phát âm
@@ -96,7 +112,7 @@ export function Flashcards({ words }: Props) {
 
       {deck.length === 0 ? (
         <div className="empty">
-          <p>🎉 Bạn đã nhớ hết các từ trong bộ này.</p>
+          <p>🎉 Bạn đã nhớ hết các {unit} trong bộ này.</p>
           <button type="button" className="btn" onClick={() => setOnlyUnknown(false)}>
             Ôn lại tất cả
           </button>
@@ -104,7 +120,7 @@ export function Flashcards({ words }: Props) {
       ) : finished ? (
         <div className="empty">
           <p>
-            Bạn đã xem hết {deck.length} thẻ. Đã nhớ {knownInDeck}/{deck.length} từ.
+            Bạn đã xem hết {deck.length} thẻ. Đã nhớ {knownInDeck}/{deck.length} {unit}.
           </p>
           <div className="result-actions">
             <button type="button" className="btn btn-primary" onClick={() => setSeed((s) => s + 1)}>
@@ -119,7 +135,7 @@ export function Flashcards({ words }: Props) {
                   setSeed((s) => s + 1);
                 }}
               >
-                Chỉ ôn từ chưa nhớ
+                Chỉ ôn {unit} chưa nhớ
               </button>
             )}
           </div>
@@ -141,8 +157,8 @@ export function Flashcards({ words }: Props) {
             tabIndex={0}
             aria-label={flipped ? 'Mặt sau của thẻ, bấm để lật lại' : 'Mặt trước của thẻ, bấm để lật'}
           >
-            <div className="card-face card-front">{front === 'jp' ? <JpSide word={card} /> : <ViSide word={card} />}</div>
-            <div className="card-face card-back">{front === 'jp' ? <DetailSide word={card} /> : <JpSide word={card} withDetail />}</div>
+            <div className="card-face card-front">{front === 'jp' ? card.jp : card.vi}</div>
+            <div className="card-face card-back">{front === 'jp' ? card.jpBack : card.viBack}</div>
           </div>
           <p className="muted small center">Bấm vào thẻ hoặc nhấn Space để lật · ← → để chuyển thẻ · 1/2 để đánh dấu</p>
 
@@ -161,44 +177,6 @@ export function Flashcards({ words }: Props) {
             </button>
           </div>
         </>
-      )}
-    </div>
-  );
-}
-
-function JpSide({ word, withDetail }: { word: Word; withDetail?: boolean }) {
-  return (
-    <div className="side">
-      <div className="jp card-word">{word.word}</div>
-      {withDetail && word.word !== word.kana && <div className="jp card-kana">{word.kana}</div>}
-      {withDetail && <div className="card-romaji">{word.romaji}</div>}
-      <SpeakButton text={word.kana} />
-      {withDetail && <div className="card-meaning">{word.meaning}</div>}
-    </div>
-  );
-}
-
-function ViSide({ word }: { word: Word }) {
-  return (
-    <div className="side">
-      <div className="card-meaning big">{word.meaning}</div>
-      {word.hanviet && <div className="muted">Hán Việt: {word.hanviet}</div>}
-    </div>
-  );
-}
-
-function DetailSide({ word }: { word: Word }) {
-  return (
-    <div className="side">
-      {word.word !== word.kana && <div className="jp card-kana">{word.kana}</div>}
-      <div className="card-romaji">{word.romaji}</div>
-      <div className="card-meaning big">{word.meaning}</div>
-      {word.hanviet && <div className="tag">Hán Việt: {word.hanviet}</div>}
-      {word.example && (
-        <div className="card-example">
-          <div className="jp">{word.example.jp}</div>
-          <div className="muted small">{word.example.vi}</div>
-        </div>
       )}
     </div>
   );

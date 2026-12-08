@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import type { Word } from '../data/types';
 import { setKnown, useProgress } from '../lib/progress';
 import { findInSentence } from '../lib/text';
+import { RichText } from './RichText';
 import { SpeakButton } from './SpeakButton';
 
 type Filter = 'all' | 'unknown' | 'known';
@@ -64,10 +65,14 @@ export function WordList({ words, compact, extra }: Props) {
                 <div className="word-head">
                   <span className="jp word-text">{w.word}</span>
                   <SpeakButton text={w.kana} size="sm" />
-                  <span className={`level level-${w.level.toLowerCase()}`}>{w.level}</span>
                 </div>
                 {w.word !== w.kana && <div className="jp word-kana">{w.kana}</div>}
                 <div className="word-romaji">{w.romaji}</div>
+                {w.masu && (
+                  <div className="jp word-masu" title="Thể ます">
+                    <span className="masu-label">ます</span> {w.masu}
+                  </div>
+                )}
               </div>
 
               <div className="word-body">
@@ -81,6 +86,12 @@ export function WordList({ words, compact, extra }: Props) {
                       {w.meaning}
                       {w.hanviet && <span className="hanviet">{w.hanviet}</span>}
                     </div>
+                    {w.origin && <div className="small muted">Từ gốc: {w.origin}</div>}
+                    {w.note && (
+                      <div className="word-note small">
+                        <RichText text={w.note} />
+                      </div>
+                    )}
                     {w.example && (
                       <div className="example">
                         <div className="jp">

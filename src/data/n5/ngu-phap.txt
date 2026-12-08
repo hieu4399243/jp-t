@@ -1,0 +1,327 @@
+# Ngữ pháp N5 — chép từ sách "Tổng ôn sơ cấp N5".
+# === id | tên | nhãn ngắn | phần (dong-tu, tinh-tu-danh-tu, tro-tu)
+# > đoạn giới thiệu
+# T tên bảng, theo sau là các dòng "| ô | ô" (dòng đầu là tiêu đề cột)
+# P số | mẫu câu | nghĩa | ghi chú        (~~ます~~ = gạch bỏ ます)
+# E câu tiếng Nhật | nghĩa               (E[①] để gắn nhãn cho ví dụ)
+=== nhom-dong-tu | Các nhóm động từ trong tiếng Nhật | Nhóm động từ | dong-tu
+> Trong tiếng Nhật, các động từ được chia thành 3 nhóm chính dựa trên cách kết thúc của chúng. Việc chia nhóm động từ giúp người học dễ nhớ cách biến đổi các thể động từ khác nhau.
+T Ba nhóm động từ
+| Nhóm | Đặc điểm | Ví dụ
+| Nhóm 1 | Những động từ có âm cuối đứng trước「ます」thuộc hàng「い」 | 飲みます、買います、聞きます
+| Nhóm 2 | Những động từ có âm cuối đứng trước「ます」thuộc hàng「え」, hoặc động từ chỉ có một âm đứng trước「ます」. Ngoại lệ: 起きます、降ります、借ります、浴びます、できます、生きます | 食べます、開けます、見ます
+| Nhóm 3 | Bao gồm「来ます」「します」và những động từ có dạng: Danh từ + します | 勉強します
+> Về cơ bản, tiếng Nhật có 13 thể động từ. Trong cuốn sách "Tổng ôn sơ cấp N5", chúng ta ôn tập cách chia và các ngữ pháp liên quan đến 8 thể động từ. 5 thể động từ nâng cao hơn sẽ được giới thiệu trong "Tổng ôn sơ cấp N4".
+=== the-masu | Động từ thể ます | Vます | dong-tu
+T Thì của động từ
+| Phi quá khứ – khẳng định | Phi quá khứ – phủ định | Quá khứ – khẳng định | Quá khứ – phủ định
+| 行きます | 行きません | 行きました | 行きませんでした
+P 1 | Vませんか | Có V không? | dùng để rủ rê, đề nghị ai đó làm gì
+E 一緒に昼ごはんを食べませんか。| Bạn có muốn ăn trưa cùng mình không?
+P 2 | Vましょう | Cùng V nhé? | dùng để hô hào, rủ rê người khác cùng làm gì
+E いいですね。食べましょう。| Được đấy! Cùng ăn thôi!
+P 3 | Vましょうか | Để tôi V nhé? | dùng để đưa ra lời đề nghị lịch sự làm gì đó cho người khác
+E 荷物を持ちましょうか。| Tôi mang hành lý (cho bạn) nhé?
+P 4 | V~~ます~~に 行きます/来ます/帰ります | Đi/ Đến/ Về ~ để V |
+E デパートへ靴を買いに行きます。| Tôi sẽ đi bách hoá để mua giày.
+P 5 | V~~ます~~たいです | Muốn V | Lưu ý: không dùng để nói về mong muốn của người thứ 3
+E アニメが見たいです。| Tôi muốn xem anime.
+P 6 | V~~ます~~かた | Cách V | cách thức thực hiện hành động nào đó
+E 漢字の読み方がわかりません。| Tôi không biết cách đọc chữ Hán.
+P 7 | V1~~ます~~ながら、V2 | Vừa V1 vừa V2 | diễn tả 2 hành động diễn ra đồng thời, hành động ở vế sau là hành động chính
+E コーヒーを飲みながら、勉強します。| Tôi vừa uống cà phê vừa học bài.
+=== the-te | Động từ thể て | Vて | dong-tu
+T Cách chia
+| Nhóm | Cách chia | Ví dụ
+| Nhóm 1 | Âm cuối đứng trước「ます」thuộc hàng い: い・ち・り ⇒「って」; び・み・に ⇒「んで」; き ⇒「いて」; ぎ ⇒「いで」; し ⇒「して」. Ngoại lệ: 行きます ⇒「行って」 | 切ります→切って、呼びます→呼んで、読みます→読んで、聞きます→聞いて、急ぎます→急いで、話します→話して、行きます→行って
+| Nhóm 2 | Bỏ「ます」, thêm「て」 | 食べます→食べて、寝ます→寝て、起きます→起きて
+| Nhóm 3 | 「します」⇒「して」;「来ます」⇒「来て」 | します→して、来ます→来て、勉強します→勉強して
+P 8 | Vてください | Hãy V | dùng để nhờ vả, sai khiến, khuyên nhủ
+E このことばの意味を教えてください。| Xin hãy chỉ cho tôi ý nghĩa của từ này.
+P 9 | Vてもいいです(か) | V được (không?) | dùng để thể hiện sự cho phép. Ở dạng nghi vấn, có「か」ở cuối câu → dùng để xin phép
+E ここでは写真をとってもいいです。| Ở đây thì bạn có thể chụp ảnh.
+E トイレに行ってもいいですか。| Tôi đi vệ sinh có được không ạ?
+P 10 | V1て、V2て | V1, (rồi) V2 | dùng để liệt kê hành động theo thứ tự
+E スーパーへ行って、買い物して、家に帰りました。| Tôi đi siêu thị, mua đồ rồi về nhà.
+P 11 | V1てから、V2 | Sau khi V1 thì V2 | V1 phải kết thúc thì mới xảy ra V2
+E 友達が帰ってから、宿題をしました。| Sau khi bạn về thì tôi đã làm bài tập về nhà.
+P 12 | Vています | ① Hành động tiếp diễn ② Kết quả đang kéo dài ③ Thói quen, hành động lặp đi lặp lại |
+E[①] 日本の小説を読んでいます。| Tôi đang đọc tiểu thuyết Nhật Bản.
+E[②] そこに財布が落ちています。| Có 1 chiếc ví rơi ở kia.
+E[③] 毎日ジョギングしています。| Hàng ngày tôi đều chạy bộ.
+P 13 | Aが(私に)Vてくれます | A làm V cho mình |
+E いろいろなことを教えてくれて、どうもありがとうございました。| Cảm ơn bạn đã chỉ dạy cho tôi nhiều điều.
+P 14 | Aは/がBにVてあげます | A làm V cho B | Lưu ý: A thường là người nói hoặc người thuộc phía người nói, người nhận hành động B thường là người có mối quan hệ ngang bằng hoặc thân thiết với A
+E 日本人の友達に、ベトナム語を教えてあげます。| Tôi dạy tiếng Việt cho người bạn người Nhật.
+P 15 | (私は/が)Aに/から Vてもらいます | Được A làm V cho mình |
+E 日本人の友達から、日本語を教えてもらいます。| Tôi được một người bạn người Nhật dạy tiếng Nhật cho mình.
+=== the-ta | Động từ thể た | Vた | dong-tu
+T Cách chia
+| Nhóm | Cách chia | Ví dụ
+| Nhóm 1 | Âm cuối đứng trước「ます」thuộc hàng い: い・ち・り ⇒「った」; び・み・に ⇒「んだ」; き ⇒「いた」; ぎ ⇒「いだ」; し ⇒「した」. Ngoại lệ: 行きます ⇒「行った」 | 切ります→切った、呼びます→呼んだ、読みます→読んだ、聞きます→聞いた、急ぎます→急いだ、話します→話した、行きます→行った
+| Nhóm 2 | Bỏ「ます」, thêm「た」 | 食べます→食べた、寝ます→寝た、起きます→起きた
+| Nhóm 3 | 「します」⇒「した」;「来ます」⇒「来た」 | します→した、来ます→来た、勉強します→勉強した
+P 16 | Vたことがあります | đã từng ~ |
+E 富士山に登ったことがあります。| Tôi đã từng leo núi Phú Sĩ.
+P 17 | Vたら | sau khi ~ thì |
+E 宿題が終わったら、ジョギングします。| Xong bài về nhà thì tôi sẽ chạy bộ.
+P 18 | V1たり、V2たりします | nào là ~ nào là ~ | dùng để liệt kê hành động không cần theo trật tự thời gian
+E 週末はサッカーをしたり、買い物をしたりします。| Cuối tuần, tôi thường chơi đá bóng và mua sắm.
+P 19 | Vたあとで | sau khi ~ |
+E 授業が終わったあとで、面接に行きます。| Sau khi giờ học kết thúc thì tôi sẽ đi phỏng vấn.
+P 20 | Vたばかりです | vừa mới ~ |
+E 子どもが生まれたばかりです。| Đứa bé vừa mới được sinh ra.
+P 21 | もう Vた | đã ~ rồi |
+E もう宿題が終わりました。| Em đã làm xong bài tập rồi.
+=== the-tu-dien | Động từ thể từ điển | V3 | dong-tu
+T Cách chia
+| Nhóm | Cách chia | Ví dụ
+| Nhóm 1 | Hàng「い」đứng trước「ます」đổi thành hàng「う」và bỏ「ます」 | 買います→買う、持ちます→持つ、帰ります→帰る、呼びます→呼ぶ、話します→話す、行きます→行く
+| Nhóm 2 | Bỏ「ます」, thêm「る」 | 食べます→食べる、寝ます→寝る、起きます→起きる
+| Nhóm 3 | 「します」⇒「する」;「来ます」⇒「来る」 | します→する、来ます→来る、勉強します→勉強する
+P 22 | Vることができます | có thể V |
+E あの動物園でパンダを見ることができます。| Có thể xem gấu trúc ở công viên kia.
+P 23 | NはVることです | N là việc V |
+E 趣味はギターを弾くことです。| Sở thích của tôi là chơi ghi-ta.
+P 24 | Vるまえに | Trước khi V |
+E 学校へ行くまえに、家で朝ごはんを食べます。| Trước khi đến trường, tôi sẽ ăn sáng ở nhà.
+=== the-nai | Động từ thể phủ định | Vない | dong-tu
+T Cách chia
+| Nhóm | Cách chia | Ví dụ
+| Nhóm 1 | Hàng「い」đứng trước「ます」đổi thành hàng「あ」và thêm「ない」. Lưu ý: nếu âm trước「ます」là「い」thì「～います」→「～わない」; thể ない của「あります」chính là「ない」 | 持ちます→持たない、帰ります→帰らない、呼びます→呼ばない、読みます→読まない、死にます→死なない、聞きます→聞かない、買います→買わない
+| Nhóm 2 | Bỏ「ます」, thêm「ない」 | 食べます→食べない、寝ます→寝ない、起きます→起きない
+| Nhóm 3 | 「します」⇒「しない」;「来ます」⇒「来ない」 | します→しない、来ます→来ない、勉強します→勉強しない
+P 25 | Vないでください | xin đừng V, vui lòng không V |
+E 授業の時は携帯を使わないでください。| Đừng sử dụng di động trong giờ học.
+P 26 | Vなければなりません | phải V |
+E 3時までに銀行に行かなければなりません。| Trước 3 giờ là tôi phải đi đến ngân hàng rồi.
+P 27 | Vなくてもいいです | không cần V cũng được |
+E 明日は学校に来なくてもいいですよ。| Ngày mai không đến trường cũng được đấy.
+P 28.1 | Vるか Vないか | có V hay không? |
+E 今日、田中さんが来るか来ないかわからない。| Tôi không biết hôm nay anh Tanaka có đến hay không.
+P 28.2 | Vたか Vていないか | đã V hay chưa? |
+E 昨日、宿題をしたかしていないか覚えていない。| Tôi không nhớ hôm qua đã làm bài tập hay chưa.
+P 29 | V1ないで V2 | V2 mà không V1 | làm V2 ở trạng thái không V1
+E 今朝は朝ご飯を食べないで学校に行った。| Sáng nay tôi đã đi đến trường mà không ăn cơm sáng.
+=== the-y-chi | Động từ thể ý chí | Vよう | dong-tu
+T Cách chia
+| Nhóm | Cách chia | Ví dụ
+| Nhóm 1 | Hàng「い」đứng trước「ます」đổi thành hàng「お」+「う」và bỏ「ます」 | 買います→買おう、持ちます→持とう、帰ります→帰ろう、呼びます→呼ぼう、読みます→読もう、死にます→死のう、聞きます→聞こう、急ぎます→急ごう、話します→話そう、行きます→行こう
+| Nhóm 2 | Bỏ「ます」, thêm「よう」 | 食べます→食べよう、寝ます→寝よう、起きます→起きよう
+| Nhóm 3 | 「します」⇒「しよう」;「来ます」⇒「来よう」 | します→しよう、来ます→来よう、勉強します→勉強しよう
+P 30 | Vよう | hãy V, cùng V nào! | lời hô hào
+E 一緒に勉強しよう。| Cùng nhau học nào!
+P 31 | Vようか | Để tôi V nhé? | dùng khi muốn đưa ra lời đề nghị giúp đỡ, làm gì đó cho người khác
+E 私が手伝おうか。| Hay để tôi giúp nhé.
+=== the-dieu-kien | Động từ thể điều kiện | Vば | dong-tu
+T Cách chia
+| Nhóm | Cách chia | Ví dụ
+| Nhóm 1 | Hàng「い」đứng trước「ます」đổi thành hàng「え」và thêm「ば」đằng sau | 買います→買えば、持ちます→持てば、帰ります→帰れば、呼びます→呼べば、読みます→読めば、死にます→死ねば、聞きます→聞けば、急ぎます→急げば、話します→話せば、行きます→行けば
+| Nhóm 2 | Bỏ「ます」, thêm「れば」 | 食べます→食べれば、寝ます→寝れば、起きます→起きれば
+| Nhóm 3 | 「します」⇒「すれば」;「来ます」⇒「来れば」 | します→すれば、来ます→来れば、勉強します→勉強すれば
+P 32 | Vば | nếu V ~ | diễn tả điều kiện
+E この道をまっすぐ行けば、駅に着きますよ。| Nếu đi thẳng đường này thì sẽ đến nhà ga.
+P 33 | Vばいいです | V là được | dùng để khuyên, gợi ý đối phương làm, thực hiện việc gì đó
+E 市役所で書類を書けばいいですよ。| Bạn điền giấy tờ ở toà thị chính là được.
+=== the-kha-nang | Động từ thể khả năng | Vられる | dong-tu
+T Cách chia
+| Nhóm | Cách chia | Ví dụ
+| Nhóm 1 | Hàng「い」đứng trước「ます」đổi thành hàng「え」 | 買います→買えます・買える、持ちます→持てます・持てる、帰ります→帰れます・帰れる、呼びます→呼べます・呼べる、読みます→読めます・読める、死にます→死ねます・死ねる、聞きます→聞けます・聞ける、急ぎます→急げます・急げる、話します→話せます・話せる、行きます→行けます・行ける
+| Nhóm 2 | Bỏ「ます」, thêm「られます」hoặc「られる」 | 食べます→食べられます・食べられる、寝ます→寝られます・寝られる、起きます→起きられます・起きられる
+| Nhóm 3 | 「します」⇒「できる」;「来ます」⇒「来られる」 | します→できます・できる、来ます→来られます・来られる、勉強します→勉強できます・勉強できる
+P 34 | Vられる | có thể, ~ được | Thể hiện khả năng, tính khả thi của sự vật sự việc. Trong câu, trợ từ gắn với đối tượng của động từ được chuyển từ を sang が (漢字を読みます → 漢字が読めます). Tuy nhiên trong giao tiếp thường ngày, nhiều người vẫn giữ nguyên trợ từ を
+E この漢字が読めますか。| Bạn có thể đọc được chữ Hán này không?
+E 私は辛い食べ物が食べられません。| Tôi không thể ăn đồ ăn cay.
+=== tinh-tu | Tính từ | Aい・Aな | tinh-tu-danh-tu
+T Cách chia tính từ đuôi「い」(たかい)
+| Thể | Hiện tại – khẳng định | Hiện tại – phủ định | Quá khứ – khẳng định | Quá khứ – phủ định
+| Thể lịch sự | たかいです | たかくないです | たかかったです | たかくなかったです
+| Thể thường | たかい | たかくない | たかかった | たかくなかった
+| Thể て | たかくて | | |
+| Thể điều kiện | たかければ | | |
+| Cách dùng làm trạng từ | たかく | | |
+T Cách chia tính từ đuôi「な」(しずか)
+| Thể | Hiện tại – khẳng định | Hiện tại – phủ định | Quá khứ – khẳng định | Quá khứ – phủ định
+| Thể lịch sự | しずかです | しずかじゃないです | しずかでした | しずかじゃありませんでした
+| Thể thường | しずかだ | しずかじゃない | しずかだった | しずかじゃなかった
+| Thể て | しずかで | | |
+| Thể điều kiện | しずかであれば | | |
+| Cách dùng làm trạng từ | しずかに | | |
+P 35 | A~~い~~くて / A~~な~~で | A1 và A2 | sắp xếp, liệt kê tính chất cùng sắc thái tiêu cực hoặc tích cực
+E 彼女はきれいで、性格もいいです。| Cô ấy xinh đẹp và tính cách cũng rất tốt.
+E あのレストランは安くておいしいです。| Nhà hàng kia rẻ và ngon.
+P 36 | N1は N2が A | N1 thì có N2 ~ | giải thích một phần về N1
+E 兄は英語が上手です。| Anh tôi giỏi tiếng Anh.
+E うさぎは耳が長いです。| Con thỏ thì có tai dài.
+P 37 | A~~い~~く / A~~な~~に なる | trở nên A |
+E 顔が赤くなりました。| Mặt đỏ lên rồi.
+E クラスが静かになりました。| Lớp học đã trở nên yên lặng.
+P 38 | A~~い~~く V / A~~な~~に V | V một cách A | tính từ trở thành trạng từ của động từ phía sau, thể hiện cách thức hành động
+E 早く来てください。| Mau đến đây đi.
+E 字をきれいに書いてください。| Hãy viết chữ thật đẹp.
+=== danh-tu | Danh từ | N | tinh-tu-danh-tu
+T Cách chia danh từ (学生)
+| Thể | Hiện tại – khẳng định | Hiện tại – phủ định | Quá khứ – khẳng định | Quá khứ – phủ định
+| Thể lịch sự | 学生です | 学生じゃないです / 学生じゃありません / 学生ではありません | 学生でした | 学生じゃなかったです / 学生じゃありませんでした / 学生ではありませんでした
+| Thể thường | 学生だ | 学生じゃない / 学生ではない | 学生だった | 学生じゃなかった / 学生ではなかった
+| Thể て | 学生で | | |
+| Thể điều kiện | 学生であれば | | |
+P 39 | N1や(N2や)N3など | dùng để liệt kê các danh từ |
+E 週末はサッカーやテニスなどをします。| Cuối tuần tôi thường chơi bóng đá, tennis...
+P 40 | Nだけ | chỉ ~ |
+E 今朝はパンだけ食べました。| Sáng nay tôi chỉ ăn bánh mì.
+P 41 | Nしか Vない | chỉ ~ N mà thôi |
+E 今朝はパンしか食べませんでした。| Sáng nay tôi chỉ ăn mỗi cái bánh.
+E 冷蔵庫の中にはたまごしかありません。| Ở trong tủ lạnh chỉ còn mỗi trứng.
+P 42 | N1から N2まで | từ ~ đến ~ | diễn tả khoảng cách vị trí, thời gian, số lượng
+E 毎晩9時から10時まで漢字を勉強します。| Mỗi tối tôi đều học chữ Hán từ 9 giờ đến 10 giờ.
+P 43 | Nにする | chọn/ quyết định N |
+E 私はコーヒーにします。| Tôi chọn cà phê.
+P 44 | Nがほしい | muốn có N |
+E 私は車がほしいです。| Tôi muốn có xe ô tô.
+=== ngu-phap-khac | Một số ngữ pháp khác | Khác | tinh-tu-danh-tu
+P 45 | あまり + A~~い~~くない / A~~な~~ではない / Vない | không ~ lắm |
+E 辛いものはあまり食べません。| Tôi không mấy khi ăn đồ cay.
+E このケーキはあまりおいしくない。| Cái bánh này không ngon lắm.
+P 46 | Vば + Vるほど / A~~い~~ければ + Aいほど / A~~な~~であれば + A~~な~~であるほど | càng ~ càng ~ |
+E この小説は読めば読むほど面白いです。| Cuốn tiểu thuyết này càng đọc càng thú vị.
+E 参加者は多ければ多いほどいいです。| Càng nhiều người tham gia càng tốt.
+P 47.1 | N1は～で、N2は～ | N1 thì/ là ~, còn N2 thì/ là ~ |
+E 父は銀行員で、母は教師です。| Bố tôi là nhân viên ngân hàng còn mẹ tôi là giáo viên.
+E 田中さんはスポーツが得意で、山田さんは勉強が得意です。| Tanaka thì giỏi thể thao còn Yamada thì giỏi trong việc học.
+P 47.2 | N1は～が、N2は～ | N1 thì ~ nhưng N2 thì ~ | thể hiện sự đối lập, tương phản giữa 2 sự vật
+E 日本語はわかりますが、英語はわかりません。| Tiếng Nhật thì tôi hiểu, nhưng tiếng Anh thì tôi không.
+P 48 | Thể ngắn + から | bởi vì, vì... nên |
+E 時間がないから、早く行きましょう。| Vì không có thời gian đâu nên hãy nhanh chóng đi thôi.
+P 49.1 | N1は N2より Aです | N1 thì A hơn N2 |
+E 今日は昨日よりあついです。| Hôm nay nóng hơn hôm qua.
+P 49.2 | N1より N2のほうが Aです | N2 thì A hơn N1 |
+E わたしより妹のほうが背が高いです。| Em gái tôi cao hơn tôi.
+=== tro-tu-wa | Trợ từ は | は | tro-tu
+> は đọc là "wa".
+P は-1 | は | Đứng sau danh từ/ cụm danh từ thể hiện chủ đề của câu |
+E 私は大学生です。| Tôi là sinh viên.
+E このスマートフォンは少し古いです。| Chiếc điện thoại thông minh này hơi cũ.
+P は-2 | は | Thể hiện sự đối chiếu, so sánh của các sự vật sự việc | 子供には難しいです: ý câu đầy đủ là "Với người lớn thì dễ nhưng với trẻ con thì khó", tuy nhiên vế "người lớn thì dễ" không cần xuất hiện thì người đọc vẫn có thể ngầm hiểu thông qua trợ từ は
+E 土曜日はサッカーをしますが、日曜日は家で勉強します。| Thứ Bảy thì tôi chơi bóng đá, còn Chủ Nhật thì tôi ở nhà học.
+E コーヒーは好きですが、お茶は好きじゃありません。| Cà phê thì tôi rất thích, nhưng trà thì tôi không thích.
+E 日本には行ったことがありますが、韓国には行ったことがありません。| Nhật Bản thì tôi đã từng đến rồi nhưng Hàn Quốc thì tôi chưa từng.
+E 子供には難しいです。| Với trẻ con thì sẽ khó.
+=== tro-tu-ga | Trợ từ が | が | tro-tu
+P が-1 | が | Đứng sau danh từ/ cụm danh từ, thể hiện chủ đề của câu |
+E 財布が落ちています。| Cái ví bị rơi.
+E マイさんが手伝ってくれました。| Mai đã giúp tôi.
+E 彼がクラスで一番背が高いです。| Anh ấy chính là người cao nhất lớp.
+P が-2 | が | Thể hiện chủ thể của hành động, trạng thái, chủ thể tác động |
+E 服が汚れた。| Quần áo bị bẩn.
+E 私が財布を盗みました。| Tôi chính là người đã lấy trộm ví.
+P が-3 | が | Thể hiện chủ thể đang tồn tại | thường đi kèm với động từ ある、いる
+E 明日は仕事があります。| Ngày mai tôi có công việc.
+E いすの上にねこがいます。| Có con mèo ở trên cái ghế.
+P が-4 | が | Thể hiện đối tượng của một khả năng | thường đi kèm với động từ thể khả năng
+E 私はピアノが弾けます。| Tôi có thể chơi đàn piano.
+E お酒が飲めますか。| Bạn có thể uống rượu không?
+P が-5 | が | Khi nằm giữa câu để kết nối 2 vế có sắc thái trái ngược nhau, có nghĩa là "nhưng, tuy nhiên" | lúc này が là từ nối
+E この車はかっこいいですが、高いです。| Cái xe này rất ngầu nhưng đắt.
+E 私の部屋は古いですが、広いです。| Căn phòng của tôi tuy cũ nhưng rộng.
+=== tro-tu-wo | Trợ từ を | を | tro-tu
+P を-1 | を | Chỉ đối tượng của hành động, thường kết hợp với tha động từ |
+E コーヒーを飲みます。| Uống cà phê.
+E 本を借ります。| Mượn sách.
+P を-2 | を | Chỉ địa điểm diễn ra sự di chuyển | Lưu ý: sự di chuyển thường từ điểm đầu đến điểm cuối của địa điểm
+E 公園を散歩します。| Dạo bộ trong công viên.
+E 橋を渡ります。| Băng qua cầu.
+E 道を歩きます。| Đi bộ trên đường.
+E 鳥が空を飛んでいます。| Con chim đang bay trên bầu trời.
+E かいだんをのぼります。| Leo lên cầu thang.
+P を-3 | を | Chỉ địa điểm là nơi xuất phát của một sự rời đi |
+E 駅を出ます。| Ra khỏi nhà ga.
+E 息子は来年高校を卒業します。| Con trai tôi năm sau sẽ tốt nghiệp cấp ba.
+=== tro-tu-de | Trợ từ で | で | tro-tu
+P で-1 | で | Chỉ địa điểm diễn ra hành động, hoạt động |
+E 家で映画を見ます。| Xem phim tại nhà.
+E 日本で働きます。| Làm việc ở Nhật Bản.
+P で-2 | で | Chỉ cách thức, phương tiện, công cụ |
+E カードで払います。| Trả bằng thẻ.
+E はしで食べます。| Ăn bằng đũa.
+E スマートフォンで写真をとります。| Chụp ảnh bằng điện thoại thông minh.
+P で-3 | で | Chỉ nguyên liệu |
+E 土でできた家 | Ngôi nhà được làm từ đất.
+P で-4 | で | Chỉ nguyên nhân, lý do |
+E かぜで学校を休みました。| Nghỉ học do bị cảm cúm.
+E じしんで窓がわれました。| Cái cửa sổ bị vỡ do động đất.
+P で-5 | で | Diễn tả điều kiện, trạng thái thực hiện một hành động |
+E 3人でレストランに行きました。| Ba người chúng tôi đã đi ăn nhà hàng.
+E 兄弟でゲームをしました。| Anh em chúng tôi đã chơi trò chơi điện tử với nhau.
+P で-6 | で | Diễn tả giới hạn phạm vi |
+E この町で有名なレストラン。| Nhà hàng nổi tiếng trong thị trấn này.
+E 私は家族で一番背が高いです。| Trong gia đình tôi là người cao nhất.
+=== tro-tu-ni | Trợ từ に | に | tro-tu
+P に-1 | に | Chỉ địa điểm tồn tại cái gì đó | thường đi kèm với động từ ある、いる
+E 机の上に本があります。| Trên bàn có cuốn sách.
+E あそこにねこがいます。| Ở đó có một con mèo.
+P に-2 | に | Chỉ đích đến hoặc hướng đến của hành động |
+E 会社に行きます。| Đi đến công ty.
+E 部屋に入ります。| Vào trong phòng.
+P に-3 | に | Chỉ mục đích |
+E アルバイトに行きます。| Đi làm thêm.
+E 京都へ旅行に行きます。| Đi đến Kyoto để du lịch.
+P に-4 | に | Chỉ kết quả của sự thay đổi |
+E 恋人になります。| Trở thành người yêu.
+E 新しいスマートフォンに替えます。| Đổi sang điện thoại thông minh mới.
+P に-5 | に | Chỉ một mốc thời gian diễn ra sự việc |
+E 毎朝8時に家を出ます。| Mỗi sáng tôi đều ra khỏi nhà lúc 8 giờ.
+E 来年の2月に日本を旅行します。| Tháng 2 năm sau tôi sẽ đi du lịch Nhật Bản.
+P に-6 | に | Chỉ đối tượng hướng đến của hành động |
+E 友達に会います。| Gặp bạn bè.
+E 親に言います。| Nói với bố mẹ.
+E 友達に写真を見せます。| Cho bạn xem ảnh.
+=== tro-tu-e | Trợ từ へ | へ | tro-tu
+> へ khi là trợ từ đọc là "e".
+P へ-1 | へ | Chỉ địa điểm mục tiêu, phương hướng mà hành động di chuyển hướng tới |
+E 学校へ行きます。| Đi đến trường học.
+E 京都へ行きます。| Đi đến Kyoto.
+=== tro-tu-mo | Trợ từ も | も | tro-tu
+P も-1 | も | Cũng ~ |
+E 私もまんがが好きです。| Tôi cũng thích manga.
+E 兄も日本に住んでいます。| Anh tôi cũng đang sống ở Nhật Bản.
+P も-2 | も | Cả ~ cả ~, nêu các sự việc cùng tính chất |
+E 私は犬もねこも好きです。| Tôi thích cả chó cả mèo.
+E 彼は日本語も英語も話せます。| Anh ấy có thể nói được cả tiếng Nhật và tiếng Anh.
+=== tro-tu-to | Trợ từ と | と | tro-tu
+P と-1 | と | Chỉ đối tượng cùng thực hiện hành động |
+E 家族と一緒にレストランに行きます。| Tôi đi ăn nhà hàng cùng với gia đình.
+E 友達と京都を旅行します。| Tôi sẽ đi du lịch Kyoto cùng với bạn.
+P と-2 | と | Chỉ đối tượng so sánh |
+E 日本とベトナムとどちらのほうが暑いですか。| Giữa Nhật Bản và Việt Nam thì ở đâu nóng hơn?
+E 夫と同じスマートフォン | Điện thoại thông minh giống của chồng.
+=== tro-tu-no | Trợ từ の | の | tro-tu
+P の-1 | の | Chỉ sở hữu, "của" |
+E これは兄のスマートフォンです。| Đây là chiếc điện thoại thông minh của anh trai tôi.
+E これはだれの財布ですか。| Đây là cái ví của ai?
+P の-2 | の | Bổ nghĩa cho danh từ |
+E 病気の子供がベッドで寝ています。| Đứa con bị bệnh đang nằm ngủ trên giường.
+E 日本語の本を読みます。| Tôi đọc cuốn sách tiếng Nhật.
+=== tro-tu-kara | Trợ từ から | から | tro-tu
+P から-1 | から | Chỉ điểm xuất phát |
+E 部屋から出ます。| Ra khỏi phòng.
+E 大学から帰ります。| Trở về từ trường đại học.
+P から-2 | から | Chỉ mốc thời gian bắt đầu làm gì đó, bắt đầu một trạng thái nào đó |
+E このレストランは11時から開いています。| Cửa hàng này mở cửa từ 11 giờ.
+E 朝からずっと勉強しています。| Tôi đã học suốt từ sáng.
+P から-3 | から | Chỉ tình trạng, trạng thái trước khi được biến đổi | Đèn xanh trong tiếng Nhật là 青
+E 今年の春、高校生から大学生になります。| Mùa xuân năm nay, tôi sẽ từ học sinh cấp 3 thành sinh viên đại học.
+E 信号が赤から青になりました。| Đèn tín hiệu đã chuyển từ màu đỏ sang màu xanh.
+P から-4 | から | Chỉ thành phần, nguyên liệu | nhìn vào sản phẩm không nhận ra được nguyên liệu ban đầu
+E ぶどうからワインを作ります。| Làm rượu vang từ nho.
+E 牛乳からチーズを作ります。| Làm phô mai từ sữa bò.
+P から-5 | から | Chỉ đối tượng mà mình đã nhận hành động, sự vật, sự việc từ họ |
+E これは夫からもらったかばんです。| Đây là cái túi mà tôi đã nhận từ chồng.
+E このペンは友達からもらいました。| Cái bút này tôi đã nhận từ người bạn.
+=== tro-tu-made | Trợ từ まで | まで | tro-tu
+P まで-1 | まで | Chỉ điểm đến |
+E 家から駅まで自転車で10分です。| Từ nhà đến ga hết 10 phút đi xe đạp.
+E 毎朝大学まで歩いて行きます。| Mỗi sáng tôi đều đi bộ tới trường đại học.
+P まで-2 | まで | Chỉ giới hạn |
+E この店は5時まで開いています。| Cửa hàng này mở cửa đến 5 giờ.
+E 何人までお店に入れますか。| Tối đa bao nhiêu người có thể vào cửa hàng này?

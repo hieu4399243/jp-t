@@ -1,0 +1,954 @@
+# Từ vựng N5 — chép từ sách "Tổng ôn sơ cấp N5".
+# Tiêu đề bộ:  ## slug|tên|tên tiếng Nhật|biểu tượng|phần (chu-de, tu-loai)|kiểu (word, katakana, verb)
+# Kiểu word:      từ|kana|nghĩa|ghi chú|câu ví dụ|nghĩa câu ví dụ
+# Kiểu katakana:  từ|kana|nghĩa|ghi chú|từ gốc
+# Kiểu verb:      từ|kana|thể ます|nghĩa|ghi chú
+# Cột kana để trống nếu giống cột từ. Nhiều cách viết/đọc ngăn bằng "/".
+
+## tu-de-hoi|Từ để hỏi|疑問詞|❓|chu-de|word
+誰|だれ|ai||あの人は誰ですか。|Người đó là ai?
+どなた||ai, vị nào||この本はどなたのものですか。|Cuốn sách này là của ai vậy?
+なん/なに||cái gì||お名前はなんですか。|Tên của bạn là gì?
+何が|なにが|cái gì (làm chủ ngữ)||何がいいですか。|Cái gì thì được?
+どうして||tại sao||どうして来なかったんですか。|Tại sao bạn không đến?
+なぜ||tại sao||なぜ行かないの？|Tại sao bạn không đi?
+どこ||ở đâu||どこに行きますか。|Bạn đi đâu vậy?
+いつ||khi nào||いつ会えますか。|Bao giờ thì gặp được?
+どれ||cái nào||どれが好きですか。|Bạn thích cái nào?
+どう||như thế nào||この料理はどうですか。|Bạn thấy món ăn này như thế nào?
+
+## ko-so-a-do|Đại từ chỉ thị こ・そ・あ・ど|こそあど|👉|chu-de|word
+これ||cái này|cái nằm ở phía người nói||
+それ||cái đó|cái nằm ở phía đối phương||
+あれ||cái kia, cái đấy|cái ở xa cả người nói và đối phương, hoặc cái cả người nói và đối phương cùng biết||
+どれ||cái nào|||
+ここ||ở đây|||
+そこ||ở đó|||
+あそこ||ở đằng kia|||
+どこ||ở đâu|||
+こちら||phía này, hướng này, cái này, đây|||
+そちら||phía đó, hướng đó, cái đó|||
+あちら||đằng đó, phía đó, cái đó|||
+どちら||cái nào, ở đâu, cái gì|||
+こっち||phía này, hướng này, cái này, đây|cách nói suồng sã của こちら||
+そっち||phía đó, hướng đó, cái đó|cách nói suồng sã hơn của そちら||
+あっち||đằng đó, phía đó, cái đó|cách nói suồng sã hơn của あちら||
+どっち||cái nào, ở đâu, cái gì|cách nói suồng sã hơn của どちら||
+こんなに||cỡ này, như thế này|||
+そんなに||cỡ đó, đến mức như vậy|||
+あんなに||như thế, đến mức như thế|||
+どんなに||đến như thế nào, cỡ nào|||
+この～||cái ~ này|||
+その～||cái ~ đó|||
+あの～||cái ~ đó (ở xa)|cái ở xa cả người nói và đối phương, hoặc cái cả người nói và đối phương cùng biết||
+どの～||cái ~ nào|||
+こんな～||~ như thế này|||
+そんな～||~ như vậy|||
+あんな～||~ như thế|||
+どんな～||~ như thế nào, cỡ nào|||
+このくらい/このぐらい||cỡ này, mức này|||
+そのくらい/そのぐらい||cỡ đó, mức đó|||
+あのくらい/あのぐらい||cỡ đó, mức đó (ở xa)|||
+どのくらい/どのぐらい||cỡ nào, mức nào|||
+
+## co-the|Bộ phận trên cơ thể|体の部分|🧍|chu-de|word
+頭|あたま|đầu|||
+髪の毛|かみのけ|tóc|||
+前髪|まえがみ|tóc mái|||
+顔|かお|mặt|||
+おでこ||trán|||
+ひたい||trán|||
+ほほ/ほお||má|||
+まゆげ||lông mày|||
+まぶた||mi mắt|||
+目|め|mắt|||
+鼻|はな|mũi|||
+口|くち|miệng|||
+唇|くちびる|môi|||
+歯|は|răng|||
+舌|した|lưỡi|||
+あご||cằm|||
+耳|みみ|tai|||
+首|くび|cổ|||
+胸|むね|ngực|||
+お腹|おなか|bụng|||
+背中|せなか|lưng|||
+腕|うで|cánh tay|||
+ひじ||cùi trỏ|||
+手首|てくび|cổ tay|||
+手|て|tay|||
+手指|てゆび|ngón tay|||
+お尻|おしり|mông|||
+太もも|ふともも|đùi|||
+ひざ||đầu gối|||
+足|あし|chân|||
+足首|あしくび|cổ chân|||
+かかと||gót chân|||
+
+## mau-sac|Màu sắc|色|🎨|chu-de|word
+白|しろ|màu trắng|||
+黒|くろ|màu đen|||
+赤|あか|màu đỏ|||
+緑|みどり|màu xanh lá cây|||
+黄色|きいろ|màu vàng|||
+青|あお|màu xanh da trời|||
+紫|むらさき|màu tím|||
+ピンク||màu hồng|||
+オレンジ||màu cam|||
+灰色|はいいろ|màu xám, màu tro|||
+茶色|ちゃいろ|màu nâu nhạt|||
+
+## quoc-gia|Tên quốc gia|国の名前|🌏|chu-de|word
+ベトナム||Việt Nam|||
+日本|にほん|Nhật Bản|||
+中国|ちゅうごく|Trung Quốc|||
+韓国|かんこく|Hàn Quốc|||
+タイ||Thái Lan|||
+アメリカ||Mỹ|||
+イギリス||Anh|||
+フランス||Pháp|||
+ドイツ||Đức|||
+オーストラリア||Úc|||
+
+## nghe-nghiep|Nghề nghiệp|職業|💼|chu-de|word
+医者|いしゃ|bác sĩ|||
+お巡りさん|おまわりさん|cảnh sát|cách gọi thân mật||
+警察官|けいさつかん|cảnh sát|||
+俳優|はいゆう|diễn viên|||
+女優|じょゆう|diễn viên nữ|||
+歌手|かしゅ|ca sĩ|||
+会社員|かいしゃいん|nhân viên công ty|||
+銀行員|ぎんこういん|nhân viên ngân hàng|||
+教師|きょうし|giáo viên|||
+学生|がくせい|học sinh, sinh viên|||
+主婦/主夫|しゅふ|nội trợ|||
+
+## danh-tu|Danh từ|名詞|📦|tu-loai|word
+間|あいだ|ở giữa, trong khoảng|||
+秋|あき|mùa thu|||
+朝|あさ|buổi sáng|||
+朝ご飯|あさごはん|cơm sáng/ bữa sáng|||
+明後日|あさって|ngày kia|||
+足|あし|chân|||
+明日|あした|ngày mai|||
+後|あと|sau; còn|khi kết hợp với lượng từ||
+あなた||bạn|đại từ xưng hô||
+雨|あめ|mưa|||
+家|いえ|nhà|||
+池|いけ|cái ao|||
+医者|いしゃ|bác sĩ|||
+以上|いじょう|trên (một mức nào đó)|||
+いす||ghế|||
+いちご||dâu tây|||
+一度|いちど|một lần|||
+一緒|いっしょ|cùng nhau|||
+一生懸命|いっしょうけんめい|cố gắng hết sức mình|||
+犬|いぬ|con chó|||
+今|いま|bây giờ|||
+意味|いみ|ý nghĩa|||
+入口|いりぐち|lối vào, cửa vào|||
+色|いろ|màu sắc|||
+上|うえ|trên, phía trên|||
+後ろ|うしろ|phía sau|||
+歌|うた|bài hát|||
+一昨年|おととし|năm kia|||
+大人|おとな|người lớn|||
+お腹|おなか|bụng|||
+おにぎり||cơm nắm|||
+お風呂|おふろ|bồn tắm|có thể bỏ お: ふろ||
+お弁当|おべんとう|cơm hộp, bento|có thể bỏ お: べんとう||
+お祭り|おまつり|lễ hội|có thể bỏ お: まつり||
+お土産|おみやげ|quà (lưu niệm)|có thể bỏ お: みやげ||
+おれ||tôi, tớ...|nhân xưng ngôi thứ 1 do nam giới sử dụng, chỉ dùng trong lối nói thân mật||
+親|おや|bố/ mẹ|||
+温泉|おんせん|suối nước nóng|||
+女|おんな|phụ nữ, nữ giới|||
+女の子|おんなのこ|bé gái|||
+女の人|おんなのひと|phụ nữ, con gái|||
+海外|かいがい|nước ngoài|||
+会議|かいぎ|cuộc họp|||
+会議室|かいぎしつ|phòng họp|||
+外国|がいこく|nước ngoài|||
+外国人|がいこくじん|người nước ngoài|||
+会社|かいしゃ|công ty|||
+会場|かいじょう|hội trường|||
+階段|かいだん|cầu thang|||
+会長|かいちょう|chủ tịch|||
+買い物|かいもの|mua sắm|||
+顔|かお|khuôn mặt|||
+かぎ||chìa khóa|||
+傘|かさ|cái ô|||
+風邪|かぜ|cảm cúm|||
+家族|かぞく|gia đình|||
+方|かた|vị, ngài/ cách thức (làm gì đó)|||
+形|かたち|hình dạng, kiểu|||
+楽器|がっき|nhạc cụ|||
+学校|がっこう|trường học|||
+家庭|かてい|gia đình, hộ gia đình|||
+角|かど|góc|||
+かばん||cặp, túi|||
+花瓶|かびん|bình hoa|||
+髪|かみ|tóc|||
+髪型|かみがた|kiểu tóc|||
+体|からだ|cơ thể|||
+川/河|かわ|sông|||
+大勢|おおぜい|nhiều/đông người|||
+韓国|かんこく|Hàn Quốc|||
+漢字|かんじ|chữ Hán|||
+木|き|cây; gỗ|||
+気温|きおん|nhiệt độ|||
+機械|きかい|máy móc|||
+北|きた|phía Bắc|||
+喫茶店|きっさてん|quán cà phê, quán giải khát|||
+切手|きって|tem|||
+切符|きっぷ|vé|||
+昨日|きのう|hôm qua|||
+休憩室|きゅうけいしつ|phòng nghỉ|||
+牛肉|ぎゅうにく|thịt bò|||
+牛乳|ぎゅうにゅう|sữa bò|||
+今日|きょう|hôm nay|||
+教室|きょうしつ|lớp học|||
+兄弟|きょうだい|anh em|||
+去年|きょねん|năm ngoái|||
+緊張|きんちょう|sự căng thẳng|||
+空港|くうこう|sân bay|||
+薬|くすり|thuốc|||
+果物|くだもの|trái cây|||
+口|くち|miệng|||
+靴|くつ|giày|||
+靴下|くつした|tất chân|||
+国|くに|nước, quốc gia|||
+くもり||nhiều mây, âm u|||
+車|くるま|xe ô tô|||
+今朝|けさ|sáng nay|||
+景色|けしき|phong cảnh|||
+消しゴム|けしゴム|cục tẩy|||
+玄関|げんかん|lối vào nhà, sảnh|||
+健康診断|けんこうしんだん|khám sức khỏe|||
+恋人|こいびと|người yêu|||
+公園|こうえん|công viên|||
+広告|こうこく|quảng cáo|||
+交差点|こうさてん|điểm giao nhau (giữa các con đường)|||
+紅茶|こうちゃ|trà đen|||
+交番|こうばん|đồn cảnh sát|||
+声|こえ|tiếng kêu, giọng|||
+午後|ごご|buổi chiều|||
+小銭|こぜに|tiền xu|||
+午前|ごぜん|buổi sáng|||
+コップ||cái cốc|||
+こと||việc|||
+今年|ことし|năm nay|||
+言葉|ことば|từ vựng; lời nói, ngôn từ, ngôn ngữ|||
+子ども|こども|con, trẻ con|||
+ご飯|ごはん|cơm|||
+ごみ||rác|||
+ごみ箱|ごみばこ|thùng rác|||
+米|こめ|gạo|||
+ころ||hồi, lúc|||
+今月|こんげつ|tháng này|||
+今週|こんしゅう|tuần này|||
+今度|こんど|lần tới|||
+今晩|こんばん|tối nay|||
+最近|さいきん|gần đây|||
+最後|さいご|cuối cùng|||
+財布|さいふ|cái ví|||
+魚|さかな|con cá|||
+作文|さくぶん|bài văn|||
+桜|さくら|hoa anh đào|||
+作家|さっか|tác giả, nhà văn|||
+雑誌|ざっし|tạp chí|||
+砂糖|さとう|đường|||
+再来週|さらいしゅう|tuần sau nữa|||
+再来年|さらいねん|năm sau nữa|||
+散歩|さんぽ|dạo bộ|||
+字|じ|chữ|||
+試合|しあい|trận đấu|||
+塩|しお|muối|||
+時間|じかん|thời gian|||
+試験|しけん|kì thi, bài thi|||
+仕事|しごと|công việc|||
+辞書|じしょ|từ điển|||
+下|した|dưới|||
+実家|じっか|nhà (bố mẹ đẻ)|||
+質問|しつもん|câu hỏi|||
+自動車|じどうしゃ|xe hơi|||
+自分|じぶん|bản thân|||
+事務所|じむしょ|văn phòng|||
+社員|しゃいん|nhân viên|||
+市役所|しやくしょ|tòa thị chính|||
+写真|しゃしん|ảnh|||
+社長|しゃちょう|giám đốc|||
+住所|じゅうしょ|địa chỉ|||
+週末|しゅうまつ|cuối tuần|||
+授業|じゅぎょう|giờ học|||
+宿題|しゅくだい|bài tập|||
+趣味|しゅみ|sở thích|||
+小学生|しょうがくせい|học sinh tiểu học|||
+小説|しょうせつ|tiểu thuyết|||
+冗談|じょうだん|nói đùa|||
+商品|しょうひん|hàng hóa|||
+しょうゆ||nước tương|||
+将来|しょうらい|tương lai|||
+職員|しょくいん|nhân viên, công chức, viên chức|||
+食堂|しょくどう|nhà ăn|||
+食器|しょっき|dụng cụ ăn uống|||
+書類|しょるい|giấy tờ, hồ sơ|||
+資料|しりょう|tài liệu|||
+新幹線|しんかんせん|tàu shinkansen|||
+新聞|しんぶん|báo, tờ báo|||
+数学|すうがく|môn toán|||
+寿司|すし|sushi|||
+背|せ/せい|lưng|||
+性格|せいかく|tính cách|||
+生活|せいかつ|cuộc sống, sinh hoạt|||
+生徒|せいと|học trò|||
+制服|せいふく|đồng phục|||
+世界|せかい|thế giới|||
+席|せき|chỗ ngồi|||
+せっけん||xà phòng|||
+説明書|せつめいしょ|sách hướng dẫn|||
+世話|せわ|chăm sóc|||
+千円札|せんえんさつ|tờ 1000 yên|||
+先月|せんげつ|tháng trước|||
+先週|せんしゅう|tuần trước|||
+洗濯|せんたく|giặt giũ|||
+銭湯|せんとう|nhà tắm công cộng|||
+先輩|せんぱい|đàn anh, tiền bối|||
+全部|ぜんぶ|tất cả|||
+掃除|そうじ|dọn dẹp|||
+外|そと|bên ngoài|||
+そば||bên cạnh|||
+祖父|そふ|ông|||
+祖母|そぼ|bà|||
+空|そら|bầu trời|||
+大学|だいがく|trường đại học|||
+大使館|たいしかん|đại sứ quán|||
+体調|たいちょう|tình trạng cơ thể|||
+台所|だいどころ|nhà bếp|||
+宅配便|たくはいびん|dịch vụ chuyển phát tận nhà|||
+建物|たてもの|tòa nhà|||
+楽しみ|たのしみ|mong chờ, mong đợi|||
+たばこ||thuốc lá|||
+食べ物|たべもの|đồ ăn|||
+卵/玉子|たまご|trứng|||
+誕生日|たんじょうび|sinh nhật|||
+近く|ちかく|gần, cạnh, kế|||
+地下鉄|ちかてつ|tàu điện ngầm|||
+地図|ちず|bản đồ|||
+茶わん|ちゃわん|cái bát|||
+次|つぎ|tiếp theo|||
+机|つくえ|bàn|||
+妻|つま|vợ|||
+手|て|tay|||
+手紙|てがみ|thư|||
+出口|でぐち|lối ra, cửa ra|||
+手帳|てちょう|sổ tay|||
+店員|てんいん|nhân viên cửa hàng|||
+天気|てんき|thời tiết|||
+電気|でんき|điện; đèn điện|||
+電子辞書|でんしじしょ|kim từ điển|||
+電車|でんしゃ|tàu điện|||
+店長|てんちょう|quản lý cửa hàng, chủ cửa hàng|||
+電話番号|でんわばんごう|số điện thoại|||
+動画|どうが|video|||
+搭乗券|とうじょうけん|vé máy bay|||
+動物|どうぶつ|động vật|||
+独身|どくしん|độc thân|||
+時計|とけい|đồng hồ|||
+所|ところ|nơi, chỗ|||
+図書館|としょかん|thư viện|||
+隣|となり|bên cạnh|||
+友達|ともだち|bạn bè|||
+鳥|とり|con chim|||
+とり肉|とりにく|thịt gà|||
+内容|ないよう|nội dung|||
+中|なか|trong|||
+夏|なつ|mùa hè|||
+夏休み|なつやすみ|kì nghỉ hè|||
+名前|なまえ|tên|||
+習う|ならう|học|||
+肉|にく|thịt|||
+西|にし|phía Tây|||
+日課|にっか|thói quen hàng ngày|||
+日記|にっき|nhật kí|||
+荷物|にもつ|hành lí|||
+庭|にわ|vườn, sân vườn|||
+人気|にんき|được yêu thích|||
+猫|ねこ|con mèo|||
+のど||cổ họng|||
+飲み会|のみかい|tiệc nhậu|||
+飲み物|のみもの|đồ uống|||
+灰皿|はいざら|gạt tàn|||
+はがき||bưu thiếp|||
+箱|はこ|cái hộp|||
+はさみ||cái kéo|||
+はし||đũa|||
+花|はな|hoa|||
+話|はなし|câu chuyện|||
+晴れ|はれ|nắng, trời quang đãng|||
+半|はん|một nửa, rưỡi|||
+晩|ばん|buổi tối|||
+はんこ||con dấu|||
+番号|ばんごう|số|||
+晩ご飯|ばんごはん|cơm tối|||
+半年|はんとし|nửa năm|||
+半分|はんぶん|một nửa|||
+東|ひがし|phía Đông|||
+引き出し|ひきだし|ngăn kéo|||
+左|ひだり|bên trái|||
+人|ひと|người|||
+一口|ひとくち|một miếng|||
+一人暮らし|ひとりぐらし|sống một mình|||
+100均|ひゃっきん|cửa hàng 100 yên|||
+美容院|びよういん|tiệm làm đẹp|||
+病院|びょういん|bệnh viện|||
+病気|びょうき|ốm, bệnh|||
+昼|ひる|buổi trưa|||
+昼ご飯|ひるごはん|cơm trưa/ bữa trưa|||
+封筒|ふうとう|phong bì, bao thư|||
+ふきん||giẻ, khăn lau|||
+服|ふく|quần áo|||
+袋|ふくろ|túi|||
+不合格|ふごうかく|không đỗ, trượt|||
+豚肉|ぶたにく|thịt lợn|||
+筆箱|ふでばこ|hộp bút|||
+ぶどう||quả nho|||
+冬|ふゆ|mùa đông|||
+ふるさと||quê, quê hương|||
+文章|ぶんしょう|văn bản|||
+文法|ぶんぽう|ngữ pháp|||
+部屋|へや|căn phòng|||
+辺|へん|vùng, khu vực|||
+勉強|べんきょう|việc học|||
+帽子|ぼうし|cái mũ|||
+本|ほん|quyển sách|||
+本棚|ほんだな|giá sách|||
+本当|ほんとう|thật, sự thật|||
+本屋|ほんや|hiệu sách|||
+毎朝|まいあさ|mỗi sáng, hàng sáng|||
+毎週|まいしゅう|mỗi tuần, hàng tuần|||
+毎月|まいつき|mỗi tháng, hàng tháng|||
+毎年|まいとし|hàng năm|||
+毎日|まいにち|mỗi ngày, hàng ngày|||
+毎晩|まいばん|mỗi tối, hàng tối|||
+前|まえ|trước, phía trước, trước đây|||
+町|まち|thành phố|||
+窓|まど|cửa sổ|||
+豆|まめ|đậu|||
+真ん中|まんなか|chính giữa|||
+万年筆|まんねんひつ|bút máy|||
+右|みぎ|bên phải|||
+水|みず|nước|||
+店|みせ|cửa hàng|||
+道|みち|con đường|||
+皆さん|みなさん|mọi người|||
+南|みなみ|nam, phía nam|||
+耳|みみ|cái tai|||
+みんな||mọi người|||
+昔|むかし|ngày xưa|||
+向こう|むこう|phía đối diện|||
+虫|むし|sâu bọ|||
+無料|むりょう|miễn phí|||
+目|め|mắt|||
+眼鏡|めがね|đôi kính, kính mắt|||
+申し込み|もうしこみ|sự đăng kí|||
+申込書|もうしこみしょ|tờ khai đăng kí|||
+申し込み用紙|もうしこみようし|phiếu đăng kí|||
+もの||đồ vật|||
+問題|もんだい|câu hỏi, vấn đề|||
+八百屋|やおや|cửa hàng rau|||
+野球|やきゅう|bóng chày|||
+約束|やくそく|hứa hẹn, lời hứa|||
+野菜|やさい|rau|||
+休み|やすみ|nghỉ|||
+山|やま|núi|||
+夕方|ゆうがた|chiều tà, chiều tối|||
+夕飯|ゆうはん|bữa tối|||
+郵便局|ゆうびんきょく|bưu điện|||
+ゆうべ||tối qua|||
+雪|ゆき|tuyết|||
+指輪|ゆびわ|nhẫn|||
+夢|ゆめ|ước mơ, giấc mơ|||
+洋服|ようふく|quần áo kiểu Âu|||
+横|よこ|ngang, bên cạnh|||
+夜|よる|buổi tối|||
+ラーメン||mì ramen|||
+ラーメン屋|ラーメンや|quán mì ramen|||
+来月|らいげつ|tháng sau|||
+来週|らいしゅう|tuần sau|||
+来年|らいねん|năm sau|||
+留学生|りゅうがくせい|du học sinh|||
+寮|りょう|kí túc xá|||
+両親|りょうしん|bố mẹ|||
+両方|りょうほう|cả hai, hai bên|||
+料理|りょうり|món ăn|||
+りんご||táo|||
+冷蔵庫|れいぞうこ|tủ lạnh|||
+ろうか||hành lang|||
+私|わたし|tôi|||
+
+## tinh-tu-i|Tính từ đuôi い|い形容詞|🌡️|tu-loai|word
+青い|あおい|xanh|||
+赤い|あかい|đỏ|||
+明るい|あかるい|sáng sủa|||
+暖かい|あたたかい|ấm|không khí, khí hậu||
+温かい|あたたかい|ấm; ấm áp, nồng hậu|nhiệt độ của vật chất||
+新しい|あたらしい|mới|||
+厚い|あつい|dày|||
+暑い|あつい|nóng|không khí, khí hậu||
+熱い|あつい|nóng|nhiệt độ của vật chất, cơ thể||
+危ない|あぶない|nguy hiểm|||
+甘い|あまい|ngọt|||
+良い|いい|tốt, hay|||
+忙しい|いそがしい|bận|||
+痛い|いたい|đau, đau đớn|||
+薄い|うすい|mỏng|||
+うらやましい||ghen tị|||
+うるさい||ồn ào|||
+嬉しい|うれしい|vui|||
+偉い|えらい|giỏi, đáng khen; địa vị cao|||
+おいしい||ngon|||
+多い|おおい|nhiều|||
+大きい|おおきい|to, lớn|||
+遅い|おそい|muộn|||
+大人しい|おとなしい|ít nói, trầm tính|||
+重い|おもい|nặng|||
+面白い|おもしろい|thú vị|||
+かっこいい||ngầu, đẹp|||
+辛い|からい|cay|||
+黄色い|きいろい|vàng|||
+汚い|きたない|bẩn|||
+暗い|くらい|tối|||
+黒い|くろい|đen|||
+寂しい|さびしい|cô đơn|||
+寒い|さむい|lạnh|||
+白い|しろい|trắng|||
+少ない|すくない|ít|||
+すごい||kinh khủng, tuyệt vời, siêu, giỏi|||
+涼しい|すずしい|mát|||
+狭い|せまい|chật, hẹp|||
+高い|たかい|cao, đắt|||
+楽しい|たのしい|vui|||
+小さい|ちいさい|nhỏ, bé|||
+近い|ちかい|gần|||
+つまらない||chán|||
+冷たい|つめたい|lạnh; lạnh lùng|||
+強い|つよい|mạnh, khỏe|||
+遠い|とおい|xa|||
+長い|ながい|dài|||
+ぬるい||âm ấm, nguội|||
+眠い|ねむい|buồn ngủ|||
+速い|はやい|nhanh|||
+早い|はやい|sớm|||
+低い|ひくい|thấp|||
+広い|ひろい|rộng|||
+太い|ふとい|béo|||
+古い|ふるい|cũ|||
+まずい||dở, không ngon|||
+まるい||tròn|||
+短い|みじかい|ngắn|||
+難しい|むずかしい|khó|||
+易しい|やさしい|dễ|||
+優しい|やさしい|tốt bụng|||
+安い|やすい|rẻ|||
+弱い|よわい|yếu|||
+若い|わかい|trẻ|||
+悪い|わるい|xấu, không tốt|||
+
+## tinh-tu-na|Tính từ đuôi な|な形容詞|💎|tu-loai|word
+嫌|いや|ghét, không thích|||
+色々|いろいろ|nhiều, đa dạng|||
+おしゃべり||nói nhiều|||
+同じ|おなじ|giống|||
+簡単|かんたん|đơn giản|||
+嫌い|きらい|ghét|||
+きれい||sạch, đẹp|||
+結構|けっこう|khá, tương đối; đủ, không cần thêm|||
+元気|げんき|khỏe mạnh|||
+残念|ざんねん|tiếc, đáng tiếc|||
+静か|しずか|yên tĩnh|||
+上手|じょうず|giỏi|||
+丈夫|じょうぶ|chắc, bền, chắc chắn|||
+親切|しんせつ|thân thiện, tốt bụng|||
+好き|すき|thích|||
+素敵|すてき|đẹp, tuyệt vời|||
+大丈夫|だいじょうぶ|ổn, không sao|||
+大好き|だいすき|rất thích, cực kì thích|||
+大切|たいせつ|quan trọng, trân trọng|||
+大変|たいへん|vất vả|||
+だめ||không được|||
+丁寧|ていねい|lịch sự, cẩn thận, chỉn chu|||
+得意|とくい|giỏi, mạnh|||
+苦手|にがて|kém, dở|||
+にぎやか||náo nhiệt, nhộn nhịp|||
+ハンサム||đẹp trai|||
+必要|ひつよう|cần thiết|||
+暇|ひま|rảnh|||
+複雑|ふくざつ|phức tạp|||
+不思議|ふしぎ|kì lạ|||
+下手|へた|kém|||
+便利|べんり|tiện lợi|||
+まっすぐ||thẳng|||
+有名|ゆうめい|nổi tiếng|||
+楽|らく|nhàn nhã; dễ dàng, đơn giản|||
+立派|りっぱ|tuyệt vời, tuyệt hảo|||
+
+## katakana|Từ Katakana|カタカナ語|🔤|tu-loai|katakana
+アイスクリーム||kem||ice cream
+アクセサリー||trang sức||accessory
+アニメ||anime||animation
+アパート||chung cư|chỉ chung cư thấp, khoảng 2–4 tầng|apartment
+アルバイト||việc làm thêm||arbeit
+イベント||sự kiện||event
+インターネット||internet||internet
+エレベーター||thang máy||elevator
+エアコン||điều hòa||air conditioner
+カード||thẻ||card
+カップ||cốc chén||cup
+カフェ||quán cà phê||café
+カメラ||máy ảnh||camera
+カラオケ||karaoke||
+カレー||cà ri||curry
+カレンダー||lịch||calendar
+ギター||ghi ta||guitar
+キッチン||phòng bếp||kitchen
+キロ/キログラム||kg|đơn vị đo|kilogram
+キロ/キロメートル||km|đơn vị đo|kilometer
+クーポン||phiếu giảm giá||coupon
+クッキー||bánh quy||cookie
+クラシック||nhạc cổ điển||classic
+クラス||lớp học||class
+グラム||gram||gram
+クレジットカード||thẻ tín dụng||credit card
+ケーキ||bánh kem||cake
+ゲーム||trò chơi, game||game
+コート||áo khoác||coat
+コーヒー||cà phê||coffee
+ゴールデンウィーク||tuần lễ vàng||golden week
+コンサート||buổi hòa nhạc||concert
+コンビニ||cửa hàng tiện lợi||convenience store
+サークル||câu lạc bộ||circle
+サイン||chữ kí; dấu hiệu||sign
+サッカー||bóng đá||soccer
+サラダ||salad||salad
+ジェットコースター||tàu lượn siêu tốc||jet coaster
+シェフ||đầu bếp||chef
+シャツ||áo sơ mi||shirt
+シャワー||vòi hoa sen||shower
+ジュース||nước hoa quả||juice
+ショッピングモール||trung tâm thương mại||shopping mall
+ジム||phòng tập gym|có thể nói đầy đủ là スポーツジム|(sports) gym
+スーツ||âu phục, com lê||suit
+スーパー||siêu thị||supermarket
+スカート||chân váy||skirt
+スキー||trượt tuyết||ski
+スケジュール||lịch trình||schedule
+ストーブ||lò, lò sưởi||stove
+スプーン||thìa||spoon
+スポーツ||thể thao||sports
+ズボン||quần||jupon
+スマホケース||ốp điện thoại||smartphone case
+スリッパ||dép||slipper
+セーター||áo len||sweater
+センチ||cm||centimeter
+ソファ||ghế sofa||sofa
+ダイエット||ăn kiêng||diet
+タオル||khăn bông||towel
+タクシー||xe taxi||taxi
+チーズケーキ||bánh phô mai||cheese cake
+チケット||vé||ticket
+チョコレート||socola||chocolate
+ツール||công cụ||tool
+テーブル||cái bàn||table
+Tシャツ|ティーシャツ|áo phông||T-shirt
+デザート||đồ tráng miệng||dessert
+デザイン||thiết kế||design
+テスト||bài kiểm tra||test
+テニス||tennis, môn quần vợt||tennis
+デパート||trung tâm mua sắm||department store
+テレビ||tivi||television
+ドア||cửa||door
+トイレ||nhà vệ sinh||toilet
+ドライブ||lái xe ô tô đi dạo||drive
+ドラマ||phim truyền hình||drama
+ドル||đô la||dollar
+ナイフ||con dao||knife
+ニュース||tin tức||news
+ネクタイ||cà vạt||necktie
+ノート||vở, sổ||notebook
+パーティー||bữa tiệc||party
+バーベキュー||nướng thịt ngoài trời/ nướng BBQ||barbecue
+パクチー||rau mùi||phakchi
+バス||xe buýt||bus
+パスポート||hộ chiếu||passport
+バター||bơ||butter
+バナナ||chuối||banana
+パン||bánh mì||pão
+ハンカチ||khăn tay||handkerchief
+パンツ||quần; quần lót||pants
+バンド||nhóm nhạc||band
+ハンバーグ||thịt viên rán, nhân thịt của hamburger||hamburg steak
+ビール||bia||beer
+ピアノ||piano||piano
+ビル||tòa nhà||building
+プール||hồ bơi||pool
+フォーク||cái dĩa||fork
+プリン||bánh pudding||pudding
+プレゼント||quà tặng||present
+ページ||trang||page
+ベッド||giường||bed
+ペット||thú nuôi, thú cưng||pet
+ペン||bút||pen
+ボールペン||bút bi||ball-point pen
+ポケット||túi quần, túi áo||pocket
+ポスト||hòm thư||post
+ボタン||khuy áo; nút bấm||button
+ホッチキス||dập ghim||hotchkiss
+ホテル||khách sạn||hotel
+ミーティング||cuộc họp||meeting
+メートル||mét|đơn vị đo|meter
+メール||e-mail, thư điện tử||mail
+メモ||ghi chép||memo
+ライブ||biểu diễn trực tiếp||live
+ラジオ||radio||radio
+ランチ||bữa trưa||lunch
+リモコン||điều khiển từ xa||remote control
+レストラン||nhà hàng||restaurant
+レベル||trình độ, cấp độ||level
+レポート||báo cáo||report
+ワイシャツ||áo sơ mi||white shirt
+ワイン||rượu vang||wine
+
+## dong-tu-1|Động từ nhóm 1|動詞Ⅰグループ|🏃|tu-loai|verb
+会う|あう|会います|gặp|
+上がる|あがる|上がります|leo lên, đi lên, tăng lên|
+空く|あく|空きます|trống, rảnh, rỗng|
+開く|あく|開きます|(cái gì đó) mở|
+遊ぶ|あそぶ|遊びます|chơi|
+洗う|あらう|洗います|rửa|
+ある||あります|có|
+歩く|あるく|歩きます|đi bộ|
+言う|いう|言います|nói|
+行く|いく|行きます|đi|
+急ぐ|いそぐ|急ぎます|khẩn trương, nhanh chóng|
+歌う|うたう|歌います|hát|
+売る|うる|売ります|bán|
+描く|えがく|描きます|vẽ|
+置く|おく|置きます|đặt, để|
+送る|おくる|送ります|gửi|
+押す|おす|押します|ấn, nhấn|
+思う|おもう|思います|nghĩ|
+泳ぐ|およぐ|泳ぎます|bơi|
+下ろす|おろす|下ろします|rút (tiền)|
+終わる|おわる|終わります|kết thúc|
+買う|かう|買います|mua|
+飼う|かう|飼います|nuôi (thú nuôi...)|
+返す|かえす|返します|trả lại|
+帰る|かえる|帰ります|trở về|
+かかる||かかります|mất, tốn (thời gian, tiền bạc)|
+書く|かく|書きます|viết|
+貸す|かす|貸します|cho vay, cho mượn|
+かぶる||かぶります|phủ, trùm; đội (mũ)|
+通う|かよう|通います|đi (đến địa điểm thường xuyên như trường học, công sở...)|
+かわく||かわきます|khát|
+頑張る|がんばる|頑張ります|cố gắng|
+聞く|きく|聞きます|nghe; hỏi|
+切る|きる|切ります|cắt|
+曇る|くもる|曇ります|mây, u ám|
+くれる||くれます|cho (mình)|
+消す|けす|消します|xóa; dập tắt|
+困る|こまる|困ります|rắc rối, khó khăn, khó xử|
+探す|さがす|探します|tìm kiếm|
+咲く|さく|咲きます|(hoa) nở|
+差す|さす|差します|chỉ vào, đâm, chích|
+死ぬ|しぬ|死にます|chết|
+閉まる|しまる|閉まります|(cái gì đó) đóng|
+知る|しる|知ります|biết|
+吸う|すう|吸います|hút, hít vào|
+住む|すむ|住みます|sinh sống, cư trú|
+座る|すわる|座ります|ngồi|
+出す|だす|出します|lấy ra, đưa ra; gửi (thư...)|
+助かる|たすかる|助かります|được cứu, đỡ (gánh nặng)|
+立つ|たつ|立ちます|đứng|
+頼む|たのむ|頼みます|nhờ vả|
+違う|ちがう|違います|khác, sai|
+使う|つかう|使います|sử dụng|
+着く|つく|着きます|đến|
+作る|つくる|作ります|tạo ra, làm ra, nấu|
+連れて行く|つれていく|連れて行きます|dẫn đi|
+手伝う|てつだう|手伝います|giúp đỡ|
+飛ぶ|とぶ|飛びます|bay|
+止まる|とまる|止まります|(cái gì đó) dừng|
+取る|とる|取ります|lấy|
+泣く|なく|泣きます|khóc|
+無くす|なくす|無くします|làm mất|
+並ぶ|ならぶ|並びます|xếp hàng|
+なる||なります|trở nên|
+脱ぐ|ぬぐ|脱ぎます|cởi bỏ|
+登る|のぼる|登ります|leo, trèo|
+飲む|のむ|飲みます|uống|
+乗る|のる|乗ります|lên (tàu, xe...)|
+入る|はいる|入ります|vào|
+はく||はきます|đi (giày), mặc (quần)|
+運ぶ|はこぶ|運びます|vận chuyển, bê|
+始まる|はじまる|始まります|bắt đầu|
+走る|はしる|走ります|chạy|
+働く|はたらく|働きます|làm việc|
+話す|はなす|話します|nói chuyện|
+払う|はらう|払います|trả, thanh toán|
+貼る|はる|貼ります|dán|
+引き出す|ひきだす|引き出します|rút (tiền...)|
+ひく||ひきます|đánh, chơi (đàn)|
+吹く|ふく|吹きます|thổi|
+降る|ふる|降ります|(mưa, tuyết) rơi|
+曲がる|まがる|曲がります|rẽ, quẹo|
+待つ|まつ|待ちます|chờ|
+間に合う|まにあう|間に合います|kịp|
+回す|まわす|回します|xoay|
+磨く|みがく|磨きます|đánh (răng)|
+持つ|もつ|持ちます|cầm, mang theo; có, sở hữu|
+持って行く|もっていく|持って行きます|mang đi|
+持って帰る|もってかえる|持って帰ります|mang về|
+もらう||もらいます|nhận|
+休む|やすむ|休みます|nghỉ ngơi|
+やる||やります|làm|
+呼ぶ|よぶ|呼びます|gọi|
+読む|よむ|読みます|đọc|
+わかる||わかります|hiểu, biết|
+渡す|わたす|渡します|trao, đưa|
+渡る|わたる|渡ります|băng qua|
+笑う|わらう|笑います|cười|
+
+## dong-tu-2|Động từ nhóm 2|動詞Ⅱグループ|🚶|tu-loai|verb
+開ける|あける|開けます|mở|
+上げる|あげる|上げます|tăng lên, nâng lên|
+預ける|あずける|預けます|gửi, giao phó|
+集める|あつめる|集めます|thu thập, sưu tầm|
+浴びる|あびる|浴びます|tắm|
+いる||います|có, ở|chỉ sự tồn tại của người, con vật
+入れる|いれる|入れます|cho vào|
+生まれる|うまれる|生まれます|được sinh ra|
+起きる|おきる|起きます|thức dậy; xảy ra|
+遅れる|おくれる|遅れます|muộn|
+教える|おしえる|教えます|dạy, chỉ bảo, cho biết|
+落ちる|おちる|落ちます|rơi, rớt; (thi) trượt|
+覚える|おぼえる|覚えます|nhớ; cảm thấy|
+降りる|おりる|降ります|xuống (xe, tàu)|
+かける||かけます|đeo (kính), rưới, đắp (chăn)|
+片付ける|かたづける|片付けます|sắp xếp|
+借りる|かりる|借ります|mượn|
+考える|かんがえる|考えます|suy nghĩ|
+消える|きえる|消えます|biến mất, tắt|
+着る|きる|着ます|mặc|
+気を付ける|きをつける|気を付けます|chú ý|
+答える|こたえる|答えます|trả lời|
+壊れる|こわれる|壊れます|hỏng|
+調べる|しらべる|調べます|tra cứu, tìm hiểu|
+育てる|そだてる|育てます|nuôi dưỡng, nuôi dạy|
+倒れる|たおれる|倒れます|ngã, đổ|
+建てる|たてる|建てます|xây|
+食べる|たべる|食べます|ăn|
+疲れる|つかれる|疲れます|mệt mỏi|
+つける||つけます|bật, mở|
+勤める|つとめる|勤めます|làm việc|
+出かける|でかける|出かけます|ra ngoài|
+できる||できます|có thể|
+出る|でる|出ます|ra (khỏi phòng, khỏi nhà); tốt nghiệp|
+届ける|とどける|届けます|gửi đến, đưa đến|
+並べる|ならべる|並べます|xếp hàng; sắp xếp, bài trí|
+慣れる|なれる|慣れます|quen|
+寝る|ねる|寝ます|ngủ|
+晴れる|はれる|晴れます|nắng; (trời) quang đãng|
+見せる|みせる|見せます|cho xem|
+見る|みる|見ます|nhìn, xem|
+破れる|やぶれる|破れます|bị rách|
+汚れる|よごれる|汚れます|bị bẩn|
+忘れる|わすれる|忘れます|quên|
+割れる|われる|割れます|bị vỡ|
+
+## dong-tu-3|Động từ nhóm 3|動詞Ⅲグループ|🛠️|tu-loai|verb
+アルバイトする||アルバイトします|làm thêm|
+運転する|うんてんする|運転します|lái xe|
+運動する|うんどうする|運動します|vận động, tập thể dục|
+営業する|えいぎょうする|営業します|kinh doanh, buôn bán|
+外出する|がいしゅつする|外出します|đi ra ngoài|
+買い物する|かいものする|買い物します|mua sắm|
+確認する|かくにんする|確認します|xác nhận|
+がっかりする||がっかりします|thất vọng|
+休憩する|きゅうけいする|休憩します|nghỉ giải lao|
+来る|くる|来ます|đến|
+計算する|けいさんする|計算します|tính toán|
+結婚する|けっこんする|結婚します|kết hôn|
+合格する|ごうかくする|合格します|thi đỗ|
+工事する|こうじする|工事します|thi công|
+コピーする||コピーします|photo, sao chép|
+残業する|ざんぎょうする|残業します|tăng ca|
+散歩する|さんぽする|散歩します|đi dạo|
+試着する|しちゃくする|試着します|mặc thử|
+出張する|しゅっちょうする|出張します|đi công tác|
+準備する|じゅんびする|準備します|chuẩn bị|
+食事する|しょくじする|食事します|dùng bữa|
+する||します|làm|
+掃除する|そうじする|掃除します|dọn dẹp|
+早退する|そうたいする|早退します|về sớm|
+卒業する|そつぎょうする|卒業します|tốt nghiệp|
+注意する|ちゅういする|注意します|chú ý, nhắc nhở|
+電話する|でんわする|電話します|gọi điện thoại|
+勉強する|べんきょうする|勉強します|học, học hành|
+メールする||メールします|gửi e-mail|
+持って来る|もってくる|持って来ます|mang đến|
+予約する|よやくする|予約します|đặt trước|
+留学する|りゅうがくする|留学します|du học|
+両替する|りょうがえする|両替します|đổi tiền|
+料理する|りょうりする|料理します|nấu ăn|
+旅行する|りょこうする|旅行します|du lịch|
+練習する|れんしゅうする|練習します|luyện tập|
+連絡する|れんらくする|連絡します|liên lạc|
+
+## pho-tu|Phó từ, liên từ|副詞・接続詞|🔗|tu-loai|word
+あまり||không ~ lắm|dùng với thể phủ định: あまり～ない||
+いかが||như thế nào|||
+一番|いちばん|nhất|||
+一緒に|いっしょに|cùng nhau|||
+いつも||lúc nào cũng|||
+今から|いまから|từ bây giờ|||
+きちんと||đầy đủ, cẩn thận|||
+くらい/ぐらい||khoảng (số lượng)|||
+これから||từ giờ (trở đi)|||
+ころ/ごろ||khoảng, hồi (mốc thời gian)|||
+先に|さきに|trước|||
+さっき||khi nãy, vừa nãy|||
+すぐに||ngay|||
+すごく||rất, cực kì|||
+少し|すこし|một chút|||
+ずっと||suốt|||
+ぜひ||nhất định|nhấn mạnh khi khuyến khích hay đưa ra nguyện vọng||
+全然|ぜんぜん|hoàn toàn (không)|||
+たくさん||nhiều|||
+多分|たぶん|có lẽ|||
+たまに||thỉnh thoảng, đôi khi|||
+だんだん||dần dần|||
+ちょうど||vừa vặn, vừa khéo|||
+ちょっと||một chút|||
+どう||như thế nào|||
+どうぞ||xin mời, xin hãy|câu đệm thêm vào khi mời, nhờ||
+時々|ときどき|thỉnh thoảng|||
+とても||rất|||
+なぜ||tại sao|||
+本当に|ほんとうに|thật sự|||
+まあまあ||tàm tạm|||
+また||lại; mặt khác, ngoài ra|||
+まだ||vẫn chưa|||
+みんなで||mọi người cùng|||
+もう||đã, rồi|||
+もうすぐ||sắp|||
+もっと||nữa|||
+やっぱり||quả đúng là|||
+ゆっくり||từ từ, thong thả|||
+よく||rất, hay|||
+そうして/そして||và còn, và rồi|||
+それから||sau đó|||
+そろそろ||sắp, chuẩn bị|||
+しかし||tuy nhiên|||
+でも||nhưng, tuy nhiên|||
+では||vậy thì, thế thì|||

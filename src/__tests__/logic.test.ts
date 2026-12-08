@@ -1,36 +1,28 @@
 import { describe, expect, it } from 'vitest';
+import { plainText } from '../components/RichText';
+import { grammarSections, sectionsOf } from '../data/grammar';
 import { allKana } from '../data/kana';
-import { allWords, topicSets } from '../data/vocab';
-import { grammarLessons } from '../data/grammar';
+import { kanjiList, kanjiSets, radicals } from '../data/kanji';
+import { parseAnalysis, parseCounters, parseGrammar, parseVocab } from '../data/parse';
+import { allWords, findSet, vocabSets } from '../data/vocab';
 import { checkReading, normalizeRomaji } from '../lib/answer';
-import { buildGrammarQuestions, buildKanaQuestions, buildVocabQuestions, wordLabel } from '../lib/quiz';
+import {
+  buildGrammarQuestions,
+  buildKanaQuestions,
+  buildKanjiQuestions,
+  buildRadicalQuestions,
+  buildVocabQuestions,
+  grammarModesFor,
+  kanjiQuizModes,
+  patternLabel,
+  vocabQuizModes,
+  wordLabel,
+  type ChoiceQuestion,
+} from '../lib/quiz';
+import { toRomaji } from '../lib/romaji';
 import { parseRoute, routeToSearch, type Route } from '../lib/router';
+import { speechText } from '../lib/speech';
 import { findInSentence, fold } from '../lib/text';
-
-describe('chấm câu trả lời gõ', () => {
-  it('chấp nhận romaji và kana', () => {
-    expect(checkReading('taberu', 'たべる', 'taberu')).toBe('correct');
-    expect(checkReading('TABERU ', 'たべる', 'taberu')).toBe('correct');
-    expect(checkReading('たべる', 'たべる', 'taberu')).toBe('correct');
-    expect(checkReading('タベル', 'たべる', 'taberu')).toBe('correct');
-    expect(checkReading('benkyousuru', 'べんきょうする', 'benkyou suru')).toBe('correct');
-    expect(checkReading('benkyō suru', 'べんきょうする', 'benkyou suru')).toBe('correct');
-  });
-
-  it('báo "gần đúng" khi chỉ sai trường âm', () => {
-    expect(checkReading('benkyo suru', 'べんきょうする', 'benkyou suru')).toBe('close');
-    expect(checkReading('okii', 'おおきい', 'ookii')).toBe('close');
-  });
-
-  it('báo sai khi khác hẳn hoặc để trống', () => {
-    expect(checkReading('nomu', 'たべる', 'taberu')).toBe('wrong');
-    expect(checkReading('   ', 'たべる', 'taberu')).toBe('wrong');
-  });
-
-  it('chuẩn hoá romaji', () => {
-    expect(normalizeRomaji("Ohayō gozaimasu")).toBe('ohayougozaimasu');
-  });
-});
 
 /** Bộ sinh số ngẫu nhiên cố định để test lặp lại được. */
 function seeded(seed: number) {
@@ -40,59 +32,229 @@ function seeded(seed: number) {
   };
 }
 
-describe('sinh câu hỏi', () => {
-  const set = topicSets[0];
+/** Câu hỏi trắc nghiệm hợp lệ: 4 đáp án khác nhau và chỉ số đáp án nằm trong phạm vi. */
+function expectValid(q: ChoiceQuestion) {
+  expect(q.options, q.prompt).toHaveLength(4);
+  expect(new Set(q.options).size, q.prompt).toBe(4);
+  expect(q.answer).toBeGreaterThanOrEqual(0);
+  expect(q.answer).toBeLessThan(4);
+}
 
-  it.each(['jp-vi', 'vi-jp', 'nghe'] as const)('chế độ %s: 4 đáp án khác nhau, đúng 1 đáp án', (mode) => {
-    const qs = buildVocabQuestions(set.words, allWords, mode, 10, seeded(42));
-    expect(qs).toHaveLength(10);
-    expect(new Set(qs.map((q) => q.key)).size).toBe(10);
-    for (const q of qs) {
-      const w = set.words.find((x) => x.id === q.key)!;
-      expect(q.options).toHaveLength(4);
-      expect(new Set(q.options).size).toBe(4);
-      expect(q.options[q.answer]).toBe(mode === 'vi-jp' ? wordLabel(w) : w.meaning);
+describe('romaji', () => {
+  it.each([
+    ['せんせい', 'sensei'],
+    ['べんきょうする', 'benkyousuru'],
+    ['ちょっと', 'chotto'],
+    ['まっちゃ', 'matcha'],
+    ['きんえん', "kin'en"],
+    ['ほんや', "hon'ya"],
+    ['コーヒー', 'koohii'],
+    ['パーティー', 'paatii'],
+    ['ファックス', 'fakkusu'],
+    ['こんにちは', 'konnichiwa'],
+    ['なん/なに', 'nan / nani'],
+    ['この～', 'kono~'],
+  ])('%s → %s', (kana, romaji) => {
+    expect(toRomaji(kana)).toBe(romaji);
+  });
+});
+
+describe('chấm câu trả lời gõ', () => {
+  it('chấp nhận romaji và kana', () => {
+    expect(checkReading('taberu', 'たべる', 'taberu')).toBe('correct');
+    expect(checkReading('TABERU ', 'たべる', 'taberu')).toBe('correct');
+    expect(checkReading('たべる', 'たべる', 'taberu')).toBe('correct');
+    expect(checkReading('タベル', 'たべる', 'taberu')).toBe('correct');
+    expect(checkReading('benkyou suru', 'べんきょうする', 'benkyousuru')).toBe('correct');
+    expect(checkReading('benkyō suru', 'べんきょうする', 'benkyousuru')).toBe('correct');
+  });
+
+  it('từ nhiều cách đọc: gõ cách nào cũng đúng', () => {
+    expect(checkReading('nani', 'なん/なに', 'nan / nani')).toBe('correct');
+    expect(checkReading('なん', 'なん/なに', 'nan / nani')).toBe('correct');
+    expect(checkReading('kono', 'この～', 'kono~')).toBe('correct');
+  });
+
+  it('báo "gần đúng" khi chỉ sai trường âm', () => {
+    expect(checkReading('benkyo suru', 'べんきょうする', 'benkyousuru')).toBe('close');
+    expect(checkReading('okii', 'おおきい', 'ookii')).toBe('close');
+  });
+
+  it('báo sai khi khác hẳn hoặc để trống', () => {
+    expect(checkReading('nomu', 'たべる', 'taberu')).toBe('wrong');
+    expect(checkReading('   ', 'たべる', 'taberu')).toBe('wrong');
+  });
+
+  it('chuẩn hoá romaji', () => {
+    expect(normalizeRomaji('Ohayō gozaimasu')).toBe('ohayougozaimasu');
+  });
+
+  it('mọi từ đều tự chấm đúng chính cách đọc của mình', () => {
+    for (const w of allWords) expect(checkReading(w.romaji.split(' / ')[0], w.kana, w.romaji), w.id).toBe('correct');
+  });
+});
+
+describe('trắc nghiệm từ vựng', () => {
+  it('chọn kiểu bài theo bộ', () => {
+    expect(vocabQuizModes(findSet('do-vat')!).map((m) => m.id)).toEqual(['go-tu', 'nghe']);
+    expect(vocabQuizModes(findSet('danh-tu')!).map((m) => m.id)).toContain('cach-doc');
+    // Bộ toàn kana không có bài chọn cách đọc chữ Hán.
+    expect(vocabQuizModes(findSet('katakana')!).map((m) => m.id)).not.toContain('cach-doc');
+  });
+
+  const choiceSets = vocabSets.filter((s) => !s.readingOnly);
+  it.each(choiceSets.map((s) => [s.slug, s] as const))('%s: mọi kiểu bài có 4 đáp án và chỉ một đáp án đúng', (_slug, set) => {
+    for (const { id: mode } of vocabQuizModes(set)) {
+      if (mode === 'go-tu') continue;
+      const qs = buildVocabQuestions(set.words, allWords, mode, set.words.length, seeded(7));
+      for (const q of qs) {
+        expectValid(q);
+        const w = set.words.find((x) => x.id === q.key)!;
+        const expected = mode === 'vi-jp' ? wordLabel(w) : mode === 'cach-doc' ? w.kana : w.meaning;
+        expect(q.options[q.answer]).toBe(expected);
+        // Không có đáp án nhiễu nào cũng đúng.
+        if (mode === 'vi-jp') {
+          const same = allWords.filter((x) => x.meaning === w.meaning && x.id !== w.id).map(wordLabel);
+          expect(q.options.filter((o, i) => i !== q.answer && same.includes(o))).toEqual([]);
+        }
+      }
     }
   });
 
   it('vẫn đủ đáp án nhiễu khi chỉ ôn 1 câu sai', () => {
+    const set = findSet('mau-sac')!;
     const [q] = buildVocabQuestions(set.words.slice(0, 1), allWords, 'jp-vi', 1, seeded(1));
-    expect(new Set(q.options).size).toBe(4);
+    expectValid(q);
+  });
+});
+
+describe('trắc nghiệm chữ Hán, bộ thủ, ngữ pháp, kana', () => {
+  it.each(kanjiSets.map((s) => [s.slug, s] as const))('chữ Hán %s', (_slug, set) => {
+    for (const { id: mode } of kanjiQuizModes) {
+      const qs = buildKanjiQuestions(set.kanji, kanjiList, mode, set.kanji.length, seeded(3));
+      expect(qs.length).toBeGreaterThan(0);
+      for (const q of qs) expectValid(q);
+    }
+    const hv = buildKanjiQuestions(set.kanji, kanjiList, 'han-viet', 5, seeded(9));
+    for (const q of hv) expect(q.options[q.answer]).toBe(kanjiList.find((k) => k.char === q.prompt)!.hanviet);
+  });
+
+  it('bộ thủ', () => {
+    const qs = buildRadicalQuestions(radicals, radicals, radicals.length, seeded(5));
+    expect(qs).toHaveLength(radicals.length);
+    for (const q of qs) {
+      expectValid(q);
+      const r = radicals.find((x) => x.chars === q.prompt)!;
+      expect(q.options[q.answer]).toBe(`${r.hanviet}: ${r.meaning}`);
+    }
+  });
+
+  it.each(grammarSections.filter((s) => s.patterns.length).map((s) => [s.id, s] as const))('ngữ pháp %s', (_id, s) => {
+    for (const { id: mode } of grammarModesFor(s)) {
+      const qs = buildGrammarQuestions(s, sectionsOf(s.part), mode, 100, seeded(11));
+      expect(qs.length).toBeGreaterThan(0);
+      for (const q of qs) {
+        expectValid(q);
+        if (mode === 'cach-dung') {
+          const p = s.patterns.find((x) => x.examples.some((e) => e.jp === q.prompt))!;
+          expect(q.options[q.answer]).toBe(patternLabel(s, p));
+        }
+      }
+    }
+  });
+
+  it('trợ từ: không có bài "Mẫu → Nghĩa" vì mẫu nào cũng giống nhau', () => {
+    const ni = grammarSections.find((s) => s.id === 'tro-tu-ni')!;
+    expect(grammarModesFor(ni).map((m) => m.id)).not.toContain('mau-nghia');
   });
 
   it('kana: không có hai đáp án cùng romaji (じ/ぢ, ず/づ)', () => {
     const pool = allKana('hiragana', ['dakuten']);
     for (let s = 1; s < 30; s++) {
       for (const q of buildKanaQuestions(pool, pool.length, seeded(s))) {
-        expect(new Set(q.options).size).toBe(4);
+        expectValid(q);
         expect(q.options.filter((o) => o === q.options[q.answer])).toHaveLength(1);
       }
     }
   });
+});
 
-  it('ngữ pháp: giữ nguyên đáp án', () => {
-    const qs = buildGrammarQuestions(grammarLessons[0]);
-    expect(qs[0].options[qs[0].answer]).toBe('は');
+describe('đọc dữ liệu', () => {
+  it('từ vựng: ba kiểu dòng', () => {
+    const [words, kata, verbs] = parseVocab(
+      [
+        '## a|A|あ|x|chu-de|word',
+        '先生|せんせい|giáo viên|ghi chú|先生です。|Là giáo viên.',
+        '## b|B|ビ|x|tu-loai|katakana',
+        'パン||bánh mì||pão',
+        '## c|C|シ|x|tu-loai|verb',
+        '読む|よむ|読みます|đọc|',
+      ].join('\n'),
+    );
+    expect(words.words[0]).toMatchObject({ id: 'a-01', kana: 'せんせい', romaji: 'sensei', note: 'ghi chú', example: { jp: '先生です。' } });
+    expect(kata.words[0]).toMatchObject({ kana: 'パン', origin: 'pão' });
+    expect(verbs.words[0]).toMatchObject({ masu: '読みます', meaning: 'đọc' });
+  });
+
+  it('số đếm: nhãn "?" thành câu hỏi', () => {
+    const [t] = parseCounters('## x|Đếm người (人)||so-dem|{n} người\n?|何人|なんにん\n2|2人|ふたり');
+    expect(t.words.map((w) => w.meaning)).toEqual(['Mấy người?', '2 người']);
+    expect(t.readingOnly).toBe(true);
+  });
+
+  it('ngữ pháp: bảng, mẫu, ví dụ có nhãn', () => {
+    const [s] = parseGrammar(
+      ['=== a | Thể て | Vて | dong-tu', '> giới thiệu', 'T Cách chia', '| Nhóm | Ví dụ', '| 1 | 読んで', 'P 12 | Vています | đang V | ghi chú', 'E[①] 読んでいます。| Đang đọc.'].join('\n'),
+    );
+    expect(s.intro).toEqual(['giới thiệu']);
+    expect(s.tables[0].rows).toEqual([
+      ['Nhóm', 'Ví dụ'],
+      ['1', '読んで'],
+    ]);
+    expect(s.patterns[0]).toMatchObject({ no: '12', note: 'ghi chú', examples: [{ jp: '読んでいます。', vi: 'Đang đọc.', label: '①' }] });
+  });
+
+  it('phân tích: hàng chung và hai cột', () => {
+    const [a] = parseAnalysis(
+      ['=== x | Phân biệt A và B', 'H A | a || B | b', 'S Giống nhau.', 'SE ・ | Aです。|| ・ | Bです。', 'ROW', 'L trái', 'RE × | Bだ。| |'].join('\n'),
+    );
+    expect(a.columns).toEqual([
+      { title: 'A', subtitle: 'a' },
+      { title: 'B', subtitle: 'b' },
+    ]);
+    expect(a.rows[0].shared?.[0].text).toBe('Giống nhau.');
+    expect(a.rows[0].right[0]).toMatchObject({ mark: '・', text: 'Bです。' });
+    expect(a.rows[1].right[0]).toMatchObject({ kind: 'example', mark: '×', text: 'Bだ。' });
+  });
+
+  it('báo lỗi khi sai định dạng', () => {
+    expect(() => parseVocab('thiếu tiêu đề|x|y')).toThrow(/sai định dạng/);
+    expect(() => parseGrammar('=== a | b | c | dong-tu\nE câu | nghĩa')).toThrow(/sai định dạng/);
   });
 });
 
 describe('định tuyến', () => {
   const routes: Route[] = [
     { page: 'hub', tab: 'tu-vung', script: 'hiragana' },
-    { page: 'hub', tab: 'bang-chu-cai', script: 'katakana' },
-    { page: 'vocab', slug: 'an-uong', mode: 'danh-sach' },
-    { page: 'vocab', slug: 'n5', mode: 'flashcard' },
-    { page: 'grammar', id: 3 },
+    { page: 'hub', tab: 'co-ban', script: 'katakana' },
+    { page: 'hub', tab: 'phan-tich', script: 'hiragana' },
+    { page: 'vocab', slug: 'danh-tu', mode: 'danh-sach' },
+    { page: 'vocab', slug: 'chao-hoi', mode: 'flashcard' },
+    { page: 'kanji', slug: '001-020', mode: 'trac-nghiem' },
+    { page: 'radicals', filter: 'thuong-gap' },
+    { page: 'grammar', id: 'the-te' },
+    { page: 'analysis', id: 'phan-biet-wa-ga' },
   ];
 
   it.each(routes.map((r) => [routeToSearch(r), r] as const))('%s tạo và đọc lại khớp nhau', (search, r) => {
     expect(parseRoute(search)).toEqual(r);
   });
 
-  it('URL lạ quay về trang Từ vựng', () => {
+  it('URL lạ quay về trang Từ vựng, URL cũ vẫn mở được', () => {
     expect(parseRoute('')).toEqual({ page: 'hub', tab: 'tu-vung', script: 'hiragana' });
     expect(parseRoute('?muc=abc')).toEqual({ page: 'hub', tab: 'tu-vung', script: 'hiragana' });
-    expect(parseRoute('?tv=an-uong&che-do=xyz')).toEqual({ page: 'vocab', slug: 'an-uong', mode: 'danh-sach' });
+    expect(parseRoute('?muc=bang-chu-cai&bang=katakana')).toEqual({ page: 'hub', tab: 'co-ban', script: 'katakana' });
+    expect(parseRoute('?tv=danh-tu&che-do=xyz')).toEqual({ page: 'vocab', slug: 'danh-tu', mode: 'danh-sach' });
   });
 });
 
@@ -100,6 +262,12 @@ describe('xử lý văn bản', () => {
   it('tìm kiếm không dấu', () => {
     expect(fold('Bữa sáng')).toBe('bua sang');
     expect(fold('Đường')).toBe('duong');
+  });
+
+  it('bỏ ký hiệu đánh dấu', () => {
+    expect(plainText('V~~ます~~たい **muốn**')).toBe('V(ます)たい muốn');
+    expect(speechText('なん/なに')).toBe('なん、なに');
+    expect(speechText('この～')).toBe('この');
   });
 
   it('tô đậm từ trong câu ví dụ, kể cả động từ đã chia', () => {

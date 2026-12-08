@@ -1584,3 +1584,517 @@ a.card:hover {
     transition: none !important;
   }
 }
+
+/* ===== Nội dung N5: từ vựng mở rộng ===== */
+.word-masu {
+  margin-top: 4px;
+  font-size: 0.95rem;
+  color: var(--indigo);
+}
+
+.masu-label {
+  display: inline-block;
+  padding: 0 6px;
+  margin-right: 2px;
+  border-radius: 6px;
+  background: var(--indigo-soft);
+  font-size: 0.75rem;
+  font-weight: 600;
+  vertical-align: 1px;
+}
+
+.word-note {
+  margin-top: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--warn-soft);
+  color: #6b4a00;
+}
+
+.card-sub {
+  color: var(--indigo);
+}
+
+.prompt-text.prompt-long {
+  font-size: clamp(1.15rem, 1rem + 1vw, 1.5rem);
+  font-weight: 500;
+}
+
+.group-card .chips {
+  margin: 4px 0 10px;
+}
+
+.group-card .chip {
+  padding: 4px 10px;
+  font-size: 0.85rem;
+}
+
+.hub-tabs .tab {
+  padding-inline: 14px;
+}
+
+.intro {
+  margin: 0 0 14px;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  background: var(--indigo-soft);
+}
+
+/* ===== Chữ Hán ===== */
+.kanji-preview {
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+  color: var(--primary-ink);
+}
+
+.kanji-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kanji-item {
+  display: grid;
+  grid-template-columns: 110px 1fr auto;
+  gap: 18px;
+  align-items: start;
+  margin: 0;
+  border-left: 4px solid transparent;
+}
+
+.kanji-item.is-known {
+  border-left-color: var(--ok);
+}
+
+.kanji-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.kanji-no {
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.kanji-char {
+  font-size: 3.2rem;
+  line-height: 1.1;
+  font-weight: 500;
+}
+
+.kanji-hv {
+  font-weight: 700;
+  color: var(--primary-ink);
+  letter-spacing: 0.5px;
+}
+
+.readings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0 0 8px;
+}
+
+.readings div {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.readings dt {
+  padding: 0 7px;
+  border-radius: 6px;
+  background: var(--indigo-soft);
+  color: var(--indigo);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.readings dd {
+  margin: 0;
+}
+
+.kanji-words {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kanji-words li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 4px 0;
+  border-top: 1px dashed var(--border);
+}
+
+.kw-word {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.kw-kana {
+  color: var(--primary-ink);
+}
+
+.kw-meaning {
+  color: var(--muted);
+}
+
+.card-kanji {
+  font-size: clamp(4rem, 3rem + 6vw, 6.5rem);
+  line-height: 1.1;
+}
+
+.card-kanji-words {
+  display: grid;
+  gap: 4px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.card-kanji-words .jp:first-child {
+  font-weight: 600;
+}
+
+/* ===== Bộ thủ ===== */
+.radical-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.radical {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 14px 10px 12px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.radical.is-common {
+  border-color: #efc9a8;
+  background: linear-gradient(180deg, #fff8f0, var(--surface));
+}
+
+.radical-star {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  color: #d98b1f;
+}
+
+.radical-chars {
+  font-size: 2.1rem;
+  line-height: 1.2;
+}
+
+.radical-hv {
+  color: var(--primary-ink);
+  letter-spacing: 0.5px;
+}
+
+.radical-names {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.85rem;
+  color: var(--indigo);
+}
+
+.radical-meaning {
+  color: var(--muted);
+}
+
+/* ===== Ngữ pháp ===== */
+.grammar-part + .grammar-part {
+  margin-top: 26px;
+}
+
+.grammar-part > .muted {
+  margin: -4px 0 12px;
+}
+
+.table-card h2 {
+  font-size: 1.15rem;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.grammar-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.grammar-table th,
+.grammar-table td {
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.grammar-table thead th {
+  background: var(--indigo);
+  color: #fff;
+  font-weight: 600;
+}
+
+.grammar-table tbody th {
+  background: var(--surface-2);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.grammar-table td:empty {
+  background: repeating-linear-gradient(135deg, transparent 0 6px, var(--surface-2) 6px 12px);
+}
+
+.patterns {
+  display: grid;
+  gap: 14px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.pattern-card {
+  margin: 0;
+  border-top: 4px solid var(--indigo);
+}
+
+.pattern-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.pattern-no {
+  flex: none;
+  padding: 2px 9px;
+  border-radius: 8px;
+  background: var(--indigo-soft);
+  color: var(--indigo);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.pattern-card .pattern {
+  color: var(--indigo);
+}
+
+.pattern-card .pattern-meaning {
+  margin: 4px 0 8px;
+  font-weight: 600;
+}
+
+.pattern-note {
+  margin: 0 0 10px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--warn-soft);
+  color: #6b4a00;
+}
+
+.pattern s,
+.grammar-table s,
+.option s,
+.prompt-text s {
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--primary);
+  opacity: 0.75;
+}
+
+.ex-label {
+  color: var(--primary-ink);
+  font-weight: 700;
+}
+
+/* ===== Phân tích chuyên sâu ===== */
+.cmp {
+  margin-bottom: 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.cmp-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.cmp-row + .cmp-row {
+  border-top: 1px solid var(--border);
+}
+
+.cmp-cell {
+  padding: 14px 18px;
+}
+
+.cmp-cell + .cmp-cell {
+  border-left: 1px solid var(--border);
+}
+
+.cmp-header .cmp-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--indigo);
+  color: #fff;
+  text-align: center;
+}
+
+.cmp-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.cmp-sub {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.cmp-shared {
+  grid-column: 1 / -1;
+  background: var(--indigo-soft);
+  text-align: center;
+}
+
+.cmp-shared + .cmp-cell {
+  border-left: 0;
+  border-top: 1px dashed var(--border);
+}
+
+.cmp-shared ~ .cmp-cell {
+  border-top: 1px dashed var(--border);
+}
+
+.cmp-label {
+  display: none;
+}
+
+.cmp-text {
+  margin: 0 0 8px;
+}
+
+.cmp-ex {
+  margin: 0 0 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border-left: 3px solid var(--border);
+  text-align: left;
+}
+
+.cmp-ex .jp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.08rem;
+}
+
+.cmp-ex.mark-ok {
+  border-left-color: var(--ok);
+}
+
+.cmp-ex.mark-bad {
+  border-left-color: var(--bad);
+  background: var(--bad-soft);
+}
+
+.cmp-mark {
+  font-weight: 700;
+}
+
+.mark-ok .cmp-mark {
+  color: var(--ok);
+}
+
+.mark-bad .cmp-mark {
+  color: var(--bad);
+}
+
+.cmp-vi {
+  font-style: italic;
+}
+
+@media (max-width: 720px) {
+  .main-nav a {
+    padding: 6px 4px;
+    font-size: 0.85rem;
+  }
+
+  .kanji-item {
+    grid-template-columns: 76px 1fr;
+    gap: 10px 14px;
+  }
+
+  .kanji-item .known-toggle {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    justify-self: start;
+  }
+
+  .kanji-char {
+    font-size: 2.6rem;
+  }
+
+  .radical-grid {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  }
+
+  .cmp-row {
+    grid-template-columns: 1fr;
+  }
+
+  .cmp-header {
+    display: none;
+  }
+
+  .cmp-cell + .cmp-cell {
+    border-left: 0;
+    border-top: 1px dashed var(--border);
+  }
+
+  .cmp-label {
+    display: inline-block;
+    margin-bottom: 6px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--indigo);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .grammar-table {
+    font-size: 0.88rem;
+  }
+}
+
+.basic-sets {
+  margin-bottom: 32px;
+}

@@ -1,293 +1,47 @@
-import type { JlptLevel, VocabSet, Word } from './types';
+import basicText from './n5/co-ban.txt?raw';
+import counterText from './n5/so-dem.txt?raw';
+import vocabText from './n5/tu-vung.txt?raw';
+import { hanvietOf } from './kanji';
+import { parseCounters, parseVocab } from './parse';
+import type { VocabPart, VocabSet, Word } from './types';
 
-/**
- * Mỗi dòng: [từ, kana, romaji, nghĩa, Hán Việt ('' nếu không có), cấp độ, câu ví dụ, nghĩa câu ví dụ]
- * Giữ dạng bảng để dễ thêm từ mới; mã từ được sinh tự động theo thứ tự.
- */
-type Row = [string, string, string, string, string, JlptLevel, string, string];
-
-interface TopicDef {
-  slug: string;
-  title: string;
-  titleJp: string;
-  description: string;
-  icon: string;
-  rows: Row[];
-}
-
-function toWords(slug: string, rows: Row[]): Word[] {
-  return rows.map(([word, kana, romaji, meaning, hanviet, level, exJp, exVi], i) => ({
-    id: `${slug}-${String(i + 1).padStart(2, '0')}`,
-    word,
-    kana,
-    romaji,
-    meaning,
-    hanviet: hanviet || undefined,
-    level,
-    example: exJp ? { jp: exJp, vi: exVi } : undefined,
-  }));
-}
-
-const topics: TopicDef[] = [
-  {
-    slug: 'chao-hoi',
-    title: 'Chào hỏi & giao tiếp',
-    titleJp: 'あいさつ',
-    description: 'Những câu chào, cảm ơn, xin lỗi dùng hằng ngày.',
-    icon: '👋',
-    rows: [
-      ['おはようございます', 'おはようございます', 'ohayou gozaimasu', 'Chào buổi sáng', '', 'N5', '先生、おはようございます。', 'Chào buổi sáng thầy/cô ạ.'],
-      ['こんにちは', 'こんにちは', 'konnichiwa', 'Xin chào (ban ngày)', '', 'N5', 'こんにちは、いい天気ですね。', 'Xin chào, trời đẹp nhỉ.'],
-      ['こんばんは', 'こんばんは', 'konbanwa', 'Chào buổi tối', '', 'N5', 'こんばんは、今日は寒いですね。', 'Chào buổi tối, hôm nay lạnh nhỉ.'],
-      ['さようなら', 'さようなら', 'sayounara', 'Tạm biệt', '', 'N5', 'みなさん、さようなら。', 'Tạm biệt mọi người.'],
-      ['ありがとうございます', 'ありがとうございます', 'arigatou gozaimasu', 'Cảm ơn', '', 'N5', 'プレゼント、ありがとうございます。', 'Cảm ơn vì món quà.'],
-      ['すみません', 'すみません', 'sumimasen', 'Xin lỗi; xin phép (khi gọi ai đó)', '', 'N5', 'すみません、駅はどこですか。', 'Xin lỗi, nhà ga ở đâu ạ?'],
-      ['ごめんなさい', 'ごめんなさい', 'gomennasai', 'Xin lỗi (thân mật)', '', 'N5', '遅れて、ごめんなさい。', 'Xin lỗi vì mình đến muộn.'],
-      ['はじめまして', 'はじめまして', 'hajimemashite', 'Rất vui được gặp (lần đầu)', '', 'N5', 'はじめまして、ミンです。', 'Rất vui được gặp bạn, mình là Minh.'],
-      ['よろしくお願いします', 'よろしくおねがいします', 'yoroshiku onegaishimasu', 'Rất mong được giúp đỡ', 'Nguyện', 'N5', 'これからよろしくお願いします。', 'Từ nay rất mong được giúp đỡ.'],
-      ['お元気ですか', 'おげんきですか', 'ogenki desu ka', 'Bạn có khỏe không?', 'Nguyên Khí', 'N5', '田中さん、お元気ですか。', 'Anh Tanaka có khỏe không?'],
-      ['いただきます', 'いただきます', 'itadakimasu', 'Xin phép ăn (nói trước bữa ăn)', '', 'N5', 'じゃあ、いただきます。', 'Vậy thì, mời mọi người ăn.'],
-      ['ごちそうさまでした', 'ごちそうさまでした', 'gochisousama deshita', 'Cảm ơn vì bữa ăn (nói sau khi ăn)', '', 'N5', 'おいしかったです。ごちそうさまでした。', 'Ngon lắm. Cảm ơn vì bữa ăn.'],
-      ['おやすみなさい', 'おやすみなさい', 'oyasuminasai', 'Chúc ngủ ngon', '', 'N5', 'もう遅いですね。おやすみなさい。', 'Muộn rồi nhỉ. Chúc ngủ ngon.'],
-      ['名前', 'なまえ', 'namae', 'Tên', 'Danh Tiền', 'N5', 'お名前は何ですか。', 'Tên bạn là gì?'],
-      ['友達', 'ともだち', 'tomodachi', 'Bạn bè', 'Hữu Đạt', 'N5', '友達と映画を見ます。', 'Tôi xem phim với bạn.'],
-      ['先生', 'せんせい', 'sensei', 'Giáo viên, thầy/cô', 'Tiên Sinh', 'N5', '山田先生は日本語の先生です。', 'Thầy Yamada là giáo viên tiếng Nhật.'],
-      ['学生', 'がくせい', 'gakusei', 'Học sinh, sinh viên', 'Học Sinh', 'N5', '私は大学の学生です。', 'Tôi là sinh viên đại học.'],
-      ['失礼します', 'しつれいします', 'shitsurei shimasu', 'Xin phép (khi vào/ra phòng)', 'Thất Lễ', 'N5', '失礼します。入ってもいいですか。', 'Xin phép ạ. Tôi vào được không?'],
-    ],
-  },
-  {
-    slug: 'gia-dinh',
-    title: 'Gia đình & con người',
-    titleJp: 'かぞく',
-    description: 'Cách gọi người thân trong gia đình mình và gia đình người khác.',
-    icon: '👨‍👩‍👧',
-    rows: [
-      ['家族', 'かぞく', 'kazoku', 'Gia đình', 'Gia Tộc', 'N5', '私の家族は四人です。', 'Gia đình tôi có bốn người.'],
-      ['父', 'ちち', 'chichi', 'Bố (của mình)', 'Phụ', 'N5', '父は会社員です。', 'Bố tôi là nhân viên công ty.'],
-      ['母', 'はは', 'haha', 'Mẹ (của mình)', 'Mẫu', 'N5', '母は料理が上手です。', 'Mẹ tôi nấu ăn giỏi.'],
-      ['お父さん', 'おとうさん', 'otousan', 'Bố (của người khác; khi gọi bố)', 'Phụ', 'N5', 'お父さんはお元気ですか。', 'Bố bạn có khỏe không?'],
-      ['お母さん', 'おかあさん', 'okaasan', 'Mẹ (của người khác; khi gọi mẹ)', 'Mẫu', 'N5', 'お母さん、ただいま。', 'Mẹ ơi, con về rồi.'],
-      ['兄', 'あに', 'ani', 'Anh trai (của mình)', 'Huynh', 'N5', '兄は東京に住んでいます。', 'Anh trai tôi sống ở Tokyo.'],
-      ['姉', 'あね', 'ane', 'Chị gái (của mình)', 'Tỷ', 'N5', '姉は銀行で働いています。', 'Chị gái tôi làm việc ở ngân hàng.'],
-      ['弟', 'おとうと', 'otouto', 'Em trai', 'Đệ', 'N5', '弟は高校生です。', 'Em trai tôi là học sinh cấp ba.'],
-      ['妹', 'いもうと', 'imouto', 'Em gái', 'Muội', 'N5', '妹はピアノが好きです。', 'Em gái tôi thích piano.'],
-      ['兄弟', 'きょうだい', 'kyoudai', 'Anh chị em', 'Huynh Đệ', 'N5', '兄弟がいますか。', 'Bạn có anh chị em không?'],
-      ['両親', 'りょうしん', 'ryoushin', 'Bố mẹ', 'Lưỡng Thân', 'N4', '両親はベトナムにいます。', 'Bố mẹ tôi ở Việt Nam.'],
-      ['子ども', 'こども', 'kodomo', 'Trẻ con; con cái', 'Tử', 'N5', '子どもが二人います。', 'Tôi có hai con.'],
-      ['夫', 'おっと', 'otto', 'Chồng (của mình)', 'Phu', 'N4', '夫はエンジニアです。', 'Chồng tôi là kỹ sư.'],
-      ['妻', 'つま', 'tsuma', 'Vợ (của mình)', 'Thê', 'N4', '妻と一緒に買い物をします。', 'Tôi đi mua sắm cùng vợ.'],
-      ['祖父', 'そふ', 'sofu', 'Ông (của mình)', 'Tổ Phụ', 'N4', '祖父は八十歳です。', 'Ông tôi 80 tuổi.'],
-      ['祖母', 'そぼ', 'sobo', 'Bà (của mình)', 'Tổ Mẫu', 'N4', '祖母の家は田舎にあります。', 'Nhà bà tôi ở quê.'],
-      ['男の人', 'おとこのひと', 'otoko no hito', 'Người đàn ông', 'Nam Nhân', 'N5', 'あの男の人はだれですか。', 'Người đàn ông kia là ai?'],
-      ['女の人', 'おんなのひと', 'onna no hito', 'Người phụ nữ', 'Nữ Nhân', 'N5', '女の人が歌っています。', 'Người phụ nữ đang hát.'],
-    ],
-  },
-  {
-    slug: 'so-dem-thoi-gian',
-    title: 'Số đếm & thời gian',
-    titleJp: 'かず・じかん',
-    description: 'Ngày, giờ, buổi trong ngày và cách đếm cơ bản.',
-    icon: '⏰',
-    rows: [
-      ['今日', 'きょう', 'kyou', 'Hôm nay', 'Kim Nhật', 'N5', '今日は月曜日です。', 'Hôm nay là thứ Hai.'],
-      ['明日', 'あした', 'ashita', 'Ngày mai', 'Minh Nhật', 'N5', '明日、日本へ行きます。', 'Ngày mai tôi đi Nhật.'],
-      ['昨日', 'きのう', 'kinou', 'Hôm qua', 'Tạc Nhật', 'N5', '昨日は雨でした。', 'Hôm qua trời mưa.'],
-      ['今', 'いま', 'ima', 'Bây giờ', 'Kim', 'N5', '今、何時ですか。', 'Bây giờ là mấy giờ?'],
-      ['時間', 'じかん', 'jikan', 'Thời gian; tiếng đồng hồ', 'Thời Gian', 'N5', '今日は時間がありません。', 'Hôm nay tôi không có thời gian.'],
-      ['毎日', 'まいにち', 'mainichi', 'Mỗi ngày', 'Mỗi Nhật', 'N5', '毎日日本語を勉強します。', 'Mỗi ngày tôi học tiếng Nhật.'],
-      ['朝', 'あさ', 'asa', 'Buổi sáng', 'Triêu', 'N5', '朝、六時に起きます。', 'Buổi sáng tôi dậy lúc 6 giờ.'],
-      ['晩', 'ばん', 'ban', 'Buổi tối', 'Vãn', 'N5', '晩ご飯は七時です。', 'Bữa tối lúc 7 giờ.'],
-      ['午前', 'ごぜん', 'gozen', 'Buổi sáng (AM)', 'Ngọ Tiền', 'N5', '午前九時に会議があります。', 'Có cuộc họp lúc 9 giờ sáng.'],
-      ['午後', 'ごご', 'gogo', 'Buổi chiều (PM)', 'Ngọ Hậu', 'N5', '午後は図書館へ行きます。', 'Buổi chiều tôi đi thư viện.'],
-      ['週末', 'しゅうまつ', 'shuumatsu', 'Cuối tuần', 'Chu Mạt', 'N4', '週末は何をしますか。', 'Cuối tuần bạn làm gì?'],
-      ['来週', 'らいしゅう', 'raishuu', 'Tuần sau', 'Lai Chu', 'N5', '来週テストがあります。', 'Tuần sau có bài kiểm tra.'],
-      ['先月', 'せんげつ', 'sengetsu', 'Tháng trước', 'Tiên Nguyệt', 'N5', '先月、京都へ行きました。', 'Tháng trước tôi đã đi Kyoto.'],
-      ['今年', 'ことし', 'kotoshi', 'Năm nay', 'Kim Niên', 'N5', '今年、大学を卒業します。', 'Năm nay tôi tốt nghiệp đại học.'],
-      ['一つ', 'ひとつ', 'hitotsu', 'Một cái', 'Nhất', 'N5', 'りんごを一つください。', 'Cho tôi một quả táo.'],
-      ['二つ', 'ふたつ', 'futatsu', 'Hai cái', 'Nhị', 'N5', 'コーヒーを二つお願いします。', 'Cho tôi hai cốc cà phê.'],
-      ['百', 'ひゃく', 'hyaku', 'Một trăm', 'Bách', 'N5', 'このペンは百円です。', 'Cái bút này 100 yên.'],
-      ['千', 'せん', 'sen', 'Một nghìn', 'Thiên', 'N5', '千円で足りますか。', '1000 yên có đủ không?'],
-      ['半', 'はん', 'han', 'Rưỡi; một nửa', 'Bán', 'N5', '今、三時半です。', 'Bây giờ là 3 giờ rưỡi.'],
-      ['何時', 'なんじ', 'nanji', 'Mấy giờ', 'Hà Thời', 'N5', '授業は何時からですか。', 'Giờ học bắt đầu từ mấy giờ?'],
-    ],
-  },
-  {
-    slug: 'an-uong',
-    title: 'Ăn uống',
-    titleJp: 'たべもの・のみもの',
-    description: 'Món ăn, đồ uống, mùi vị và cách gọi món.',
-    icon: '🍱',
-    rows: [
-      ['食べる', 'たべる', 'taberu', 'Ăn', 'Thực', 'N5', '毎朝パンを食べます。', 'Sáng nào tôi cũng ăn bánh mì.'],
-      ['飲む', 'のむ', 'nomu', 'Uống', 'Ẩm', 'N5', '水を飲みます。', 'Tôi uống nước.'],
-      ['ご飯', 'ごはん', 'gohan', 'Cơm; bữa ăn', 'Phạn', 'N5', '一緒にご飯を食べませんか。', 'Cùng đi ăn cơm không?'],
-      ['水', 'みず', 'mizu', 'Nước', 'Thủy', 'N5', '水をください。', 'Cho tôi nước.'],
-      ['お茶', 'おちゃ', 'ocha', 'Trà', 'Trà', 'N5', '日本のお茶はおいしいです。', 'Trà Nhật ngon.'],
-      ['肉', 'にく', 'niku', 'Thịt', 'Nhục', 'N5', '肉と野菜を買いました。', 'Tôi đã mua thịt và rau.'],
-      ['魚', 'さかな', 'sakana', 'Cá', 'Ngư', 'N5', '魚が好きです。', 'Tôi thích cá.'],
-      ['野菜', 'やさい', 'yasai', 'Rau', 'Dã Thái', 'N5', '野菜をたくさん食べてください。', 'Hãy ăn nhiều rau vào.'],
-      ['果物', 'くだもの', 'kudamono', 'Hoa quả', 'Quả Vật', 'N5', 'どんな果物が好きですか。', 'Bạn thích loại hoa quả nào?'],
-      ['卵', 'たまご', 'tamago', 'Trứng', 'Noãn', 'N5', '卵を二つ使います。', 'Dùng hai quả trứng.'],
-      ['牛乳', 'ぎゅうにゅう', 'gyuunyuu', 'Sữa bò', 'Ngưu Nhũ', 'N5', '毎朝牛乳を飲みます。', 'Sáng nào tôi cũng uống sữa.'],
-      ['料理', 'りょうり', 'ryouri', 'Món ăn; nấu ăn', 'Liệu Lý', 'N5', '日本料理を作りました。', 'Tôi đã nấu món Nhật.'],
-      ['おいしい', 'おいしい', 'oishii', 'Ngon', '', 'N5', 'このラーメンはとてもおいしいです。', 'Mì ramen này rất ngon.'],
-      ['甘い', 'あまい', 'amai', 'Ngọt', 'Cam', 'N5', 'このケーキは甘いです。', 'Cái bánh này ngọt.'],
-      ['辛い', 'からい', 'karai', 'Cay', 'Tân', 'N5', 'タイ料理は辛いです。', 'Món Thái cay.'],
-      ['朝ご飯', 'あさごはん', 'asagohan', 'Bữa sáng', 'Triêu Phạn', 'N5', '朝ご飯はいつもパンです。', 'Bữa sáng tôi luôn ăn bánh mì.'],
-      ['箸', 'はし', 'hashi', 'Đũa', 'Trứ', 'N5', '箸で食べます。', 'Tôi ăn bằng đũa.'],
-      ['注文する', 'ちゅうもんする', 'chuumon suru', 'Gọi món; đặt hàng', 'Chú Văn', 'N4', 'ラーメンを注文しました。', 'Tôi đã gọi một bát ramen.'],
-      ['味', 'あじ', 'aji', 'Vị', 'Vị', 'N4', 'この味が好きです。', 'Tôi thích vị này.'],
-      ['お腹がすく', 'おなかがすく', 'onaka ga suku', 'Đói bụng', 'Phúc', 'N5', 'お腹がすきました。', 'Tôi đói rồi.'],
-    ],
-  },
-  {
-    slug: 'mua-sam',
-    title: 'Mua sắm',
-    titleJp: 'かいもの',
-    description: 'Hỏi giá, trả tiền, kích cỡ và đồ dùng thường mua.',
-    icon: '🛍️',
-    rows: [
-      ['買う', 'かう', 'kau', 'Mua', 'Mãi', 'N5', '新しい靴を買いました。', 'Tôi đã mua đôi giày mới.'],
-      ['売る', 'うる', 'uru', 'Bán', 'Mại', 'N5', 'あの店で果物を売っています。', 'Cửa hàng kia có bán hoa quả.'],
-      ['店', 'みせ', 'mise', 'Cửa hàng', 'Điếm', 'N5', 'この店は安いです。', 'Cửa hàng này rẻ.'],
-      ['お金', 'おかね', 'okane', 'Tiền', 'Kim', 'N5', 'お金がありません。', 'Tôi không có tiền.'],
-      ['高い', 'たかい', 'takai', 'Đắt; cao', 'Cao', 'N5', 'このかばんは高いです。', 'Cái túi này đắt.'],
-      ['安い', 'やすい', 'yasui', 'Rẻ', 'An', 'N5', '安いレストランを知っていますか。', 'Bạn có biết nhà hàng rẻ nào không?'],
-      ['いくら', 'いくら', 'ikura', 'Bao nhiêu (tiền)', '', 'N5', 'これはいくらですか。', 'Cái này bao nhiêu tiền?'],
-      ['円', 'えん', 'en', 'Yên (tiền Nhật)', 'Viên', 'N5', '全部で五百円です。', 'Tất cả là 500 yên.'],
-      ['服', 'ふく', 'fuku', 'Quần áo', 'Phục', 'N5', '週末、服を買いに行きます。', 'Cuối tuần tôi đi mua quần áo.'],
-      ['靴', 'くつ', 'kutsu', 'Giày', 'Ngoa', 'N5', 'ここで靴を脱いでください。', 'Hãy cởi giày ở đây.'],
-      ['かばん', 'かばん', 'kaban', 'Cặp; túi xách', '', 'N5', '黒いかばんが欲しいです。', 'Tôi muốn có một cái túi màu đen.'],
-      ['傘', 'かさ', 'kasa', 'Ô, dù', 'Tản', 'N5', '雨ですから、傘を持って行きます。', 'Trời mưa nên tôi mang ô đi.'],
-      ['大きい', 'おおきい', 'ookii', 'To, lớn', 'Đại', 'N5', 'もっと大きいのはありますか。', 'Có cái nào to hơn không?'],
-      ['小さい', 'ちいさい', 'chiisai', 'Nhỏ', 'Tiểu', 'N5', '小さいサイズをください。', 'Cho tôi cỡ nhỏ.'],
-      ['新しい', 'あたらしい', 'atarashii', 'Mới', 'Tân', 'N5', '新しいパソコンを買いたいです。', 'Tôi muốn mua máy tính mới.'],
-      ['古い', 'ふるい', 'furui', 'Cũ', 'Cổ', 'N5', 'この時計は古いです。', 'Cái đồng hồ này cũ.'],
-      ['払う', 'はらう', 'harau', 'Trả (tiền)', 'Phất', 'N4', 'カードで払えますか。', 'Tôi trả bằng thẻ được không?'],
-      ['お釣り', 'おつり', 'otsuri', 'Tiền thừa (trả lại)', 'Điếu', 'N4', 'お釣りは二百円です。', 'Tiền thừa là 200 yên.'],
-      ['一番', 'いちばん', 'ichiban', 'Nhất (so sánh nhất)', 'Nhất Phiên', 'N5', 'これが一番安いです。', 'Cái này rẻ nhất.'],
-      ['ください', 'ください', 'kudasai', 'Xin cho tôi...', '', 'N5', 'これをください。', 'Cho tôi cái này.'],
-    ],
-  },
-  {
-    slug: 'giao-thong-du-lich',
-    title: 'Giao thông & du lịch',
-    titleJp: 'こうつう・りょこう',
-    description: 'Phương tiện, hỏi đường, đặt chỗ khi đi du lịch.',
-    icon: '🚄',
-    rows: [
-      ['駅', 'えき', 'eki', 'Nhà ga', 'Dịch', 'N5', '駅まで歩いて十分です。', 'Đi bộ đến ga mất 10 phút.'],
-      ['電車', 'でんしゃ', 'densha', 'Tàu điện', 'Điện Xa', 'N5', '電車で会社へ行きます。', 'Tôi đi làm bằng tàu điện.'],
-      ['バス', 'バス', 'basu', 'Xe buýt', '', 'N5', 'バスはもうすぐ来ます。', 'Xe buýt sắp đến rồi.'],
-      ['車', 'くるま', 'kuruma', 'Ô tô', 'Xa', 'N5', '車で旅行に行きました。', 'Tôi đã đi du lịch bằng ô tô.'],
-      ['自転車', 'じてんしゃ', 'jitensha', 'Xe đạp', 'Tự Chuyển Xa', 'N5', '自転車で学校へ行きます。', 'Tôi đi học bằng xe đạp.'],
-      ['飛行機', 'ひこうき', 'hikouki', 'Máy bay', 'Phi Hành Cơ', 'N5', '飛行機で大阪へ行きます。', 'Tôi đi Osaka bằng máy bay.'],
-      ['空港', 'くうこう', 'kuukou', 'Sân bay', 'Không Cảng', 'N4', '空港までどのぐらいかかりますか。', 'Đến sân bay mất bao lâu?'],
-      ['切符', 'きっぷ', 'kippu', 'Vé (tàu, xe)', 'Thiết Phù', 'N5', '切符はどこで買いますか。', 'Mua vé ở đâu ạ?'],
-      ['地図', 'ちず', 'chizu', 'Bản đồ', 'Địa Đồ', 'N5', 'この地図を見てください。', 'Hãy xem bản đồ này.'],
-      ['道', 'みち', 'michi', 'Đường', 'Đạo', 'N5', '道を教えてください。', 'Hãy chỉ đường cho tôi.'],
-      ['右', 'みぎ', 'migi', 'Bên phải', 'Hữu', 'N5', '次の角を右に曲がってください。', 'Hãy rẽ phải ở góc tiếp theo.'],
-      ['左', 'ひだり', 'hidari', 'Bên trái', 'Tả', 'N5', '銀行は左にあります。', 'Ngân hàng ở bên trái.'],
-      ['旅行', 'りょこう', 'ryokou', 'Du lịch', 'Lữ Hành', 'N5', '夏休みに北海道を旅行しました。', 'Kỳ nghỉ hè tôi đã đi du lịch Hokkaido.'],
-      ['ホテル', 'ホテル', 'hoteru', 'Khách sạn', '', 'N5', 'このホテルは駅から近いです。', 'Khách sạn này gần ga.'],
-      ['行く', 'いく', 'iku', 'Đi', 'Hành', 'N5', '明日、海へ行きます。', 'Ngày mai tôi đi biển.'],
-      ['来る', 'くる', 'kuru', 'Đến', 'Lai', 'N5', '友達が家に来ます。', 'Bạn tôi đến nhà chơi.'],
-      ['帰る', 'かえる', 'kaeru', 'Về, trở về', 'Quy', 'N5', '七時に家へ帰ります。', 'Tôi về nhà lúc 7 giờ.'],
-      ['乗る', 'のる', 'noru', 'Lên (xe); đi (phương tiện)', 'Thừa', 'N5', '新幹線に乗りたいです。', 'Tôi muốn đi tàu Shinkansen.'],
-      ['降りる', 'おりる', 'oriru', 'Xuống (xe)', 'Giáng', 'N5', '次の駅で降ります。', 'Tôi xuống ở ga tiếp theo.'],
-      ['予約する', 'よやくする', 'yoyaku suru', 'Đặt trước', 'Dự Ước', 'N4', 'レストランを予約しました。', 'Tôi đã đặt bàn ở nhà hàng.'],
-    ],
-  },
-  {
-    slug: 'truong-hoc',
-    title: 'Trường học & học tập',
-    titleJp: 'がっこう',
-    description: 'Lớp học, bài tập, thi cử và các động từ học tập.',
-    icon: '🎒',
-    rows: [
-      ['学校', 'がっこう', 'gakkou', 'Trường học', 'Học Hiệu', 'N5', '学校は八時に始まります。', 'Trường bắt đầu lúc 8 giờ.'],
-      ['大学', 'だいがく', 'daigaku', 'Đại học', 'Đại Học', 'N5', '姉は大学の先生です。', 'Chị tôi là giảng viên đại học.'],
-      ['勉強する', 'べんきょうする', 'benkyou suru', 'Học', 'Miễn Cường', 'N5', '図書館で勉強します。', 'Tôi học ở thư viện.'],
-      ['教室', 'きょうしつ', 'kyoushitsu', 'Phòng học', 'Giáo Thất', 'N5', '教室に学生が二十人います。', 'Trong phòng học có 20 sinh viên.'],
-      ['宿題', 'しゅくだい', 'shukudai', 'Bài tập về nhà', 'Túc Đề', 'N5', '宿題はもう終わりました。', 'Bài tập về nhà đã xong rồi.'],
-      ['試験', 'しけん', 'shiken', 'Kỳ thi', 'Thí Nghiệm', 'N4', '来月、日本語の試験があります。', 'Tháng sau có kỳ thi tiếng Nhật.'],
-      ['本', 'ほん', 'hon', 'Sách', 'Bản', 'N5', 'この本はおもしろいです。', 'Cuốn sách này thú vị.'],
-      ['辞書', 'じしょ', 'jisho', 'Từ điển', 'Từ Thư', 'N5', '辞書で言葉を調べます。', 'Tôi tra từ bằng từ điển.'],
-      ['図書館', 'としょかん', 'toshokan', 'Thư viện', 'Đồ Thư Quán', 'N5', '図書館は静かです。', 'Thư viện yên tĩnh.'],
-      ['書く', 'かく', 'kaku', 'Viết', 'Thư', 'N5', 'ここに名前を書いてください。', 'Hãy viết tên vào đây.'],
-      ['読む', 'よむ', 'yomu', 'Đọc', 'Độc', 'N5', '毎晩本を読みます。', 'Tối nào tôi cũng đọc sách.'],
-      ['聞く', 'きく', 'kiku', 'Nghe; hỏi', 'Văn', 'N5', '音楽を聞きます。', 'Tôi nghe nhạc.'],
-      ['話す', 'はなす', 'hanasu', 'Nói chuyện', 'Thoại', 'N5', '日本語で話しましょう。', 'Hãy nói bằng tiếng Nhật nào.'],
-      ['分かる', 'わかる', 'wakaru', 'Hiểu', 'Phân', 'N5', 'この問題が分かりません。', 'Tôi không hiểu bài này.'],
-      ['教える', 'おしえる', 'oshieru', 'Dạy; chỉ cho', 'Giáo', 'N5', '先生が文法を教えます。', 'Giáo viên dạy ngữ pháp.'],
-      ['習う', 'ならう', 'narau', 'Học (từ ai đó)', 'Tập', 'N5', '友達にギターを習っています。', 'Tôi đang học guitar từ bạn.'],
-      ['質問', 'しつもん', 'shitsumon', 'Câu hỏi', 'Chất Vấn', 'N5', '質問がありますか。', 'Có câu hỏi nào không?'],
-      ['言葉', 'ことば', 'kotoba', 'Từ ngữ; ngôn ngữ', 'Ngôn Diệp', 'N5', 'この言葉の意味は何ですか。', 'Từ này nghĩa là gì?'],
-      ['漢字', 'かんじ', 'kanji', 'Chữ Hán', 'Hán Tự', 'N5', '漢字は難しいですが、おもしろいです。', 'Chữ Hán khó nhưng thú vị.'],
-      ['練習する', 'れんしゅうする', 'renshuu suru', 'Luyện tập', 'Luyện Tập', 'N5', '毎日会話を練習します。', 'Mỗi ngày tôi luyện hội thoại.'],
-    ],
-  },
-  {
-    slug: 'cong-viec',
-    title: 'Công việc & văn phòng',
-    titleJp: 'しごと',
-    description: 'Từ vựng nơi làm việc: công ty, cuộc họp, giờ giấc.',
-    icon: '💼',
-    rows: [
-      ['仕事', 'しごと', 'shigoto', 'Công việc', 'Sĩ Sự', 'N5', '仕事は何時に終わりますか。', 'Công việc kết thúc lúc mấy giờ?'],
-      ['会社', 'かいしゃ', 'kaisha', 'Công ty', 'Hội Xã', 'N5', '会社は駅の近くにあります。', 'Công ty ở gần ga.'],
-      ['会社員', 'かいしゃいん', 'kaishain', 'Nhân viên công ty', 'Hội Xã Viên', 'N5', '私は会社員です。', 'Tôi là nhân viên công ty.'],
-      ['働く', 'はたらく', 'hataraku', 'Làm việc', 'Động', 'N5', '銀行で働いています。', 'Tôi đang làm việc ở ngân hàng.'],
-      ['会議', 'かいぎ', 'kaigi', 'Cuộc họp', 'Hội Nghị', 'N4', '三時から会議があります。', 'Từ 3 giờ có cuộc họp.'],
-      ['電話', 'でんわ', 'denwa', 'Điện thoại', 'Điện Thoại', 'N5', 'あとで電話します。', 'Tôi sẽ gọi điện sau.'],
-      ['休み', 'やすみ', 'yasumi', 'Nghỉ; ngày nghỉ', 'Hưu', 'N5', '明日は休みです。', 'Ngày mai là ngày nghỉ.'],
-      ['忙しい', 'いそがしい', 'isogashii', 'Bận', 'Mang', 'N5', '今週はとても忙しいです。', 'Tuần này rất bận.'],
-      ['社長', 'しゃちょう', 'shachou', 'Giám đốc', 'Xã Trưởng', 'N4', '社長は会議室にいます。', 'Giám đốc đang ở phòng họp.'],
-      ['部長', 'ぶちょう', 'buchou', 'Trưởng phòng', 'Bộ Trưởng', 'N4', '部長はもう帰りました。', 'Trưởng phòng đã về rồi.'],
-      ['給料', 'きゅうりょう', 'kyuuryou', 'Lương', 'Cấp Liệu', 'N4', '給料は毎月二十五日です。', 'Lương được trả vào ngày 25 hàng tháng.'],
-      ['遅れる', 'おくれる', 'okureru', 'Trễ, muộn', 'Trì', 'N4', '会議に遅れて、すみません。', 'Xin lỗi vì tôi đến họp muộn.'],
-      ['始まる', 'はじまる', 'hajimaru', 'Bắt đầu', 'Thủy', 'N5', '仕事は九時に始まります。', 'Công việc bắt đầu lúc 9 giờ.'],
-      ['終わる', 'おわる', 'owaru', 'Kết thúc', 'Chung', 'N5', '会議は五時に終わりました。', 'Cuộc họp đã kết thúc lúc 5 giờ.'],
-      ['机', 'つくえ', 'tsukue', 'Bàn (làm việc, học)', 'Kỷ', 'N5', '机の上にパソコンがあります。', 'Trên bàn có máy tính.'],
-      ['名刺', 'めいし', 'meishi', 'Danh thiếp', 'Danh Thích', 'N5', 'これは私の名刺です。どうぞ。', 'Đây là danh thiếp của tôi. Xin mời.'],
-      ['手紙', 'てがみ', 'tegami', 'Thư', 'Thủ Chỉ', 'N5', '国の家族に手紙を書きます。', 'Tôi viết thư cho gia đình ở quê nhà.'],
-      ['準備する', 'じゅんびする', 'junbi suru', 'Chuẩn bị', 'Chuẩn Bị', 'N4', '会議の準備をします。', 'Tôi chuẩn bị cho cuộc họp.'],
-      ['説明する', 'せつめいする', 'setsumei suru', 'Giải thích', 'Thuyết Minh', 'N4', '使い方を説明してください。', 'Hãy giải thích cách dùng.'],
-      ['銀行', 'ぎんこう', 'ginkou', 'Ngân hàng', 'Ngân Hàng', 'N5', '銀行は三時までです。', 'Ngân hàng mở cửa đến 3 giờ.'],
-    ],
-  },
-];
-
-export const topicSets: VocabSet[] = topics.map((t) => ({
-  slug: t.slug,
-  title: t.title,
-  titleJp: t.titleJp,
-  description: t.description,
-  icon: t.icon,
-  group: 'topic',
-  words: toWords(t.slug, t.rows),
-}));
-
-export const allWords: Word[] = topicSets.flatMap((s) => s.words);
-
-const levelInfo: Record<JlptLevel, { icon: string; description: string }> = {
-  N5: { icon: '🌱', description: 'Toàn bộ từ cấp N5 trong các chủ đề: nền tảng cho người mới bắt đầu.' },
-  N4: { icon: '🌿', description: 'Toàn bộ từ cấp N4 trong các chủ đề: mở rộng sau khi vững N5.' },
+const descriptions: Record<string, string> = {
+  'chao-hoi': 'Những câu chào hỏi, cảm ơn, xin lỗi dùng hằng ngày và hoàn cảnh sử dụng.',
+  'chu-cai-latinh': 'Cách người Nhật đọc tên các chữ cái A–Z, dùng khi đọc từ viết tắt.',
+  'tu-de-hoi': 'Ai, cái gì, ở đâu, khi nào, tại sao… kèm câu ví dụ.',
+  'ko-so-a-do': 'Hệ thống từ chỉ thị これ・それ・あれ・どれ và các biến thể.',
+  'co-the': 'Tên các bộ phận trên cơ thể người.',
+  'mau-sac': 'Tên các màu sắc thường gặp.',
+  'quoc-gia': 'Tên một số quốc gia và cách gọi người, ngôn ngữ.',
+  'nghe-nghiep': 'Tên các nghề nghiệp thường gặp.',
+  'danh-tu': 'Danh từ N5 xếp theo thứ tự あいうえお.',
+  'tinh-tu-i': 'Tính từ kết thúc bằng い.',
+  'tinh-tu-na': 'Tính từ đi kèm な khi bổ nghĩa cho danh từ.',
+  katakana: 'Từ vay mượn viết bằng katakana, kèm từ gốc.',
+  'dong-tu-1': 'Động từ nhóm 1, kèm thể ます.',
+  'dong-tu-2': 'Động từ nhóm 2, kèm thể ます.',
+  'dong-tu-3': 'Động từ nhóm 3 (する・来る và danh từ + する), kèm thể ます.',
+  'pho-tu': 'Phó từ và liên từ thường gặp.',
 };
 
-export const levelSets: VocabSet[] = (['N5', 'N4'] as JlptLevel[]).map((level) => ({
-  slug: level.toLowerCase(),
-  title: `Từ vựng ${level}`,
-  titleJp: `${level} たんご`,
-  description: levelInfo[level].description,
-  icon: levelInfo[level].icon,
-  group: 'level',
-  words: allWords.filter((w) => w.level === level),
-}));
+export const vocabSets: VocabSet[] = [
+  ...parseVocab(basicText, { descriptions, hanviet: hanvietOf }),
+  ...parseVocab(vocabText, { descriptions, hanviet: hanvietOf }),
+  ...parseCounters(counterText),
+];
 
-export const allSets: VocabSet[] = [...topicSets, ...levelSets];
+export const allSets = vocabSets;
+
+export const allWords: Word[] = vocabSets.flatMap((s) => s.words);
+
+export function setsOf(part: VocabPart): VocabSet[] {
+  return vocabSets.filter((s) => s.part === part);
+}
 
 export function findSet(slug: string): VocabSet | undefined {
-  return allSets.find((s) => s.slug === slug);
+  return vocabSets.find((s) => s.slug === slug);
+}
+
+export function setOfWord(id: string): VocabSet | undefined {
+  return vocabSets.find((s) => s.words.some((w) => w.id === id));
 }

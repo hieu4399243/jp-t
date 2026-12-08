@@ -30,11 +30,19 @@ export function onVoicesChanged(cb: () => void): () => void {
   return () => window.speechSynthesis.removeEventListener('voiceschanged', handler);
 }
 
+/** Văn bản để đọc: "なん/なに" đọc thành hai từ, bỏ dấu ～ và ký hiệu gạch bỏ. */
+export function speechText(text: string): string {
+  return text
+    .replace(/~~/g, '')
+    .replace(/\s*\/\s*/g, '、')
+    .replace(/[～〜]/g, '');
+}
+
 export function speak(text: string, rate = 0.9): void {
   if (!speechSupported()) return;
   const synth = window.speechSynthesis;
   synth.cancel();
-  const u = new SpeechSynthesisUtterance(text);
+  const u = new SpeechSynthesisUtterance(speechText(text));
   u.lang = 'ja-JP';
   u.rate = rate;
   const voice = pickVoice();

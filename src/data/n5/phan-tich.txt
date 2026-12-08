@@ -1,0 +1,162 @@
+# Phân tích chuyên sâu — chép từ sách "Tổng ôn sơ cấp N5".
+# === id | tên
+# H tên cột trái | phụ đề || tên cột phải | phụ đề
+# S đoạn chung cho cả hai cột;  SE dấu | câu || dấu | câu  (ví dụ chung, mỗi cột một câu)
+# ROW bắt đầu một hàng;  L/R đoạn văn cột trái/phải;  LE/RE ví dụ: dấu (○ × ・ ①...) | câu | nghĩa | ghi chú
+# **chữ đậm**
+=== phan-biet-kha-nang | Phân biệt 見られます・聞けます và 見えます・聞こえます
+H 見られます・聞けます | có thể nhìn・có thể nghe || 見えます・聞こえます | nhìn thấy・nghe thấy
+ROW
+L Động từ **thể khả năng**. Cần có điều kiện cụ thể hoặc có sự tác động, cố gắng của con người để có thể nhìn thấy, nghe thấy thứ gì đó.
+LE ① | この動物園では、パンダが見られます。| Có thể xem gấu trúc ở vườn bách thú này. | Điều kiện ở đây là: đến vườn bách thú này mới thấy được gấu trúc.
+LE ② | コンサートでは、歌手の生の声が聞けます。| Trong buổi biểu diễn có thể nghe thấy giọng thật của ca sĩ. | Điều kiện ở đây là: phải đến buổi biểu diễn thì mới nghe được giọng thật của ca sĩ.
+R Động từ **tri giác**. Nhìn thấy hoặc nghe thấy một cách tự nhiên từ môi trường xung quanh mà không cần cố gắng hoặc có chủ đích.
+RE ① | ここから富士山が見えます。| Có thể nhìn thấy núi Phú Sĩ từ đây. | Người nói nhấn mạnh việc núi Phú Sĩ xuất hiện trong tầm nhìn bất kể ý định của người đó.
+RE ② | マイクの音が小さくて、声が聞こえません。| Vì tiếng mic nhỏ quá nên không thể nghe thấy. | Không phải người nói cố tình không nghe thấy hoặc tạo ra hoàn cảnh không nghe thấy, mà vì tiếng nhỏ nên tự nhiên không nghe thấy được.
+=== phan-biet-tokui-jouzu | Phân biệt 得意・苦手 và 上手・下手
+H 得意・苦手 | || 上手・下手 |
+S Đều có thể dùng để đánh giá về một kĩ năng, kĩ thuật nào đó.
+SE ・ | 料理が得意です。|| ・ | 料理が上手です。
+ROW
+L Có thể dùng để đánh giá về **lĩnh vực hay các môn học** như môn toán（数学）, tiếng Anh（英語）, chữ Hán（漢字）, máy tính（パソコン）,...
+L Thể hiện sự tự tin/ không tự tin, hoặc tự hào/ không tự hào về khả năng, kỹ thuật của mình trong **một lĩnh vực cụ thể** nào đó.
+LE ○ | 数学が得意です。| Giỏi môn toán. |
+LE ○ | 英語が苦手です。| Không giỏi môn tiếng Anh. |
+R Không dùng để đánh giá trình độ lĩnh vực/ môn học, mà thường dùng để đánh giá về **mức độ của một khả năng, năng lực** nào đó.
+RE × | 数学が上手です。| |
+RE ○ | 絵が上手です。| Vẽ tranh giỏi. |
+R Khi nói: 英語/日本語/ベトナム語が上手/下手です。thì người nghe sẽ hiểu là đang nói đến **năng lực ngôn ngữ** chứ không phải là môn học.
+ROW
+L 「得意」Có thể dùng để nói về sở trường của **cả bản thân và người khác**.
+LE ○ | 私はピアノが得意です。| Tôi chơi piano giỏi. |
+LE ○ | 彼は水泳が得意です。| Anh ấy giỏi bơi lội. |
+R 「上手」Đánh giá về sở trường, khả năng của người khác, **không dùng cho bản thân**.
+RE × | 私はピアノが上手です。| |
+RE ○ | 彼は歌が上手です。| Anh ấy hát rất hay. |
+ROW
+L 「苦手」Ngoài ý nghĩa đánh giá về kỹ năng, năng lực, 「苦手」còn mang ý nghĩa **không thích điều gì, không làm được việc gì** vì cảm thấy không hợp,... nên đôi khi 「苦手」còn có thể hiểu là **"sợ thứ gì đó"**.
+LE ・ | パクチーが苦手です。| Tôi không thích rau mùi. | Vì không hợp mùi vị.
+LE ・ | 人が多いところが苦手です。| Sợ chỗ đông người. | Không thích hoặc cảm thấy khó chịu, không thoải mái khi đi đến những chỗ đông người.
+R 「下手」Chỉ đơn thuần dùng để **đánh giá về kĩ năng, năng lực**, không thể hiện nét nghĩa không hợp, không thích điều gì.
+RE × | パクチーが下手です。| |
+=== phan-biet-tara-atode | Phân biệt A たら B và A た後で B
+H A たら B | Sau khi A rồi thì sẽ B || A た後で B | Sau khi A thì B
+ROW
+L 1.「〜たら」diễn tả sự việc A **chắc chắn xảy ra trong tương lai** và là **điều kiện, nguyên nhân xảy ra B**. Nếu A không xảy ra thì B cũng sẽ không xảy ra.
+LE ・ | 大学に入ったら、サークルに参加したいな。| Sau khi vào đại học, tôi muốn tham gia câu lạc bộ. |
+L → Người nói cảm thấy việc "vào đại học" đã chắc chắn và việc vào được đại học là điều kiện tiền đề để có thể tham gia các câu lạc bộ trong trường. Hai hành động này không thể tráo đổi thứ tự cho nhau.
+R 「〜た後で」: Diễn tả **trình tự của sự việc** hoàn toàn riêng biệt. Sau khi thực sự việc A hoàn thành, khi đó mới làm B. Dù trình tự xảy ra của A và B là ngẫu nhiên hay cố ý thì trình tự của A và B cũng **có thể tráo đổi được cho nhau**.
+RE ・ | 昨日、買い物に行った後で、友達の家に遊びに行きました。| Hôm qua, sau khi đi mua sắm, tôi đã đến nhà bạn chơi. |
+R → Việc đi mua sắm và đến nhà bạn chơi là hai sự việc riêng biệt, nếu đổi hành động "đến nhà bạn chơi" lên trước thì câu vẫn hợp lý về nghĩa.
+R * Vì tuỳ từng trường hợp mà A hoặc B có thể sẽ xảy ra trước nên chúng ta không sử dụng 「〜後で」để diễn tả sự việc có trình tự đương nhiên.
+RE × | 大学に入った後で、サークルに参加したいな。| |
+R → Chúng ta không thể dùng 「〜後で」trong trường hợp này, vì chắc chắn phải xảy ra hành động "vào đại học" rồi mới có thể tham gia vào câu lạc bộ.
+ROW
+L 2. Nội dung người nói **muốn nhấn mạnh là B**.
+LE × | 宿題が終わったらゲームをしなさい。| Sau khi làm bài tập xong thì hãy chơi game. |
+L → Vế sau được nhấn mạnh nên câu này sẽ bị hiểu thành: người nói đang ra chỉ thị "Hãy chơi game đi!"
+R Nội dung người nói **muốn nhấn mạnh là thứ tự** của 2 sự việc, còn mặt nội dung 2 vế được nhấn mạnh như nhau.
+RE ・ | 宿題が終わった後でゲームをしなさい。| Làm bài tập xong rồi hẵng chơi game. |
+R → Nhấn mạnh vào thứ tự của 2 hành động: làm bài tập xong mới được chơi game.
+ROW
+L 3. **Không giới hạn** về động từ.
+LE ・ | 1時になったら休みましょう。| Khi nào đến 1 giờ thì nghỉ ngơi nhé. |
+R 「〜た後で」thường kết hợp với những **động từ biểu thị sự chấm dứt, hoặc danh từ có sự kết thúc** như「終わる」「帰る」「コンサート」...
+RE × | 1時になった後で休みましょう。| |
+R → Việc "đến 1 giờ" không thể hiện sự kết thúc nên không dùng「〜た後で」.
+=== phan-biet-te-tekara | Phân biệt V₁て、V₂て〜 và V₁てから、V₂
+H V₁て、V₂て〜 | V₁ rồi V₂ || V₁てから、V₂ | Sau khi V₁ thì V₂
+ROW
+L 1. Chỉ đơn thuần liệt kê các hành động, động tác liên tiếp của **duy nhất một chủ thể**.
+LE × | いつも、お父さんが帰って、みんなで一緒にご飯を食べます。| |
+LE ○ | 父は家に帰って、またすぐ出ました。| Bố tôi về nhà xong lại đi ra ngoài luôn rồi. |
+R 1. Hành động ở vế trước và vế sau có thể là cùng **một chủ thể hoặc 2 chủ thể**.
+RE ・ | いつも、お父さんが帰ってきてから、一緒にご飯を食べています。| Bao giờ bố tôi cũng về đến nhà rồi thì tôi mới cùng bố ăn cơm. |
+ROW
+L 2. Trong 1 câu,「V て」có thể **xuất hiện nhiều lần**.
+LE ・ | （私は）昨日、家に帰って、ご飯を食べて、シャワーを浴びて、寝ました。| Hôm qua, tôi về nhà, ăn cơm, tắm rửa rồi đi ngủ. |
+R 2. Trong 1 câu chỉ dùng「V てから」**một lần**.
+RE ・ | （私は）いつも、薬を飲んでから、寝ます。| Tôi thường uống thuốc xong thì đi ngủ. |
+ROW
+L 3. Nhấn mạnh vào **tính hợp nhất** của các hành động. Những nội dung trong câu thường được hiểu có tính hợp nhất, gắn kết với nhau:
+LE ・ | 国に帰って、会社を作りたい。| Tôi muốn về nước và thành lập công ty. |
+L → Hai sự việc về nước và thành lập công ty gắn liền với nhau.
+LE ・ | 友達に会って、カフェでお茶を飲んだ。| Tôi gặp bạn rồi ngồi uống trà ở quán cà phê. |
+L → Người nói gặp bạn rồi cả 2 cùng đến quán cà phê.
+R 3. Nhấn mạnh đến **thứ tự xảy ra hành động** độc lập, riêng biệt, hành động nào xảy ra trước, hành động nào xảy ra sau:
+RE ・ | 国に帰ってから、会社を作りたい。| Sau khi về nước tôi muốn thành lập công ty. |
+R → Việc mà người nói muốn làm chỉ là mở công ty, còn về nước chỉ là thời điểm mở công ty.
+RE ・ | 友達に会ってから、カフェでお茶を飲んだ。| Sau khi gặp bạn, tôi ngồi uống trà ở quán cà phê. |
+R → Người nói gặp bạn, sau đó chia tay người bạn rồi mới đến quán cà phê.
+=== phan-biet-wa-ga | Phân biệt は và が
+H は | || が |
+ROW
+L Thông tin mới hoặc nội dung người nói muốn **nhấn mạnh ở sau「は」**
+LE ・ | マイさんはパーティーに来ました。| Mai đã đến bữa tiệc. |
+L → Thông tin mới là: 来ました - nhấn mạnh việc đã đến bữa tiệc.
+R Thông tin mới hay nội dung người nói muốn **nhấn mạnh ở trước「が」**
+RE ・ | A：パーティーに誰が来ましたか。| Ai đã đến bữa tiệc? |
+RE  | B：マイさんが来ました。| Mai là người đã đến bữa tiệc. |
+R → Thông tin mới là: マイさん - chị Mai là người đã đến bữa tiệc.
+ROW
+L Dùng trong câu có **vị ngữ** là từ nghi vấn
+LE ・ | あの人はどなたですか。| Người đó là ai thế? |
+R Dùng trong câu có **chủ ngữ** là từ nghi vấn
+RE ・ | どの人が田中さんですか。| Ai là Tanaka thế? |
+=== phan-biet-ni-e | Phân biệt に行きます／来ます và へ行きます／来ます
+H に行きます／来ます | || へ行きます／来ます |
+ROW
+L 「に〜」: nhấn mạnh đích đến của hành động.
+LE ・ | 東京に行きます。| Đi tới Tokyo. |
+L Nhấn mạnh **đích đến** "Tokyo" chứ không phải 1 địa điểm nào khác.
+R 「へ〜」: Tạo cảm giác từ phạm vi xung quanh hướng về/ tập trung về 1 đích đến hay mục tiêu nào đó.
+RE ・ | 東京へ行きます。| Đi về phía Tokyo. |
+R Nhấn mạnh vào yếu tố **phương hướng, hành trình** đến Tokyo.
+S ※ Trong tiếng Nhật hiện đại, sự phân biệt này không còn quá rõ ràng nên sử dụng trợ từ「に」hay「へ」đều có thể truyền tải ý nghĩa.
+=== phan-biet-to-ni | Phân biệt と話します／会います và に話します／会います
+H と話します／会います | || に話します／会います |
+ROW
+L 「と〜」: A và B **cùng thực hiện** hành động.
+LE ・ | 友達と話す。| Tôi nói chuyện cùng với bạn. |
+L → 2 bên cùng nói chuyện với nhau.
+LE ・ | 友達と会う。| Tôi gặp gỡ bạn. |
+L → Người nói và bạn bè đều đi để gặp nhau.
+R 「に〜」: Hành động của A **gây tác động, ảnh hưởng (một chiều)** đến B.
+RE ・ | 友達に話す。| Tôi nói với người bạn của mình. |
+R → Chủ yếu là bản thân sẽ nói chuyện.
+RE ・ | 友達に会う。| Tôi gặp bạn. |
+R → Chỉ có người nói di chuyển để đi gặp bạn.
+=== phan-biet-de-kara-tsukuru | Phân biệt で作る và から作る
+H で作る | || から作る |
+ROW
+L 「〜で作る」: làm bằng/ làm từ ~ (vật liệu). Dùng trong trường hợp nhìn là nhận ra ngay nguyên vật liệu ban đầu.
+LE ○ | 木で机を作ります。| Làm bàn bằng gỗ. |
+LE × | 木から机を作ります。| |
+R 「〜から作る」: làm bằng/ làm từ ~ (nguyên liệu). Dùng trong trường hợp nếu chỉ nhìn thì sẽ không nhận ra nguyên vật liệu ban đầu.
+RE ○ | ぶどうからワインを作ります。| Làm rượu vang từ nho. |
+RE × | ぶどうでワインを作ります。| |
+=== phan-biet-dake-shika | Phân biệt だけ và しか
+H だけ | || しか |
+ROW
+L 「だけ」: giới hạn đối tượng cụ thể nào đó. Có thể kết hợp cùng dạng khẳng định hoặc phủ định.
+LE ・ | 私は肉だけ食べます。| Tôi chỉ ăn thịt. |
+LE ・ | 1時間だけ寝ました。| Tôi đã chỉ ngủ 1 tiếng. |
+R 「しか」: Khi muốn nói ngoài đối tượng được nhắc đến ra thì không có sự vật, sự việc nào khác. Thường dùng để thể hiện cảm giác bất mãn, tiêu cực của người nói, hoặc sắc thái phủ nhận những thứ khác ngoài đối tượng được nhắc đến.
+R Động từ sau「しか」luôn được chia về dạng **phủ định**.
+RE ・ | 私は肉しか食べません。| Tôi chỉ ăn thịt. |
+R → Mang sắc thái phủ nhận mọi thức ăn khác trừ thịt - thứ được nhắc đến.
+RE ・ | 1時間しか寝ていません。| Tôi ngủ được mỗi 1 tiếng. |
+R → Mang sắc thái bất mãn, không thoả mãn với việc chỉ ngủ có 1 tiếng.
+=== phan-biet-ageru-kureru | Phân biệt「あげる」và「くれる」
+H あげる | || くれる |
+ROW
+L **Người cho** là người nói hoặc người thuộc phía người nói.
+R **Người cho** là người khác.
+ROW
+L **Người nhận** là người khác, thường là người có vị trí ngang bằng hoặc thấp hơn người cho.
+R **Người nhận** là người nói hoặc người thuộc phía người nói.
+ROW
+LE ・ | マイさんは田中さんに花をあげます。| Mai tặng hoa cho Tanaka. |
+LE ・ | 私は田中さんに花をあげます。| Tôi tặng hoa cho Tanaka. |
+RE ・ | マイさんは私に花をくれます。| Mai tặng hoa cho tôi. |
+RE ・ | ゆいさんは弟にお菓子をくれます。| Yui cho em trai tôi cái kẹo. |

@@ -1,3 +1,5 @@
+import { RichText } from './RichText';
+
 interface Mistake {
   key: string;
   prompt: string;
@@ -18,7 +20,7 @@ function verdict(pct: number): string {
   if (pct === 100) return 'Xuất sắc! Bạn trả lời đúng tất cả.';
   if (pct >= 80) return 'Rất tốt! Chỉ còn vài câu cần ôn lại.';
   if (pct >= 50) return 'Khá ổn. Ôn lại các câu sai rồi thử lần nữa nhé.';
-  return 'Cần luyện thêm. Hãy xem lại danh sách từ hoặc flashcard trước.';
+  return 'Cần luyện thêm. Hãy xem lại phần lý thuyết hoặc flashcard trước.';
 }
 
 export function QuizResult({ correct, total, mistakes, onRestart, onRetryWrong }: Props) {
@@ -50,10 +52,18 @@ export function QuizResult({ correct, total, mistakes, onRestart, onRetryWrong }
           <ul>
             {mistakes.map((m) => (
               <li key={m.key}>
-                <span className={m.jp ? 'jp' : ''}>{m.prompt}</span>
+                <span className={m.jp ? 'jp' : ''}>
+                  <RichText text={m.prompt} />
+                </span>
                 <span className="arrow">→</span>
-                <strong className="jp-mixed">{m.answer}</strong>
-                {m.explain && <div className="muted small jp-mixed">{m.explain}</div>}
+                <strong className="jp-mixed">
+                  <RichText text={m.answer} />
+                </strong>
+                {m.explain && (
+                  <div className="muted small jp-mixed">
+                    <RichText text={m.explain} />
+                  </div>
+                )}
               </li>
             ))}
           </ul>

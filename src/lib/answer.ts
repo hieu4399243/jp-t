@@ -7,7 +7,7 @@ export function normalizeRomaji(text: string): string {
   return text
     .toLowerCase()
     .replace(/[āīūēōâîûêô]/g, (c) => macrons[c])
-    .replace(/[\s\-'’.]/g, '');
+    .replace(/[\s\-'’.~]/g, '');
 }
 
 /** Bỏ trường âm để so sánh "dễ tính": tokyo ≈ toukyou, ookii ≈ okii. */
@@ -16,18 +16,30 @@ function relaxLongVowels(romaji: string): string {
 }
 
 function normalizeKana(text: string): string {
-  return toKatakana(text.replace(/[\s　。、]/g, ''));
+  return toKatakana(text.replace(/[\s　。、～〜]/g, ''));
 }
 
 export type TypedResult = 'correct' | 'close' | 'wrong';
 
-export function checkReading(input: string, kana: string, romaji: string): TypedResult {
-  const raw = input.trim();
-  if (!raw) return 'wrong';
+function checkOne(raw: string, kana: string, romaji: string): TypedResult {
   if (normalizeKana(raw) === normalizeKana(kana)) return 'correct';
   const given = normalizeRomaji(raw);
   const expected = normalizeRomaji(romaji);
   if (given === expected) return 'correct';
   if (relaxLongVowels(given) === relaxLongVowels(expected)) return 'close';
   return 'wrong';
+}
+
+/** Chấm cách đọc gõ vào. Từ có nhiều cách đọc ("なん/なに") thì gõ một cách bất kỳ là đúng. */
+export function checkReading(input: string, kana: string, romaji: string): TypedResult {
+  const raw = input.trim();
+  if (!raw) return 'wrong';
+  const kanas = kana.split('/');
+  const romajis = romaji.split('/');
+  let best: TypedResult = 'wrong';
+  kanas.forEach((k, i) => {
+    const r = checkOne(raw, k.trim(), (romajis[i] ?? romajis[0]).trim());
+    if (r === 'correct' || (r === 'close' && best === 'wrong')) best = r;
+  });
+  return best;
 }
