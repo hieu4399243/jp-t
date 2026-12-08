@@ -1,19 +1,13 @@
 import type { ReactNode } from 'react';
-import { defaultTab, findSet, levelTabs } from '../data/level';
-import { levels } from '../data/levels';
+import { defaultTab } from '../data/level';
 import type { Level } from '../data/types';
-import { hubRoute, tabInfo, tabOf, type HubTab, type LevelRoute, type Route } from '../lib/router';
+import { useNotebook } from '../lib/notebook';
+import { hubRoute, type Route } from '../lib/router';
 import { Link } from './Link';
 
-function activeTab(route: LevelRoute, level: Level): HubTab {
-  // Câu chào hỏi, chữ cái Latinh là bộ từ nhưng thuộc mục Kiến thức cơ bản.
-  if (route.page === 'vocab' && findSet(level, route.slug)?.part === 'co-ban') return 'co-ban';
-  return tabOf(route);
-}
-
-/** Khung trang. Khi đang ở một cấp độ (`level`), thanh điều hướng là các mục của cấp đó. */
+/** Khung trang: logo (về trang chủ), nhãn cấp độ đang học, nút sổ tay. */
 export function Layout({ route, level, children }: { route: Route; level?: Level; children: ReactNode }) {
-  const current = level && route.page !== 'home' ? activeTab(route, level) : undefined;
+  const notes = useNotebook().length;
   return (
     <>
       <a className="skip" href="#main">
@@ -37,28 +31,14 @@ export function Layout({ route, level, children }: { route: Route; level?: Level
               </Link>
             )}
           </div>
-          {level ? (
-            <nav className="main-nav" aria-label={`Mục học ${level.label}`}>
-              {levelTabs(level).map((tab) => (
-                <Link
-                  key={tab}
-                  to={hubRoute(level.id, tab)}
-                  className={current === tab ? 'active' : ''}
-                  aria-current={current === tab ? 'page' : undefined}
-                >
-                  {tabInfo[tab].short}
-                </Link>
-              ))}
-            </nav>
-          ) : (
-            <nav className="main-nav" aria-label="Cấp độ">
-              {levels.map((l) => (
-                <Link key={l.id} to={hubRoute(l.id, defaultTab(l))}>
-                  {l.label}
-                </Link>
-              ))}
-            </nav>
-          )}
+          <Link
+            to={{ page: 'notebook' }}
+            className={`notebook-link ${route.page === 'notebook' ? 'active' : ''}`}
+            aria-label={`Sổ tay từ khó (${notes} từ)`}
+            aria-current={route.page === 'notebook' ? 'page' : undefined}
+          >
+            <span aria-hidden="true">📒</span> Sổ tay{notes > 0 && <span className="notebook-count">{notes}</span>}
+          </Link>
         </div>
       </header>
       <main id="main" className="container">

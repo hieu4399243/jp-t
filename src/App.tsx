@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Layout } from './components/Layout';
 import { plainText } from './components/RichText';
-import { findAnalysis, findKanjiSet, findSection, findSet } from './data/level';
+import { defaultTab, findAnalysis, findKanjiSet, findSection, findSet, levelTabs } from './data/level';
 import { findLevel, roadmap } from './data/levels';
 import type { Level } from './data/types';
 import { tabInfo, useRoute, type LevelRoute, type Route } from './lib/router';
@@ -10,6 +10,7 @@ import { GrammarPage } from './pages/GrammarPage';
 import { HomePage } from './pages/HomePage';
 import { HubPage } from './pages/HubPage';
 import { KanjiSetPage } from './pages/KanjiSetPage';
+import { NotebookPage } from './pages/NotebookPage';
 import { NotFound } from './pages/NotFound';
 import { RadicalsPage } from './pages/RadicalsPage';
 import { VocabSetPage } from './pages/VocabSetPage';
@@ -19,7 +20,7 @@ const SITE = 'JP-T Góc học tiếng Nhật';
 function pageTitle(route: LevelRoute, level: Level): string {
   switch (route.page) {
     case 'hub':
-      return `${tabInfo[route.tab].label} ${level.label}`;
+      return levelTabs(level).length > 1 ? `${tabInfo[route.tab].label} ${level.label}` : tabInfo[defaultTab(level)].label;
     case 'vocab':
       return findSet(level, route.slug)?.title ?? 'Không tìm thấy';
     case 'kanji':
@@ -39,6 +40,7 @@ function pageTitle(route: LevelRoute, level: Level): string {
 
 function titleFor(route: Route, level: Level | undefined): string {
   if (route.page === 'home') return SITE;
+  if (route.page === 'notebook') return `Sổ tay từ khó · ${SITE}`;
   if (!level) return `Không tìm thấy · ${SITE}`;
   const title = pageTitle(route, level);
   return route.page === 'hub' ? `${title} · ${SITE}` : `${title} · ${level.label} · ${SITE}`;
@@ -75,7 +77,7 @@ function MissingLevel({ id }: { id: string }) {
 
 export function App() {
   const route = useRoute();
-  const level = route.page === 'home' ? undefined : findLevel(route.level);
+  const level = route.page === 'home' || route.page === 'notebook' ? undefined : findLevel(route.level);
 
   useEffect(() => {
     document.title = titleFor(route, level);
@@ -83,7 +85,15 @@ export function App() {
 
   return (
     <Layout route={route} level={level}>
-      {route.page === 'home' ? <HomePage /> : level ? <LevelPage route={route} level={level} /> : <MissingLevel id={route.level} />}
+      {route.page === 'home' ? (
+        <HomePage />
+      ) : route.page === 'notebook' ? (
+        <NotebookPage />
+      ) : level ? (
+        <LevelPage route={route} level={level} />
+      ) : (
+        <MissingLevel id={route.level} />
+      )}
     </Layout>
   );
 }

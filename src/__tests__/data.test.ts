@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { allKana, kanaTables, toKatakana } from '../data/kana';
 import { findSet, levelTabs } from '../data/level';
 import { levels, roadmap } from '../data/levels';
+import { coBan } from '../data/co-ban';
 import { hanvietOf, n5 } from '../data/n5';
 
 const kanaOnly = /^[ぁ-ゖァ-ヺー～]+(\/[ぁ-ゖァ-ヺー～]+)*$/;
@@ -10,7 +11,7 @@ const katakanaReading = /^[ァ-ヺー]+$/;
 
 describe('cấp độ', () => {
   it('lộ trình đủ N5 → N1, mọi cấp đã có đều nằm trên lộ trình', () => {
-    expect(roadmap.map((s) => s.label)).toEqual(['N5', 'N4', 'N3', 'N2', 'N1']);
+    expect(roadmap.map((s) => s.label)).toEqual(['Cơ bản', 'N5', 'N4', 'N3', 'N2', 'N1']);
     for (const l of levels) expect(roadmap.find((s) => s.id === l.id)?.level).toBe(l);
   });
 
@@ -120,10 +121,13 @@ describe.each(levels.map((l) => [l.label, l] as const))('%s', (_label, level) =>
 describe('N5 theo sách', () => {
   const set = (slug: string) => findSet(n5, slug)!;
 
-  it('đủ năm mục và các phần như trong sách', () => {
-    expect(levelTabs(n5)).toEqual(['co-ban', 'chu-han', 'tu-vung', 'ngu-phap', 'phan-tich']);
-    expect(set('chao-hoi').words).toHaveLength(24);
-    for (const part of ['co-ban', 'chu-de', 'tu-loai', 'so-dem', 'thoi-gian'] as const) {
+  it('Kiến thức cơ bản là chặng riêng, N5 còn bốn mục như trong sách', () => {
+    expect(levelTabs(coBan)).toEqual(['co-ban']);
+    expect(findSet(coBan, 'chao-hoi')!.words).toHaveLength(24);
+    expect(findSet(coBan, 'chao-hoi')!.words[0].id).toBe('co-ban:chao-hoi-01');
+    expect(levelTabs(n5)).toEqual(['chu-han', 'tu-vung', 'ngu-phap', 'phan-tich']);
+    expect(findSet(n5, 'chao-hoi')).toBeUndefined();
+    for (const part of ['chu-de', 'tu-loai', 'so-dem', 'thoi-gian'] as const) {
       expect(
         n5.vocabSets.some((s) => s.part === part),
         part,

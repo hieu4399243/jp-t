@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { movedId } from './migrate';
 
 /**
  * Tiến độ học lưu trong localStorage của trình duyệt (không cần tài khoản).
@@ -37,16 +38,26 @@ function read(key: string): Partial<Progress> | null {
   return raw ? (JSON.parse(raw) as Partial<Progress>) : null;
 }
 
+/** Các bộ đã chuyển sang chặng Cơ bản: đổi mã tiến độ theo (chạy lại nhiều lần vẫn vậy). */
+export function migrateMoved(data: Progress): Progress {
+  const keys = [...Object.keys(data.known), ...Object.keys(data.best)];
+  if (!keys.some((k) => movedId(k) !== k)) return data;
+  const known: Progress['known'] = {};
+  for (const id of Object.keys(data.known)) known[movedId(id)] = true;
+  const best: Progress['best'] = {};
+  for (const [key, value] of Object.entries(data.best)) best[movedId(key)] = value;
+  return { known, best };
+}
+
 function load(): Progress {
   try {
     const data = read(STORAGE_KEY);
-    if (data) return { known: data.known ?? {}, best: data.best ?? {} };
-    const old = read(V1_KEY);
-    if (!old) return empty;
-    // Giữ nguyên bản v1 trong máy, chỉ ghi thêm bản v2.
-    const migrated = migrateV1(old);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
-    return migrated;
+    // Bản v1 thì chuyển sang v2, giữ nguyên bản v1 trong máy.
+    const old = data ? null : read(V1_KEY);
+    const current: Progress = data ? { known: data.known ?? {}, best: data.best ?? {} } : old ? migrateV1(old) : empty;
+    const next = migrateMoved(current);
+    if (next !== current || old) localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    return next;
   } catch {
     return empty;
   }

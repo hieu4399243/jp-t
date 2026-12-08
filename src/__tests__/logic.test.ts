@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { plainText } from '../components/RichText';
 import { allKana } from '../data/kana';
 import { defaultTab, findSet as findSetIn, levelTabs, makeKanjiSets, sectionsOf as sectionsIn } from '../data/level';
+import { coBan } from '../data/co-ban';
 import { n5 } from '../data/n5';
 import { parseAnalysis, parseCounters, parseGrammar, parseKanji, parseVocab } from '../data/parse';
 import type { Level } from '../data/types';
@@ -20,7 +21,8 @@ import {
   type ChoiceQuestion,
 } from '../lib/quiz';
 import { toRomaji } from '../lib/romaji';
-import { migrateV1 } from '../lib/progress';
+import { movedId } from '../lib/migrate';
+import { migrateMoved, migrateV1 } from '../lib/progress';
 import { parseRoute, routeToSearch, type Route } from '../lib/router';
 import { speechText } from '../lib/speech';
 import { findInSentence, fold } from '../lib/text';
@@ -107,7 +109,7 @@ describe('trắc nghiệm từ vựng', () => {
     expect(vocabQuizModes(findSet('katakana')!).map((m) => m.id)).not.toContain('cach-doc');
   });
 
-  const choiceSets = vocabSets.filter((s) => !s.readingOnly);
+  const choiceSets = [...coBan.vocabSets, ...vocabSets].filter((s) => !s.readingOnly);
   it.each(choiceSets.map((s) => [s.slug, s] as const))('%s: mọi kiểu bài có 4 đáp án và chỉ một đáp án đúng', (_slug, set) => {
     for (const { id: mode } of vocabQuizModes(set)) {
       if (mode === 'go-tu') continue;
@@ -242,10 +244,10 @@ describe('định tuyến', () => {
   const routes: Route[] = [
     { page: 'home' },
     { page: 'hub', level: 'n5', tab: 'tu-vung', script: 'hiragana' },
-    { page: 'hub', level: 'n5', tab: 'co-ban', script: 'katakana' },
+    { page: 'hub', level: 'co-ban', tab: 'co-ban', script: 'katakana' },
     { page: 'hub', level: 'n4', tab: 'phan-tich', script: 'hiragana' },
     { page: 'vocab', level: 'n5', slug: 'danh-tu', mode: 'danh-sach' },
-    { page: 'vocab', level: 'n5', slug: 'chao-hoi', mode: 'flashcard' },
+    { page: 'vocab', level: 'co-ban', slug: 'chao-hoi', mode: 'flashcard' },
     { page: 'kanji', level: 'n5', slug: '001-020', mode: 'trac-nghiem' },
     { page: 'radicals', level: 'n5', filter: 'thuong-gap' },
     { page: 'grammar', level: 'n5', id: 'the-te' },
@@ -267,7 +269,11 @@ describe('định tuyến', () => {
 
   it('URL cũ (chưa có cấp độ) mở vào N5', () => {
     expect(parseRoute('?muc=abc')).toEqual({ page: 'hub', level: 'n5', tab: 'tu-vung', script: 'hiragana' });
-    expect(parseRoute('?muc=bang-chu-cai&bang=katakana')).toEqual({ page: 'hub', level: 'n5', tab: 'co-ban', script: 'katakana' });
+    expect(parseRoute('?muc=bang-chu-cai&bang=katakana')).toEqual({ page: 'hub', level: 'co-ban', tab: 'co-ban', script: 'katakana' });
+    // Kiến thức cơ bản đã tách khỏi N5.
+    expect(parseRoute('?cap=n5&muc=co-ban')).toEqual({ page: 'hub', level: 'co-ban', tab: 'co-ban', script: 'hiragana' });
+    expect(parseRoute('?cap=n5&tv=chao-hoi')).toEqual({ page: 'vocab', level: 'co-ban', slug: 'chao-hoi', mode: 'danh-sach' });
+    expect(parseRoute('?so-tay')).toEqual({ page: 'notebook' });
     expect(parseRoute('?tv=danh-tu&che-do=xyz')).toEqual({ page: 'vocab', level: 'n5', slug: 'danh-tu', mode: 'danh-sach' });
     expect(parseRoute('?np=the-te')).toEqual({ page: 'grammar', level: 'n5', id: 'the-te' });
     expect(parseRoute('?bt=')).toEqual({ page: 'radicals', level: 'n5', filter: 'tat-ca' });
@@ -283,7 +289,7 @@ describe('cấp độ', () => {
     expect(levelTabs(grammarOnly)).toEqual(['ngu-phap']);
     expect(defaultTab(grammarOnly)).toBe('ngu-phap');
     // Chỉ có bộ chào hỏi (thuộc Kiến thức cơ bản) thì chưa có mục Từ vựng.
-    expect(levelTabs({ ...empty, vocabSets: [findSet('chao-hoi')!] })).toEqual(['co-ban']);
+    expect(levelTabs({ ...empty, vocabSets: [findSetIn(coBan, 'chao-hoi')!] })).toEqual(['co-ban']);
   });
 
   it('chia bộ chữ Hán, bộ cuối gom phần lẻ', () => {
@@ -310,6 +316,17 @@ describe('cấp độ', () => {
     // Mã mới khớp với dữ liệu: từ đầu tiên của bộ danh từ.
     expect(findSet('danh-tu')!.words[0].id).toBe('n5:danh-tu-01');
     expect(migrateV1({})).toEqual({ known: {}, best: {} });
+  });
+
+  it('tiến độ các bộ đã chuyển sang chặng Cơ bản đổi mã theo', () => {
+    expect(movedId('n5:chao-hoi-03')).toBe('co-ban:chao-hoi-03');
+    expect(movedId('n5:tv:chu-cai-latinh')).toBe('co-ban:tv:chu-cai-latinh');
+    expect(movedId('n5:danh-tu-01')).toBe('n5:danh-tu-01');
+    const before = { known: { 'n5:chao-hoi-01': true as const, 'n5:danh-tu-01': true as const }, best: { 'n5:tv:chao-hoi': 80, 'kana:hiragana': 100 } };
+    const after = migrateMoved(before);
+    expect(after).toEqual({ known: { 'co-ban:chao-hoi-01': true, 'n5:danh-tu-01': true }, best: { 'co-ban:tv:chao-hoi': 80, 'kana:hiragana': 100 } });
+    expect(migrateMoved(after)).toBe(after);
+    expect(findSetIn(coBan, 'chao-hoi')!.words[0].id).toBe(movedId('n5:chao-hoi-01'));
   });
 });
 

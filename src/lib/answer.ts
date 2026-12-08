@@ -15,7 +15,7 @@ function relaxLongVowels(romaji: string): string {
   return romaji.replace(/ou/g, 'o').replace(/oo/g, 'o').replace(/uu/g, 'u').replace(/ii/g, 'i').replace(/aa/g, 'a').replace(/ee/g, 'e');
 }
 
-function normalizeKana(text: string): string {
+export function normalizeKana(text: string): string {
   return toKatakana(text.replace(/[\s　。、～〜]/g, ''));
 }
 

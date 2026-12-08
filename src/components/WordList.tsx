@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import type { Word } from '../data/types';
 import { setKnown, useProgress } from '../lib/progress';
 import { findInSentence } from '../lib/text';
+import { NoteButton } from './NoteButton';
 import { RichText } from './RichText';
 import { SpeakButton } from './SpeakButton';
 
@@ -65,6 +66,7 @@ export function WordList({ words, compact, extra }: Props) {
                 <div className="word-head">
                   <span className="jp word-text">{w.word}</span>
                   <SpeakButton text={w.kana} size="sm" />
+                  <NoteButton word={w} />
                 </div>
                 {w.word !== w.kana && <div className="jp word-kana">{w.kana}</div>}
                 <div className="word-romaji">{w.romaji}</div>

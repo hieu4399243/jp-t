@@ -1,5 +1,6 @@
 import type { Kanji, Word } from '../data/types';
 import type { FlashCard } from './Flashcards';
+import { NoteButton } from './NoteButton';
 import { RichText } from './RichText';
 import { SpeakButton } from './SpeakButton';
 
@@ -24,7 +25,10 @@ export function wordCard(w: Word): FlashCard {
     jp: (
       <div className="side">
         <div className="jp card-word">{w.word}</div>
-        <SpeakButton text={w.kana} />
+        <div className="card-actions">
+          <SpeakButton text={w.kana} />
+          <NoteButton word={w} />
+        </div>
       </div>
     ),
     jpBack: (

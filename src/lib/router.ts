@@ -1,9 +1,12 @@
 import { useMemo, useSyncExternalStore } from 'react';
 import type { Script } from '../data/kana';
+import { BASIC_LEVEL, movedSets } from './migrate';
 
 /**
  * Định tuyến bằng tham số query giống trang "góc học tập" tham khảo:
- *   (không có tham số)                    trang chủ: chọn cấp độ
+ *   (không có tham số)                    trang chủ: bản đồ lộ trình Cơ bản → N5 → N1
+ *   ?cap=co-ban&muc=co-ban                chặng Cơ bản: bảng chữ cái, chào hỏi, chữ cái Latinh
+ *   ?so-tay                               sổ tay từ khó (không thuộc cấp nào)
  *   ?cap=n5&muc=co-ban | chu-han | tu-vung | ngu-phap | phan-tich   (&bang=katakana ở mục cơ bản)
  *   ?cap=n5&tv=<bộ từ vựng>&che-do=danh-sach|flashcard|trac-nghiem
  *   ?cap=n5&kj=<bộ chữ Hán>&che-do=...
@@ -26,7 +29,7 @@ export type LevelRoute =
   | { page: 'grammar'; level: string; id: string }
   | { page: 'analysis'; level: string; id: string };
 
-export type Route = { page: 'home' } | LevelRoute;
+export type Route = { page: 'home' } | { page: 'notebook' } | LevelRoute;
 
 export const hubTabs: HubTab[] = ['co-ban', 'chu-han', 'tu-vung', 'ngu-phap', 'phan-tich'];
 
@@ -54,12 +57,14 @@ function modeOf(q: URLSearchParams): VocabMode {
 
 export function parseRoute(search: string): Route {
   const q = new URLSearchParams(search);
+  if (q.has('so-tay')) return { page: 'notebook' };
   const cap = q.get('cap')?.trim().toLowerCase();
   if (!cap && !levelParams.some((p) => q.has(p))) return { page: 'home' };
   const level = cap || LEGACY_LEVEL;
 
   const tv = q.get('tv');
-  if (tv) return { page: 'vocab', level, slug: tv, mode: modeOf(q) };
+  // Bộ chào hỏi, chữ cái Latinh nay thuộc chặng Cơ bản: đường dẫn cũ vẫn mở đúng chỗ.
+  if (tv) return { page: 'vocab', level: movedSets.includes(tv) ? BASIC_LEVEL : level, slug: tv, mode: modeOf(q) };
   const kj = q.get('kj');
   if (kj) return { page: 'kanji', level, slug: kj, mode: modeOf(q) };
   const bt = q.get('bt');
@@ -70,12 +75,14 @@ export function parseRoute(search: string): Route {
   if (pt) return { page: 'analysis', level, id: pt };
   const muc = q.get('muc') ?? '';
   const tab = hubTabs.includes(muc as HubTab) ? (muc as HubTab) : (legacyTabs[muc] ?? 'tu-vung');
-  return { page: 'hub', level, tab, script: q.get('bang') === 'katakana' ? 'katakana' : 'hiragana' };
+  // Mục Kiến thức cơ bản chỉ có ở chặng Cơ bản.
+  return { page: 'hub', level: tab === 'co-ban' ? BASIC_LEVEL : level, tab, script: q.get('bang') === 'katakana' ? 'katakana' : 'hiragana' };
 }
 
 /** Phần query của đường dẫn; trang chủ là chuỗi rỗng. */
 export function routeToSearch(route: Route): string {
   if (route.page === 'home') return '';
+  if (route.page === 'notebook') return '?so-tay';
   const q = new URLSearchParams();
   q.set('cap', route.level);
   switch (route.page) {

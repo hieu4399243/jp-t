@@ -8,8 +8,9 @@ Trang web ôn tiếng Nhật cho người Việt, tổ chức theo kiểu "góc 
 
 | Mục | Nội dung |
 | --- | --- |
-| **Trang chủ** (không có tham số) | Lộ trình N5 → N1 dạng các trạm nối nhau. Trạm đã có nội dung (N5) hiện số liệu, tiến độ và bấm vào để học; trạm chưa có hiện "Sắp có". |
-| **Kiến thức cơ bản** (`?cap=n5&muc=co-ban`) | 24 câu chào hỏi kèm hoàn cảnh dùng, cách đọc chữ cái Latinh, bảng Hiragana/Katakana (bấm để nghe, có bài nhận mặt chữ). |
+| **Trang chủ** (không có tham số) | Bản đồ hành trình 3D (vẽ bằng SVG): con đường từ cổng torii (chặng Cơ bản) qua N5 lên đỉnh Phú Sĩ N1. Bấm trạm đã mở để vào học; trạm chưa có hiện "Sắp có". Khung bên dưới hiện số liệu, tiến độ của chặng. |
+| **Sổ tay từ khó** (`?so-tay`) | Bấm **Lưu** cạnh từ (danh sách hoặc flashcard) để gom từ chưa nhớ, hoặc tự nhập từ (gõ từ có sẵn trong dữ liệu thì được gợi ý điền sẵn cách đọc, nghĩa). Ôn bằng danh sách hoặc flashcard. Lưu trong `localStorage`. |
+| **Chặng Cơ bản** (`?cap=co-ban`) | 24 câu chào hỏi kèm hoàn cảnh dùng, cách đọc chữ cái Latinh, bảng Hiragana/Katakana (bấm để nghe, có bài nhận mặt chữ). |
 | **Chữ Hán** (`?cap=n5&muc=chu-han`) | 185 bộ thủ (lọc bộ thường gặp ★, tìm kiếm, trắc nghiệm). Chữ Hán N5 chia bộ 20 chữ: âm Hán Việt, On, Kun, từ ví dụ. Có flashcard và 4 kiểu trắc nghiệm. |
 | **Từ vựng** (`?cap=n5&muc=tu-vung`) | Phần 1 theo chủ đề: số đếm và lượng từ, thứ/ngày/tháng/giờ/phút, từ để hỏi, こそあど, cơ thể, màu sắc, quốc gia, nghề nghiệp. Phần 2 theo từ loại: danh từ, tính từ い/な, katakana (kèm từ gốc), động từ nhóm 1/2/3 (kèm thể ます), phó từ. |
 | Học một bộ từ (`?cap=n5&tv=<slug>`) | **Danh sách**: lọc đã/chưa thuộc, ẩn nghĩa. **Flashcard**: lật thẻ, đánh dấu đã nhớ, xáo thẻ. **Trắc nghiệm**: Nhật → Việt, Việt → Nhật, Chọn cách đọc, Nghe, Gõ cách đọc. Bảng số đếm chỉ luyện Gõ và Nghe. |
@@ -53,6 +54,7 @@ Bản build là web tĩnh, và định tuyến chỉ dùng query string (`?cap=n
 ```
 src/
   data/
+    co-ban/     Chặng Cơ bản: câu chào hỏi, chữ cái Latinh (bảng kana ở kana.ts)
     n5/         Nội dung N5: các file văn bản (chép từ sách) và index.ts gom thành một cấp độ
     levels.ts   Danh sách cấp độ đã có và sắp có
     level.ts    Hàm tra cứu trong một cấp (tìm bộ từ, bài ngữ pháp...)
@@ -77,7 +79,7 @@ Toàn bộ nội dung N5 nằm trong các file văn bản ở `src/data/n5/`. Kh
 
 | File | Nội dung | Một dòng ví dụ |
 | --- | --- | --- |
-| `co-ban.txt` | Câu chào hỏi, chữ cái Latinh | `お元気で\|おげんきで\|Giữ gìn sức khoẻ nhé.\|Dùng để nói với người sẽ không gặp nhau…\|\|` |
+| `../co-ban/co-ban.txt` | Câu chào hỏi, chữ cái Latinh (chặng Cơ bản) | `お元気で\|おげんきで\|Giữ gìn sức khoẻ nhé.\|Dùng để nói với người sẽ không gặp nhau…\|\|` |
 | `tu-vung.txt` | Từ vựng theo chủ đề và từ loại | `学生\|がくせい\|học sinh, sinh viên\|\|\|` |
 | `so-dem.txt` | Bảng số đếm, thứ ngày tháng | `3\|3本\|さんぼん` |
 | `bo-thu.txt` | Bộ thủ | `人 亻 𠆢\|NHÂN\|ひと・にんべん・ひとがしら・ひとやね\|người (nhân đứng)\|*` |

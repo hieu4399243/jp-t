@@ -159,9 +159,8 @@ export interface Level {
   name: string;
   /** Sách nguồn của nội dung */
   book: string;
-  /** Tiêu đề và đoạn giới thiệu ở đầu trang cấp độ */
-  heading: string;
-  intro: string;
+  /** Số liệu hiện trên trang chủ; bỏ trống thì đếm từ vựng, chữ Hán, mẫu ngữ pháp, bài phân tích */
+  stats?: { value: number; label: string }[];
   vocabSets: VocabSet[];
   words: Word[];
   radicals: Radical[];

@@ -16,6 +16,7 @@ import { KanjiList } from './KanjiSetPage';
 
 /** Số liệu của một cấp, bỏ mục trống. */
 export function levelStats(level: Level): { value: number; label: string }[] {
+  if (level.stats) return level.stats;
   return [
     { value: level.words.length, label: 'từ vựng' },
     { value: level.kanji.length, label: 'chữ Hán' },
@@ -36,35 +37,26 @@ export function HubPage({ level, tab: requested, script }: { level: Level; tab: 
         <span aria-current="page">{level.label}</span>
       </nav>
 
-      <section className="hero">
-        <span className="badge">
-          {level.label} · {level.book}
-        </span>
-        <h1>{level.heading}</h1>
-        <p className="lead">{level.intro}</p>
-        <ul className="stats">
-          {levelStats(level).map((s) => (
-            <li key={s.label}>
-              <strong>{s.value}</strong> {s.label}
-            </li>
-          ))}
-        </ul>
-      </section>
+      <h1 className="sr-only">
+        {level.label} · {level.book}
+      </h1>
 
-      <nav className="tabs hub-tabs" aria-label="Mục học">
-        {tabs.map((t) => (
-          <Link
-            key={t}
-            to={{ page: 'hub', level: level.id, tab: t, script }}
-            className={tab === t ? 'tab active' : 'tab'}
-            aria-current={tab === t ? 'page' : undefined}
-            replace
-            keepScroll
-          >
-            {tabInfo[t].label} <span className="jp tab-jp">{tabInfo[t].jp}</span>
-          </Link>
-        ))}
-      </nav>
+      {tabs.length > 1 && (
+        <nav className="tabs hub-tabs" aria-label="Mục học">
+          {tabs.map((t) => (
+            <Link
+              key={t}
+              to={{ page: 'hub', level: level.id, tab: t, script }}
+              className={tab === t ? 'tab active' : 'tab'}
+              aria-current={tab === t ? 'page' : undefined}
+              replace
+              keepScroll
+            >
+              {tabInfo[t].label} <span className="jp tab-jp">{tabInfo[t].jp}</span>
+            </Link>
+          ))}
+        </nav>
+      )}
 
       <VoiceNotice />
 
@@ -155,7 +147,9 @@ function KanjiHub({ level }: { level: Level }) {
 
       {query.trim() ? (
         <div className="search-results">
-          <p className="muted">{results.length ? `Tìm thấy ${results.length} chữ cho “${query.trim()}”` : `Không tìm thấy chữ nào cho “${query.trim()}”.`}</p>
+          <p className="muted">
+            {results.length ? `Tìm thấy ${results.length} chữ cho “${query.trim()}”` : `Không tìm thấy chữ nào cho “${query.trim()}”.`}
+          </p>
           <KanjiList kanji={results.slice(0, 30)} />
         </div>
       ) : (
