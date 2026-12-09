@@ -5,4 +5,6 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   base: './',
   plugins: [react()],
+  // Firebase (đăng nhập, lưu tiến độ theo tài khoản) là file riêng, chỉ tải khi người dùng đăng nhập.
+  build: { chunkSizeWarningLimit: 700 },
 });

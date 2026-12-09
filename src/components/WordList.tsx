@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import type { Word } from '../data/types';
-import { setKnown, useProgress } from '../lib/progress';
+import { markOf, setMark, useProgress } from '../lib/progress';
 import { findInSentence } from '../lib/text';
 import { NoteButton } from './NoteButton';
 import { RichText } from './RichText';
@@ -22,8 +22,9 @@ export function WordList({ words, compact, extra }: Props) {
   const [hideMeaning, setHideMeaning] = useState(false);
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
 
-  const shown = words.filter((w) => (filter === 'all' ? true : filter === 'known' ? progress.known[w.id] : !progress.known[w.id]));
+  const shown = words.filter((w) => filter === 'all' || markOf(progress, w.id) === filter);
   const knownCount = words.filter((w) => progress.known[w.id]).length;
+  const unknownCount = words.filter((w) => progress.unknown[w.id]).length;
 
   return (
     <div>
@@ -34,7 +35,7 @@ export function WordList({ words, compact, extra }: Props) {
               Tất cả ({words.length})
             </button>
             <button type="button" className={filter === 'unknown' ? 'active' : ''} onClick={() => setFilter('unknown')}>
-              Chưa thuộc ({words.length - knownCount})
+              Chưa thuộc ({unknownCount})
             </button>
             <button type="button" className={filter === 'known' ? 'active' : ''} onClick={() => setFilter('known')}>
               Đã thuộc ({knownCount})
@@ -58,10 +59,10 @@ export function WordList({ words, compact, extra }: Props) {
 
       <ul className="words">
         {shown.map((w) => {
-          const known = Boolean(progress.known[w.id]);
+          const mark = markOf(progress, w.id);
           const masked = hideMeaning && !revealed[w.id];
           return (
-            <li key={w.id} className={`word ${known ? 'is-known' : ''}`}>
+            <li key={w.id} className={`word ${mark === 'known' ? 'is-known' : mark === 'unknown' ? 'is-unknown' : ''}`}>
               <div className="word-main">
                 <div className="word-head">
                   <span className="jp word-text">{w.word}</span>
@@ -110,10 +111,24 @@ export function WordList({ words, compact, extra }: Props) {
                 {extra && <div className="word-extra">{extra(w)}</div>}
               </div>
 
-              <label className="known-toggle" title="Đánh dấu đã thuộc">
-                <input type="checkbox" checked={known} onChange={(e) => setKnown(w.id, e.target.checked)} />
-                <span>{known ? 'Đã thuộc' : 'Chưa thuộc'}</span>
-              </label>
+              <div className="mark-toggle" role="group" aria-label={`Đánh dấu “${w.word}”`}>
+                <button
+                  type="button"
+                  className={`mark-btn mark-unknown ${mark === 'unknown' ? 'active' : ''}`}
+                  aria-pressed={mark === 'unknown'}
+                  onClick={() => setMark(w.id, mark === 'unknown' ? null : 'unknown')}
+                >
+                  Chưa thuộc
+                </button>
+                <button
+                  type="button"
+                  className={`mark-btn mark-known ${mark === 'known' ? 'active' : ''}`}
+                  aria-pressed={mark === 'known'}
+                  onClick={() => setMark(w.id, mark === 'known' ? null : 'known')}
+                >
+                  Đã thuộc
+                </button>
+              </div>
             </li>
           );
         })}

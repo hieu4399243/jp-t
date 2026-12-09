@@ -20,13 +20,21 @@ export interface NoteEntry {
 const STORAGE_KEY = 'jpt-notebook-v1';
 const empty: NoteEntry[] = [];
 
+/** Kiểm tra dữ liệu sổ tay (từ máy hoặc từ tài khoản), bỏ mục hỏng. */
+export function normalizeNotes(data: unknown): NoteEntry[] {
+  if (!Array.isArray(data)) return [];
+  return (
+    data
+      .filter((e): e is NoteEntry => Boolean(e) && typeof e.id === 'string' && typeof e.word === 'string' && typeof e.meaning === 'string')
+      // Từ thuộc các bộ đã chuyển sang chặng Cơ bản: đổi mã nguồn theo.
+      .map((e) => (e.source && movedId(e.source) !== e.source ? { ...e, source: movedId(e.source) } : e))
+  );
+}
+
 function load(): NoteEntry[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    const data = raw ? (JSON.parse(raw) as NoteEntry[]) : [];
-    if (!Array.isArray(data)) return [];
-    // Từ thuộc các bộ đã chuyển sang chặng Cơ bản: đổi mã nguồn theo.
-    return data.map((e) => (e.source && movedId(e.source) !== e.source ? { ...e, source: movedId(e.source) } : e));
+    return raw ? normalizeNotes(JSON.parse(raw)) : [];
   } catch {
     return empty;
   }
@@ -57,6 +65,25 @@ function subscribe(cb: () => void) {
   return () => {
     listeners.delete(cb);
     window.removeEventListener('storage', onStorage);
+  };
+}
+
+// ─── Đồng bộ với tài khoản (lib/cloud) ─────────────────────────────────────
+
+export function getNotes(): NoteEntry[] {
+  return state;
+}
+
+/** Thay toàn bộ sổ tay (dữ liệu tải từ tài khoản, hoặc xoá khi đăng xuất). */
+export function replaceNotes(next: NoteEntry[]) {
+  commit(next);
+}
+
+/** Báo mỗi khi sổ tay đổi trong tab này. */
+export function onNotesChange(cb: () => void): () => void {
+  listeners.add(cb);
+  return () => {
+    listeners.delete(cb);
   };
 }
 

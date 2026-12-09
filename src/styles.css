@@ -254,8 +254,7 @@ main {
   border-radius: calc(var(--radius) + 6px);
   background:
     radial-gradient(circle at 92% 20%, rgb(200 64 47 / 14%) 0 70px, transparent 71px),
-    radial-gradient(circle at 85% 85%, rgb(39 64 107 / 10%) 0 120px, transparent 121px),
-    var(--surface);
+    radial-gradient(circle at 85% 85%, rgb(39 64 107 / 10%) 0 120px, transparent 121px), var(--surface);
   border: 1px solid var(--border);
   box-shadow: var(--shadow);
 }
@@ -964,6 +963,48 @@ a.card:hover {
   font-weight: 600;
 }
 
+.word.is-unknown {
+  border-left-color: var(--bad);
+}
+
+/* Đánh dấu từ: Chưa thuộc / Đã thuộc; bấm lại nút đang chọn để bỏ dấu */
+.mark-toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 92px;
+}
+
+.mark-btn {
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mark-unknown:hover,
+.mark-unknown.active {
+  border-color: #f3c6c0;
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+
+.mark-known:hover,
+.mark-known.active {
+  border-color: #bfe3cb;
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.mark-btn.active {
+  font-weight: 700;
+}
+
 /* ===== Nút phát âm ===== */
 .speak {
   display: inline-grid;
@@ -1536,9 +1577,7 @@ button.chip {
 
   .hero {
     padding: 22px 18px;
-    background:
-      radial-gradient(circle at 100% 0%, rgb(200 64 47 / 12%) 0 56px, transparent 57px),
-      var(--surface);
+    background: radial-gradient(circle at 100% 0%, rgb(200 64 47 / 12%) 0 56px, transparent 57px), var(--surface);
   }
 
   .tabs {
@@ -1570,7 +1609,8 @@ button.chip {
     grid-row: 2;
   }
 
-  .known-toggle {
+  .known-toggle,
+  .mark-toggle {
     grid-column: 2;
     grid-row: 1;
   }
@@ -2631,7 +2671,129 @@ button.chip {
   box-shadow: 0 1px 0 #84251a;
 }
 
-/* ===== Header: nút sổ tay ===== */
+/* ===== Header: nút sổ tay, tài khoản ===== */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.account {
+  position: relative;
+}
+
+.account-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.account-btn:hover,
+.account-btn[aria-expanded='true'] {
+  border-color: var(--primary);
+}
+
+.account-btn.signed-in {
+  padding: 2px;
+}
+
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  object-fit: cover;
+  flex: none;
+}
+
+.avatar-letter {
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.account-dot {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  border: 2px solid var(--surface);
+  background: #e0a800;
+}
+
+.account-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  display: grid;
+  gap: 10px;
+  width: min(310px, calc(100vw - 24px));
+  padding: 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: 0 10px 32px rgb(29 34 48 / 16%);
+  text-align: left;
+}
+
+.account-panel p {
+  margin: 0;
+}
+
+.account-who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+
+.account-who .avatar {
+  width: 40px;
+  height: 40px;
+}
+
+.account-ok {
+  color: var(--ok);
+}
+
+.account-error {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+
+.account-google {
+  justify-content: center;
+}
+
+@media (max-width: 480px) {
+  .account-btn .account-label {
+    display: none;
+  }
+
+  .account-btn:not(.signed-in) {
+    padding: 6px;
+  }
+}
+
 .notebook-link {
   display: inline-flex;
   align-items: center;

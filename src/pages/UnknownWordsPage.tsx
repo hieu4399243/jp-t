@@ -38,11 +38,11 @@ function groupsOf(level: Level, ids: Set<string>): Group[] {
   return groups;
 }
 
-/** Trang gom mọi từ chưa thuộc của một cấp, học bằng danh sách, flashcard hoặc trắc nghiệm. */
+/** Trang gom các từ người học đã đánh dấu "chưa thuộc" trong một cấp, học bằng danh sách, flashcard hoặc trắc nghiệm. */
 export function UnknownWordsPage({ level, mode }: { level: Level; mode: VocabMode }) {
   const progress = useProgress();
   // Chốt danh sách lúc mở trang: từ vừa đánh dấu đã thuộc vẫn nằm lại tới lần mở sau, để không biến mất giữa lúc học.
-  const [ids] = useState(() => new Set(level.words.filter((w) => !progress.known[w.id]).map((w) => w.id)));
+  const [ids] = useState(() => new Set(level.words.filter((w) => progress.unknown[w.id]).map((w) => w.id)));
   const [groupId, setGroupId] = useState('all');
   const groups = useMemo(() => groupsOf(level, ids), [level, ids]);
   const group = groups.find((g) => g.id === groupId);
@@ -82,7 +82,8 @@ export function UnknownWordsPage({ level, mode }: { level: Level; mode: VocabMod
             Từ chưa thuộc <span className="jp muted">{set.titleJp}</span>
           </h1>
           <p className="muted">
-            Mọi từ {level.label} bạn chưa đánh dấu đã thuộc, gom từ tất cả các bộ. Từ nào bạn đánh dấu đã thuộc sẽ được bỏ khỏi danh sách ở lần mở sau.
+            Những từ {level.label} bạn đã đánh dấu <strong>Chưa thuộc</strong> (ở danh sách từ) hoặc <strong>Chưa nhớ</strong> (ở flashcard), gom từ
+            tất cả các bộ. Từ nào bạn đánh dấu đã thuộc sẽ được bỏ khỏi danh sách ở lần mở sau.
           </p>
           {total > 0 && (
             <div className="page-head-stats">
@@ -97,9 +98,10 @@ export function UnknownWordsPage({ level, mode }: { level: Level; mode: VocabMod
 
       {total === 0 ? (
         <div className="empty">
-          <p className="big-symbol">🎉</p>
+          <p className="big-symbol">📝</p>
           <p>
-            Bạn đã thuộc hết {level.words.length} từ {level.label}.
+            Chưa có từ nào được đánh dấu chưa thuộc. Khi học một bộ từ, bấm <strong>Chưa thuộc</strong> cạnh từ trong danh sách, hoặc{' '}
+            <strong>Chưa nhớ</strong> ở flashcard, từ đó sẽ hiện ở đây.
           </p>
           <Link to={hubRoute(level.id, 'tu-vung')} className="btn">
             ← Về trang Từ vựng

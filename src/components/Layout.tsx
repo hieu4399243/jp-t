@@ -3,9 +3,10 @@ import { defaultTab } from '../data/level';
 import type { Level } from '../data/types';
 import { useNotebook } from '../lib/notebook';
 import { hubRoute, type Route } from '../lib/router';
+import { AccountMenu } from './AccountMenu';
 import { Link } from './Link';
 
-/** Khung trang: logo (về trang chủ), nhãn cấp độ đang học, nút sổ tay. */
+/** Khung trang: logo (về trang chủ), nhãn cấp độ đang học, nút sổ tay, nút tài khoản. */
 export function Layout({ route, level, children }: { route: Route; level?: Level; children: ReactNode }) {
   const notes = useNotebook().length;
   return (
@@ -31,19 +32,22 @@ export function Layout({ route, level, children }: { route: Route; level?: Level
               </Link>
             )}
           </div>
-          <Link
-            to={{ page: 'notebook' }}
-            className={`notebook-link ${route.page === 'notebook' ? 'active' : ''}`}
-            aria-label={`Sổ tay từ khó (${notes} từ)`}
-            aria-current={route.page === 'notebook' ? 'page' : undefined}
-          >
-            <span aria-hidden="true">📒</span> Sổ tay
-            {notes > 0 && (
-              <span key={notes} className="notebook-count">
-                {notes}
-              </span>
-            )}
-          </Link>
+          <div className="header-actions">
+            <Link
+              to={{ page: 'notebook' }}
+              className={`notebook-link ${route.page === 'notebook' ? 'active' : ''}`}
+              aria-label={`Sổ tay từ khó (${notes} từ)`}
+              aria-current={route.page === 'notebook' ? 'page' : undefined}
+            >
+              <span aria-hidden="true">📒</span> Sổ tay
+              {notes > 0 && (
+                <span key={notes} className="notebook-count">
+                  {notes}
+                </span>
+              )}
+            </Link>
+            <AccountMenu />
+          </div>
         </div>
       </header>
       <main id="main" className="container">

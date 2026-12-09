@@ -22,9 +22,11 @@ import {
 } from '../lib/quiz';
 import { toRomaji } from '../lib/romaji';
 import { movedId } from '../lib/migrate';
-import { migrateMoved, migrateV1 } from '../lib/progress';
+import type { NoteEntry } from '../lib/notebook';
+import { migrateMoved, migrateV1, normalizeProgress } from '../lib/progress';
 import { parseRoute, routeToSearch, type Route } from '../lib/router';
 import { speechText } from '../lib/speech';
+import { mergeNotes, mergeProgress } from '../lib/sync';
 import { findInSentence, fold } from '../lib/text';
 
 const { vocabSets, words: allWords, kanji: kanjiList, kanjiSets, radicals, grammarSections } = n5;
@@ -211,7 +213,15 @@ describe('đọc dữ liệu', () => {
 
   it('ngữ pháp: bảng, mẫu, ví dụ có nhãn', () => {
     const [s] = parseGrammar(
-      ['=== a | Thể て | Vて | dong-tu', '> giới thiệu', 'T Cách chia', '| Nhóm | Ví dụ', '| 1 | 読んで', 'P 12 | Vています | đang V | ghi chú', 'E[①] 読んでいます。| Đang đọc.'].join('\n'),
+      [
+        '=== a | Thể て | Vて | dong-tu',
+        '> giới thiệu',
+        'T Cách chia',
+        '| Nhóm | Ví dụ',
+        '| 1 | 読んで',
+        'P 12 | Vています | đang V | ghi chú',
+        'E[①] 読んでいます。| Đang đọc.',
+      ].join('\n'),
     );
     expect(s.intro).toEqual(['giới thiệu']);
     expect(s.tables[0].rows).toEqual([
@@ -223,7 +233,9 @@ describe('đọc dữ liệu', () => {
 
   it('phân tích: hàng chung và hai cột', () => {
     const [a] = parseAnalysis(
-      ['=== x | Phân biệt A và B', 'H A | a || B | b', 'S Giống nhau.', 'SE ・ | Aです。|| ・ | Bです。', 'ROW', 'L trái', 'RE × | Bだ。| |'].join('\n'),
+      ['=== x | Phân biệt A và B', 'H A | a || B | b', 'S Giống nhau.', 'SE ・ | Aです。|| ・ | Bです。', 'ROW', 'L trái', 'RE × | Bだ。| |'].join(
+        '\n',
+      ),
     );
     expect(a.columns).toEqual([
       { title: 'A', subtitle: 'a' },
@@ -312,20 +324,29 @@ describe('cấp độ', () => {
     });
     expect(migrated).toEqual({
       known: { 'n5:danh-tu-01': true, 'n5:kj-001': true },
+      unknown: {},
       best: { 'n5:tv:chao-hoi': 90, 'n5:np:the-te': 70, 'kana:hiragana': 100 },
     });
     // Mã mới khớp với dữ liệu: từ đầu tiên của bộ danh từ.
     expect(findSet('danh-tu')!.words[0].id).toBe('n5:danh-tu-01');
-    expect(migrateV1({})).toEqual({ known: {}, best: {} });
+    expect(migrateV1({})).toEqual({ known: {}, unknown: {}, best: {} });
   });
 
   it('tiến độ các bộ đã chuyển sang chặng Cơ bản đổi mã theo', () => {
     expect(movedId('n5:chao-hoi-03')).toBe('co-ban:chao-hoi-03');
     expect(movedId('n5:tv:chu-cai-latinh')).toBe('co-ban:tv:chu-cai-latinh');
     expect(movedId('n5:danh-tu-01')).toBe('n5:danh-tu-01');
-    const before = { known: { 'n5:chao-hoi-01': true as const, 'n5:danh-tu-01': true as const }, best: { 'n5:tv:chao-hoi': 80, 'kana:hiragana': 100 } };
+    const before = {
+      known: { 'n5:chao-hoi-01': true as const, 'n5:danh-tu-01': true as const },
+      unknown: { 'n5:chao-hoi-02': true as const },
+      best: { 'n5:tv:chao-hoi': 80, 'kana:hiragana': 100 },
+    };
     const after = migrateMoved(before);
-    expect(after).toEqual({ known: { 'co-ban:chao-hoi-01': true, 'n5:danh-tu-01': true }, best: { 'co-ban:tv:chao-hoi': 80, 'kana:hiragana': 100 } });
+    expect(after).toEqual({
+      known: { 'co-ban:chao-hoi-01': true, 'n5:danh-tu-01': true },
+      unknown: { 'co-ban:chao-hoi-02': true },
+      best: { 'co-ban:tv:chao-hoi': 80, 'kana:hiragana': 100 },
+    });
     expect(migrateMoved(after)).toBe(after);
     expect(findSetIn(coBan, 'chao-hoi')!.words[0].id).toBe(movedId('n5:chao-hoi-01'));
   });
@@ -357,5 +378,36 @@ describe('xử lý văn bản', () => {
   it('mọi câu ví dụ đều tìm thấy từ để tô đậm', () => {
     const missing = allWords.filter((w) => w.example && !findInSentence(w.example.jp, w.word)).map((w) => `${w.id} ${w.word}`);
     expect(missing).toEqual([]);
+  });
+});
+
+describe('đồng bộ với tài khoản', () => {
+  it('gộp tiến độ: thuộc ở một bên là thuộc, chưa thuộc chỉ giữ khi không bên nào thuộc, điểm lấy cao nhất', () => {
+    const local = { known: { a: true as const }, unknown: { b: true as const, c: true as const }, best: { 'n5:tv:x': 60, 'n5:tv:y': 90 } };
+    const remote = { known: { b: true as const }, unknown: { d: true as const }, best: { 'n5:tv:x': 80 } };
+    expect(mergeProgress(local, remote)).toEqual({
+      known: { a: true, b: true },
+      unknown: { c: true, d: true },
+      best: { 'n5:tv:x': 80, 'n5:tv:y': 90 },
+    });
+  });
+
+  it('gộp sổ tay: bỏ từ trùng, mới nhất lên đầu', () => {
+    const note = (id: string, word: string, addedAt: number, source?: string): NoteEntry => ({
+      id,
+      word,
+      kana: word,
+      meaning: 'nghĩa',
+      source,
+      addedAt,
+    });
+    const local = [note('1', '学生', 3, 'n5:danh-tu-01'), note('2', 'ねこ', 1)];
+    const remote = [note('9', '学生', 2, 'n5:danh-tu-01'), note('3', 'いぬ', 5), note('4', 'ねこ', 4)];
+    expect(mergeNotes(local, remote).map((e) => e.id)).toEqual(['3', '1', '2']);
+  });
+
+  it('dữ liệu tài khoản thiếu trường thì coi như trống', () => {
+    expect(normalizeProgress(undefined)).toEqual({ known: {}, unknown: {}, best: {} });
+    expect(normalizeProgress({ known: { 'n5:chao-hoi-01': true } })).toEqual({ known: { 'co-ban:chao-hoi-01': true }, unknown: {}, best: {} });
   });
 });

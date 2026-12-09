@@ -13,14 +13,14 @@ Trang web ôn tiếng Nhật cho người Việt, tổ chức theo kiểu "góc 
 | **Chặng Cơ bản** (`?cap=co-ban`) | 24 câu chào hỏi kèm hoàn cảnh dùng, cách đọc chữ cái Latinh, bảng Hiragana/Katakana (bấm để nghe, có bài nhận mặt chữ). |
 | **Chữ Hán** (`?cap=n5&muc=chu-han`) | 185 bộ thủ (lọc bộ thường gặp ★, tìm kiếm, trắc nghiệm). Chữ Hán N5 chia bộ 20 chữ: âm Hán Việt, On, Kun, từ ví dụ. Có flashcard và 4 kiểu trắc nghiệm. |
 | **Từ vựng** (`?cap=n5&muc=tu-vung`) | Phần 1 theo chủ đề: số đếm và lượng từ, thứ/ngày/tháng/giờ/phút, từ để hỏi, こそあど, cơ thể, màu sắc, quốc gia, nghề nghiệp. Phần 2 theo từ loại: danh từ, tính từ い/な, katakana (kèm từ gốc), động từ nhóm 1/2/3 (kèm thể ます), phó từ. |
-| **Từ chưa thuộc** (`?cap=n5&tv=chua-thuoc`) | Nút "Học … từ chưa thuộc" ở mục Từ vựng. Gom mọi từ chưa đánh dấu đã thuộc của cả cấp, lọc theo bộ (bảng số đếm, bảng thời gian gom thành một nhóm), học bằng danh sách, flashcard, trắc nghiệm. Danh sách chốt lúc mở trang: từ vừa thuộc vẫn nằm lại tới lần mở sau. Điểm trắc nghiệm ở đây không được lưu. |
-| Học một bộ từ (`?cap=n5&tv=<slug>`) | **Danh sách**: lọc đã/chưa thuộc, ẩn nghĩa. **Flashcard**: lật thẻ, đánh dấu đã nhớ, xáo thẻ. **Trắc nghiệm**: Nhật → Việt, Việt → Nhật, Chọn cách đọc, Nghe, Gõ cách đọc. Bảng số đếm chỉ luyện Gõ và Nghe. |
+| **Từ chưa thuộc** (`?cap=n5&tv=chua-thuoc`) | Nút "Ôn … từ chưa thuộc" ở mục Từ vựng (chỉ hiện khi có từ đã đánh dấu). Gom các từ bạn đã đánh dấu **Chưa thuộc** (nút cạnh từ trong danh sách) hoặc **Chưa nhớ** (flashcard) của cả cấp, lọc theo bộ (bảng số đếm, bảng thời gian gom thành một nhóm), học bằng danh sách, flashcard, trắc nghiệm. Danh sách chốt lúc mở trang: từ vừa thuộc vẫn nằm lại tới lần mở sau. Điểm trắc nghiệm ở đây không được lưu. |
+| Học một bộ từ (`?cap=n5&tv=<slug>`) | **Danh sách**: đánh dấu từng từ Chưa thuộc / Đã thuộc (bấm lại để bỏ dấu), lọc theo dấu, ẩn nghĩa. **Flashcard**: lật thẻ, đánh dấu đã nhớ, xáo thẻ. **Trắc nghiệm**: Nhật → Việt, Việt → Nhật, Chọn cách đọc, Nghe, Gõ cách đọc. Bảng số đếm chỉ luyện Gõ và Nghe. |
 | **Ngữ pháp** (`?cap=n5&np=<id>`) | 3 phần: động từ (8 thể), tính từ – danh từ, trợ từ. Mỗi bài có bảng chia, các mẫu câu kèm ví dụ có phát âm, và luyện tập: Câu → Mẫu, Dịch câu, Mẫu → Nghĩa. |
 | **Phân tích chuyên sâu** (`?cap=n5&pt=<id>`) | 10 bài so sánh các mẫu dễ nhầm (見られる/見える, 得意/上手, たら/た後で, て/てから, は/が, に/へ, と/に, で作る/から作る, だけ/しか, あげる/くれる), trình bày hai cột như trong sách. |
 
 - Romaji được sinh tự động từ kana, âm Hán Việt của từ được ghép từ danh sách chữ Hán.
 - Phát âm dùng Web Speech API của trình duyệt (giọng `ja-JP`), nên không cần file âm thanh.
-- Tiến độ (từ/chữ đã nhớ, điểm cao nhất) lưu trong `localStorage`, không cần tài khoản. Mã tiến độ có tiền tố cấp độ (`n5:danh-tu-12`) nên các cấp không lẫn vào nhau. Tiến độ cũ (trước khi chia cấp) tự chuyển sang N5.
+- Tiến độ (từ/chữ đã thuộc, từ đánh dấu chưa thuộc, điểm cao nhất) lưu trong `localStorage`, không cần tài khoản. Đăng nhập Google (nếu đã cấu hình Firebase, xem dưới) thì tiến độ và sổ tay lưu theo tài khoản, học tiếp được trên máy khác. Mã tiến độ có tiền tố cấp độ (`n5:danh-tu-12`) nên các cấp không lẫn vào nhau. Tiến độ cũ (trước khi chia cấp) tự chuyển sang N5.
 - Đường dẫn cũ không có `cap` (ví dụ `?tv=danh-tu`) vẫn mở vào N5.
 - Phím tắt: `1–4` chọn đáp án, `Enter` sang câu tiếp, `Space` lật flashcard, `←/→` chuyển thẻ.
 
@@ -51,6 +51,24 @@ Bản build là web tĩnh, và định tuyến chỉ dùng query string (`?cap=n
 - **Netlify / Cloudflare Pages**: build command `npm run build`, output `dist`.
 - **GitHub Pages**: đẩy nội dung `dist/` lên nhánh `gh-pages`, hoặc dùng action `actions/deploy-pages`. Vite đã đặt `base: './'` nên chạy được cả ở đường dẫn con.
 
+## Đăng nhập Google, lưu tiến độ theo tài khoản
+
+Dùng Firebase (gói miễn phí Spark): Authentication để đăng nhập Google, Firestore để lưu tài liệu `users/<uid>` gồm tiến độ và sổ tay. Khi `src/lib/firebase-config.ts` còn để `null`, web chạy như cũ và không hiện nút đăng nhập.
+
+1. Vào https://console.firebase.google.com → **Add project** (có thể tắt Google Analytics).
+2. **Build → Authentication → Get started → Sign-in method → Google → Enable**, chọn email hỗ trợ → Save.
+3. **Authentication → Settings → Authorized domains → Add domain**: thêm `jp-t.vercel.app` (và tên miền riêng nếu có). `localhost` có sẵn.
+4. **Build → Firestore Database → Create database**: chọn vị trí gần (ví dụ `asia-southeast1`), chế độ production. Sang tab **Rules**, dán nội dung file `firestore.rules` → **Publish**.
+5. **Project settings → Your apps → Web (`</>`)**: đăng ký app, chép đối tượng `firebaseConfig` vào `src/lib/firebase-config.ts`. Các giá trị này được phép công khai, quyền truy cập do rules quyết định.
+
+Cách đồng bộ:
+
+- Đăng nhập lần đầu trên một máy: tiến độ đang có trên máy được gộp vào tài khoản (đã thuộc ở một bên là đã thuộc, điểm lấy cao nhất, sổ tay hợp lại).
+- Đang đăng nhập: thay đổi được gom và lưu lên vài giây một lần (và khi đóng tab). Thay đổi ở máy khác được tải về ngay.
+- Đăng xuất: xoá tiến độ trên máy đó (dữ liệu vẫn nằm trong tài khoản).
+- Google không cho đăng nhập trong trình duyệt của Zalo, Facebook, Messenger…: web hiện hướng dẫn mở bằng Chrome hoặc Safari.
+- Gói miễn phí của Firestore giới hạn khoảng 20.000 lần ghi mỗi ngày. Mỗi người học tốn tối đa 15 lần ghi mỗi phút đang học.
+
 ## Cấu trúc
 
 ```
@@ -62,7 +80,7 @@ src/
     level.ts    Hàm tra cứu trong một cấp (tìm bộ từ, bài ngữ pháp...)
     parse.ts    Đọc các file văn bản thành dữ liệu
     kana.ts, types.ts
-  lib/          Logic thuần: router, progress (localStorage), quiz, romaji, chấm đáp án, phát âm
+  lib/          Logic thuần: router, progress (localStorage), cloud + sync (đăng nhập, đồng bộ tài khoản), quiz, romaji, chấm đáp án, phát âm
   components/   Flashcards, ChoiceQuiz, TypingQuiz, WordList, RichText, Layout...
   pages/        HomePage (chọn cấp), HubPage (5 mục của một cấp), VocabSetPage, KanjiSetPage, RadicalsPage, GrammarPage, AnalysisPage, KanaPanel
   __tests__/    Test dữ liệu và logic (vitest)
