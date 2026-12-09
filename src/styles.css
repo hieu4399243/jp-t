@@ -619,6 +619,11 @@ a.card:hover {
   margin-top: 14px;
 }
 
+.set-card {
+  display: flex;
+  flex-direction: column;
+}
+
 .set-card h4 {
   margin: 10px 0 0;
   font-size: 1.08rem;
@@ -662,6 +667,48 @@ a.card:hover {
   display: flex;
   align-items: center;
   gap: 10px;
+  /* Thanh tiến độ nằm ở đáy thẻ: các thẻ cùng hàng thẳng nhau */
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+/* Thẻ số đếm, thời gian: mỗi bảng là một ô chữ Hán */
+.counter-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.counter-tile {
+  display: grid;
+  place-items: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 8px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 1.05rem;
+  text-decoration: none;
+  transition:
+    border-color 0.15s,
+    background 0.15s,
+    color 0.15s;
+}
+
+.counter-tile:hover,
+.counter-tile:focus-visible {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary-ink);
+}
+
+.counter-tile.done {
+  border-color: #bfe3cb;
+  background: var(--ok-soft);
+  color: var(--ok);
 }
 
 .lesson-list {
@@ -1680,15 +1727,6 @@ button.chip {
 .prompt-text.prompt-long {
   font-size: clamp(1.15rem, 1rem + 1vw, 1.5rem);
   font-weight: 500;
-}
-
-.group-card .chips {
-  margin: 4px 0 10px;
-}
-
-.group-card .chip {
-  padding: 4px 10px;
-  font-size: 0.85rem;
 }
 
 .hub-tabs .tab {
@@ -3003,12 +3041,67 @@ button.tab:disabled {
   background: var(--surface);
 }
 
-.note-suggest {
-  margin: 10px 0 0;
-  padding: 8px 12px;
-  border-radius: 10px;
-  background: var(--indigo-soft);
-  color: var(--indigo);
+/* Gợi ý từ khi thêm vào sổ tay */
+.note-hint {
+  margin: -6px 0 12px;
+}
+
+.note-field {
+  position: relative;
+}
+
+.suggest-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 30;
+  width: max(100%, 280px);
+  max-height: 340px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 10px 32px rgb(29 34 48 / 16%);
+}
+
+.suggest-item {
+  display: grid;
+  gap: 1px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.suggest-item.active {
+  background: var(--primary-soft);
+}
+
+.suggest-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+}
+
+.suggest-word {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.suggest-kana {
+  color: var(--muted);
+}
+
+.suggest-meaning {
+  font-size: 0.92rem;
+}
+
+.suggest-from {
+  color: var(--muted);
+  font-size: 0.75rem;
 }
 
 .note-actions {

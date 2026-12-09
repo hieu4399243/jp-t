@@ -34,7 +34,7 @@ export function Layout({ route, level, children }: { route: Route; level?: Level
           </div>
           <div className="header-actions">
             <Link
-              to={{ page: 'notebook' }}
+              to={{ page: 'notebook', level: level?.id }}
               className={`notebook-link ${route.page === 'notebook' ? 'active' : ''}`}
               aria-label={`Sổ tay từ khó (${notes} từ)`}
               aria-current={route.page === 'notebook' ? 'page' : undefined}

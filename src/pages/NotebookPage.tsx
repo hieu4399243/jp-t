@@ -1,12 +1,15 @@
-import { useMemo, useState, type FormEvent } from 'react';
+import { useMemo, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { Flashcards, type FlashCard } from '../components/Flashcards';
 import { Link } from '../components/Link';
 import { SpeakButton } from '../components/SpeakButton';
-import { setOfWord } from '../data/level';
+import { defaultTab, setOfWord } from '../data/level';
 import { findLevel, levels } from '../data/levels';
+import type { Level } from '../data/types';
 import { normalizeKana } from '../lib/answer';
 import { addNote, removeNote, useNotebook, type NoteEntry } from '../lib/notebook';
 import { toRomaji } from '../lib/romaji';
+import { hubRoute } from '../lib/router';
+import { buildIndex, suggest, type Suggestion } from '../lib/suggest';
 import { fold } from '../lib/text';
 
 const allWords = levels.flatMap((l) => l.words);
@@ -63,7 +66,8 @@ function noteCard(e: NoteEntry): FlashCard {
 
 type Mode = 'danh-sach' | 'flashcard';
 
-export function NotebookPage() {
+/** level: cấp đang học lúc mở sổ tay (có thì đường dẫn quay về cấp đó). */
+export function NotebookPage({ level }: { level?: Level }) {
   const notes = useNotebook();
   const [mode, setMode] = useState<Mode>('danh-sach');
   const [query, setQuery] = useState('');
@@ -79,6 +83,12 @@ export function NotebookPage() {
       <nav className="breadcrumb" aria-label="Vị trí">
         <Link to={{ page: 'home' }}>Trang chủ</Link>
         <span aria-hidden="true">›</span>
+        {level && (
+          <>
+            <Link to={hubRoute(level.id, defaultTab(level))}>{level.label}</Link>
+            <span aria-hidden="true">›</span>
+          </>
+        )}
         <span aria-current="page">Sổ tay từ khó</span>
       </nav>
 
@@ -172,63 +182,159 @@ export function NotebookPage() {
   );
 }
 
+type FieldId = 'word' | 'kana' | 'meaning';
+
+let suggestIndex: ReturnType<typeof buildIndex> | null = null;
+/** Dựng chỉ mục gợi ý ở lần đầu cần dùng, không làm chậm lúc mở web. */
+function getIndex() {
+  return (suggestIndex ??= buildIndex(levels));
+}
+
+const fieldInfo: Record<FieldId, { label: string; placeholder: string; jp?: boolean; required?: boolean }> = {
+  word: { label: 'Từ (kanji hoặc kana)', placeholder: '例: 学生', jp: true, required: true },
+  kana: { label: 'Cách đọc (kana hoặc romaji)', placeholder: 'がくせい / gakusei', jp: true },
+  meaning: { label: 'Nghĩa tiếng Việt', placeholder: 'học sinh', required: true },
+};
+
 function AddForm() {
-  const [word, setWord] = useState('');
-  const [kana, setKana] = useState('');
-  const [meaning, setMeaning] = useState('');
+  const notes = useNotebook();
+  const [values, setValues] = useState<Record<FieldId, string>>({ word: '', kana: '', meaning: '' });
   const [note, setNote] = useState('');
+  const [active, setActive] = useState<FieldId | null>(null);
+  const [highlight, setHighlight] = useState(-1);
+  const [closed, setClosed] = useState(false);
+  const [picked, setPicked] = useState<Suggestion | null>(null);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
-  const match = lookup(word);
-  const filled = match && kana === match.kana && meaning === match.meaning;
+  const { word, kana, meaning } = values;
+
+  const suggestions = useMemo(
+    () => (active && !closed ? suggest(getIndex(), active === 'meaning' ? 'meaning' : 'jp', values[active]) : []),
+    [active, closed, values],
+  );
+
+  function change(field: FieldId, value: string) {
+    setValues((v) => ({ ...v, [field]: value }));
+    setClosed(false);
+    setHighlight(-1);
+  }
+
+  /** Chọn một gợi ý: điền đủ từ, cách đọc, nghĩa. */
+  function pick(s: Suggestion) {
+    setValues({ word: s.word, kana: s.kana, meaning: s.meaning });
+    setPicked(s);
+    setClosed(true);
+    setHighlight(-1);
+  }
+
+  function onKeyDown(e: KeyboardEvent<HTMLInputElement>) {
+    if (suggestions.length === 0) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setHighlight((h) => (h + 1) % suggestions.length);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setHighlight((h) => (h <= 0 ? suggestions.length - 1 : h - 1));
+    } else if (e.key === 'Enter' && highlight >= 0) {
+      e.preventDefault();
+      pick(suggestions[highlight]);
+    } else if (e.key === 'Escape') setClosed(true);
+  }
+
+  /** Từ đang điền đúng là một từ có sẵn (chọn từ gợi ý, hoặc tự gõ khớp) thì lưu kèm mã từ gốc. */
+  function sourceId(): string | undefined {
+    const same = (x: { word: string; kana: string; meaning: string }) =>
+      word.trim() === x.word && kana.trim() === x.kana && meaning.trim() === x.meaning;
+    if (picked && same(picked)) return picked.id;
+    const match = lookup(word);
+    return match && same(match) ? match.id : undefined;
+  }
 
   function submit(e: FormEvent) {
     e.preventDefault();
-    const ok = addNote({ word, kana, meaning, note, source: filled ? match.id : undefined });
+    const ok = addNote({ word, kana, meaning, note, source: sourceId() });
     setMessage(ok ? { ok, text: `Đã thêm “${word.trim()}” vào sổ tay.` } : { ok, text: `“${word.trim()}” đã có trong sổ tay.` });
     if (ok) {
-      setWord('');
-      setKana('');
-      setMeaning('');
+      setValues({ word: '', kana: '', meaning: '' });
       setNote('');
+      setPicked(null);
+      setClosed(true);
     }
+  }
+
+  const inNotebook = (s: Suggestion) => notes.some((n) => (s.id && n.source === s.id) || (n.word === s.word && n.kana === s.kana));
+
+  function field(id: FieldId) {
+    const info = fieldInfo[id];
+    const listId = `goi-y-${id}`;
+    const show = active === id && suggestions.length > 0;
+    return (
+      <div className="note-field">
+        <label>
+          <span>{info.label}</span>
+          <input
+            className={info.jp ? 'jp' : undefined}
+            value={values[id]}
+            onChange={(e) => change(id, e.target.value)}
+            onFocus={() => {
+              setActive(id);
+              setHighlight(-1);
+            }}
+            // Đóng chậm một chút để chạm vào gợi ý trên điện thoại vẫn kịp chọn.
+            onBlur={() => setTimeout(() => setActive((a) => (a === id ? null : a)), 150)}
+            onKeyDown={onKeyDown}
+            placeholder={info.placeholder}
+            required={info.required}
+            autoComplete="off"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded={show}
+            aria-controls={listId}
+            aria-activedescendant={show && highlight >= 0 ? `${listId}-${highlight}` : undefined}
+          />
+        </label>
+        {show && (
+          <ul className="suggest-list" id={listId} role="listbox" aria-label="Gợi ý từ có sẵn">
+            {suggestions.map((s, i) => (
+              <li
+                key={s.key}
+                id={`${listId}-${i}`}
+                role="option"
+                aria-selected={i === highlight}
+                className={`suggest-item ${i === highlight ? 'active' : ''}`}
+                onMouseDown={(e) => e.preventDefault()}
+                onMouseEnter={() => setHighlight(i)}
+                onClick={() => pick(s)}
+              >
+                <div className="suggest-top">
+                  <span className="jp suggest-word">{s.word}</span>
+                  {s.kana !== s.word && <span className="jp suggest-kana">{s.kana}</span>}
+                  {inNotebook(s) && <span className="tag">Đã có trong sổ</span>}
+                </div>
+                <div className="suggest-meaning">{s.meaning}</div>
+                <div className="suggest-from">{s.from}</div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    );
   }
 
   return (
     <form className="card note-form" onSubmit={submit}>
       <h2>Thêm từ</h2>
+      <p className="small muted note-hint">Gõ cách đọc (kana hoặc romaji), chữ Hán hoặc nghĩa: chọn từ gợi ý để điền sẵn cả từ, cách đọc và nghĩa.</p>
       <div className="note-fields">
-        <label>
-          <span>Từ (kanji hoặc kana)</span>
-          <input className="jp" value={word} onChange={(e) => setWord(e.target.value)} placeholder="例: 学生" required />
-        </label>
-        <label>
-          <span>Cách đọc (kana)</span>
-          <input className="jp" value={kana} onChange={(e) => setKana(e.target.value)} placeholder="がくせい" />
-        </label>
-        <label>
-          <span>Nghĩa tiếng Việt</span>
-          <input value={meaning} onChange={(e) => setMeaning(e.target.value)} placeholder="học sinh" required />
-        </label>
-        <label>
-          <span>Ghi chú (không bắt buộc)</span>
-          <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="hay nhầm với…" />
-        </label>
+        {field('word')}
+        {field('kana')}
+        {field('meaning')}
+        <div className="note-field">
+          <label>
+            <span>Ghi chú (không bắt buộc)</span>
+            <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="hay nhầm với…" />
+          </label>
+        </div>
       </div>
-      {match && !filled && (
-        <p className="note-suggest small">
-          Có trong dữ liệu: <span className="jp">{match.word}</span> ({match.kana}) – {match.meaning}{' '}
-          <button
-            type="button"
-            className="link-btn"
-            onClick={() => {
-              setKana(match.kana);
-              setMeaning(match.meaning);
-            }}
-          >
-            Điền sẵn
-          </button>
-        </p>
-      )}
       <div className="note-actions">
         <button type="submit" className="btn btn-primary btn-3d">
           + Thêm vào sổ

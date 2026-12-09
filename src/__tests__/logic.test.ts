@@ -27,6 +27,8 @@ import { migrateMoved, migrateV1, normalizeProgress } from '../lib/progress';
 import { parseRoute, routeToSearch, type Route } from '../lib/router';
 import { speechText } from '../lib/speech';
 import { mergeNotes, mergeProgress } from '../lib/sync';
+import { buildIndex, suggest } from '../lib/suggest';
+import { levels } from '../data/levels';
 import { findInSentence, fold } from '../lib/text';
 
 const { vocabSets, words: allWords, kanji: kanjiList, kanjiSets, radicals, grammarSections } = n5;
@@ -255,6 +257,8 @@ describe('đọc dữ liệu', () => {
 describe('định tuyến', () => {
   const routes: Route[] = [
     { page: 'home' },
+    { page: 'notebook' },
+    { page: 'notebook', level: 'n5' },
     { page: 'hub', level: 'n5', tab: 'tu-vung', script: 'hiragana' },
     { page: 'hub', level: 'co-ban', tab: 'co-ban', script: 'katakana' },
     { page: 'hub', level: 'n4', tab: 'phan-tich', script: 'hiragana' },
@@ -409,5 +413,39 @@ describe('đồng bộ với tài khoản', () => {
   it('dữ liệu tài khoản thiếu trường thì coi như trống', () => {
     expect(normalizeProgress(undefined)).toEqual({ known: {}, unknown: {}, best: {} });
     expect(normalizeProgress({ known: { 'n5:chao-hoi-01': true } })).toEqual({ known: { 'co-ban:chao-hoi-01': true }, unknown: {}, best: {} });
+  });
+});
+
+describe('gợi ý khi thêm từ vào sổ tay', () => {
+  const index = buildIndex(levels);
+  const first = (field: 'jp' | 'meaning', q: string) => suggest(index, field, q)[0];
+
+  it('gõ cách đọc bằng kana, katakana hoặc romaji đều ra từ có chữ Hán', () => {
+    expect(first('jp', 'がくせい').word).toBe('学生');
+    expect(first('jp', 'がくせい').id).toMatch(/^n5:/);
+    expect(first('jp', 'ガクセイ').word).toBe('学生');
+    expect(first('jp', 'gakusei').word).toBe('学生');
+    expect(first('jp', 'Gaku Sei').word).toBe('学生');
+  });
+
+  it('gõ một phần cũng gợi ý', () => {
+    const list = suggest(index, 'jp', 'せん');
+    expect(list.length).toBeGreaterThan(1);
+    expect(list.some((s) => s.word === '先週')).toBe(true);
+    // Từ ví dụ của chữ Hán cũng được gợi ý (先生 chỉ có ở chữ Hán 先).
+    expect(suggest(index, 'jp', 'せんせい')[0]).toMatchObject({ word: '先生', id: undefined });
+    expect(suggest(index, 'jp', 'がく').some((s) => s.word === '学生')).toBe(true);
+    expect(suggest(index, 'jp', '学').some((s) => s.word === '学生')).toBe(true);
+  });
+
+  it('gõ nghĩa tiếng Việt, có dấu hay không dấu', () => {
+    expect(suggest(index, 'meaning', 'học sinh').some((s) => s.word === '学生')).toBe(true);
+    expect(suggest(index, 'meaning', 'hoc sinh').some((s) => s.word === '学生')).toBe(true);
+  });
+
+  it('chuỗi trống hoặc một chữ romaji thì không gợi ý; giới hạn số gợi ý', () => {
+    expect(suggest(index, 'jp', '  ')).toEqual([]);
+    expect(suggest(index, 'jp', 'g')).toEqual([]);
+    expect(suggest(index, 'jp', 'が', 3).length).toBeLessThanOrEqual(3);
   });
 });

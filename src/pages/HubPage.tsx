@@ -330,6 +330,7 @@ function VocabHub({ level }: { level: Level }) {
           <div className="grid">
             <TableGroupCard
               title="Số đếm và lượng từ"
+              titleJp="数と助数詞"
               icon="🔢"
               desc="Số đếm và cách đếm đồ vật, con vật, người… (個・つ・枚・台・本・歳・匹・頭・杯・人)."
               level={level}
@@ -338,6 +339,7 @@ function VocabHub({ level }: { level: Level }) {
             />
             <TableGroupCard
               title="Thứ, ngày, tháng, giờ, phút"
+              titleJp="曜日・日付・時間"
               icon="📅"
               desc="Cách đọc thứ trong tuần, ngày, tháng, giờ và phút."
               level={level}
@@ -367,7 +369,7 @@ function SetCard({ level, set, progress }: { level: Level; set: VocabSet; progre
   );
   const best = progress.best[scoreKey(level.id, 'tv', set.slug)];
   return (
-    <Link to={{ page: 'vocab', level: level.id, slug: set.slug, mode: 'danh-sach' }} className="card set-card">
+    <Link to={{ page: 'vocab', level: level.id, slug: set.slug, mode: 'danh-sach' }} className="card set-card" title={set.description || undefined}>
       <div className="set-top">
         <span className="set-icon" aria-hidden="true">
           {set.icon}
@@ -376,7 +378,6 @@ function SetCard({ level, set, progress }: { level: Level; set: VocabSet; progre
       </div>
       <h4>{set.title}</h4>
       <div className="jp muted">{set.titleJp}</div>
-      {set.description && <p className="small muted">{set.description}</p>}
       <div className="set-foot">
         <ProgressBar value={known} max={set.words.length} label={`Đã thuộc ${known}/${set.words.length}`} />
         <span className="small">
@@ -388,14 +389,20 @@ function SetCard({ level, set, progress }: { level: Level; set: VocabSet; progre
   );
 }
 
-/** Thẻ gom nhiều bảng nhỏ (số đếm, thời gian): mỗi bảng là một liên kết. */
-function TableGroupCard(props: { title: string; icon: string; desc: string; level: Level; sets: VocabSet[]; progress: Progress }) {
-  const { title, icon, desc, level, sets, progress } = props;
+/** Chữ trên ô của một bảng: lượng từ trong ngoặc ("Đếm tờ, mảnh, tấm (枚)" → 枚); bảng số đếm thì 123. */
+function tileLabel(set: VocabSet): string {
+  const m = set.title.match(/\(([^)]+)\)/);
+  return m ? m[1].replace(/^[〜~]/, '') : '123';
+}
+
+/** Thẻ gom nhiều bảng nhỏ (số đếm, thời gian): mỗi bảng là một ô chữ Hán, bấm để mở bảng. */
+function TableGroupCard(props: { title: string; titleJp: string; icon: string; desc: string; level: Level; sets: VocabSet[]; progress: Progress }) {
+  const { title, titleJp, icon, desc, level, sets, progress } = props;
   if (sets.length === 0) return null;
   const ids = sets.flatMap((s) => s.words.map((w) => w.id));
   const known = countKnown(progress, ids);
   return (
-    <div className="card set-card group-card">
+    <div className="card set-card group-card" title={desc}>
       <div className="set-top">
         <span className="set-icon" aria-hidden="true">
           {icon}
@@ -403,13 +410,27 @@ function TableGroupCard(props: { title: string; icon: string; desc: string; leve
         <span className="set-count">{sets.length} bảng</span>
       </div>
       <h4>{title}</h4>
-      <p className="small muted">{desc}</p>
-      <div className="chips">
-        {sets.map((s) => (
-          <Link key={s.slug} to={{ page: 'vocab', level: level.id, slug: s.slug, mode: 'danh-sach' }} className="chip">
-            {s.title.replace(/^Đếm /, '')}
-          </Link>
-        ))}
+      <div className="jp muted">{titleJp}</div>
+      <div className="counter-tiles">
+        {sets.map((s) => {
+          const done =
+            s.words.length > 0 &&
+            countKnown(
+              progress,
+              s.words.map((w) => w.id),
+            ) === s.words.length;
+          return (
+            <Link
+              key={s.slug}
+              to={{ page: 'vocab', level: level.id, slug: s.slug, mode: 'danh-sach' }}
+              className={`counter-tile jp ${done ? 'done' : ''}`}
+              title={s.title}
+              aria-label={s.title}
+            >
+              {tileLabel(s)}
+            </Link>
+          );
+        })}
       </div>
       <div className="set-foot">
         <ProgressBar value={known} max={ids.length} label={`Đã thuộc ${known}/${ids.length}`} />

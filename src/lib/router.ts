@@ -6,7 +6,7 @@ import { BASIC_LEVEL, movedSets } from './migrate';
  * Định tuyến bằng tham số query giống trang "góc học tập" tham khảo:
  *   (không có tham số)                    trang chủ: bản đồ lộ trình Cơ bản → N5 → N1
  *   ?cap=co-ban&muc=co-ban                chặng Cơ bản: bảng chữ cái, chào hỏi, chữ cái Latinh
- *   ?so-tay                               sổ tay từ khó (không thuộc cấp nào)
+ *   ?so-tay&cap=n5                        sổ tay từ khó (chung mọi cấp); cap là cấp đang học lúc mở, để quay về đúng chỗ
  *   ?cap=n5&muc=co-ban | chu-han | tu-vung | ngu-phap | phan-tich   (&bang=katakana ở mục cơ bản)
  *   ?cap=n5&tv=<bộ từ vựng>&che-do=danh-sach|flashcard|trac-nghiem
  *   ?cap=n5&tv=chua-thuoc&che-do=...     các từ chưa thuộc của cả cấp, gom từ mọi bộ
@@ -30,7 +30,8 @@ export type LevelRoute =
   | { page: 'grammar'; level: string; id: string }
   | { page: 'analysis'; level: string; id: string };
 
-export type Route = { page: 'home' } | { page: 'notebook' } | LevelRoute;
+/** Sổ tay chung cho mọi cấp; `level` là cấp đang học lúc mở sổ tay (để header và đường dẫn quay về đúng cấp). */
+export type Route = { page: 'home' } | { page: 'notebook'; level?: string } | LevelRoute;
 
 export const hubTabs: HubTab[] = ['co-ban', 'chu-han', 'tu-vung', 'ngu-phap', 'phan-tich'];
 
@@ -61,8 +62,8 @@ function modeOf(q: URLSearchParams): VocabMode {
 
 export function parseRoute(search: string): Route {
   const q = new URLSearchParams(search);
-  if (q.has('so-tay')) return { page: 'notebook' };
   const cap = q.get('cap')?.trim().toLowerCase();
+  if (q.has('so-tay')) return cap ? { page: 'notebook', level: cap } : { page: 'notebook' };
   if (!cap && !levelParams.some((p) => q.has(p))) return { page: 'home' };
   const level = cap || LEGACY_LEVEL;
 
@@ -86,7 +87,7 @@ export function parseRoute(search: string): Route {
 /** Phần query của đường dẫn; trang chủ là chuỗi rỗng. */
 export function routeToSearch(route: Route): string {
   if (route.page === 'home') return '';
-  if (route.page === 'notebook') return '?so-tay';
+  if (route.page === 'notebook') return route.level ? `?so-tay&cap=${encodeURIComponent(route.level)}` : '?so-tay';
   const q = new URLSearchParams();
   q.set('cap', route.level);
   switch (route.page) {

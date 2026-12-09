@@ -80,7 +80,8 @@ function MissingLevel({ id }: { id: string }) {
 
 export function App() {
   const route = useRoute();
-  const level = route.page === 'home' || route.page === 'notebook' ? undefined : findLevel(route.level);
+  const level =
+    route.page === 'home' ? undefined : route.page === 'notebook' ? (route.level ? findLevel(route.level) : undefined) : findLevel(route.level);
 
   useEffect(() => {
     document.title = titleFor(route, level);
@@ -91,7 +92,7 @@ export function App() {
       {route.page === 'home' ? (
         <HomePage />
       ) : route.page === 'notebook' ? (
-        <NotebookPage />
+        <NotebookPage level={level} />
       ) : level ? (
         <LevelPage route={route} level={level} />
       ) : (

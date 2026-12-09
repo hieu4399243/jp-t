@@ -11,7 +11,7 @@ export function normalizeRomaji(text: string): string {
 }
 
 /** Bỏ trường âm để so sánh "dễ tính": tokyo ≈ toukyou, ookii ≈ okii. */
-function relaxLongVowels(romaji: string): string {
+export function relaxLongVowels(romaji: string): string {
   return romaji.replace(/ou/g, 'o').replace(/oo/g, 'o').replace(/uu/g, 'u').replace(/ii/g, 'i').replace(/aa/g, 'a').replace(/ee/g, 'e');
 }
 
