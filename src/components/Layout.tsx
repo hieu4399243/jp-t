@@ -60,7 +60,6 @@ export function Layout({ route, level, children }: { route: Route; level?: Level
             )}
             Tiến độ được lưu trên trình duyệt của bạn.
           </p>
-          <p className="muted small">Phát âm dùng giọng đọc có sẵn của trình duyệt (Web Speech API).</p>
         </div>
       </footer>
     </>
