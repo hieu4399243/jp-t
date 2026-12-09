@@ -9,6 +9,7 @@ import { BASIC_LEVEL, movedSets } from './migrate';
  *   ?so-tay                               sổ tay từ khó (không thuộc cấp nào)
  *   ?cap=n5&muc=co-ban | chu-han | tu-vung | ngu-phap | phan-tich   (&bang=katakana ở mục cơ bản)
  *   ?cap=n5&tv=<bộ từ vựng>&che-do=danh-sach|flashcard|trac-nghiem
+ *   ?cap=n5&tv=chua-thuoc&che-do=...     các từ chưa thuộc của cả cấp, gom từ mọi bộ
  *   ?cap=n5&kj=<bộ chữ Hán>&che-do=...
  *   ?cap=n5&bt=tat-ca|thuong-gap          bảng bộ thủ
  *   ?cap=n5&np=<phần ngữ pháp>            ví dụ ?cap=n5&np=the-te
@@ -40,6 +41,9 @@ export const tabInfo: Record<HubTab, { label: string; short: string; jp: string 
   'ngu-phap': { label: 'Ngữ pháp', short: 'Ngữ pháp', jp: '文法' },
   'phan-tich': { label: 'Phân tích chuyên sâu', short: 'Phân tích', jp: '比較' },
 };
+
+/** Slug dành riêng cho trang "Từ chưa thuộc"; không bộ từ nào được dùng slug này. */
+export const UNKNOWN_SLUG = 'chua-thuoc';
 
 const vocabModes: VocabMode[] = ['danh-sach', 'flashcard', 'trac-nghiem'];
 

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { allKana, kanaTables, toKatakana } from '../data/kana';
 import { findSet, levelTabs } from '../data/level';
 import { levels, roadmap } from '../data/levels';
+import { UNKNOWN_SLUG } from '../lib/router';
 import { coBan } from '../data/co-ban';
 import { hanvietOf, n5 } from '../data/n5';
 
@@ -32,6 +33,8 @@ describe.each(levels.map((l) => [l.label, l] as const))('%s', (_label, level) =>
   it('slug bộ từ không trùng', () => {
     const slugs = vocabSets.map((s) => s.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
+    // Slug của trang "Từ chưa thuộc" được giữ riêng.
+    expect(slugs).not.toContain(UNKNOWN_SLUG);
   });
 
   it.each(allWords.map((w) => [`${w.id} ${w.word}`, w] as const))('%s có đủ trường hợp lệ', (_id, w) => {

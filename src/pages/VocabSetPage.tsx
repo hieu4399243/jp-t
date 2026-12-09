@@ -18,7 +18,7 @@ import { sample } from '../lib/random';
 import type { VocabMode } from '../lib/router';
 import { NotFound } from './NotFound';
 
-const modes: { id: VocabMode; label: string }[] = [
+export const vocabModes: { id: VocabMode; label: string }[] = [
   { id: 'danh-sach', label: '📋 Danh sách' },
   { id: 'flashcard', label: '🃏 Flashcard' },
   { id: 'trac-nghiem', label: '✅ Trắc nghiệm' },
@@ -62,7 +62,7 @@ export function VocabSetPage({ level, slug, mode }: { level: Level; slug: string
       </header>
 
       <nav className="tabs" aria-label="Chế độ học">
-        {modes.map((m) => (
+        {vocabModes.map((m) => (
           <Link
             key={m.id}
             to={{ page: 'vocab', level: level.id, slug: set.slug, mode: m.id }}
@@ -98,7 +98,7 @@ export function VocabSetPage({ level, slug, mode }: { level: Level; slug: string
   );
 }
 
-function SetFlashcards({ set }: { set: VocabSet }) {
+export function SetFlashcards({ set }: { set: VocabSet }) {
   // Giữ nguyên mảng thẻ giữa các lần vẽ để Flashcards không xáo lại bộ thẻ.
   const cards = useMemo(() => set.words.map(wordCard), [set]);
   return <Flashcards cards={cards} />;
@@ -113,7 +113,8 @@ interface Run {
   words: Word[];
 }
 
-function VocabQuiz({ level, set }: { level: Level; set: VocabSet }) {
+/** saveScore: false với bộ ghép tạm (Từ chưa thuộc), vì điểm không gắn với bộ nào cố định. */
+export function VocabQuiz({ level, set, saveScore = true }: { level: Level; set: VocabSet; saveScore?: boolean }) {
   const quizModes = vocabQuizModes(set);
   const [mode, setMode] = useState<VocabQuizMode>(quizModes[0].id);
   const [count, setCount] = useState(10);
@@ -135,7 +136,7 @@ function VocabQuiz({ level, set }: { level: Level; set: VocabSet }) {
   }
 
   function complete(correct: number, total: number) {
-    if (run?.full) recordScore(scoreKey(level.id, 'tv', set.slug), (correct / total) * 100);
+    if (run?.full && saveScore) recordScore(scoreKey(level.id, 'tv', set.slug), (correct / total) * 100);
   }
 
   if (run) {

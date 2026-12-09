@@ -248,6 +248,7 @@ describe('định tuyến', () => {
     { page: 'hub', level: 'n4', tab: 'phan-tich', script: 'hiragana' },
     { page: 'vocab', level: 'n5', slug: 'danh-tu', mode: 'danh-sach' },
     { page: 'vocab', level: 'co-ban', slug: 'chao-hoi', mode: 'flashcard' },
+    { page: 'vocab', level: 'n5', slug: 'chua-thuoc', mode: 'trac-nghiem' },
     { page: 'kanji', level: 'n5', slug: '001-020', mode: 'trac-nghiem' },
     { page: 'radicals', level: 'n5', filter: 'thuong-gap' },
     { page: 'grammar', level: 'n5', id: 'the-te' },

@@ -9,7 +9,7 @@ import { defaultTab, levelTabs, patternCount, sectionsOf, setOfWord, setsOf } fr
 import type { KanjiSet, Level, VocabSet } from '../data/types';
 import { normalizeRomaji } from '../lib/answer';
 import { countKnown, hasLevelProgress, resetLevelProgress, scoreKey, useProgress, type Progress } from '../lib/progress';
-import { tabInfo, type HubTab } from '../lib/router';
+import { tabInfo, UNKNOWN_SLUG, type HubTab } from '../lib/router';
 import { fold } from '../lib/text';
 import { KanaPanel } from './KanaPanel';
 import { KanjiList } from './KanjiSetPage';
@@ -271,6 +271,13 @@ function VocabHub({ level }: { level: Level }) {
             Đã thuộc <strong>{totalKnown}</strong>/{words.length} từ
           </span>
           <ProgressBar value={totalKnown} max={words.length} label="Tổng số từ đã thuộc" />
+          {totalKnown < words.length ? (
+            <Link to={{ page: 'vocab', level: level.id, slug: UNKNOWN_SLUG, mode: 'danh-sach' }} className="btn btn-primary btn-sm">
+              📝 Học {words.length - totalKnown} từ chưa thuộc
+            </Link>
+          ) : (
+            words.length > 0 && <span className="tag tag-ok">🎉 Đã thuộc hết</span>
+          )}
           {hasLevelProgress(progress, level.id) && (
             <button
               type="button"

@@ -58,7 +58,6 @@ export function Layout({ route, level, children }: { route: Route; level?: Level
                 Nội dung {level.label} theo sách “{level.book}”.{' '}
               </>
             )}
-            Tiến độ được lưu trên trình duyệt của bạn.
           </p>
         </div>
       </footer>

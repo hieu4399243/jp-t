@@ -4,7 +4,7 @@ import { plainText } from './components/RichText';
 import { defaultTab, findAnalysis, findKanjiSet, findSection, findSet, levelTabs } from './data/level';
 import { findLevel, roadmap } from './data/levels';
 import type { Level } from './data/types';
-import { tabInfo, useRoute, type LevelRoute, type Route } from './lib/router';
+import { tabInfo, UNKNOWN_SLUG, useRoute, type LevelRoute, type Route } from './lib/router';
 import { AnalysisPage } from './pages/AnalysisPage';
 import { GrammarPage } from './pages/GrammarPage';
 import { HomePage } from './pages/HomePage';
@@ -13,6 +13,7 @@ import { KanjiSetPage } from './pages/KanjiSetPage';
 import { NotebookPage } from './pages/NotebookPage';
 import { NotFound } from './pages/NotFound';
 import { RadicalsPage } from './pages/RadicalsPage';
+import { UnknownWordsPage } from './pages/UnknownWordsPage';
 import { VocabSetPage } from './pages/VocabSetPage';
 
 const SITE = 'JP-T Góc học tiếng Nhật';
@@ -22,6 +23,7 @@ function pageTitle(route: LevelRoute, level: Level): string {
     case 'hub':
       return levelTabs(level).length > 1 ? `${tabInfo[route.tab].label} ${level.label}` : tabInfo[defaultTab(level)].label;
     case 'vocab':
+      if (route.slug === UNKNOWN_SLUG) return 'Từ chưa thuộc';
       return findSet(level, route.slug)?.title ?? 'Không tìm thấy';
     case 'kanji':
       return findKanjiSet(level, route.slug)?.title ?? 'Không tìm thấy';
@@ -51,6 +53,7 @@ function LevelPage({ route, level }: { route: LevelRoute; level: Level }) {
     case 'hub':
       return <HubPage level={level} tab={route.tab} script={route.script} />;
     case 'vocab':
+      if (route.slug === UNKNOWN_SLUG) return <UnknownWordsPage key={level.id} level={level} mode={route.mode} />;
       return <VocabSetPage level={level} slug={route.slug} mode={route.mode} />;
     case 'kanji':
       return <KanjiSetPage level={level} slug={route.slug} mode={route.mode} />;
