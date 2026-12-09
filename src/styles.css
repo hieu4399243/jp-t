@@ -158,12 +158,11 @@ mark {
 }
 
 /* ===== Header & footer ===== */
+/* Header cuộn đi cùng trang (không dính trên đầu màn hình) */
 .site-header {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 20;
   background: color-mix(in srgb, var(--surface) 92%, transparent);
-  backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
 }
 
@@ -1616,10 +1615,6 @@ button.chip {
     text-align: center;
     padding: 6px 8px;
     font-size: 0.92rem;
-  }
-
-  .site-header {
-    position: static;
   }
 
   .hero {
