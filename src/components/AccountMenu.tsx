@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { preloadCloud, signIn, signOut, useAccount, type AccountUser } from '../lib/cloud';
+import { inAppBrowser, preloadCloud, signIn, signOut, useAccount, type AccountUser } from '../lib/cloud';
 
 function GoogleIcon() {
   return (
@@ -22,6 +22,60 @@ function Avatar({ user }: { user: AccountUser }) {
     <span className="avatar avatar-letter" aria-hidden="true">
       {user.name.trim().charAt(0).toUpperCase()}
     </span>
+  );
+}
+
+/** Link mở trang hiện tại bằng Chrome trên Android (thoát khỏi trình duyệt trong app); không có Chrome thì mở lại trang. */
+function chromeIntent(url: string): string {
+  const u = new URL(url);
+  return `intent://${u.host}${u.pathname}${u.search}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(url)};end`;
+}
+
+/** Trong Zalo, Messenger…: Google chặn đăng nhập, nên hướng dẫn mở trang bằng trình duyệt thật. */
+function InAppHelp() {
+  const [copied, setCopied] = useState<'ok' | 'fail' | null>(null);
+  const input = useRef<HTMLInputElement>(null);
+  const url = window.location.href;
+  const android = /Android/i.test(navigator.userAgent);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied('ok');
+    } catch {
+      // Một số app chặn clipboard: bôi đen link để người dùng tự giữ và chép.
+      input.current?.select();
+      setCopied('fail');
+    }
+  }
+
+  return (
+    <>
+      <strong>Mở bằng trình duyệt để đăng nhập</strong>
+      <p className="small muted">
+        Bạn đang xem trang trong app (Zalo, Messenger, Facebook…). Google không cho đăng nhập ở đây. Bạn vẫn học bình thường được, tiến độ lưu trên
+        máy này.
+      </p>
+      {android && (
+        <a className="btn btn-primary account-google" href={chromeIntent(url)}>
+          Mở bằng Chrome
+        </a>
+      )}
+      <div className="copy-link">
+        <input ref={input} readOnly value={url} onFocus={(e) => e.currentTarget.select()} aria-label="Link của trang" />
+        <button type="button" className="btn btn-sm" onClick={() => void copy()}>
+          Sao chép link
+        </button>
+      </div>
+      {copied === 'ok' && (
+        <p className="small account-ok">✓ Đã chép. Mở {android ? 'Chrome' : 'Safari hoặc Chrome'}, dán vào thanh địa chỉ rồi đăng nhập.</p>
+      )}
+      {copied === 'fail' && <p className="small muted">Không chép tự động được: giữ ngón tay lên link ở trên rồi chọn Sao chép.</p>}
+      <p className="small muted">
+        Hoặc bấm nút <strong>⋯</strong> ở góc màn hình, chọn <strong>Mở bằng trình duyệt</strong> (hoặc &quot;Mở trong {android ? 'Chrome' : 'Safari'}
+        &quot;).
+      </p>
+    </>
   );
 }
 
@@ -108,6 +162,8 @@ export function AccountMenu() {
                 Đăng xuất
               </button>
             </>
+          ) : inAppBrowser() ? (
+            <InAppHelp />
           ) : (
             <>
               <strong>Lưu tiến độ theo tài khoản Google</strong>

@@ -2166,9 +2166,12 @@ button.chip {
   display: flex;
   align-items: center;
   gap: 12px;
+  min-width: 0;
 }
 
 .level-pill {
+  flex: none;
+  white-space: nowrap;
   padding: 3px 11px;
   border-radius: 999px;
   background: var(--indigo);
@@ -2674,8 +2677,50 @@ button.chip {
 /* ===== Header: nút sổ tay, tài khoản ===== */
 .header-actions {
   display: flex;
+  flex: none;
   align-items: center;
   gap: 8px;
+}
+
+/* Header trên điện thoại: bỏ dần chữ phụ để mọi nút nằm trên một dòng */
+@media (max-width: 560px) {
+  .header-inner {
+    gap: 8px;
+  }
+
+  .header-brand {
+    gap: 8px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    font-size: 1.15rem;
+  }
+
+  .brand-text small {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .notebook-label {
+    display: none;
+  }
+
+  .header-actions .notebook-link {
+    padding-inline: 10px;
+  }
+}
+
+@media (max-width: 340px) {
+  .brand-text {
+    display: none;
+  }
 }
 
 .account {
@@ -2782,6 +2827,22 @@ button.chip {
 
 .account-google {
   justify-content: center;
+}
+
+.copy-link {
+  display: flex;
+  gap: 6px;
+}
+
+.copy-link input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-2);
+  font: inherit;
+  font-size: 0.8rem;
 }
 
 @media (max-width: 480px) {

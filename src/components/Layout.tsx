@@ -39,7 +39,7 @@ export function Layout({ route, level, children }: { route: Route; level?: Level
               aria-label={`Sổ tay từ khó (${notes} từ)`}
               aria-current={route.page === 'notebook' ? 'page' : undefined}
             >
-              <span aria-hidden="true">📒</span> Sổ tay
+              <span aria-hidden="true">📒</span> <span className="notebook-label">Sổ tay</span>
               {notes > 0 && (
                 <span key={notes} className="notebook-count">
                   {notes}
