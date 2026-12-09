@@ -6,20 +6,14 @@ import { shuffle } from '../lib/random';
 import { speak } from '../lib/speech';
 import { ProgressBar } from './ProgressBar';
 
-/** Một thẻ: nội dung hai mặt khi mặt trước là tiếng Nhật hoặc tiếng Việt. */
+/** Một thẻ: mặt trước tiếng Nhật, đáp án (cách đọc, nghĩa…) hiện ra bên dưới khi bấm vào thẻ. */
 export interface FlashCard {
   /** Mã dùng để lưu "đã nhớ" */
   id: string;
-  /** Văn bản tự phát âm khi mặt tiếng Nhật hiện ra */
+  /** Văn bản tự phát âm khi sang thẻ */
   speak?: string;
-  /** Mặt tiếng Nhật (khi là mặt trước) */
-  jp: ReactNode;
-  /** Mặt sau khi mặt trước là tiếng Nhật */
-  jpBack: ReactNode;
-  /** Mặt tiếng Việt (khi là mặt trước) */
-  vi: ReactNode;
-  /** Mặt sau khi mặt trước là tiếng Việt */
-  viBack: ReactNode;
+  front: ReactNode;
+  back: ReactNode;
   /** Từ vựng của thẻ: có thì bấm "Chưa nhớ" sẽ lưu từ vào sổ tay */
   word?: Word;
 }
@@ -30,16 +24,13 @@ interface Props {
   unit?: string;
 }
 
-type Front = 'jp' | 'vi';
-
 export function Flashcards({ cards, unit = 'từ' }: Props) {
   const progress = useProgress();
-  const [front, setFront] = useState<Front>('jp');
   const [onlyUnknown, setOnlyUnknown] = useState(false);
   const [autoSpeak, setAutoSpeak] = useState(true);
   const [seed, setSeed] = useState(0); // đổi seed để xáo lại
   const [index, setIndex] = useState(0);
-  const [flipped, setFlipped] = useState(false);
+  const [revealed, setRevealed] = useState(false);
 
   // Chốt danh sách thẻ khi bắt đầu một lượt, để việc đánh dấu "đã nhớ" không làm thẻ biến mất giữa chừng.
   const deck = useMemo(() => {
@@ -52,17 +43,16 @@ export function Flashcards({ cards, unit = 'từ' }: Props) {
 
   useEffect(() => {
     setIndex(0);
-    setFlipped(false);
+    setRevealed(false);
   }, [deck]);
 
-  // Phát âm khi mặt tiếng Nhật hiện ra.
+  // Đọc một lần khi sang thẻ; mở/đóng đáp án không đọc lại.
   useEffect(() => {
-    if (!card || !autoSpeak) return;
-    if (card.speak && ((front === 'jp' && !flipped) || (front === 'vi' && flipped))) speak(card.speak);
-  }, [card, flipped, front, autoSpeak]);
+    if (autoSpeak && card?.speak) speak(card.speak);
+  }, [card, autoSpeak]);
 
   function go(delta: number) {
-    setFlipped(false);
+    setRevealed(false);
     setIndex((i) => Math.max(0, Math.min(deck.length, i + delta)));
   }
 
@@ -82,7 +72,7 @@ export function Flashcards({ cards, unit = 'từ' }: Props) {
       if (finished) return;
       if (e.key === ' ' || e.key === 'Enter') {
         e.preventDefault();
-        setFlipped((f) => !f);
+        setRevealed((f) => !f);
       } else if (e.key === 'ArrowRight') go(1);
       else if (e.key === 'ArrowLeft') go(-1);
       else if (e.key === '1') mark(false);
@@ -97,14 +87,6 @@ export function Flashcards({ cards, unit = 'từ' }: Props) {
   return (
     <div className="flash">
       <div className="toolbar">
-        <div className="segmented" role="group" aria-label="Mặt trước của thẻ">
-          <button type="button" className={front === 'jp' ? 'active' : ''} onClick={() => setFront('jp')}>
-            Mặt trước: Nhật
-          </button>
-          <button type="button" className={front === 'vi' ? 'active' : ''} onClick={() => setFront('vi')}>
-            Mặt trước: Việt
-          </button>
-        </div>
         <label className="check">
           <input type="checkbox" checked={onlyUnknown} onChange={(e) => setOnlyUnknown(e.target.checked)} /> Chỉ {unit} chưa nhớ
         </label>
@@ -157,16 +139,19 @@ export function Flashcards({ cards, unit = 'từ' }: Props) {
           </div>
 
           <div
-            className={`card3d ${flipped ? 'is-flipped' : ''}`}
-            onClick={() => setFlipped((f) => !f)}
+            className={`flashcard ${revealed ? 'is-revealed' : ''}`}
+            onClick={(e) => {
+              // Bấm nút loa, nút Lưu trên thẻ thì không mở/đóng đáp án.
+              if ((e.target as HTMLElement).closest('button, a')) return;
+              setRevealed((r) => !r);
+            }}
             role="button"
             tabIndex={0}
-            aria-label={flipped ? 'Mặt sau của thẻ, bấm để lật lại' : 'Mặt trước của thẻ, bấm để lật'}
+            aria-expanded={revealed}
           >
-            <div className="card-face card-front">{front === 'jp' ? card.jp : card.vi}</div>
-            <div className="card-face card-back">{front === 'jp' ? card.jpBack : card.viBack}</div>
+            <div className="flashcard-front">{card.front}</div>
+            {revealed ? <div className="flashcard-answer">{card.back}</div> : <div className="flashcard-hint">👆 Bấm để xem nghĩa</div>}
           </div>
-          <p className="muted small center">Bấm vào thẻ hoặc nhấn Space để lật · ← → để chuyển thẻ · 1/2 để đánh dấu</p>
 
           <div className="flash-actions">
             <button type="button" className="btn" onClick={() => go(-1)} disabled={index === 0} aria-label="Thẻ trước">

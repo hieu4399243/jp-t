@@ -4,6 +4,7 @@ import { markOf, setMark, useProgress } from '../lib/progress';
 import { findInSentence } from '../lib/text';
 import { NoteButton } from './NoteButton';
 import { RichText } from './RichText';
+import { CheckForm, RevealBar, SelfCheckToggle, useSelfCheck } from './SelfCheck';
 import { SpeakButton } from './SpeakButton';
 
 type Filter = 'all' | 'unknown' | 'known';
@@ -19,8 +20,7 @@ interface Props {
 export function WordList({ words, compact, extra }: Props) {
   const progress = useProgress();
   const [filter, setFilter] = useState<Filter>('all');
-  const [hideMeaning, setHideMeaning] = useState(false);
-  const [revealed, setRevealed] = useState<Record<string, boolean>>({});
+  const sc = useSelfCheck();
 
   const shown = words.filter((w) => filter === 'all' || markOf(progress, w.id) === filter);
   const knownCount = words.filter((w) => progress.known[w.id]).length;
@@ -41,17 +41,7 @@ export function WordList({ words, compact, extra }: Props) {
               Đã thuộc ({knownCount})
             </button>
           </div>
-          <label className="check">
-            <input
-              type="checkbox"
-              checked={hideMeaning}
-              onChange={(e) => {
-                setHideMeaning(e.target.checked);
-                setRevealed({});
-              }}
-            />{' '}
-            Ẩn nghĩa để tự kiểm tra
-          </label>
+          <SelfCheckToggle sc={sc} />
         </div>
       )}
 
@@ -60,7 +50,7 @@ export function WordList({ words, compact, extra }: Props) {
       <ul className="words">
         {shown.map((w) => {
           const mark = markOf(progress, w.id);
-          const masked = hideMeaning && !revealed[w.id];
+          const masked = sc.hidden(w.id);
           return (
             <li key={w.id} className={`word ${mark === 'known' ? 'is-known' : mark === 'unknown' ? 'is-unknown' : ''}`}>
               <div className="word-main">
@@ -80,11 +70,17 @@ export function WordList({ words, compact, extra }: Props) {
 
               <div className="word-body">
                 {masked ? (
-                  <button type="button" className="reveal" onClick={() => setRevealed((r) => ({ ...r, [w.id]: true }))}>
-                    Bấm để xem nghĩa
-                  </button>
+                  <CheckForm
+                    label={`Nghĩa của “${w.word}”`}
+                    onSubmit={(e) => {
+                      // Gõ đúng thì đánh dấu Đã thuộc.
+                      if (sc.check(e, w.id, w.meaning) === 'correct') setMark(w.id, 'known');
+                    }}
+                    onReveal={() => sc.reveal(w.id)}
+                  />
                 ) : (
                   <>
+                    {sc.on && <RevealBar answer={sc.answer(w.id)} onHide={() => sc.hide(w.id)} correctNote="→ Đã thuộc" />}
                     <div className="word-meaning">
                       {w.meaning}
                       {w.hanviet && <span className="hanviet">{w.hanviet}</span>}

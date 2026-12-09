@@ -197,7 +197,6 @@ function KanjiQuiz({ level, set }: { level: Level; set: KanjiSet }) {
       <button type="button" className="btn btn-primary btn-lg" onClick={() => start(mode, null)}>
         Bắt đầu
       </button>
-      <p className="muted small">Mẹo: dùng phím 1–4 để chọn đáp án và Enter để sang câu tiếp.</p>
     </div>
   );
 }

@@ -53,18 +53,6 @@ export function Layout({ route, level, children }: { route: Route; level?: Level
       <main id="main" className="container">
         {children}
       </main>
-      <footer className="site-footer">
-        <div className="container">
-          <p>
-            <strong>JP-T</strong> · Góc học tiếng Nhật cho người Việt.{' '}
-            {level && (
-              <>
-                Nội dung {level.label} theo sách “{level.book}”.{' '}
-              </>
-            )}
-          </p>
-        </div>
-      </footer>
     </>
   );
 }

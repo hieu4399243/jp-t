@@ -23,7 +23,7 @@ export function wordCard(w: Word): FlashCard {
     id: w.id,
     word: w,
     speak: w.kana,
-    jp: (
+    front: (
       <div className="side">
         <div className="jp card-word">{w.word}</div>
         <div className="card-actions">
@@ -32,7 +32,7 @@ export function wordCard(w: Word): FlashCard {
         </div>
       </div>
     ),
-    jpBack: (
+    back: (
       <div className="side">
         {kanaLine}
         <div className="card-romaji">{w.romaji}</div>
@@ -44,21 +44,6 @@ export function wordCard(w: Word): FlashCard {
             <div className="muted small">{w.example.vi}</div>
           </div>
         )}
-      </div>
-    ),
-    vi: (
-      <div className="side">
-        <div className="card-meaning big">{w.meaning}</div>
-        {w.hanviet && <div className="muted">Hán Việt: {w.hanviet}</div>}
-      </div>
-    ),
-    viBack: (
-      <div className="side">
-        <div className="jp card-word">{w.word}</div>
-        {kanaLine}
-        <div className="card-romaji">{w.romaji}</div>
-        <SpeakButton text={w.kana} />
-        {w.masu && <div className="jp card-sub">Thể ます: {w.masu}</div>}
       </div>
     ),
   };
@@ -95,35 +80,22 @@ function KanjiWords({ k, max = 3 }: { k: Kanji; max?: number }) {
   );
 }
 
-/** Thẻ flashcard cho một chữ Hán: mặt trước là chữ, mặt sau là âm Hán Việt, âm On/Kun và từ ví dụ. */
+/** Thẻ flashcard cho một chữ Hán: mặt trước là chữ, đáp án là âm Hán Việt, âm On/Kun và từ ví dụ. */
 export function kanjiCard(k: Kanji): FlashCard {
   const hv = k.hanviet || 'Chữ quốc tự (không có âm Hán Việt)';
   return {
     id: k.id,
     speak: k.words[0]?.kana,
-    jp: (
+    front: (
       <div className="side">
         <div className="jp card-kanji">{k.char}</div>
       </div>
     ),
-    jpBack: (
+    back: (
       <div className="side">
         <div className="card-meaning big">{hv}</div>
         <Readings k={k} />
         <KanjiWords k={k} />
-      </div>
-    ),
-    vi: (
-      <div className="side">
-        <div className="card-meaning big">{hv}</div>
-        <div className="muted small">{k.words.map((w) => w.meaning).slice(0, 2).join(' · ')}</div>
-      </div>
-    ),
-    viBack: (
-      <div className="side">
-        <div className="jp card-kanji">{k.char}</div>
-        <Readings k={k} />
-        <KanjiWords k={k} max={2} />
       </div>
     ),
   };

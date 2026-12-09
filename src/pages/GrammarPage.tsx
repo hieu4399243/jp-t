@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { ChoiceQuiz } from '../components/ChoiceQuiz';
 import { Link } from '../components/Link';
-import { RichText } from '../components/RichText';
+import { plainText, RichText } from '../components/RichText';
+import { CheckForm, RevealBar, SelfCheckToggle, useSelfCheck } from '../components/SelfCheck';
 import { SpeakButton } from '../components/SpeakButton';
 import { VoiceNotice } from '../components/VoiceNotice';
 import { findSection, sectionsOf } from '../data/level';
@@ -26,6 +27,7 @@ function Section({ level, section }: { level: Level; section: GrammarSection }) 
   const prev = level.grammarSections[idx - 1];
   const next = level.grammarSections[idx + 1];
   const hasExamples = section.patterns.some((p) => p.examples.length > 0);
+  const sc = useSelfCheck();
 
   return (
     <>
@@ -58,27 +60,45 @@ function Section({ level, section }: { level: Level; section: GrammarSection }) 
       ))}
 
       {section.patterns.length > 0 && (
-        <ol className="patterns">
-          {section.patterns.map((p) => (
-            <li key={p.no} className="card pattern-card" id={`mau-${p.no}`}>
-              <div className="pattern-head">
-                <span className="pattern-no">{section.part === 'tro-tu' ? p.no : `Mẫu ${p.no}`}</span>
-                <div className="jp pattern">
-                  <RichText text={p.pattern} />
+        <>
+          <div className="toolbar">
+            <SelfCheckToggle sc={sc} />
+          </div>
+          <ol className="patterns">
+            {section.patterns.map((p) => (
+              <li key={p.no} className="card pattern-card" id={`mau-${p.no}`}>
+                <div className="pattern-head">
+                  <span className="pattern-no">{section.part === 'tro-tu' ? p.no : `Mẫu ${p.no}`}</span>
+                  <div className="jp pattern">
+                    <RichText text={p.pattern} />
+                  </div>
                 </div>
-              </div>
-              <div className="pattern-meaning">
-                → <RichText text={p.meaning} />
-              </div>
-              {p.note && (
-                <p className="pattern-note small jp-mixed">
-                  <RichText text={p.note} />
-                </p>
-              )}
-              {p.examples.length > 0 && <Examples examples={p.examples} />}
-            </li>
-          ))}
-        </ol>
+                {sc.hidden(p.no) ? (
+                  // Ẩn cả nghĩa lẫn ghi chú cách dùng (ghi chú gợi ý nghĩa).
+                  <CheckForm
+                    label={`Nghĩa của mẫu ${plainText(p.pattern)}`}
+                    onSubmit={(e) => sc.check(e, p.no, plainText(p.meaning))}
+                    onReveal={() => sc.reveal(p.no)}
+                  />
+                ) : (
+                  <>
+                    {sc.on && <RevealBar answer={sc.answer(p.no)} onHide={() => sc.hide(p.no)} />}
+                    <div className="pattern-meaning">
+                      → <RichText text={p.meaning} />
+                    </div>
+                    {p.note && (
+                      <p className="pattern-note small jp-mixed">
+                        <RichText text={p.note} />
+                      </p>
+                    )}
+                  </>
+                )}
+                {/* key: bật/tắt chế độ thì ẩn lại mọi bản dịch câu ví dụ. */}
+                {p.examples.length > 0 && <Examples key={String(sc.on)} examples={p.examples} hideVi={sc.on} />}
+              </li>
+            ))}
+          </ol>
+        </>
       )}
 
       {hasExamples && (
@@ -149,7 +169,10 @@ export function GrammarTable({ table }: { table: Table }) {
   );
 }
 
-function Examples({ examples }: { examples: Example[] }) {
+/** hideVi: chế độ tự kiểm tra, bản dịch câu ẩn đi, bấm để xem và bấm để ẩn lại. */
+function Examples({ examples, hideVi }: { examples: Example[]; hideVi?: boolean }) {
+  const [shown, setShown] = useState<Record<number, boolean>>({});
+  const toggle = (i: number) => setShown((s) => ({ ...s, [i]: !s[i] }));
   return (
     <ul className="examples">
       {examples.map((e, i) => (
@@ -158,7 +181,21 @@ function Examples({ examples }: { examples: Example[] }) {
             {e.label && <span className="ex-label">{e.label}</span>}
             <span>{e.jp}</span> <SpeakButton text={e.jp} size="sm" label="Nghe câu ví dụ" />
           </div>
-          {e.vi && <div className="muted">{e.vi}</div>}
+          {e.vi &&
+            (!hideVi ? (
+              <div className="muted">{e.vi}</div>
+            ) : shown[i] ? (
+              <div className="muted">
+                {e.vi}{' '}
+                <button type="button" className="link-btn ex-toggle" onClick={() => toggle(i)}>
+                  Ẩn
+                </button>
+              </div>
+            ) : (
+              <button type="button" className="link-btn ex-toggle" onClick={() => toggle(i)}>
+                Xem nghĩa câu
+              </button>
+            ))}
         </li>
       ))}
     </ul>

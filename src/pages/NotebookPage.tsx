@@ -35,30 +35,18 @@ function noteCard(e: NoteEntry): FlashCard {
   return {
     id: e.source ?? e.id,
     speak: e.kana,
-    jp: (
+    front: (
       <div className="side">
         <div className="jp card-word">{e.word}</div>
         <SpeakButton text={e.kana} />
       </div>
     ),
-    jpBack: (
+    back: (
       <div className="side">
         {e.word !== e.kana && <div className="jp card-kana">{e.kana}</div>}
         {romaji && <div className="card-romaji">{romaji}</div>}
         <div className="card-meaning big">{e.meaning}</div>
         {e.note && <div className="muted small">{e.note}</div>}
-      </div>
-    ),
-    vi: (
-      <div className="side">
-        <div className="card-meaning big">{e.meaning}</div>
-      </div>
-    ),
-    viBack: (
-      <div className="side">
-        <div className="jp card-word">{e.word}</div>
-        {e.word !== e.kana && <div className="jp card-kana">{e.kana}</div>}
-        <SpeakButton text={e.kana} />
       </div>
     ),
   };

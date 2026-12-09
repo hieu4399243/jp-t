@@ -6,7 +6,7 @@ import { coBan } from '../data/co-ban';
 import { n5 } from '../data/n5';
 import { parseAnalysis, parseCounters, parseGrammar, parseKanji, parseVocab } from '../data/parse';
 import type { Level } from '../data/types';
-import { checkReading, normalizeRomaji } from '../lib/answer';
+import { checkMeaning, checkReading, normalizeRomaji } from '../lib/answer';
 import {
   buildGrammarQuestions,
   buildKanaQuestions,
@@ -447,5 +447,28 @@ describe('gợi ý khi thêm từ vào sổ tay', () => {
     expect(suggest(index, 'jp', '  ')).toEqual([]);
     expect(suggest(index, 'jp', 'g')).toEqual([]);
     expect(suggest(index, 'jp', 'が', 3).length).toBeLessThanOrEqual(3);
+  });
+});
+
+describe('tự điền nghĩa (danh sách từ, chế độ ẩn nghĩa)', () => {
+  it('gõ một trong các nghĩa, có dấu hay không dấu, đều đúng', () => {
+    expect(checkMeaning('học sinh', 'học sinh, sinh viên')).toBe('correct');
+    expect(checkMeaning('sinh vien', 'học sinh, sinh viên')).toBe('correct');
+    expect(checkMeaning('  Học sinh. ', 'học sinh, sinh viên')).toBe('correct');
+    expect(checkMeaning('thu may', 'Thứ mấy?')).toBe('correct');
+    expect(checkMeaning('bac si', 'bác sĩ')).toBe('correct');
+  });
+
+  it('phần trong ngoặc có hay không đều được; thừa hoặc thiếu một ít chữ vẫn đúng', () => {
+    expect(checkMeaning('con vật', 'con vật (nhỏ)')).toBe('correct');
+    expect(checkMeaning('con vật nhỏ', 'con vật (nhỏ)')).toBe('correct');
+    expect(checkMeaning('cái gì vậy', 'cái gì')).toBe('correct');
+    expect(checkMeaning('viet nam', 'nước Việt Nam')).toBe('correct');
+  });
+
+  it('chung một chữ là gần đúng, khác hẳn là chưa đúng, để trống là chưa đúng', () => {
+    expect(checkMeaning('tuần sau', 'tuần trước')).toBe('close');
+    expect(checkMeaning('xe đạp', 'bác sĩ')).toBe('wrong');
+    expect(checkMeaning('   ', 'bác sĩ')).toBe('wrong');
   });
 });

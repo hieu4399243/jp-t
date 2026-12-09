@@ -236,17 +236,6 @@ main {
   min-height: 70vh;
 }
 
-.site-footer {
-  border-top: 1px solid var(--border);
-  background: var(--surface);
-  padding-block: 20px;
-  font-size: 0.92rem;
-}
-
-.site-footer p {
-  margin: 0.2em 0;
-}
-
 /* ===== Hero & tabs ===== */
 .hero {
   position: relative;
@@ -978,14 +967,128 @@ a.card:hover {
   margin-top: 6px;
 }
 
-.reveal {
-  width: 100%;
-  padding: 14px;
-  border-radius: 10px;
-  border: 1px dashed #cfc6b4;
-  background: repeating-linear-gradient(45deg, var(--surface-2) 0 8px, #f3efe6 8px 16px);
+/* Chế độ ẩn nghĩa: ô tự điền nghĩa và kết quả chấm */
+.meaning-check {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  max-width: 560px;
+}
+
+/* Ô nhập và nút Kiểm tra liền một khối */
+.check-field {
+  display: flex;
+  flex: 1 1 240px;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgb(29 34 48 / 4%);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.check-field:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.check-field input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+}
+
+.check-field input::placeholder {
   color: var(--muted);
+  opacity: 0.8;
+}
+
+.check-field input:focus {
+  outline: none;
+}
+
+.check-submit {
+  flex: none;
+  padding: 0 16px;
+  border: 0;
+  border-left: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--primary-ink);
+  font-size: 0.9rem;
+  font-weight: 700;
   cursor: pointer;
+  transition: background 0.15s;
+}
+
+.check-submit:hover {
+  background: var(--primary-soft);
+}
+
+.check-reveal {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.reveal-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-bottom: 6px;
+}
+
+.hide-again {
+  margin-left: auto;
+  font-size: 0.82rem;
+}
+
+.ex-toggle {
+  font-size: 0.85rem;
+}
+
+.pattern-card .meaning-check {
+  margin: 12px 0 16px;
+}
+
+.pattern-card .reveal-bar {
+  margin-top: 10px;
+}
+
+.answer-result {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.answer-result.correct {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.answer-result.close {
+  background: #fff4d6;
+  color: #8a6100;
+}
+
+.answer-result.wrong {
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+
+.answer-typed {
+  font-weight: 500;
 }
 
 .known-toggle {
@@ -1333,46 +1436,51 @@ a.card:hover {
   color: var(--muted);
 }
 
-.card3d {
-  position: relative;
-  height: clamp(300px, 46vh, 380px);
-  max-width: 640px;
-  margin: 0 auto 10px;
-  perspective: 1200px;
-  cursor: pointer;
-}
-
-.card-face {
-  position: absolute;
-  inset: 0;
+.flashcard {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   justify-content: center;
-  padding: 24px;
+  gap: 18px;
+  max-width: 640px;
+  min-height: clamp(280px, 42vh, 360px);
+  margin: 0 auto 10px;
+  padding: 28px 24px;
   border-radius: calc(var(--radius) + 6px);
   background: var(--surface);
   border: 1px solid var(--border);
   box-shadow: 0 10px 30px rgb(29 34 48 / 10%);
-  backface-visibility: hidden;
-  transition: transform 0.45s cubic-bezier(0.3, 0.7, 0.3, 1);
-  overflow: auto;
+  cursor: pointer;
 }
 
-.card-front {
-  transform: rotateY(0deg);
+.flashcard:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
 }
 
-.card-back {
-  transform: rotateY(180deg);
-  background: linear-gradient(180deg, #fffdf9, var(--surface));
+/* Đáp án hiện ngay dưới mặt trước, không lật thẻ */
+.flashcard-answer {
+  padding-top: 18px;
+  border-top: 1px dashed var(--border);
+  animation: answer-in 0.25s ease;
 }
 
-.card3d.is-flipped .card-front {
-  transform: rotateY(-180deg);
+.flashcard-hint {
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
 }
 
-.card3d.is-flipped .card-back {
-  transform: rotateY(0deg);
+@keyframes answer-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flashcard-answer {
+    animation: none;
+  }
 }
 
 .side {
