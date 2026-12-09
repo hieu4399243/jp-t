@@ -158,11 +158,14 @@ mark {
 }
 
 /* ===== Header & footer ===== */
-/* Header cuộn đi cùng trang (không dính trên đầu màn hình) */
+/* Header luôn hiện trên đầu màn hình khi cuộn, cả trên điện thoại */
 .site-header {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 20;
   background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
 }
 
