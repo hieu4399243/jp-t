@@ -2,6 +2,7 @@ import { useMemo, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { Flashcards, type FlashCard } from '../components/Flashcards';
 import { Link } from '../components/Link';
 import { SpeakButton } from '../components/SpeakButton';
+import { TabBar } from '../components/TabBar';
 import { defaultTab, setOfWord } from '../data/level';
 import { findLevel, levels } from '../data/levels';
 import type { Level } from '../data/types';
@@ -99,7 +100,7 @@ export function NotebookPage({ level }: { level?: Level }) {
 
       <AddForm />
 
-      <nav className="tabs" aria-label="Chế độ ôn">
+      <TabBar active={mode} label="Chế độ ôn">
         <button type="button" className={mode === 'danh-sach' ? 'tab active' : 'tab'} onClick={() => setMode('danh-sach')}>
           📋 Danh sách
         </button>
@@ -111,7 +112,7 @@ export function NotebookPage({ level }: { level?: Level }) {
         >
           🃏 Flashcard
         </button>
-      </nav>
+      </TabBar>
 
       {notes.length === 0 ? (
         <div className="empty notebook-empty">

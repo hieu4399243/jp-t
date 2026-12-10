@@ -51,9 +51,6 @@ export function HomePage() {
       <section className="home-head">
         <span className="badge">Lộ trình JLPT · Miễn phí</span>
         <h1>Hành trình chinh phục tiếng Nhật</h1>
-        <p className="lead">
-          Xuất phát từ cổng torii với bảng chữ cái, qua N5 rồi lên đỉnh Phú Sĩ N1. Bấm vào trạm đang mở để bắt đầu, tiến độ tự lưu trên máy bạn.
-        </p>
       </section>
 
       <div className="journey" onPointerMove={tilt} onPointerLeave={untilt}>

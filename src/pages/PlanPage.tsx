@@ -1,0 +1,614 @@
+import { useMemo, useState, type FormEvent, type ReactNode } from 'react';
+import { Link } from '../components/Link';
+import { ProgressBar } from '../components/ProgressBar';
+import { RichText } from '../components/RichText';
+import { TabBar } from '../components/TabBar';
+import { VoiceNotice } from '../components/VoiceNotice';
+import { WordList } from '../components/WordList';
+import { defaultTab } from '../data/level';
+import { findLevel } from '../data/levels';
+import type { KanjiSet, Level, VocabSet } from '../data/types';
+import { BASIC_LEVEL } from '../lib/migrate';
+import {
+  addDays,
+  buildPlan,
+  calendarDay,
+  clampDays,
+  createPlan,
+  dateOf,
+  dayItems,
+  deletePlan,
+  formatDate,
+  intensityOf,
+  nextDay,
+  PLAN_MAX_DAYS,
+  PLAN_MIN_DAYS,
+  planAvailable,
+  planPresets,
+  rangeLabel,
+  reschedule,
+  setDayDone,
+  summarize,
+  todayISO,
+  usePlan,
+  type DayPlan,
+  type Plan,
+} from '../lib/plan';
+import { countKnown, scoreKey, useProgress } from '../lib/progress';
+import { hubRoute, UNKNOWN_SLUG, type PlanPart, type VocabMode } from '../lib/router';
+import { KanjiFlashcards, KanjiList, KanjiQuiz } from './KanjiSetPage';
+import { NotFound } from './NotFound';
+import { SetFlashcards, VocabQuiz, vocabModes } from './VocabSetPage';
+
+/** Lộ trình học: chưa lập thì là trang tư vấn chọn số ngày; đã lập thì là bảng các ngày, hoặc nội dung một ngày. */
+export function PlanPage({ level, day, part, mode }: { level: Level; day?: number; part?: PlanPart; mode?: VocabMode }) {
+  const plan = usePlan(level.id);
+  const [editing, setEditing] = useState(false);
+  if (!planAvailable(level)) return <NotFound what="lộ trình" />;
+  if (!plan || editing) return <PlanSetup level={level} current={plan} onDone={() => setEditing(false)} />;
+  if (day !== undefined) {
+    if (day > plan.days) return <NotFound what="ngày học" message={`Lộ trình của bạn chỉ có ${plan.days} ngày.`} />;
+    return <PlanDay key={day} level={level} plan={plan} day={day} part={part} mode={mode ?? 'danh-sach'} />;
+  }
+  return <PlanOverview level={level} plan={plan} onEdit={() => setEditing(true)} />;
+}
+
+function PlanCrumb({ level, plan, children }: { level: Level; plan?: Plan; children: ReactNode }) {
+  return (
+    <nav className="breadcrumb" aria-label="Vị trí">
+      <Link to={{ page: 'home' }}>Trang chủ</Link>
+      <span aria-hidden="true">›</span>
+      <Link to={hubRoute(level.id, defaultTab(level))}>{level.label}</Link>
+      <span aria-hidden="true">›</span>
+      {plan && (
+        <>
+          <Link to={{ page: 'plan', level: level.id }}>Lộ trình {plan.days} ngày</Link>
+          <span aria-hidden="true">›</span>
+        </>
+      )}
+      <span aria-current="page">{children}</span>
+    </nav>
+  );
+}
+
+// ─── Tư vấn: chọn số ngày ──────────────────────────────────────────────────
+
+function PlanSetup({ level, current, onDone }: { level: Level; current?: Plan; onDone: () => void }) {
+  const [days, setDays] = useState(current?.days ?? 30);
+  const [custom, setCustom] = useState(() => (current && !planPresets.some((p) => p.days === current.days) ? String(current.days) : ''));
+  const [start, setStart] = useState(todayISO);
+  const presets = useMemo(() => planPresets.map((p) => ({ ...p, minutes: summarize(buildPlan(level, p.days)).minutes })), [level]);
+  const plan = useMemo(() => buildPlan(level, days), [level, days]);
+  const summary = summarize(plan);
+  const intensity = intensityOf(summary.minutes);
+  const isCustom = !planPresets.some((p) => p.days === days);
+  const basic = level.id === BASIC_LEVEL ? undefined : findLevel(BASIC_LEVEL);
+
+  function pickCustom(value: string) {
+    setCustom(value);
+    const n = Number(value);
+    if (value && Number.isFinite(n)) setDays(clampDays(n));
+  }
+
+  function submit(e: FormEvent) {
+    e.preventDefault();
+    const done = current?.done.length ?? 0;
+    if (
+      done > 0 &&
+      !window.confirm(`Lập lộ trình mới sẽ bỏ đánh dấu ${done} ngày đã xong của lộ trình cũ (các từ đã thuộc vẫn giữ nguyên). Tiếp tục?`)
+    )
+      return;
+    createPlan(level.id, days, start);
+    onDone();
+    window.scrollTo({ top: 0 });
+  }
+
+  return (
+    <>
+      <PlanCrumb level={level}>Lộ trình học</PlanCrumb>
+
+      <header className="page-head">
+        <span className="set-icon big" aria-hidden="true">
+          🗓️
+        </span>
+        <div className="page-head-text">
+          <h1>Lộ trình học {level.label}</h1>
+          <p className="muted">
+            Chọn thời gian muốn học xong, JP-T chia đều {level.words.length} từ vựng
+            {level.kanji.length > 0 && `, ${level.kanji.length} chữ Hán`}, {level.grammarSections.length} bài ngữ pháp ra từng ngày. Cứ 7 ngày có 1
+            ngày ôn.
+          </p>
+        </div>
+      </header>
+
+      <form className="plan-setup" onSubmit={submit}>
+        <fieldset>
+          <legend>Bạn muốn học xong {level.label} trong bao lâu?</legend>
+          <div className="plan-presets">
+            {presets.map((p) => (
+              <button
+                key={p.days}
+                type="button"
+                className={`plan-preset ${days === p.days ? 'active' : ''}`}
+                aria-pressed={days === p.days}
+                onClick={() => {
+                  setDays(p.days);
+                  setCustom('');
+                }}
+              >
+                {p.recommended && <span className="plan-preset-badge">Khuyên dùng</span>}
+                <strong>{p.days} ngày</strong>
+                <span className="plan-preset-label">{p.label}</span>
+                <span className="small muted">~{p.minutes} phút/ngày</span>
+              </button>
+            ))}
+            <label className={`plan-preset plan-custom ${isCustom ? 'active' : ''}`}>
+              <span className="plan-custom-field">
+                <input
+                  type="number"
+                  inputMode="numeric"
+                  min={PLAN_MIN_DAYS}
+                  max={PLAN_MAX_DAYS}
+                  placeholder="45"
+                  value={custom}
+                  onChange={(e) => pickCustom(e.target.value)}
+                  aria-label={`Số ngày tự chọn, từ ${PLAN_MIN_DAYS} đến ${PLAN_MAX_DAYS}`}
+                />
+                <strong>ngày</strong>
+              </span>
+              <span className="plan-preset-label">Tự chọn</span>
+              <span className="small muted">
+                {PLAN_MIN_DAYS}–{PLAN_MAX_DAYS} ngày
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <section className="card plan-advice" aria-live="polite" aria-labelledby="plan-advice-title">
+          <div className="plan-advice-head">
+            <h2 id="plan-advice-title">{days} ngày: mỗi ngày học khoảng</h2>
+            <span className={`tag plan-tone-${intensity.tone}`}>{intensity.label}</span>
+          </div>
+          <ul className="plan-daily">
+            <li>
+              <strong>{summary.words}</strong>
+              <span>từ vựng</span>
+            </li>
+            {summary.kanji > 0 && (
+              <li>
+                <strong>{summary.kanji}</strong>
+                <span>chữ Hán</span>
+              </li>
+            )}
+            <li>
+              <strong>~{summary.minutes}</strong>
+              <span>phút</span>
+            </li>
+          </ul>
+          <p className="plan-advice-text">{intensity.advice}</p>
+
+          <h3 className="plan-preview-title">Tuần đầu tiên</h3>
+          <ol className="plan-preview">
+            {plan.slice(0, 7).map((d) => (
+              <li key={d.day} className={d.kind === 'study' ? '' : 'is-review'}>
+                <span className="plan-preview-day">Ngày {d.day}</span>
+                <span>{dayItems(d).join(' · ')}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {basic && (
+          <p className="notice">
+            Chưa thuộc hiragana, katakana? Học <Link to={hubRoute(basic.id, 'co-ban')}>chặng Cơ bản</Link> trước, khoảng 1–2 tuần.
+          </p>
+        )}
+
+        <div className="plan-start">
+          <label className="plan-date">
+            <span>Bắt đầu từ</span>
+            <input type="date" value={start} onChange={(e) => setStart(e.target.value || todayISO())} required />
+          </label>
+          <span className="small muted">Xong vào {formatDate(addDays(start, days - 1))}</span>
+          <div className="plan-start-actions">
+            {current && (
+              <button type="button" className="btn" onClick={onDone}>
+                Huỷ
+              </button>
+            )}
+            <button type="submit" className="btn btn-primary btn-3d">
+              Bắt đầu lộ trình {days} ngày →
+            </button>
+          </div>
+        </div>
+      </form>
+    </>
+  );
+}
+
+// ─── Bảng các ngày ─────────────────────────────────────────────────────────
+
+function PlanOverview({ level, plan, onEdit }: { level: Level; plan: Plan; onEdit: () => void }) {
+  const days = useMemo(() => buildPlan(level, plan.days), [level, plan.days]);
+  const summary = summarize(days);
+  const today = calendarDay(plan);
+  const next = nextDay(plan);
+  const weeks = Array.from({ length: Math.ceil(days.length / 7) }, (_, i) => days.slice(i * 7, i * 7 + 7));
+
+  function remove() {
+    if (window.confirm('Xoá lộ trình này? Các từ, chữ Hán đã thuộc vẫn giữ nguyên.')) deletePlan(level.id);
+  }
+
+  return (
+    <>
+      <PlanCrumb level={level}>Lộ trình {plan.days} ngày</PlanCrumb>
+
+      <header className="page-head">
+        <span className="set-icon big" aria-hidden="true">
+          🗓️
+        </span>
+        <div className="page-head-text">
+          <h1>
+            Lộ trình {level.label} · {plan.days} ngày
+          </h1>
+          <p className="muted">
+            {formatDate(plan.start)} → {formatDate(dateOf(plan, plan.days))} · ~{summary.minutes} phút mỗi ngày
+          </p>
+          <div className="page-head-stats">
+            <span>
+              Đã xong {plan.done.length}/{plan.days} ngày
+            </span>
+            <ProgressBar value={plan.done.length} max={plan.days} label="Số ngày đã xong" />
+          </div>
+        </div>
+      </header>
+
+      <TodayCard level={level} plan={plan} days={days} today={today} next={next} />
+
+      <section aria-labelledby="plan-days-title" className="plan-calendar">
+        <div className="plan-calendar-head">
+          <h2 id="plan-days-title" className="group-title">
+            Các ngày
+          </h2>
+          <span className="plan-legend small muted">✓ đã xong · 🔁 ôn tập · 🏁 tổng ôn</span>
+        </div>
+        {weeks.map((week, i) => (
+          <div key={i} className="plan-week">
+            <span className="plan-week-label">Tuần {i + 1}</span>
+            <ol className="plan-days">
+              {week.map((d) => (
+                <DayTile key={d.day} level={level} plan={plan} d={d} today={d.day === today} next={d.day === next} />
+              ))}
+            </ol>
+          </div>
+        ))}
+      </section>
+
+      <div className="plan-actions">
+        <button type="button" className="btn" onClick={onEdit}>
+          Đổi số ngày
+        </button>
+        <button type="button" className="link-btn" onClick={remove}>
+          Xoá lộ trình
+        </button>
+      </div>
+    </>
+  );
+}
+
+function TodayCard({ level, plan, days, today, next }: { level: Level; plan: Plan; days: DayPlan[]; today: number; next?: number }) {
+  if (next === undefined) {
+    return (
+      <section className="card plan-today is-finished">
+        <div className="plan-today-main">
+          <span className="stop-step">Hoàn thành</span>
+          <h2>🎉 Bạn đã học xong lộ trình {level.label}!</h2>
+          <p className="muted">Trước kỳ thi, hãy ôn lại các từ còn chưa thuộc và làm lại trắc nghiệm ngữ pháp.</p>
+        </div>
+        <Link to={{ page: 'vocab', level: level.id, slug: UNKNOWN_SLUG, mode: 'danh-sach' }} className="btn btn-primary">
+          📝 Ôn từ chưa thuộc
+        </Link>
+      </section>
+    );
+  }
+
+  const d = days[next - 1];
+  const scheduled = Math.min(today, plan.days);
+  const behind = scheduled - next;
+
+  function catchUp() {
+    const end = formatDate(addDays(todayISO(), plan.days - next!));
+    if (window.confirm(`Dời lịch để ngày ${next} là hôm nay? Lộ trình sẽ xong vào ${end}.`)) reschedule(level.id, next!);
+  }
+
+  let status: ReactNode = `Hôm nay, ${formatDate(todayISO())}`;
+  if (today < 1) status = `Lộ trình bắt đầu ${formatDate(plan.start)}, bạn có thể học trước.`;
+  else if (behind > 0)
+    status = (
+      <>
+        Theo lịch hôm nay là ngày {scheduled}, bạn đang chậm {behind} ngày.{' '}
+        <button type="button" className="link-btn" onClick={catchUp}>
+          Dời lịch
+        </button>
+      </>
+    );
+  else if (behind < 0) status = `Bạn đang đi trước lịch ${-behind} ngày 👏`;
+
+  return (
+    <section className="card plan-today" aria-labelledby="plan-today-title">
+      <div className="plan-today-main">
+        <span className="stop-step">{behind === 0 && today >= 1 ? 'Hôm nay' : 'Học tiếp'}</span>
+        <h2 id="plan-today-title">
+          Ngày {next} <span className="muted">/ {plan.days}</span>
+          {d.kind !== 'study' && <span className="tag">{d.kind === 'final' ? 'Tổng ôn' : 'Ôn tập'}</span>}
+        </h2>
+        <ul className="plan-items">
+          {dayItems(d).map((x, i) => (
+            <li key={i}>{x}</li>
+          ))}
+          <li>~{d.minutes} phút</li>
+        </ul>
+        <p className={`small ${behind > 0 ? 'plan-behind' : 'muted'}`}>{status}</p>
+      </div>
+      <Link to={{ page: 'plan', level: level.id, day: next }} className="btn btn-primary btn-3d">
+        Học ngày {next} →
+      </Link>
+    </section>
+  );
+}
+
+function DayTile({ level, plan, d, today, next }: { level: Level; plan: Plan; d: DayPlan; today: boolean; next: boolean }) {
+  const done = plan.done.includes(d.day);
+  const date = dateOf(plan, d.day);
+  const cls = ['plan-day', d.kind === 'study' ? '' : `is-${d.kind}`, done ? 'is-done' : '', today ? 'is-today' : '', next ? 'is-next' : '']
+    .filter(Boolean)
+    .join(' ');
+  const info = `Ngày ${d.day}, ${formatDate(date)}: ${dayItems(d).join(', ')}${done ? ' (đã xong)' : ''}${today ? ' (hôm nay)' : ''}`;
+  return (
+    <li>
+      <Link to={{ page: 'plan', level: level.id, day: d.day }} className={cls} title={info} aria-label={info}>
+        <span className="plan-day-no">{d.day}</span>
+        <span className="plan-day-date">{formatDate(date, false)}</span>
+        <span className="plan-day-mark" aria-hidden="true">
+          {done ? '✓' : d.kind === 'final' ? '🏁' : d.kind === 'review' ? '🔁' : ''}
+        </span>
+      </Link>
+    </li>
+  );
+}
+
+// ─── Một ngày ───────────────────────────────────────────────────────────────
+
+const partLabels: Record<PlanPart, string> = { 'tu-vung': 'Từ vựng', 'chu-han': 'Chữ Hán', 'ngu-phap': 'Ngữ pháp' };
+
+function PlanDay({ level, plan, day, part, mode }: { level: Level; plan: Plan; day: number; part?: PlanPart; mode: VocabMode }) {
+  const progress = useProgress();
+  const d = useMemo(() => buildPlan(level, plan.days)[day - 1], [level, plan.days, day]);
+  const review = d.kind !== 'study';
+  // Ngày ôn chỉ gồm những gì chưa thuộc, chốt lúc mở trang để từ vừa thuộc không biến mất giữa lúc học.
+  const [words] = useState(() => (review ? d.words.filter((w) => !progress.known[w.id]) : d.words));
+  const [kanji] = useState(() => (review ? d.kanji.filter((k) => !progress.known[k.id]) : d.kanji));
+  const setOfWord = useMemo(() => new Map(level.vocabSets.flatMap((s) => s.words.map((w) => [w.id, s] as const))), [level]);
+  const vocabSet = useMemo<VocabSet>(
+    () => ({
+      slug: `lo-trinh-${day}`,
+      title: `Ngày ${day}`,
+      titleJp: '',
+      description: '',
+      icon: '🗓️',
+      part: 'tu-loai',
+      // Chỉ toàn bảng số đếm, thời gian thì chỉ luyện cách đọc, như ở trang của bảng.
+      readingOnly: words.length > 0 && words.every((w) => setOfWord.get(w.id)?.readingOnly),
+      words,
+    }),
+    [day, words, setOfWord],
+  );
+  const kanjiSet = useMemo<KanjiSet>(() => ({ slug: `lo-trinh-${day}`, title: `Ngày ${day}`, kanji }), [day, kanji]);
+
+  const counts: Record<PlanPart, number> = { 'tu-vung': words.length, 'chu-han': kanji.length, 'ngu-phap': d.grammar.length + d.analyses.length };
+  const parts = (Object.keys(counts) as PlanPart[]).filter((p) => counts[p] > 0);
+  const active = part && parts.includes(part) ? part : parts[0];
+  const done = plan.done.includes(day);
+  const knownWords = countKnown(
+    progress,
+    words.map((w) => w.id),
+  );
+  const knownKanji = countKnown(
+    progress,
+    kanji.map((k) => k.id),
+  );
+  const title = d.kind === 'final' ? 'Tổng ôn' : review ? `Ôn tập ${rangeLabel(d.covers)}` : `Ngày ${day}`;
+
+  return (
+    <>
+      <PlanCrumb level={level} plan={plan}>
+        Ngày {day}
+      </PlanCrumb>
+
+      <header className="page-head">
+        <span className={`plan-day-badge ${review ? 'is-review' : ''}`} aria-hidden="true">
+          <small>Ngày</small>
+          <strong>{day}</strong>
+        </span>
+        <div className="page-head-text">
+          <h1>
+            {title} <span className="muted plan-of">/ {plan.days}</span>
+          </h1>
+          <p className="muted">
+            {formatDate(dateOf(plan, day))} · ~{d.minutes} phút
+            {review && ' · chỉ gồm từ và chữ Hán bạn chưa thuộc'}
+          </p>
+          {words.length + kanji.length > 0 && (
+            <div className="page-head-stats">
+              <span>
+                Đã thuộc {knownWords}/{words.length} từ{kanji.length > 0 && ` · ${knownKanji}/${kanji.length} chữ Hán`}
+              </span>
+              <ProgressBar value={knownWords + knownKanji} max={words.length + kanji.length} label="Đã thuộc" />
+            </div>
+          )}
+        </div>
+      </header>
+
+      {parts.length > 0 && (
+        <TabBar active={active ?? ''} label="Phần học">
+          {parts.map((p, i) => (
+            <Link
+              key={p}
+              to={{ page: 'plan', level: level.id, day, part: p }}
+              className={active === p ? 'tab active' : 'tab'}
+              aria-current={active === p ? 'page' : undefined}
+              replace
+              keepScroll
+            >
+              {i + 1}. {partLabels[p]} <span className="tab-count">{counts[p]}</span>
+            </Link>
+          ))}
+        </TabBar>
+      )}
+
+      {active === undefined && (
+        <div className="empty">
+          <p className="big-symbol">🎉</p>
+          <p>Bạn đã thuộc hết từ và chữ Hán của {d.kind === 'final' ? 'lộ trình' : rangeLabel(d.covers)}. Đánh dấu xong ngày này để đi tiếp.</p>
+        </div>
+      )}
+
+      {(active === 'tu-vung' || active === 'chu-han') && (
+        <>
+          <div className="segmented plan-modes" role="group" aria-label="Cách học">
+            {vocabModes.map((m) => (
+              <Link
+                key={m.id}
+                to={{ page: 'plan', level: level.id, day, part: active, mode: m.id }}
+                className={mode === m.id ? 'active' : ''}
+                aria-current={mode === m.id ? 'page' : undefined}
+                replace
+                keepScroll
+              >
+                {m.label}
+              </Link>
+            ))}
+          </div>
+          <VoiceNotice />
+        </>
+      )}
+
+      {active === 'tu-vung' && mode === 'danh-sach' && (
+        <WordList
+          words={words}
+          extra={(w) => {
+            const s = setOfWord.get(w.id);
+            return s ? (
+              <Link to={{ page: 'vocab', level: level.id, slug: s.slug, mode: 'danh-sach' }} className="small">
+                {s.icon} {s.title}
+              </Link>
+            ) : null;
+          }}
+        />
+      )}
+      {active === 'tu-vung' && mode === 'flashcard' && <SetFlashcards set={vocabSet} />}
+      {active === 'tu-vung' && mode === 'trac-nghiem' && <VocabQuiz level={level} set={vocabSet} saveScore={false} />}
+
+      {active === 'chu-han' && mode === 'danh-sach' && <KanjiList kanji={kanji} />}
+      {active === 'chu-han' && mode === 'flashcard' && <KanjiFlashcards set={kanjiSet} />}
+      {active === 'chu-han' && mode === 'trac-nghiem' && <KanjiQuiz level={level} set={kanjiSet} saveScore={false} />}
+
+      {active === 'ngu-phap' && <DayLessons level={level} d={d} />}
+
+      <section className={`card plan-done ${done ? 'is-done' : ''}`} aria-live="polite">
+        {done ? (
+          <>
+            <div>
+              <strong>✓ Đã xong ngày {day}</strong>{' '}
+              <button type="button" className="link-btn" onClick={() => setDayDone(level.id, day, false)}>
+                Bỏ đánh dấu
+              </button>
+            </div>
+            {day < plan.days ? (
+              <Link to={{ page: 'plan', level: level.id, day: day + 1 }} className="btn btn-primary">
+                Sang ngày {day + 1} →
+              </Link>
+            ) : (
+              <Link to={{ page: 'plan', level: level.id }} className="btn btn-primary">
+                🎉 Xem lộ trình
+              </Link>
+            )}
+          </>
+        ) : (
+          <>
+            <div>
+              <strong>Học xong ngày {day}?</strong>
+              <p className="small muted">Đánh dấu để lộ trình chuyển sang ngày tiếp theo.</p>
+            </div>
+            <button type="button" className="btn btn-primary" onClick={() => setDayDone(level.id, day, true)}>
+              ✓ Hoàn thành ngày {day}
+            </button>
+          </>
+        )}
+      </section>
+
+      <nav className="pager" aria-label="Chuyển ngày">
+        {day > 1 ? (
+          <Link to={{ page: 'plan', level: level.id, day: day - 1 }} className="card pager-link">
+            <span className="muted small">← Ngày trước</span>
+            <strong>Ngày {day - 1}</strong>
+          </Link>
+        ) : (
+          <span />
+        )}
+        {day < plan.days ? (
+          <Link to={{ page: 'plan', level: level.id, day: day + 1 }} className="card pager-link right">
+            <span className="muted small">Ngày sau →</span>
+            <strong>Ngày {day + 1}</strong>
+          </Link>
+        ) : (
+          <span />
+        )}
+      </nav>
+    </>
+  );
+}
+
+/** Bài ngữ pháp, bài phân tích của ngày (ngày ôn: của cả tuần, để làm lại bài tập). */
+function DayLessons({ level, d }: { level: Level; d: DayPlan }) {
+  const progress = useProgress();
+  return (
+    <ol className="lesson-list plan-lessons">
+      {d.grammar.map((s) => {
+        const best = progress.best[scoreKey(level.id, 'np', s.id)];
+        return (
+          <li key={s.id}>
+            <Link to={{ page: 'grammar', level: level.id, id: s.id }} className="card lesson-card">
+              <span className="lesson-no jp">{s.tag}</span>
+              <div className="lesson-info">
+                <strong>{s.title}</strong>
+                <div className="muted small">
+                  Ngữ pháp · {s.patterns.length > 0 ? `${s.patterns.length} mẫu` : 'Lý thuyết'}
+                  {s.tables.length > 0 && ` · ${s.tables.length} bảng chia`}
+                </div>
+              </div>
+              {best !== undefined ? (
+                <span className={`tag ${best === 100 ? 'tag-ok' : ''}`}>{best}%</span>
+              ) : (
+                s.patterns.length > 0 && <span className="tag">Chưa làm</span>
+              )}
+            </Link>
+          </li>
+        );
+      })}
+      {d.analyses.map((a) => (
+        <li key={a.id}>
+          <Link to={{ page: 'analysis', level: level.id, id: a.id }} className="card lesson-card">
+            <span className="lesson-no">{a.no}</span>
+            <div className="lesson-info">
+              <strong className="jp-mixed">
+                <RichText text={a.title} />
+              </strong>
+              <div className="muted small">Phân tích chuyên sâu</div>
+            </div>
+          </Link>
+        </li>
+      ))}
+    </ol>
+  );
+}

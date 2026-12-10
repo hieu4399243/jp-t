@@ -1,13 +1,16 @@
 import { useMemo, useState } from 'react';
 import { Link } from '../components/Link';
+import { PlanCallout } from '../components/PlanCallout';
 import { ProgressBar } from '../components/ProgressBar';
 import { RichText } from '../components/RichText';
+import { TabBar } from '../components/TabBar';
 import { VoiceNotice } from '../components/VoiceNotice';
 import { WordList } from '../components/WordList';
 import type { Script } from '../data/kana';
 import { defaultTab, levelTabs, patternCount, sectionsOf, setOfWord, setsOf } from '../data/level';
 import type { KanjiSet, Level, VocabSet } from '../data/types';
 import { normalizeRomaji } from '../lib/answer';
+import { planAvailable } from '../lib/plan';
 import { countKnown, countUnknown, hasLevelProgress, resetLevelProgress, scoreKey, useProgress, type Progress } from '../lib/progress';
 import { tabInfo, UNKNOWN_SLUG, type HubTab } from '../lib/router';
 import { fold } from '../lib/text';
@@ -42,7 +45,7 @@ export function HubPage({ level, tab: requested, script }: { level: Level; tab: 
       </h1>
 
       {tabs.length > 1 && (
-        <nav className="tabs hub-tabs" aria-label="Mục học">
+        <TabBar active={tab} label="Mục học" className="hub-tabs">
           {tabs.map((t) => (
             <Link
               key={t}
@@ -55,8 +58,10 @@ export function HubPage({ level, tab: requested, script }: { level: Level; tab: 
               {tabInfo[t].label} <span className="jp tab-jp">{tabInfo[t].jp}</span>
             </Link>
           ))}
-        </nav>
+        </TabBar>
       )}
+
+      {planAvailable(level) && <PlanCallout level={level} />}
 
       <VoiceNotice />
 
@@ -268,7 +273,6 @@ function VocabHub({ level }: { level: Level }) {
       <div className="section-head">
         <div>
           <h2 id="vocab-title">Từ vựng</h2>
-          <p className="muted">Chọn một bộ từ để học bằng danh sách, flashcard hoặc trắc nghiệm.</p>
         </div>
         <div className="overall">
           <span>

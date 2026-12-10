@@ -6,6 +6,7 @@ import { Flashcards } from '../components/Flashcards';
 import { Link } from '../components/Link';
 import { ProgressBar } from '../components/ProgressBar';
 import { SpeakButton } from '../components/SpeakButton';
+import { TabBar } from '../components/TabBar';
 import { VoiceNotice } from '../components/VoiceNotice';
 import { findKanjiSet } from '../data/level';
 import type { Kanji, KanjiSet, Level } from '../data/types';
@@ -56,7 +57,7 @@ export function KanjiSetPage({ level, slug, mode }: { level: Level; slug: string
         </div>
       </header>
 
-      <nav className="tabs" aria-label="Chế độ học">
+      <TabBar active={mode} label="Chế độ học">
         {modes.map((m) => (
           <Link
             key={m.id}
@@ -69,7 +70,7 @@ export function KanjiSetPage({ level, slug, mode }: { level: Level; slug: string
             {m.label}
           </Link>
         ))}
-      </nav>
+      </TabBar>
 
       <VoiceNotice />
 
@@ -145,12 +146,13 @@ export function KanjiList({ kanji }: { kanji: Kanji[] }) {
   );
 }
 
-function KanjiFlashcards({ set }: { set: KanjiSet }) {
+export function KanjiFlashcards({ set }: { set: KanjiSet }) {
   const cards = useMemo(() => set.kanji.map(kanjiCard), [set]);
   return <Flashcards cards={cards} unit="chữ" />;
 }
 
-function KanjiQuiz({ level, set }: { level: Level; set: KanjiSet }) {
+/** saveScore: false với bộ ghép tạm (một ngày của lộ trình), vì điểm không gắn với bộ nào cố định. */
+export function KanjiQuiz({ level, set, saveScore = true }: { level: Level; set: KanjiSet; saveScore?: boolean }) {
   const [mode, setMode] = useState<KanjiQuizMode>('han-viet');
   const [run, setRun] = useState<{ id: number; mode: KanjiQuizMode; full: boolean; questions: ChoiceQuestion[] } | null>(null);
 
@@ -173,7 +175,7 @@ function KanjiQuiz({ level, set }: { level: Level; set: KanjiSet }) {
         <ChoiceQuiz
           key={run.id}
           questions={run.questions}
-          onComplete={(c, n) => run.full && recordScore(scoreKey(level.id, 'kj', set.slug), (c / n) * 100)}
+          onComplete={(c, n) => run.full && saveScore && recordScore(scoreKey(level.id, 'kj', set.slug), (c / n) * 100)}
           onRestart={(keys) => start(run.mode, keys)}
         />
       </div>

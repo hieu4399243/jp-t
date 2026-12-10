@@ -1,5 +1,5 @@
 /**
- * Đăng nhập Google và lưu tiến độ học, sổ tay vào tài khoản (Firebase Auth + Firestore, tài liệu users/<uid>).
+ * Đăng nhập Google và lưu tiến độ học, sổ tay, lộ trình học vào tài khoản (Firebase Auth + Firestore, tài liệu users/<uid>).
  *
  * - Chưa đăng nhập: mọi thứ vẫn lưu trong localStorage như trước; Firebase chưa được tải.
  * - Đăng nhập lần đầu trên một máy: tiến độ đang có trên máy được gộp vào tài khoản.
@@ -12,8 +12,9 @@ import type { Auth, User } from 'firebase/auth';
 import type { DocumentReference, Firestore, Unsubscribe } from 'firebase/firestore';
 import { firebaseConfig } from './firebase-config';
 import { getNotes, normalizeNotes, onNotesChange, replaceNotes, type NoteEntry } from './notebook';
+import { getPlans, normalizePlans, onPlansChange, replacePlans, type Plans } from './plan';
 import { emptyProgress, getProgress, normalizeProgress, onProgressChange, replaceProgress, type Progress } from './progress';
-import { mergeNotes, mergeProgress, sameData } from './sync';
+import { mergeNotes, mergePlans, mergeProgress, sameData } from './sync';
 
 export const cloudEnabled = firebaseConfig !== null;
 
@@ -122,11 +123,12 @@ let timer: ReturnType<typeof setTimeout> | null = null;
 let inflight = 0;
 let applying = false;
 
-function apply(progress: Progress, notes: NoteEntry[]) {
+function apply(progress: Progress, notes: NoteEntry[], plans: Plans) {
   applying = true;
   try {
     if (!sameData(progress, getProgress())) replaceProgress(progress);
     if (!sameData(notes, getNotes())) replaceNotes(notes);
+    if (!sameData(plans, getPlans())) replacePlans(plans);
   } finally {
     applying = false;
   }
@@ -150,7 +152,7 @@ async function upload() {
   inflight++;
   setAccount({ saving: true });
   try {
-    await setDoc(docRef, { progress: getProgress(), notebook: getNotes(), updatedAt: serverTimestamp() });
+    await setDoc(docRef, { progress: getProgress(), notebook: getNotes(), plans: getPlans(), updatedAt: serverTimestamp() });
     inflight--;
     if (!timer && inflight === 0) {
       storageSet(DIRTY_KEY, null);
@@ -192,19 +194,23 @@ async function onUser(user: User | null) {
     const dirty = storageGet(DIRTY_KEY) === '1';
     const remoteProgress = normalizeProgress(remote?.progress);
     const remoteNotes = normalizeNotes(remote?.notebook);
+    const remotePlans = normalizePlans(remote?.plans);
     let progress = remoteProgress;
     let notes = remoteNotes;
+    let plans = remotePlans;
     if (!remote) {
       progress = getProgress();
       notes = getNotes();
+      plans = getPlans();
     } else if (!linked || dirty) {
       progress = mergeProgress(getProgress(), remoteProgress);
       notes = mergeNotes(getNotes(), remoteNotes);
+      plans = mergePlans(getPlans(), remotePlans);
     }
-    apply(progress, notes);
+    apply(progress, notes, plans);
     storageSet(LINK_KEY, user.uid);
     docRef = ref;
-    if (!remote || !sameData({ progress, notes }, { progress: remoteProgress, notes: remoteNotes })) await upload();
+    if (!remote || !sameData({ progress, notes, plans }, { progress: remoteProgress, notes: remoteNotes, plans: remotePlans })) await upload();
     else storageSet(DIRTY_KEY, null);
     if (mine !== session) return;
 
@@ -216,11 +222,12 @@ async function onUser(user: User | null) {
         const data = s.data();
         const p = normalizeProgress(data.progress);
         const n = normalizeNotes(data.notebook);
+        const l = normalizePlans(data.plans);
         if (timer || inflight > 0) {
           // Máy này cũng vừa đổi: gộp hai bên rồi lưu lại.
-          apply(mergeProgress(getProgress(), p), mergeNotes(getNotes(), n));
+          apply(mergeProgress(getProgress(), p), mergeNotes(getNotes(), n), mergePlans(getPlans(), l));
           if (!timer) timer = setTimeout(() => void upload(), SAVE_DELAY);
-        } else apply(p, n);
+        } else apply(p, n, l);
       },
       (err) => setAccount({ error: messageOf(err) }),
     );
@@ -300,8 +307,8 @@ export async function signOut() {
   await fb.authMod.signOut(fb.auth);
   storageSet(LINK_KEY, null);
   storageSet(DIRTY_KEY, null);
-  // Xoá tiến độ trên máy: đã nằm trong tài khoản, người dùng sau trên máy này không thấy.
-  apply(emptyProgress(), []);
+  // Xoá tiến độ, sổ tay, lộ trình trên máy: đã nằm trong tài khoản, người dùng sau trên máy này không thấy.
+  apply(emptyProgress(), [], {});
   setAccount({ status: 'guest', user: undefined, saving: false, error: undefined });
 }
 
@@ -310,6 +317,7 @@ export function initCloud() {
   if (!cloudEnabled || typeof window === 'undefined') return;
   onProgressChange(localChanged);
   onNotesChange(localChanged);
+  onPlansChange(localChanged);
   // Lưu nốt khi đóng tab hoặc chuyển sang app khác.
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden' && timer) void upload();

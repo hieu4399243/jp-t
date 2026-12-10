@@ -3,6 +3,7 @@
  * (tiến độ học lúc chưa đăng nhập được giữ lại), hoặc khi máy có thay đổi chưa kịp lưu lên.
  */
 import type { NoteEntry } from './notebook';
+import type { Plans } from './plan';
 import type { Progress } from './progress';
 
 /** Thuộc ở một bên là thuộc; chưa thuộc chỉ giữ nếu không bên nào đã thuộc; điểm lấy cao nhất. */
@@ -30,6 +31,23 @@ export function mergeNotes(a: NoteEntry[], b: NoteEntry[]): NoteEntry[] {
     out.push(e);
   }
   return out.sort((x, y) => y.addedAt - x.addedAt);
+}
+
+/**
+ * Lộ trình lập sau thắng (lập lại là bỏ lộ trình cũ). Cùng một lộ trình thì gộp các ngày đã xong,
+ * ngày bắt đầu lấy theo bản sửa sau (dời lịch).
+ */
+export function mergePlans(a: Plans, b: Plans): Plans {
+  const out: Plans = { ...a };
+  for (const [id, p] of Object.entries(b)) {
+    const q = out[id];
+    if (!q || p.createdAt > q.createdAt) out[id] = p;
+    else if (p.createdAt === q.createdAt) {
+      const newer = p.updatedAt > q.updatedAt ? p : q;
+      out[id] = { ...newer, done: [...new Set([...q.done, ...p.done])].sort((x, y) => x - y) };
+    }
+  }
+  return out;
 }
 
 export function sameData(a: unknown, b: unknown): boolean {

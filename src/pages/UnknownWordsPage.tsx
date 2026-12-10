@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { Link } from '../components/Link';
 import { ProgressBar } from '../components/ProgressBar';
+import { TabBar } from '../components/TabBar';
 import { VoiceNotice } from '../components/VoiceNotice';
 import { WordList } from '../components/WordList';
 import type { Level, VocabPart, VocabSet, Word } from '../data/types';
@@ -109,7 +110,7 @@ export function UnknownWordsPage({ level, mode }: { level: Level; mode: VocabMod
         </div>
       ) : (
         <>
-          <nav className="tabs" aria-label="Chế độ học">
+          <TabBar active={mode} label="Chế độ học">
             {vocabModes.map((m) => (
               <Link
                 key={m.id}
@@ -122,7 +123,7 @@ export function UnknownWordsPage({ level, mode }: { level: Level; mode: VocabMod
                 {m.label}
               </Link>
             ))}
-          </nav>
+          </TabBar>
 
           {groups.length > 1 && (
             <div className="chips group-filter" role="group" aria-label="Lọc theo bộ">

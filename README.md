@@ -9,6 +9,7 @@ Trang web ôn tiếng Nhật cho người Việt, tổ chức theo kiểu "góc 
 | Mục | Nội dung |
 | --- | --- |
 | **Trang chủ** (không có tham số) | Bản đồ hành trình 3D (vẽ bằng SVG): con đường từ cổng torii (chặng Cơ bản) qua N5 lên đỉnh Phú Sĩ N1. Bấm trạm đã mở để vào học; trạm chưa có hiện "Sắp có". Khung bên dưới hiện số liệu, tiến độ của chặng. |
+| **Lộ trình học** (`?cap=n5&lo-trinh`) | Lối vào ở đầu trang N5. Chọn học xong N5 trong 14, 30, 60, 90 ngày hoặc tự nhập (7–180), xem trước mỗi ngày học bao nhiêu từ, chữ Hán, khoảng bao nhiêu phút, kèm lời khuyên và lịch tuần đầu. Từ vựng chia đều theo từng dòng (danh từ, động từ, tính từ… học song song), chữ Hán theo số thứ tự, ngữ pháp theo thứ tự dễ trước (câu danh từ, trợ từ, rồi các thể động từ), bài phân tích từ khoảng 1/3 lộ trình. Cứ 7 ngày một ngày ôn (chỉ gồm từ, chữ Hán chưa thuộc), ngày cuối tổng ôn. Mỗi ngày (`&lo-trinh=5`) học bằng danh sách, flashcard, trắc nghiệm, rồi bấm **Hoàn thành**; chậm lịch thì có nút dời lịch. Lưu cùng tiến độ (theo tài khoản nếu đăng nhập). |
 | **Sổ tay từ khó** (`?so-tay`) | Bấm **Lưu** cạnh từ (danh sách hoặc flashcard) để gom từ chưa nhớ, hoặc tự nhập từ (gõ từ có sẵn trong dữ liệu thì được gợi ý điền sẵn cách đọc, nghĩa). Ôn bằng danh sách hoặc flashcard. Lưu trong `localStorage`. |
 | **Chặng Cơ bản** (`?cap=co-ban`) | 24 câu chào hỏi kèm hoàn cảnh dùng, cách đọc chữ cái Latinh, bảng Hiragana/Katakana (bấm để nghe, có bài nhận mặt chữ). |
 | **Chữ Hán** (`?cap=n5&muc=chu-han`) | 185 bộ thủ (lọc bộ thường gặp ★, tìm kiếm, trắc nghiệm). Chữ Hán N5 chia bộ 20 chữ: âm Hán Việt, On, Kun, từ ví dụ. Có flashcard và 4 kiểu trắc nghiệm. |
@@ -20,7 +21,7 @@ Trang web ôn tiếng Nhật cho người Việt, tổ chức theo kiểu "góc 
 
 - Romaji được sinh tự động từ kana, âm Hán Việt của từ được ghép từ danh sách chữ Hán.
 - Phát âm dùng Web Speech API của trình duyệt (giọng `ja-JP`), nên không cần file âm thanh.
-- Tiến độ (từ/chữ đã thuộc, từ đánh dấu chưa thuộc, điểm cao nhất) lưu trong `localStorage`, không cần tài khoản. Đăng nhập Google (nếu đã cấu hình Firebase, xem dưới) thì tiến độ và sổ tay lưu theo tài khoản, học tiếp được trên máy khác. Mã tiến độ có tiền tố cấp độ (`n5:danh-tu-12`) nên các cấp không lẫn vào nhau. Tiến độ cũ (trước khi chia cấp) tự chuyển sang N5.
+- Tiến độ (từ/chữ đã thuộc, từ đánh dấu chưa thuộc, điểm cao nhất) lưu trong `localStorage`, không cần tài khoản. Đăng nhập Google (nếu đã cấu hình Firebase, xem dưới) thì tiến độ, sổ tay và lộ trình lưu theo tài khoản, học tiếp được trên máy khác. Mã tiến độ có tiền tố cấp độ (`n5:danh-tu-12`) nên các cấp không lẫn vào nhau. Tiến độ cũ (trước khi chia cấp) tự chuyển sang N5.
 - Đường dẫn cũ không có `cap` (ví dụ `?tv=danh-tu`) vẫn mở vào N5.
 - Phím tắt: `1–4` chọn đáp án, `Enter` sang câu tiếp, `Space` lật flashcard, `←/→` chuyển thẻ.
 
@@ -80,9 +81,9 @@ src/
     level.ts    Hàm tra cứu trong một cấp (tìm bộ từ, bài ngữ pháp...)
     parse.ts    Đọc các file văn bản thành dữ liệu
     kana.ts, types.ts
-  lib/          Logic thuần: router, progress (localStorage), cloud + sync (đăng nhập, đồng bộ tài khoản), quiz, romaji, chấm đáp án, phát âm
+  lib/          Logic thuần: router, progress (localStorage), cloud + sync (đăng nhập, đồng bộ tài khoản), plan (chia lộ trình theo ngày), quiz, romaji, chấm đáp án, phát âm
   components/   Flashcards, ChoiceQuiz, TypingQuiz, WordList, RichText, Layout...
-  pages/        HomePage (chọn cấp), HubPage (5 mục của một cấp), VocabSetPage, KanjiSetPage, RadicalsPage, GrammarPage, AnalysisPage, KanaPanel
+  pages/        HomePage (chọn cấp), HubPage (5 mục của một cấp), VocabSetPage, KanjiSetPage, RadicalsPage, GrammarPage, AnalysisPage, PlanPage (lộ trình học), KanaPanel
   __tests__/    Test dữ liệu và logic (vitest)
 ```
 
@@ -92,6 +93,7 @@ src/
 2. Chép `src/data/n5/index.ts` sang `src/data/n4/index.ts`, đổi `LEVEL = 'n4'`, tên sách, lời giới thiệu, mô tả các bộ.
 3. Trong `src/data/levels.ts`: thêm `n4` vào `levels`. Trạm N4 trên lộ trình ở trang chủ sẽ tự mở.
 4. Chạy `npm test`: test dữ liệu tự chạy cho mọi cấp.
+5. (Tuỳ chọn) Lộ trình học tự có cho cấp mới, ngữ pháp xếp theo thứ tự sách. Muốn xếp lại thứ tự học thì thêm cấp đó vào `curated` trong `src/lib/plan.ts`.
 
 ## Sửa và thêm nội dung
 

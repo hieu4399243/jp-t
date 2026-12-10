@@ -6,6 +6,7 @@ import { Flashcards } from '../components/Flashcards';
 import { Link } from '../components/Link';
 import { AutoNoteToggle } from '../components/NoteButton';
 import { ProgressBar } from '../components/ProgressBar';
+import { TabBar } from '../components/TabBar';
 import { TypingQuiz } from '../components/TypingQuiz';
 import { VoiceNotice } from '../components/VoiceNotice';
 import { WordList } from '../components/WordList';
@@ -61,7 +62,7 @@ export function VocabSetPage({ level, slug, mode }: { level: Level; slug: string
         </div>
       </header>
 
-      <nav className="tabs" aria-label="Chế độ học">
+      <TabBar active={mode} label="Chế độ học">
         {vocabModes.map((m) => (
           <Link
             key={m.id}
@@ -74,7 +75,7 @@ export function VocabSetPage({ level, slug, mode }: { level: Level; slug: string
             {m.label}
           </Link>
         ))}
-      </nav>
+      </TabBar>
 
       <VoiceNotice />
 

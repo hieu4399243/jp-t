@@ -26,7 +26,22 @@ import type { NoteEntry } from '../lib/notebook';
 import { migrateMoved, migrateV1, normalizeProgress } from '../lib/progress';
 import { parseRoute, routeToSearch, type Route } from '../lib/router';
 import { speechText } from '../lib/speech';
-import { mergeNotes, mergeProgress } from '../lib/sync';
+import { mergeNotes, mergePlans, mergeProgress } from '../lib/sync';
+import {
+  addDays,
+  buildPlan,
+  calendarDay,
+  curated,
+  daysBetween,
+  formatDate,
+  isReviewDay,
+  nextDay,
+  normalizePlans,
+  planAvailable,
+  spread,
+  summarize,
+  type Plan,
+} from '../lib/plan';
 import { buildIndex, suggest } from '../lib/suggest';
 import { levels } from '../data/levels';
 import { findInSentence, fold } from '../lib/text';
@@ -269,6 +284,10 @@ describe('định tuyến', () => {
     { page: 'radicals', level: 'n5', filter: 'thuong-gap' },
     { page: 'grammar', level: 'n5', id: 'the-te' },
     { page: 'analysis', level: 'n5', id: 'phan-biet-wa-ga' },
+    { page: 'plan', level: 'n5' },
+    { page: 'plan', level: 'n5', day: 12 },
+    { page: 'plan', level: 'n5', day: 3, part: 'chu-han', mode: 'flashcard' },
+    { page: 'plan', level: 'n5', day: 3, part: 'ngu-phap' },
   ];
 
   it.each(routes.map((r) => [routeToSearch(r) || '(trang chủ)', r] as const))('%s tạo và đọc lại khớp nhau', (_search, r) => {
@@ -294,6 +313,16 @@ describe('định tuyến', () => {
     expect(parseRoute('?tv=danh-tu&che-do=xyz')).toEqual({ page: 'vocab', level: 'n5', slug: 'danh-tu', mode: 'danh-sach' });
     expect(parseRoute('?np=the-te')).toEqual({ page: 'grammar', level: 'n5', id: 'the-te' });
     expect(parseRoute('?bt=')).toEqual({ page: 'radicals', level: 'n5', filter: 'tat-ca' });
+  });
+
+  it('lộ trình: đường dẫn gọn, ngày sai thì về bảng các ngày', () => {
+    expect(routeToSearch({ page: 'plan', level: 'n5' })).toBe('?cap=n5&lo-trinh');
+    expect(routeToSearch({ page: 'plan', level: 'n5', day: 5, part: 'tu-vung', mode: 'danh-sach' })).toBe('?cap=n5&lo-trinh=5&phan=tu-vung');
+    expect(parseRoute('?cap=n5&lo-trinh=')).toEqual({ page: 'plan', level: 'n5' });
+    expect(parseRoute('?cap=n5&lo-trinh=abc')).toEqual({ page: 'plan', level: 'n5' });
+    expect(parseRoute('?cap=n5&lo-trinh=0')).toEqual({ page: 'plan', level: 'n5' });
+    expect(parseRoute('?cap=n5&lo-trinh=2&phan=xyz')).toEqual({ page: 'plan', level: 'n5', day: 2 });
+    expect(parseRoute('?lo-trinh')).toEqual({ page: 'plan', level: 'n5' });
   });
 });
 
@@ -470,5 +499,124 @@ describe('tự điền nghĩa (danh sách từ, chế độ ẩn nghĩa)', () =>
     expect(checkMeaning('tuần sau', 'tuần trước')).toBe('close');
     expect(checkMeaning('xe đạp', 'bác sĩ')).toBe('wrong');
     expect(checkMeaning('   ', 'bác sĩ')).toBe('wrong');
+  });
+});
+
+describe('lộ trình học', () => {
+  const ids = <T extends { id: string }>(xs: T[]) => xs.map((x) => x.id);
+  const studyOf = (days: number) => buildPlan(n5, days).filter((d) => d.kind === 'study');
+
+  it('chỉ lập cho cấp có chữ Hán, ngữ pháp', () => {
+    expect(planAvailable(n5)).toBe(true);
+    expect(planAvailable(coBan)).toBe(false);
+  });
+
+  it('chia đều, giữ thứ tự, lệch nhau nhiều nhất một phần tử', () => {
+    const parts = spread([1, 2, 3, 4, 5, 6, 7], 3);
+    expect(parts.flat()).toEqual([1, 2, 3, 4, 5, 6, 7]);
+    expect(parts.map((p) => p.length)).toEqual([2, 2, 3]);
+    expect(spread([1, 2], 4).flat()).toEqual([1, 2]);
+  });
+
+  it('thứ tự ngữ pháp, bài phân tích tự chọn khớp đủ dữ liệu N5', () => {
+    expect([...curated.n5.grammar].sort()).toEqual(ids(n5.grammarSections).sort());
+    expect([...curated.n5.analyses].sort()).toEqual(ids(n5.analyses).sort());
+  });
+
+  it('30 ngày: ôn vào ngày 7, 14, 21, 28, tổng ôn ngày 30', () => {
+    const plan = buildPlan(n5, 30);
+    expect(plan).toHaveLength(30);
+    expect(plan.map((d) => d.day)).toEqual(Array.from({ length: 30 }, (_, i) => i + 1));
+    expect(plan.filter((d) => d.kind === 'review').map((d) => d.day)).toEqual([7, 14, 21, 28]);
+    expect(plan[29].kind).toBe('final');
+    expect(plan[6].covers).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(plan[29].covers).toHaveLength(25);
+    // Ngày ôn gom nội dung các ngày được ôn.
+    expect(ids(plan[6].words)).toEqual(plan.slice(0, 6).flatMap((d) => ids(d.words)));
+    expect(isReviewDay(14, 30)).toBe(true);
+    expect(isReviewDay(15, 30)).toBe(false);
+  });
+
+  it.each([7, 8, 14, 30, 45, 60, 90, 180])('%i ngày: mỗi từ, chữ Hán, bài học xuất hiện đúng một lần', (days) => {
+    const study = studyOf(days);
+    expect(study.length).toBeGreaterThan(0);
+    expect(ids(study.flatMap((d) => d.words)).sort()).toEqual(ids(vocabSets.flatMap((s) => s.words)).sort());
+    expect(ids(study.flatMap((d) => d.kanji)).sort()).toEqual(ids(kanjiList).sort());
+    expect(ids(study.flatMap((d) => d.grammar)).sort()).toEqual(ids(grammarSections).sort());
+    expect(ids(study.flatMap((d) => d.analyses)).sort()).toEqual(ids(n5.analyses).sort());
+    // Ngày nào cũng có từ mới, và số từ giữa các ngày chênh nhau ít.
+    const counts = study.map((d) => d.words.length);
+    expect(Math.min(...counts)).toBeGreaterThan(0);
+    expect(Math.max(...counts) - Math.min(...counts)).toBeLessThanOrEqual(wordStreamsCount());
+  });
+
+  function wordStreamsCount() {
+    return vocabSets.filter((s) => s.part === 'tu-loai').length + 1;
+  }
+
+  it('ngày nào cũng có cả danh từ lẫn động từ; ngữ pháp bắt đầu từ câu danh từ', () => {
+    const study = studyOf(30);
+    const nouns = new Set(findSet('danh-tu')!.words.map((w) => w.id));
+    const verbs = new Set(['dong-tu-1', 'dong-tu-2', 'dong-tu-3'].flatMap((s) => findSet(s)!.words.map((w) => w.id)));
+    for (const d of study) {
+      expect(d.words.some((w) => nouns.has(w.id))).toBe(true);
+      expect(d.words.some((w) => verbs.has(w.id))).toBe(true);
+    }
+    expect(study[0].grammar[0].id).toBe('danh-tu');
+    // Bài phân tích chỉ có từ khoảng 1/3 lộ trình trở đi.
+    const firstAnalysis = study.findIndex((d) => d.analyses.length > 0);
+    expect(firstAnalysis).toBeGreaterThanOrEqual(Math.floor(study.length * 0.35));
+  });
+
+  it('càng ít ngày thì mỗi ngày học càng nhiều', () => {
+    const [d14, d30, d60, d90] = [14, 30, 60, 90].map((n) => summarize(buildPlan(n5, n)));
+    expect(d14.words).toBeGreaterThan(d30.words);
+    expect(d30.minutes).toBeGreaterThan(d60.minutes);
+    expect(d60.minutes).toBeGreaterThan(d90.minutes);
+    expect(d30.studyDays + d30.reviewDays).toBe(30);
+    expect(d30.lessons).toBe(n5.grammarSections.length + n5.analyses.length);
+  });
+
+  it('số ngày ngoài khoảng cho phép được đưa về 7–180', () => {
+    expect(buildPlan(n5, 2)).toHaveLength(7);
+    expect(buildPlan(n5, 999)).toHaveLength(180);
+  });
+
+  it('ngày tháng', () => {
+    expect(addDays('2026-12-30', 3)).toBe('2027-01-02');
+    expect(addDays('2026-03-01', -1)).toBe('2026-02-28');
+    expect(daysBetween('2026-12-10', '2027-01-09')).toBe(30);
+    expect(formatDate('2026-12-10')).toBe('T5, 10/12');
+    expect(formatDate('2026-12-13', false)).toBe('13/12');
+    const plan: Plan = { level: 'n5', days: 30, start: '2026-12-10', createdAt: 1, updatedAt: 1, done: [1, 2, 4] };
+    expect(calendarDay(plan, '2026-12-10')).toBe(1);
+    expect(calendarDay(plan, '2026-12-14')).toBe(5);
+    expect(calendarDay(plan, '2026-12-01')).toBeLessThan(1);
+    expect(nextDay(plan)).toBe(3);
+    expect(nextDay({ ...plan, done: Array.from({ length: 30 }, (_, i) => i + 1) })).toBeUndefined();
+  });
+
+  it('đọc dữ liệu lộ trình: bỏ mục hỏng, ngày đã xong ngoài khoảng', () => {
+    const plans = normalizePlans({
+      n5: { days: 30, start: '2026-12-10', createdAt: 5, done: [3, 1, 1, 31, 0, 'x'] },
+      n4: { days: 30, start: 'hôm nay' },
+      n3: null,
+    });
+    expect(Object.keys(plans)).toEqual(['n5']);
+    expect(plans.n5).toEqual({ level: 'n5', days: 30, start: '2026-12-10', createdAt: 5, updatedAt: 5, done: [1, 3] });
+    expect(normalizePlans([1, 2])).toEqual({});
+    expect(normalizePlans(undefined)).toEqual({});
+  });
+
+  it('gộp lộ trình hai máy: lập sau thắng, cùng lộ trình thì gộp ngày đã xong', () => {
+    const base: Plan = { level: 'n5', days: 30, start: '2026-12-10', createdAt: 10, updatedAt: 10, done: [1, 2] };
+    expect(mergePlans({ n5: base }, {})).toEqual({ n5: base });
+    expect(mergePlans({}, { n5: base })).toEqual({ n5: base });
+    const newer: Plan = { ...base, days: 60, createdAt: 20, updatedAt: 20, done: [] };
+    expect(mergePlans({ n5: base }, { n5: newer }).n5).toEqual(newer);
+    expect(mergePlans({ n5: newer }, { n5: base }).n5).toEqual(newer);
+    const moved: Plan = { ...base, start: '2026-12-12', updatedAt: 30, done: [3] };
+    expect(mergePlans({ n5: base }, { n5: moved }).n5).toEqual({ ...moved, done: [1, 2, 3] });
+    expect(mergePlans({ n5: moved }, { n5: base }).n5).toEqual({ ...moved, done: [1, 2, 3] });
   });
 });

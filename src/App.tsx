@@ -12,6 +12,7 @@ import { HubPage } from './pages/HubPage';
 import { KanjiSetPage } from './pages/KanjiSetPage';
 import { NotebookPage } from './pages/NotebookPage';
 import { NotFound } from './pages/NotFound';
+import { PlanPage } from './pages/PlanPage';
 import { RadicalsPage } from './pages/RadicalsPage';
 import { UnknownWordsPage } from './pages/UnknownWordsPage';
 import { VocabSetPage } from './pages/VocabSetPage';
@@ -37,6 +38,8 @@ function pageTitle(route: LevelRoute, level: Level): string {
       const a = findAnalysis(level, route.id);
       return a ? plainText(a.title) : 'Không tìm thấy';
     }
+    case 'plan':
+      return route.day ? `Ngày ${route.day} · Lộ trình học` : 'Lộ trình học';
   }
 }
 
@@ -63,6 +66,9 @@ function LevelPage({ route, level }: { route: LevelRoute; level: Level }) {
       return <GrammarPage level={level} id={route.id} />;
     case 'analysis':
       return <AnalysisPage level={level} id={route.id} />;
+    case 'plan':
+      // key: chuyển giữa bảng các ngày và từng ngày thì làm mới trang (đóng khung đổi số ngày nếu đang mở).
+      return <PlanPage key={route.day ?? 0} level={level} day={route.day} part={route.part} mode={route.mode} />;
   }
 }
 

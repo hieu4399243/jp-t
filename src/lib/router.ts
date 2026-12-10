@@ -14,6 +14,8 @@ import { BASIC_LEVEL, movedSets } from './migrate';
  *   ?cap=n5&bt=tat-ca|thuong-gap          bảng bộ thủ
  *   ?cap=n5&np=<phần ngữ pháp>            ví dụ ?cap=n5&np=the-te
  *   ?cap=n5&pt=<bài phân tích>            ví dụ ?cap=n5&pt=phan-biet-wa-ga
+ *   ?cap=n5&lo-trinh                      lộ trình học (chưa lập thì là trang tư vấn chọn số ngày)
+ *   ?cap=n5&lo-trinh=5&phan=chu-han&che-do=flashcard   ngày 5 của lộ trình
  * Đường dẫn cũ (trước khi chia cấp độ) không có `cap` thì hiểu là N5.
  * Chỉ dùng query nên chạy được trên mọi static hosting mà không cần cấu hình rewrite.
  */
@@ -21,6 +23,8 @@ import { BASIC_LEVEL, movedSets } from './migrate';
 export type HubTab = 'co-ban' | 'chu-han' | 'tu-vung' | 'ngu-phap' | 'phan-tich';
 export type VocabMode = 'danh-sach' | 'flashcard' | 'trac-nghiem';
 export type RadicalFilter = 'tat-ca' | 'thuong-gap';
+/** Phần học trong một ngày của lộ trình */
+export type PlanPart = 'tu-vung' | 'chu-han' | 'ngu-phap';
 
 export type LevelRoute =
   | { page: 'hub'; level: string; tab: HubTab; script: Script }
@@ -28,7 +32,8 @@ export type LevelRoute =
   | { page: 'kanji'; level: string; slug: string; mode: VocabMode }
   | { page: 'radicals'; level: string; filter: RadicalFilter }
   | { page: 'grammar'; level: string; id: string }
-  | { page: 'analysis'; level: string; id: string };
+  | { page: 'analysis'; level: string; id: string }
+  | { page: 'plan'; level: string; day?: number; part?: PlanPart; mode?: VocabMode };
 
 /** Sổ tay chung cho mọi cấp; `level` là cấp đang học lúc mở sổ tay (để header và đường dẫn quay về đúng cấp). */
 export type Route = { page: 'home' } | { page: 'notebook'; level?: string } | LevelRoute;
@@ -50,7 +55,8 @@ const vocabModes: VocabMode[] = ['danh-sach', 'flashcard', 'trac-nghiem'];
 
 /** Cấp độ cho đường dẫn cũ, khi trang chỉ có N5. */
 const LEGACY_LEVEL = 'n5';
-const levelParams = ['muc', 'tv', 'kj', 'bt', 'np', 'pt'];
+const levelParams = ['muc', 'tv', 'kj', 'bt', 'np', 'pt', 'lo-trinh'];
+const planParts: PlanPart[] = ['tu-vung', 'chu-han', 'ngu-phap'];
 
 /** Đường dẫn cũ vẫn mở được. */
 const legacyTabs: Record<string, HubTab> = { 'bang-chu-cai': 'co-ban' };
@@ -78,6 +84,15 @@ export function parseRoute(search: string): Route {
   if (np) return { page: 'grammar', level, id: np };
   const pt = q.get('pt');
   if (pt) return { page: 'analysis', level, id: pt };
+  if (q.has('lo-trinh')) {
+    const day = Number(q.get('lo-trinh'));
+    const phan = q.get('phan') as PlanPart | null;
+    if (!Number.isInteger(day) || day < 1) return { page: 'plan', level };
+    const route: LevelRoute = { page: 'plan', level, day };
+    if (phan && planParts.includes(phan)) route.part = phan;
+    if (q.has('che-do')) route.mode = modeOf(q);
+    return route;
+  }
   const muc = q.get('muc') ?? '';
   const tab = hubTabs.includes(muc as HubTab) ? (muc as HubTab) : (legacyTabs[muc] ?? 'tu-vung');
   // Mục Kiến thức cơ bản chỉ có ở chặng Cơ bản.
@@ -109,8 +124,14 @@ export function routeToSearch(route: Route): string {
     case 'analysis':
       q.set('pt', route.id);
       break;
+    case 'plan':
+      q.set('lo-trinh', route.day ? String(route.day) : '');
+      if (route.day && route.part) q.set('phan', route.part);
+      if (route.day && route.mode && route.mode !== 'danh-sach') q.set('che-do', route.mode);
+      break;
   }
-  return `?${q.toString()}`;
+  // "lo-trinh=" không cần dấu bằng.
+  return `?${q.toString().replace(/=(?=&|$)/g, '')}`;
 }
 
 /** Giá trị href của liên kết. Trang chủ trỏ về đường dẫn hiện tại, bỏ phần query. */
@@ -131,6 +152,7 @@ export function tabOf(route: LevelRoute): HubTab {
     case 'analysis':
       return 'phan-tich';
     case 'vocab':
+    case 'plan':
       return 'tu-vung';
   }
 }
