@@ -8,7 +8,7 @@ import { VoiceNotice } from '../components/VoiceNotice';
 import { WordList } from '../components/WordList';
 import type { Script } from '../data/kana';
 import { defaultTab, levelTabs, patternCount, sectionsOf, setOfWord, setsOf } from '../data/level';
-import type { KanjiSet, Level, VocabSet } from '../data/types';
+import type { KanjiSet, Level, VocabPart, VocabSet } from '../data/types';
 import { normalizeRomaji } from '../lib/answer';
 import { planAvailable } from '../lib/plan';
 import { countKnown, countUnknown, hasLevelProgress, resetLevelProgress, scoreKey, useProgress, type Progress } from '../lib/progress';
@@ -330,36 +330,54 @@ function VocabHub({ level }: { level: Level }) {
         </div>
       ) : (
         <>
-          <h3 className="group-title">Phần 1: Từ vựng theo chủ đề</h3>
-          <div className="grid">
-            <TableGroupCard
-              title="Số đếm và lượng từ"
-              titleJp="数と助数詞"
-              icon="🔢"
-              desc="Số đếm và cách đếm đồ vật, con vật, người… (個・つ・枚・台・本・歳・匹・頭・杯・人)."
-              level={level}
-              sets={setsOf(level, 'so-dem')}
-              progress={progress}
-            />
-            <TableGroupCard
-              title="Thứ, ngày, tháng, giờ, phút"
-              titleJp="曜日・日付・時間"
-              icon="📅"
-              desc="Cách đọc thứ trong tuần, ngày, tháng, giờ và phút."
-              level={level}
-              sets={setsOf(level, 'thoi-gian')}
-              progress={progress}
-            />
-            {setsOf(level, 'chu-de').map((s) => (
-              <SetCard key={s.slug} level={level} set={s} progress={progress} />
-            ))}
-          </div>
-          <h3 className="group-title">Phần 2: Từ vựng theo từ loại</h3>
-          <div className="grid">
-            {setsOf(level, 'tu-loai').map((s) => (
-              <SetCard key={s.slug} level={level} set={s} progress={progress} />
-            ))}
-          </div>
+          {setsOf(level, 'bai-hoc').length > 0 && (
+            <>
+              <h3 className="group-title">Từ vựng theo bài</h3>
+              <div className="grid">
+                {setsOf(level, 'bai-hoc').map((s) => (
+                  <SetCard key={s.slug} level={level} set={s} progress={progress} />
+                ))}
+              </div>
+            </>
+          )}
+          {['chu-de', 'so-dem', 'thoi-gian'].some((p) => setsOf(level, p as VocabPart).length > 0) && (
+            <>
+              <h3 className="group-title">Phần 1: Từ vựng theo chủ đề</h3>
+              <div className="grid">
+                <TableGroupCard
+                  title="Số đếm và lượng từ"
+                  titleJp="数と助数詞"
+                  icon="🔢"
+                  desc="Số đếm và cách đếm đồ vật, con vật, người… (個・つ・枚・台・本・歳・匹・頭・杯・人)."
+                  level={level}
+                  sets={setsOf(level, 'so-dem')}
+                  progress={progress}
+                />
+                <TableGroupCard
+                  title="Thứ, ngày, tháng, giờ, phút"
+                  titleJp="曜日・日付・時間"
+                  icon="📅"
+                  desc="Cách đọc thứ trong tuần, ngày, tháng, giờ và phút."
+                  level={level}
+                  sets={setsOf(level, 'thoi-gian')}
+                  progress={progress}
+                />
+                {setsOf(level, 'chu-de').map((s) => (
+                  <SetCard key={s.slug} level={level} set={s} progress={progress} />
+                ))}
+              </div>
+            </>
+          )}
+          {setsOf(level, 'tu-loai').length > 0 && (
+            <>
+              <h3 className="group-title">Phần 2: Từ vựng theo từ loại</h3>
+              <div className="grid">
+                {setsOf(level, 'tu-loai').map((s) => (
+                  <SetCard key={s.slug} level={level} set={s} progress={progress} />
+                ))}
+              </div>
+            </>
+          )}
         </>
       )}
     </section>

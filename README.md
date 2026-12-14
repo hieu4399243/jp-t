@@ -1,8 +1,8 @@
 # JP-T · Góc học tiếng Nhật
 
-Trang web ôn tiếng Nhật cho người Việt, tổ chức theo kiểu "góc học tập" và chia theo cấp độ JLPT. Trang chủ để chọn cấp; mỗi cấp là một trang riêng (`?cap=n5`). Hiện có **N5**, nội dung chép từ sách **"Tổng ôn sơ cấp N5"** và xếp theo đúng cấu trúc của sách: Kiến thức cơ bản, Chữ Hán, Từ vựng, Ngữ pháp, Phân tích chuyên sâu. N4–N1 hiện "Sắp có". Có flashcard, trắc nghiệm, phát âm và lưu tiến độ.
+Trang web ôn tiếng Nhật cho người Việt, tổ chức theo kiểu "góc học tập" và chia theo cấp độ JLPT. Trang chủ để chọn cấp; mỗi cấp là một trang riêng (`?cap=n5`). Hiện có **N5**, nội dung chép từ sách **"Tổng ôn sơ cấp N5"** và xếp theo đúng cấu trúc của sách: Kiến thức cơ bản, Chữ Hán, Từ vựng, Ngữ pháp, Phân tích chuyên sâu. **N4** chép từ ba tài liệu khóa sơ cấp N4 của Dũng Mori (Từ vựng N4, Kanji N4 theo bài 15–33; Tổng hợp ngữ pháp N4, 137 mẫu). N3–N1 hiện "Sắp có". Có flashcard, trắc nghiệm, phát âm và lưu tiến độ.
 
-> **Bản quyền:** nội dung trong `src/data/n5/` được chép từ một cuốn sách thương mại. Chỉ nên dùng cá nhân (chạy trên máy, hoặc deploy ở chế độ riêng tư). Cần xin phép tác giả/nhà xuất bản trước khi đưa lên mạng công khai.
+> **Bản quyền:** nội dung trong `src/data/n5/` và `src/data/n4/` được chép từ sách, tài liệu thương mại. Chỉ nên dùng cá nhân (chạy trên máy, hoặc deploy ở chế độ riêng tư). Cần xin phép tác giả/nhà xuất bản trước khi đưa lên mạng công khai.
 
 ## Tính năng
 
@@ -11,12 +11,14 @@ Trang web ôn tiếng Nhật cho người Việt, tổ chức theo kiểu "góc 
 | **Trang chủ** (không có tham số) | Bản đồ hành trình 3D (vẽ bằng SVG): con đường từ cổng torii (chặng Cơ bản) qua N5 lên đỉnh Phú Sĩ N1. Bấm trạm đã mở để vào học; trạm chưa có hiện "Sắp có". Khung bên dưới hiện số liệu, tiến độ của chặng. |
 | **Lộ trình học** (`?cap=n5&lo-trinh`) | Lối vào ở đầu trang N5. Chọn học xong N5 trong 14, 30, 60, 90 ngày hoặc tự nhập (7–180), xem trước mỗi ngày học bao nhiêu từ, chữ Hán, khoảng bao nhiêu phút, kèm lời khuyên và lịch tuần đầu. Từ vựng chia đều theo từng dòng (danh từ, động từ, tính từ… học song song), chữ Hán theo số thứ tự, ngữ pháp theo thứ tự dễ trước (câu danh từ, trợ từ, rồi các thể động từ), bài phân tích từ khoảng 1/3 lộ trình. Cứ 7 ngày một ngày ôn (chỉ gồm từ, chữ Hán chưa thuộc), ngày cuối tổng ôn. Mỗi ngày (`&lo-trinh=5`) học bằng danh sách, flashcard, trắc nghiệm, rồi bấm **Hoàn thành**; chậm lịch thì có nút dời lịch. Lưu cùng tiến độ (theo tài khoản nếu đăng nhập). |
 | **Sổ tay từ khó** (`?so-tay`) | Bấm **Lưu** cạnh từ (danh sách hoặc flashcard) để gom từ chưa nhớ, hoặc tự nhập từ (gõ từ có sẵn trong dữ liệu thì được gợi ý điền sẵn cách đọc, nghĩa). Ôn bằng danh sách hoặc flashcard. Lưu trong `localStorage`. |
+| **Tài liệu PDF** (`?tai-lieu`) | Lối vào ở header (📚) và cuối trang chủ. Mỗi tài liệu là một thẻ có ảnh bìa, cấp độ, số trang, dung lượng, tác giả. Bấm vào (`?tai-lieu=<slug>`) để đọc mô tả, "Bên trong có gì" và **xem thử vài trang** dạng ảnh nhẹ (~100 KB/trang) dù file gốc nặng hàng chục MB. Nút **Tải PDF** và **Mở trên Google Drive** trỏ về file gốc trên Drive của tác giả, web không chứa file PDF. Cách thêm tài liệu: xem mục "Thêm tài liệu PDF". |
 | **Chặng Cơ bản** (`?cap=co-ban`) | 24 câu chào hỏi kèm hoàn cảnh dùng, cách đọc chữ cái Latinh, bảng Hiragana/Katakana (bấm để nghe, có bài nhận mặt chữ). |
 | **Chữ Hán** (`?cap=n5&muc=chu-han`) | 185 bộ thủ (lọc bộ thường gặp ★, tìm kiếm, trắc nghiệm). Chữ Hán N5 chia bộ 20 chữ: âm Hán Việt, On, Kun, từ ví dụ. Có flashcard và 4 kiểu trắc nghiệm. |
 | **Từ vựng** (`?cap=n5&muc=tu-vung`) | Phần 1 theo chủ đề: số đếm và lượng từ, thứ/ngày/tháng/giờ/phút, từ để hỏi, こそあど, cơ thể, màu sắc, quốc gia, nghề nghiệp. Phần 2 theo từ loại: danh từ, tính từ い/な, katakana (kèm từ gốc), động từ nhóm 1/2/3 (kèm thể ます), phó từ. |
 | **Từ chưa thuộc** (`?cap=n5&tv=chua-thuoc`) | Nút "Ôn … từ chưa thuộc" ở mục Từ vựng (chỉ hiện khi có từ đã đánh dấu). Gom các từ bạn đã đánh dấu **Chưa thuộc** (nút cạnh từ trong danh sách) hoặc **Chưa nhớ** (flashcard) của cả cấp, lọc theo bộ (bảng số đếm, bảng thời gian gom thành một nhóm), học bằng danh sách, flashcard, trắc nghiệm. Danh sách chốt lúc mở trang: từ vừa thuộc vẫn nằm lại tới lần mở sau. Điểm trắc nghiệm ở đây không được lưu. |
 | Học một bộ từ (`?cap=n5&tv=<slug>`) | **Danh sách**: đánh dấu từng từ Chưa thuộc / Đã thuộc (bấm lại để bỏ dấu), lọc theo dấu, ẩn nghĩa để tự gõ nghĩa (chấm không cần dấu, gõ đúng thì tự đánh dấu Đã thuộc). **Flashcard**: lật thẻ, đánh dấu đã nhớ, xáo thẻ. **Trắc nghiệm**: Nhật → Việt, Việt → Nhật, Chọn cách đọc, Nghe, Gõ cách đọc. Bảng số đếm chỉ luyện Gõ và Nghe. |
 | **Ngữ pháp** (`?cap=n5&np=<id>`) | 3 phần: động từ (8 thể), tính từ – danh từ, trợ từ. Mỗi bài có bảng chia, các mẫu câu kèm ví dụ có phát âm, và luyện tập: Câu → Mẫu, Dịch câu, Mẫu → Nghĩa. |
+| **N4** (`?cap=n4`) | Chữ Hán: 202 chữ chia theo bài 15–33. Từ vựng: 19 bộ theo bài, mỗi từ có loại từ (danh từ, động từ nhóm 1/2/3, tính từ い/な, phó từ, cụm từ). Ngữ pháp: 137 mẫu chia 16 bài theo chủ đề trong 3 phần, mỗi mẫu có ví dụ (hội thoại hiện từng lượt lời), phần giải thích cách dùng, lưu ý ☆, câu sai/đúng và bảng chia/bảng so sánh. |
 | **Phân tích chuyên sâu** (`?cap=n5&pt=<id>`) | 10 bài so sánh các mẫu dễ nhầm (見られる/見える, 得意/上手, たら/た後で, て/てから, は/が, に/へ, と/に, で作る/から作る, だけ/しか, あげる/くれる), trình bày hai cột như trong sách. |
 
 - Romaji được sinh tự động từ kana, âm Hán Việt của từ được ghép từ danh sách chữ Hán.
@@ -43,6 +45,7 @@ Các lệnh khác:
 | `npm test` | Kiểm tra dữ liệu và logic |
 | `npm run build` | Kiểm tra kiểu TypeScript và build ra thư mục `dist/` |
 | `npm run preview` | Xem thử bản build |
+| `npm run tai-lieu` | Cắt ảnh xem trước cho tài liệu PDF (chỉ chạy trên macOS, xem mục "Thêm tài liệu PDF") |
 
 ## Triển khai (deploy)
 
@@ -77,7 +80,10 @@ src/
   data/
     co-ban/     Chặng Cơ bản: câu chào hỏi, chữ cái Latinh (bảng kana ở kana.ts)
     n5/         Nội dung N5: các file văn bản (chép từ sách) và index.ts gom thành một cấp độ
+    n4/         Nội dung N4: tu-vung.txt (theo bài, có cột loại từ), kanji.txt (chia bài bằng dòng "## bai-15|Bài 15"), ngu-phap.txt
+    pos.ts      Tên tiếng Việt của ký hiệu loại từ (N, V I, Aな...)
     levels.ts   Danh sách cấp độ đã có và sắp có
+    tai-lieu.json, documents.ts   Danh sách tài liệu PDF và hàm đọc (ảnh xem trước ở public/tai-lieu/<slug>/)
     level.ts    Hàm tra cứu trong một cấp (tìm bộ từ, bài ngữ pháp...)
     parse.ts    Đọc các file văn bản thành dữ liệu
     kana.ts, types.ts
@@ -85,19 +91,53 @@ src/
   components/   Flashcards, ChoiceQuiz, TypingQuiz, WordList, RichText, Layout...
   pages/        HomePage (chọn cấp), HubPage (5 mục của một cấp), VocabSetPage, KanjiSetPage, RadicalsPage, GrammarPage, AnalysisPage, PlanPage (lộ trình học), KanaPanel
   __tests__/    Test dữ liệu và logic (vitest)
+scripts/
+  tai-lieu.mjs        npm run tai-lieu: tìm PDF, gọi pdf-preview.swift, ghi số trang và dung lượng vào tai-lieu.json
+  pdf-preview.swift   Cắt trang PDF thành ảnh AVIF + JPEG bằng PDFKit của macOS
 ```
 
-## Thêm cấp độ mới (ví dụ N4)
+## Thêm tài liệu PDF
 
-1. Tạo thư mục `src/data/n4/` với các file văn bản cùng định dạng như `src/data/n5/` (thiếu phần nào thì bỏ file đó; mục tương ứng sẽ tự ẩn).
-2. Chép `src/data/n5/index.ts` sang `src/data/n4/index.ts`, đổi `LEVEL = 'n4'`, tên sách, lời giới thiệu, mô tả các bộ.
-3. Trong `src/data/levels.ts`: thêm `n4` vào `levels`. Trạm N4 trên lộ trình ở trang chủ sẽ tự mở.
+Web không chứa file PDF (file nặng, và tác giả nên giữ quyền quản lý file). Web chỉ giữ vài trang cắt thành ảnh để xem thử, còn nút tải trỏ về Google Drive.
+
+1. Tải file PDF về máy, để ở `~/Desktop` (hoặc thư mục khác).
+2. Thêm một mục vào `src/data/tai-lieu.json`:
+
+   ```json
+   {
+     "slug": "tu-vung-n4",
+     "title": "Tổng hợp từ vựng N4",
+     "file": "TỪ VỰNG N4.pdf",
+     "drive": "https://drive.google.com/file/d/<mã file>/view",
+     "levels": ["n4"],
+     "author": "Tên tác giả · trang/nhóm",
+     "description": "Một đoạn ngắn: tài liệu là gì, hợp với ai, dùng thế nào.",
+     "contents": ["Mỗi ý một dòng: bên trong có những phần gì"],
+     "preview": [
+       { "page": 3, "caption": "Bài 1" },
+       { "page": 20, "caption": "Bảng tổng hợp" }
+     ]
+   }
+   ```
+
+   - `slug` thành đường dẫn `?tai-lieu=<slug>`; `file` là tên file PDF trên máy; `levels` là mã cấp trên lộ trình (`co-ban`, `n5`…`n1`).
+   - `preview`: các trang cho xem thử (3–5 trang là đủ, trang bìa luôn có sẵn). Bỏ trống (`[]`) thì script tự chọn trang 2 và hai trang ở khoảng 1/3, 2/3 file, rồi ghi lại vào đây để sửa chú thích.
+3. Chạy `npm run tai-lieu` (PDF ở thư mục khác thì `npm run tai-lieu -- <thư mục>`). Script cắt ảnh vào `public/tai-lieu/<slug>/` và điền `pages`, `bytes`, `ratio`. Tài liệu đã có ảnh thì bỏ qua; đổi trang xem thử thì chạy `npm run tai-lieu -- --lam-lai`.
+4. Chạy `npm test`: test báo nếu thiếu ảnh, trang xem thử vượt quá số trang, hoặc link Drive sai dạng.
+
+Nên ghi rõ tác giả và xin phép trước khi đưa tài liệu của người khác lên web.
+
+## Thêm cấp độ mới (ví dụ N3)
+
+1. Tạo thư mục `src/data/n3/` với các file văn bản cùng định dạng như `src/data/n5/` hoặc `src/data/n4/` (thiếu phần nào thì bỏ file đó; mục tương ứng sẽ tự ẩn).
+2. Chép `src/data/n4/index.ts` sang `src/data/n3/index.ts`, đổi `LEVEL = 'n3'`, tên sách, các phần ngữ pháp.
+3. Trong `src/data/levels.ts`: thêm `n3` vào `levels`. Trạm N3 trên lộ trình ở trang chủ sẽ tự mở.
 4. Chạy `npm test`: test dữ liệu tự chạy cho mọi cấp.
 5. (Tuỳ chọn) Lộ trình học tự có cho cấp mới, ngữ pháp xếp theo thứ tự sách. Muốn xếp lại thứ tự học thì thêm cấp đó vào `curated` trong `src/lib/plan.ts`.
 
 ## Sửa và thêm nội dung
 
-Toàn bộ nội dung N5 nằm trong các file văn bản ở `src/data/n5/`. Không cần viết code: mở file, sửa hoặc thêm dòng theo định dạng ghi ở đầu file (các dòng bắt đầu bằng `#`).
+Toàn bộ nội dung N5 nằm trong các file văn bản ở `src/data/n5/`, N4 ở `src/data/n4/` (cùng tên file, định dạng ghi ở đầu mỗi file). Không cần viết code: mở file, sửa hoặc thêm dòng theo định dạng ghi ở đầu file (các dòng bắt đầu bằng `#`).
 
 | File | Nội dung | Một dòng ví dụ |
 | --- | --- | --- |
@@ -113,6 +153,8 @@ Lưu ý:
 
 - Cột kana để trống nếu giống cột từ. Nhiều cách viết hoặc cách đọc thì ngăn bằng `/` (ví dụ `なん/なに`): khi gõ cách đọc, gõ cách nào cũng được tính đúng.
 - Trong ngữ pháp và phân tích, `**chữ**` hiển thị in đậm, `~~ます~~` hiển thị gạch bỏ (phần bỏ đi khi chia).
+- Ngữ pháp N4 có thêm: `- ý giải thích` (bắt đầu bằng `☆` là lưu ý), `X[×] câu sai |` hoặc `X câu | nghĩa` (ví dụ riêng của ý ngay trên, không dùng làm trắc nghiệm), bảng `T` đặt sau một mẫu thì thuộc riêng mẫu đó. Câu hội thoại viết liền `A: …　B: …` (cách bằng dấu cách toàn góc) để hiện mỗi lượt lời một dòng.
+- Từ vựng N4 có cột thứ 7 là loại từ theo ký hiệu của sách (`N`, `V I`, `N/V III`, `Aな`, `Exp`...).
 - Mã từ (`danh-tu-12`...) sinh theo thứ tự dòng trong bộ. Nên **thêm vào cuối bộ** để không làm lệch tiến độ đã lưu của người học.
 - Thêm bộ từ mới: thêm một dòng tiêu đề `## slug|tên|tên tiếng Nhật|biểu tượng|phần|kiểu`. `slug` sẽ thành URL `?tv=<slug>`.
 

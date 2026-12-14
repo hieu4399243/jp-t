@@ -4,11 +4,12 @@
  *   2. Thêm cấp đó vào `levels`. Trạm N4 trên lộ trình sẽ tự mở.
  */
 import { coBan } from './co-ban';
+import { n4 } from './n4';
 import { n5 } from './n5';
 import type { Level } from './types';
 
 /** Các cấp đã có nội dung. */
-export const levels: Level[] = [coBan, n5];
+export const levels: Level[] = [coBan, n5, n4];
 
 export function findLevel(id: string): Level | undefined {
   return levels.find((l) => l.id === id);

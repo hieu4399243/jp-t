@@ -8,7 +8,8 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "tai-lieu": "node scripts/tai-lieu.mjs"
   },
   "dependencies": {
     "firebase": "^13.4.0",

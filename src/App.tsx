@@ -5,7 +5,9 @@ import { defaultTab, findAnalysis, findKanjiSet, findSection, findSet, levelTabs
 import { findLevel, roadmap } from './data/levels';
 import type { Level } from './data/types';
 import { tabInfo, UNKNOWN_SLUG, useRoute, type LevelRoute, type Route } from './lib/router';
+import { findDoc } from './data/documents';
 import { AnalysisPage } from './pages/AnalysisPage';
+import { DocsPage } from './pages/DocsPage';
 import { GrammarPage } from './pages/GrammarPage';
 import { HomePage } from './pages/HomePage';
 import { HubPage } from './pages/HubPage';
@@ -46,6 +48,11 @@ function pageTitle(route: LevelRoute, level: Level): string {
 function titleFor(route: Route, level: Level | undefined): string {
   if (route.page === 'home') return SITE;
   if (route.page === 'notebook') return `Sổ tay từ khó · ${SITE}`;
+  if (route.page === 'docs') {
+    const doc = route.slug ? findDoc(route.slug) : undefined;
+    if (route.slug) return `${doc?.title ?? 'Không tìm thấy'} · Tài liệu · ${SITE}`;
+    return `Tài liệu · ${SITE}`;
+  }
   if (!level) return `Không tìm thấy · ${SITE}`;
   const title = pageTitle(route, level);
   return route.page === 'hub' ? `${title} · ${SITE}` : `${title} · ${level.label} · ${SITE}`;
@@ -87,7 +94,13 @@ function MissingLevel({ id }: { id: string }) {
 export function App() {
   const route = useRoute();
   const level =
-    route.page === 'home' ? undefined : route.page === 'notebook' ? (route.level ? findLevel(route.level) : undefined) : findLevel(route.level);
+    route.page === 'home'
+      ? undefined
+      : route.page === 'notebook' || route.page === 'docs'
+        ? route.level
+          ? findLevel(route.level)
+          : undefined
+        : findLevel(route.level);
 
   useEffect(() => {
     document.title = titleFor(route, level);
@@ -99,6 +112,8 @@ export function App() {
         <HomePage />
       ) : route.page === 'notebook' ? (
         <NotebookPage level={level} />
+      ) : route.page === 'docs' ? (
+        <DocsPage level={level} slug={route.slug} />
       ) : level ? (
         <LevelPage route={route} level={level} />
       ) : (

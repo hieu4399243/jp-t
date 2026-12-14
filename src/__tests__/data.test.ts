@@ -4,6 +4,7 @@ import { findSet, levelTabs } from '../data/level';
 import { levels, roadmap } from '../data/levels';
 import { UNKNOWN_SLUG } from '../lib/router';
 import { coBan } from '../data/co-ban';
+import { hanvietOf as hanvietN4, n4 } from '../data/n4';
 import { hanvietOf, n5 } from '../data/n5';
 
 const kanaOnly = /^[ぁ-ゖァ-ヺー～]+(\/[ぁ-ゖァ-ヺー～]+)*$/;
@@ -71,7 +72,8 @@ describe.each(levels.map((l) => [l.label, l] as const))('%s', (_label, level) =>
   it('các bộ chữ Hán phủ đủ mọi chữ, mỗi chữ một lần', () => {
     const ids = kanjiSets.flatMap((s) => s.kanji.map((k) => k.id));
     expect(ids).toEqual(kanjiList.map((k) => k.id));
-    for (const s of kanjiSets) expect(s.kanji.length).toBeGreaterThanOrEqual(10);
+    // Bộ chia theo số (N5) có 20 chữ; bộ theo bài (N4) có 7–14 chữ.
+    for (const s of kanjiSets) expect(s.kanji.length, s.slug).toBeGreaterThanOrEqual(5);
   });
 
   it('bộ thủ đủ trường, không trùng', () => {
@@ -97,10 +99,19 @@ describe.each(levels.map((l) => [l.label, l] as const))('%s', (_label, level) =>
     const nos = s.patterns.map((p) => p.no);
     expect(new Set(nos).size).toBe(nos.length);
     for (const p of s.patterns) {
-      expect(p.examples.length, p.no).toBeGreaterThan(0);
+      // Mẫu chỉ là bảng chia (ví dụ cách nối với 〜んです) thì không cần câu ví dụ.
+      expect(p.examples.length + (p.tables?.length ?? 0), p.no).toBeGreaterThan(0);
       for (const e of p.examples) {
         expect(e.jp).toMatch(/[ぁ-ゖァ-ヺ一-鿿]/);
         expect(e.vi, e.jp).not.toBe('');
+      }
+      for (const t of [...(p.tables ?? []), ...(p.endTables ?? [])]) {
+        expect(t.rows.length, `${p.no} ${t.title}`).toBeGreaterThan(1);
+        for (const row of t.rows) expect(row, `${p.no} ${t.title}`).toHaveLength(t.rows[0].length);
+      }
+      for (const pt of p.points ?? []) {
+        expect(pt.text || pt.examples.length, p.no).toBeTruthy();
+        for (const e of pt.examples) expect(e.jp, p.no).toMatch(/[ぁ-ゖァ-ヺ一-鿿]/);
       }
     }
   });
@@ -169,6 +180,36 @@ describe('N5 theo sách', () => {
     expect(n5.radicals.filter((r) => r.common).length).toBeGreaterThan(30);
     expect(n5.kanji[0].id).toBe('n5:kj-001');
     expect(n5.kanjiSets[0].slug).toBe('001-020');
+  });
+});
+
+describe('N4 theo tài liệu', () => {
+  it('ba mục: chữ Hán, từ vựng theo bài 15–33, ngữ pháp 137 mẫu', () => {
+    expect(levelTabs(n4)).toEqual(['chu-han', 'tu-vung', 'ngu-phap']);
+    const lessons = Array.from({ length: 19 }, (_, i) => `bai-${i + 15}`);
+    expect(n4.vocabSets.map((s) => s.slug)).toEqual(lessons);
+    expect(n4.kanjiSets.map((s) => s.slug)).toEqual(lessons);
+    for (const s of n4.vocabSets) expect(s.part).toBe('bai-hoc');
+    expect(n4.words.length).toBeGreaterThan(800);
+    expect(n4.kanji).toHaveLength(202);
+    const nos = n4.grammarSections.flatMap((s) => s.patterns.map((p) => p.no));
+    expect(nos).toEqual(Array.from({ length: 137 }, (_, i) => String(i + 1).padStart(3, '0')));
+  });
+
+  it('loại từ theo ký hiệu của sách, âm Hán Việt dùng cả chữ Hán N5', () => {
+    const known = /^(N|V I|V II|V III|Aい|Aな|Adv|Exp)(\/(N|V I|V II|V III|Aい|Aな|Adv|Exp))*$/;
+    for (const w of n4.words) if (w.pos) expect(w.pos, w.word).toMatch(known);
+    expect(n4.words.filter((w) => w.pos).length).toBeGreaterThan(n4.words.length * 0.95);
+    // 動 là chữ N4, 物 là chữ N5; 協 không có trong danh sách nên 協力 không tính được.
+    expect(hanvietN4('動物')).toBe('Động Vật');
+    expect(hanvietN4('（～を）中止（する）')).toBe('Trung Chỉ');
+    expect(hanvietN4('協力')).toBeUndefined();
+  });
+
+  it('chữ Hán theo bài có âm Hán Việt và từ ví dụ', () => {
+    expect(n4.kanji[0]).toMatchObject({ id: 'n4:kj-001', char: '力', hanviet: 'LỰC', on: ['リョク', 'リキ'], kun: ['ちから'] });
+    expect(n4.kanjiSets[0].kanji.map((k) => k.char).join('')).toBe('力動働知短医皿血');
+    for (const k of n4.kanji) expect(k.hanviet, k.char).toMatch(/^[A-ZÀ-ỸĐ ]+$/);
   });
 });
 

@@ -2,6 +2,7 @@ import { useRef, useState, type PointerEvent } from 'react';
 import { JourneyMap, MAP, spots } from '../components/JourneyMap';
 import { Link } from '../components/Link';
 import { ProgressBar } from '../components/ProgressBar';
+import { docs } from '../data/documents';
 import { defaultTab, levelTabs } from '../data/level';
 import { roadmap, type RoadmapStop } from '../data/levels';
 import { countKnown, useProgress, type Progress } from '../lib/progress';
@@ -74,6 +75,21 @@ export function HomePage() {
       </div>
 
       <StopPanel key={shown} stop={roadmap[shown]} index={shown} progress={progress} />
+
+      {docs.length > 0 && (
+        <Link to={{ page: 'docs' }} className="card home-docs">
+          <span className="set-icon" aria-hidden="true">
+            📚
+          </span>
+          <span className="home-docs-text">
+            <strong>Tài liệu PDF</strong>
+            <span className="muted small">{docs.length} tài liệu miễn phí. Xem thử từng trang ngay trên web, ưng rồi mới tải về.</span>
+          </span>
+          <span className="home-docs-arrow" aria-hidden="true">
+            →
+          </span>
+        </Link>
+      )}
     </>
   );
 }

@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react';
+import { posLabel } from '../data/pos';
 import type { Word } from '../data/types';
 import { markOf, setMark, useProgress } from '../lib/progress';
 import { findInSentence } from '../lib/text';
@@ -61,6 +62,7 @@ export function WordList({ words, compact, extra }: Props) {
                 </div>
                 {w.word !== w.kana && <div className="jp word-kana">{w.kana}</div>}
                 <div className="word-romaji">{w.romaji}</div>
+                {w.pos && <div className="word-pos small">{posLabel(w.pos)}</div>}
                 {w.masu && (
                   <div className="jp word-masu" title="Thể ます">
                     <span className="masu-label">ます</span> {w.masu}

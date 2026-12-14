@@ -1,3 +1,4 @@
+import { posLabel } from '../data/pos';
 import type { Kanji, Word } from '../data/types';
 import type { FlashCard } from './Flashcards';
 import { NoteButton } from './NoteButton';
@@ -10,6 +11,7 @@ export function wordCard(w: Word): FlashCard {
   const extra = (
     <>
       {w.masu && <div className="jp card-sub">Thể ます: {w.masu}</div>}
+      {w.pos && <div className="muted small">{posLabel(w.pos)}</div>}
       {w.hanviet && <div className="tag">Hán Việt: {w.hanviet}</div>}
       {w.origin && <div className="muted small">Từ gốc: {w.origin}</div>}
       {w.note && (

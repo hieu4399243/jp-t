@@ -28,11 +28,13 @@ export interface Word {
   masu?: string;
   /** Từ katakana: từ gốc tiếng nước ngoài */
   origin?: string;
+  /** Loại từ theo ký hiệu trong sách: N, V I, V II, V III, Aい, Aな, Adv, Exp... (xem posLabel) */
+  pos?: string;
   example?: Example;
 }
 
-/** Phần trong sách: Kiến thức cơ bản, Từ vựng theo chủ đề, theo từ loại, số đếm, thời gian */
-export type VocabPart = 'co-ban' | 'chu-de' | 'tu-loai' | 'so-dem' | 'thoi-gian';
+/** Phần trong sách: Kiến thức cơ bản, Từ vựng theo chủ đề, theo từ loại, số đếm, thời gian, theo bài (N4) */
+export type VocabPart = 'co-ban' | 'chu-de' | 'tu-loai' | 'so-dem' | 'thoi-gian' | 'bai-hoc';
 
 export interface VocabSet {
   slug: string;
@@ -89,6 +91,12 @@ export interface Table {
   rows: string[][];
 }
 
+/** Một ý giải thích cách dùng của mẫu ngữ pháp, có thể kèm câu ví dụ riêng (câu sai/đúng...). */
+export interface GrammarPoint {
+  text: string;
+  examples: Example[];
+}
+
 export interface GrammarPattern {
   /** Số thứ tự trong sách, ví dụ "12", "28.1", "に-3" */
   no: string;
@@ -96,9 +104,16 @@ export interface GrammarPattern {
   meaning: string;
   note?: string;
   examples: Example[];
+  /** Các ý giải thích (いみ, ☆ lưu ý) */
+  points?: GrammarPoint[];
+  /** Bảng của riêng mẫu này, hiện trước câu ví dụ (bảng chia) */
+  tables?: Table[];
+  /** Bảng của riêng mẫu này, hiện sau phần giải thích (bảng so sánh) */
+  endTables?: Table[];
 }
 
-export type GrammarPart = 'dong-tu' | 'tinh-tu-danh-tu' | 'tro-tu';
+/** Mã phần ngữ pháp của từng cấp, ví dụ N5: 'dong-tu', 'tinh-tu-danh-tu', 'tro-tu' (trợ từ có cách hiện riêng). */
+export type GrammarPart = string;
 
 export interface GrammarSection {
   id: string;

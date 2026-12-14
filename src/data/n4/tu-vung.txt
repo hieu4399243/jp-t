@@ -1,0 +1,944 @@
+# Từ vựng N4: chép từ tài liệu "Từ vựng N4" (Dũng Mori, khóa sơ cấp), bài 15–33.
+# Tiêu đề bộ:  ## slug|tên|tên tiếng Nhật|biểu tượng|phần (bai-hoc)|kiểu (word)
+# Dòng từ:     từ|kana|nghĩa|ghi chú|câu ví dụ|nghĩa câu ví dụ|loại từ
+# Loại từ theo ký hiệu của sách: N, V I, V II, V III, N/V III, Aい, Aな, Adv, N/Adv, Exp (biểu hiện)...
+# Cột kana để trống nếu giống cột từ. Nhiều cách đọc ngăn bằng "/". Phần trong ngoặc ở cột từ là gợi ý trợ từ/bổ ngữ.
+# Dòng "# trang N (bài)" ghi trang trong file PDF để đối chiếu.
+
+## bai-15|Bài 15|第15課|15|bai-hoc|word
+# trang 2 (15A)
+本物|ほんもの|hàng thật, đồ thật||||N
+彼|かれ|anh ấy, ông ấy…; bạn trai||||N
+台風|たいふう|cơn bão||||N
+洗濯物|せんたくもの|đồ bẩn cần giặt/ đồ đã giặt||||N
+遊園地|ゆうえんち|khu giải trí||||N
+ハイキング||leo núi dã ngoại||||N
+厳しい|きびしい|nghiêm khắc, khắt khe||||Aい
+込む|こむ|đông đúc, chen lấn||||V I
+上がる|あがる|leo lên; tăng lên||||V I
+下がる|さがる|giảm xuống; hạ xuống||||V I
+乾く|かわく|khô (quần áo, không khí...)||||V I
+止む|やむ|dừng; tạnh (mưa)||||V I
+叶う|かなう|(ước mơ) thành hiện thực||||V I
+（～を）楽しむ|たのしむ|tận hưởng; mong chờ||||V I
+（～を）返す|かえす|trả lại||||V I
+（～を）中止（する）|ちゅうし/ちゅうしする|dừng, hoãn||||N/V III
+成功（する）|せいこう/せいこうする|thành công||||N/V III
+失敗（する）|しっぱい/しっぱいする|thất bại||||N/V III
+きっと||nhất định, chắc chắn||||Adv
+ただいま||Con/anh/em,.. đã về rồi đây.|lời chào khi trở về, quay lại đâu đó|||Exp
+おかえり（なさい）|おかえり/おかえりなさい|Con/anh/em,.. đã về rồi đấy à!|lời chào đón ai đó quay trở về|||Exp
+# trang 3 (15B)
+風邪|かぜ|cảm lạnh, cảm cúm||||N
+救急車|きゅうきゅうしゃ|xe cấp cứu||||N
+事故|じこ|tai nạn||||N
+雷|かみなり|sấm sét||||N
+留守|るす|vắng nhà||||N
+旅館|りょかん|lữ quán, nhà trọ kiểu Nhật||||N
+旅行客|りょこうきゃく|khách du lịch||||N
+入り口|いりぐち|lối vào||||N
+有名人|ゆうめいじん|người nổi tiếng||||N
+調味料|ちょうみりょう|gia vị||||N
+平日|へいじつ|ngày thường||||N
+ガソリン||xăng dầu||||N
+真っ暗|まっくら|tối om||||Aな
+同じ|おなじ|giống, giống nhau|Tính từ đặc biệt: đi thẳng với danh từ, không cần 「な」. Ví dụ: 同じ人|||Aな
+（風邪を）引く|ひく|bị (cảm lạnh), trúng (gió)||||V I
+集まる|あつまる|tập trung||||V I
+（傘を）差す|さす|giương (ô)||||V I
+届く|とどく|được gửi đến/ đưa đến||||V I
+なくなる||mất, biến mất, hết||||V I
+（～に / ～と）ぶつかる|ぶつかる|va phải, đụng phải||||V I
+できる||hoàn thành||||V II
+（を）怪我（する）|けが/けがする|bị thương||||N/V III
+すぐに||ngay lập tức, lập tức||||Adv
+だいぶ||khá là, đáng kể||||Adv
+もしかしたら||có lẽ||||Adv
+
+## bai-16|Bài 16|第16課|16|bai-hoc|word
+# trang 4 (16A)
+（お）花見|はなみ/おはなみ|sự ngắm hoa||||N
+最初|さいしょ|đầu tiên||||N/Adv
+今週末|こんしゅうまつ|cuối tuần này||||N/Adv
+地震|じしん|động đất||||N
+昼寝|ひるね|ngủ trưa||||N
+うそ||lời nói dối||||N
+赤ちゃん|あかちゃん|em bé, trẻ sơ sinh||||N
+火事|かじ|hoả hoạn||||N
+教科書|きょうかしょ|sách giáo khoa||||N
+イギリス||nước Anh||||N
+オリンピック||thế vận hội Olympic||||N
+ボーナス||tiền thưởng, phần thưởng||||N
+羨ましい|うらやましい|ngưỡng mộ, ghen tị||||Aい
+（～に）勝つ|かつ|thắng, chiến thắng||||V I
+（人を）（場所・イベントに）誘う|さそう|rủ, mời (ai đó) đến (địa điểm / sự kiện)||||V I
+亡くなる|なくなる|mất, qua đời||||V I
+（～と）別れる|わかれる|chia tay||||V II
+（～に）負ける|まける|thua, bại trận||||V II
+売れる|うれる|① bán đắt hàng, bán chạy ② nổi tiếng||||V II
+生まれる|うまれる|được sinh ra||||V II
+（～を）辞める|やめる|từ bỏ; nghỉ (việc), bỏ (học)||||V II
+優勝（する）|ゆうしょう/ゆうしょうする|vô địch||||N/V III
+# trang 5 (16A)
+びっくり（する）|びっくり/びっくりする|giật mình||||N/V III
+しかも||hơn nữa||||
+まじで||Thật á? Thật sao?|lối nói suồng sã của 本当に|||Exp
+やばい||Chết rồi!|lời giới trẻ thường nói khi gặp chuyện giật mình/ lo lắng…|||Exp
+エイプリル・フール|エイプリルフール|Ngày Cá tháng Tư (April Fool)||||Exp
+# trang 6 (16B)
+お礼|おれい|lời/ quà cảm ơn||||N
+用事|ようじ|việc bận||||N
+電池|でんち|cục pin||||N
+天気予報|てんきよほう|dự báo thời tiết||||N
+交通|こうつう|giao thông||||N
+形|かたち|hình dáng||||N
+将来|しょうらい|tương lai||||N/Adv
+痛い|いたい|đau, đau đớn||||Aい
+危ない|あぶない|nguy hiểm||||Aい
+引っ越す|ひっこす|chuyển nhà||||V I
+引越し（する）|ひっこしする|chuyển nhà||||N/V III
+おすすめ（する）|おすすめ/おすすめする|giới thiệu, đề xuất, gợi ý, khuyến nghị||||N/V III
+こうやって||làm như thế này, như thế này thì...||||Adv
+
+## bai-17|Bài 17|第17課|17|bai-hoc|word
+# trang 7 (17A)
+興味|きょうみ|hứng thú||||N
+意味|いみ|ý nghĩa||||N
+場所|ばしょ|địa điểm, nơi||||N
+知り合い|しりあい|người quen||||N
+選手|せんしゅ|tuyển thủ||||N
+調子（がいい / 悪い）|ちょうし|tình trạng (tốt/ xấu)||||N
+ミュージカル||nhạc kịch||||N
+チャット||chat, tán gẫu||||N
+遠い|とおい|xa||||Aい
+よろしい||được, tốt (dạng lịch sự của 良い)||||Aい
+苦い|にがい|(vị) đắng||||Aい
+大きな|おおきな|to, lớn||||Aな
+（～に）似合う|にあう|hợp với ～||||V I
+（～に）興味がある|きょうみがある|có hứng thú với～||||V I
+（～を）始める|はじめる|bắt đầu||||V II
+注文（する）|ちゅうもん/ちゅうもんする|gọi món, đặt mua||||N/V III
+確か|たしか|hình như, nếu không nhầm thì～||||Adv
+お大事に（してください）|おだいじに/おだいじにしてください|Hãy chú ý giữ gìn sức khoẻ|Câu nói với người đang bị ốm, không được khoẻ|||Exp
+実は|じつは|thật ra～||||Exp
+# trang 8 (17B)
+～市|～し|thành phố||||N
+同僚|どうりょう|đồng nghiệp||||N
+貿易|ぼうえき|ngoại thương, thương mại||||N
+着物|きもの|kimono||||N
+具合|ぐあい|tình trạng sức khoẻ||||N
+気分|きぶん|tâm trạng||||N
+デート||hẹn hò, buổi hẹn||||N
+（～を）利用（する）|りよう/りようする|sử dụng||||N/V III
+（～を）（～人に）紹介（する）|しょうかい/しょうかいする|giới thiệu ～ (với ai đó)||||N/V III
+（～を）カット（する）|カット/カットする|cắt, chia||||N/V III
+（○○円も）する|する|tốn (○○ yên)||||N/V III
+なんで||tại sao||||Adv
+だから||bởi vậy, vậy nên...||||
+どうやって||làm thế nào～||||Exp
+
+## bai-18|Bài 18|第18課|18|bai-hoc|word
+# trang 9 (18A)
+砂|すな|cát||||N
+（お）風呂|ふろ/おふろ|bồn tắm||||N
+敬語|けいご|kính ngữ||||N
+ひも||sợi dây||||N
+コンセント||ổ cắm||||N
+うれしい||vui vẻ||||Aい
+強い|つよい|mạnh, mạnh mẽ||||Aい
+弱い|よわい|yếu, yếu đuối||||Aい
+優しい|やさしい|tử tế, tốt bụng||||Aい
+悲しい|かなしい|buồn bã||||Aい
+幸せ|しあわせ|hạnh phúc||||Aな
+真面目|まじめ|nghiêm túc, chăm chỉ||||Aな
+（を）間違える|まちがえる|nhầm ～ ,sai||||V II
+切れる|きれる|bị gãy, bị đứt,～||||V II
+取れる|とれる|bung ra||||V II
+折れる|おれる|gãy||||V II
+消える|きえる|(điện, đèn,...) tắt||||V II
+ゴール（する）|ゴール/ゴールする|ghi bàn, ghi điểm||||N/V III
+もう少しで|もうすこしで|thêm một chút||||Exp
+# trang 10 (18B)
+気持ち|きもち|tâm trạng||||N
+前髪|まえがみ|tóc mái||||N
+くちびる||đôi môi||||N
+砂糖|さとう|đường, đường ăn||||N
+電気|でんき|điện||||N
+牛乳|ぎゅうにゅう|sữa bò||||N
+黒板|こくばん|bảng đen||||N
+壁|かべ|bức tường||||N
+温度|おんど|nhiệt độ||||N
+冷房|れいぼう|chế độ lạnh của điều hoà||||N
+チラシ||tờ rơi quảng cáo||||N
+エアコン||điều hòa||||N
+暗い|くらい|tối, u ám||||Aい
+暖かい|あたたかい|ấm||||Aい
+薄い|うすい|mỏng, nông||||Aい
+厚い|あつい|dày||||Aい
+白い|しろい|màu trắng, trắng||||Aい
+うるさい||ầm ỹ, ồn ào||||Aい
+（～を）切る|きる|cắt ～||||V I
+（～を）塗る|ぬる|bôi (thuốc), quét (sơn)||||V I
+（～を）折る|おる|bẻ, gập||||V I
+（～を）冷やす|ひやす|làm lạnh||||V I
+（～を）分ける|わける|chia, phân loại||||V II
+（～を）換える|かえる|đổi||||V II
+# trang 11 (18B)
+（～を）温める/暖める|あたためる|làm ấm||||V II
+もっと||hơn, nữa||||Adv
+なかなか||mãi mà (không)～||||Adv
+～度|～ど|độ (C)||||
+～おめでとう|おめでとう|chúc mừng (về ～ )||||Exp
+（～と）比べて|くらべて|so với ～||||Exp
+
+## bai-19|Bài 19|第19課|19|bai-hoc|word
+# trang 12 (19A)
+寝室|しんしつ|phòng ngủ||||N
+棚|たな|tủ, giá...||||N
+パズル||đồ chơi xếp hình||||N
+データ||dữ liệu||||N
+タイマー||hẹn giờ||||N
+アイドル||thần tượng||||N
+大切|たいせつ|quan trọng||||Aな
+育つ|そだつ|được nuôi nấng||||V I
+暖まる・温まる|あたたまる|ấm lên, nóng lên||||V I
+つく||(điện, đèn…) bật||||V I
+（お風呂・お湯を）沸かす|わかす|làm nóng, đun nóng (bồn tắm, nước ấm)||||V I
+（お風呂・お湯が）沸く|わく|(nước bồn tắm, nước ấm) sôi lên||||V I
+治る|なおる|khỏi (bệnh, ốm)||||V I
+（～を）治す|なおす|chữa khỏi||||V I
+（～を）落とす|おとす|làm rơi, đánh rơi||||V I
+（～を）汚す|よごす|làm bẩn||||V I
+（～を）消す|けす|tắt / xóa||||V I
+（～を）乾かす|かわかす|làm khô, hong khô||||V I
+（～を）破る|やぶる|làm rách||||V I
+（～を）売る|うる|bán||||V I
+（～を）壊す|こわす|làm hỏng||||V I
+（～を）割る|わる|làm vỡ||||V I
+（～を）倒す|たおす|① chặt đổ, đốn ngã… ② đánh gục, hạ gục (ai đó)||||V I
+# trang 13 (19A)
+冷える|ひえる|lạnh||||V II
+（～を）捨てる|すてる|vứt||||V II
+（～を）助ける|たすける|giúp đỡ, cứu||||V II
+（～を）止める|とめる|cản, ngăn, đỗ||||V II
+緊張（する）|きんちょう/きんちょうする|căng thẳng||||N/V III
+結構|けっこう|khá ～ , tương đối ～||||Adv
+だって||bởi vì…||||
+# trang 14 (19B)
+予定|よてい|dự định, kế hoạch||||N
+変わる|かわる|được thay đổi||||V I
+（～を）貼る|はる|dán||||V I
+（～を）飾る|かざる|trang trí||||V I
+植わる|うわる|được trồng||||V I
+（〜を）植える|うえる|trồng (cây)||||V II
+（〜を）並べる|ならべる|sắp xếp||||V II
+（～を）変える|かえる|thay đổi, đổi||||V II
+（～を）開始（する）|かいし/かいしする|bắt đầu||||N/V III
+ちゃんと||đầy đủ||||Adv
+そのままで||Để nguyên, giữ nguyên như thế～||||Exp
+っけ||～ ấy nhỉ?|đặt ở cuối câu để xác nhận lại việc mình đã từng nghe nhưng không nhớ rõ|||Exp
+
+## bai-20|Bài 20|第20課|20|bai-hoc|word
+# trang 15 (20A)
+子|こ|đứa trẻ/ con||||N
+研究者|けんきゅうしゃ|nhà nghiên cứu||||N
+美術館|びじゅつかん|bảo tàng mỹ thuật||||N
+歴史|れきし|lịch sử||||N
+看護師|かんごし|y tá||||N
+絵本|えほん|truyện tranh, truyện ehon||||N
+化粧品|けしょうひん|mỹ phẩm||||N
+法律|ほうりつ|pháp luật||||N
+お金持ち|おかねもち|người giàu, đại gia||||N
+メイド||người giúp việc||||N
+ドラッグストア||hiệu thuốc||||N
+（〜を）見つける|みつける|tìm thấy||||V II
+（コーヒーを）入れる/淹れる|いれる|pha (cà phê)||||V II
+（～を）研究（する）|けんきゅう/けんきゅうする|nghiên cứu||||N/V III
+（～を）輸入（する）|ゆにゅう/ゆにゅうする|nhập khẩu||||N/V III
+（～を）輸出（する）|ゆしゅつ/ゆしゅつする|xuất khẩu||||N/V III
+ねえ||này|từ để gọi người thân quen|||Exp
+後で|あとで|chốc nữa, lát nữa||||Exp
+もしかして||có khi nào, có lẽ nào||||Exp
+# trang 16 (20B)
+茶色|ちゃいろ|màu nâu||||N
+お年寄り|おとしより|người cao tuổi||||N
+帽子|ぼうし|cái mũ||||N
+上着|うわぎ|áo khoác||||N
+靴下|くつした|tất||||N
+ネックレス||vòng cổ||||N
+サングラス||kính râm, kính mát||||N
+ピアス||khuyên tai||||N
+若い|わかい|trẻ||||Aい
+茶色い|ちゃいろい|(màu) nâu||||Aい
+黄色い|きいろい|(màu) vàng||||Aい
+青い|あおい|(màu) xanh da trời||||Aい
+（～を）外す|はずす|tháo ～||||V I
+（～を）取る|とる|tháo, bỏ ～||||V I
+（～を）履く|はく|mặc (quần, váy...)||||V I
+（～を）巻く|まく|quàng, quấn||||V I
+（～を）被る|かぶる|đội～||||V I
+（～を）かける|かける|đeo (kính)||||V II
+（～を）つける|つける|đeo (trang sức)||||V II
+増える|ふえる|tăng lên||||V II
+減る|へる|giảm xuống||||V II
+仕方（が）ない|しかたない/しかたがない|không có cách nào||||Exp
+～について||về ～ (chủ đề, vấn đề nào đó)||||Exp
+# trang 17 (20C)
+音|おと|âm thanh||||N
+におい||mùi||||N
+味|あじ|vị||||N
+感じ|かんじ|cảm giác||||N
+塩|しお|muối||||N
+石|いし|cục đá||||N
+声|こえ|giọng nói, tiếng kêu||||N
+花火|はなび|pháo hoa||||N
+背中|せなか|lưng||||N
+動物園|どうぶつえん|vườn bách thú||||N
+船|ふね|thuyền||||N
+川|かわ|dòng sông||||N
+材料|ざいりょう|vật liệu||||N
+けんか||cãi nhau||||N
+くさい||hôi, thối||||Aい
+変|へん|lạ, kỳ quặc||||Aな
+（～を）焼く|やく|nướng||||V I
+（～に）引っ越す|ひっこす|chuyển nhà đến ～||||V I
+聞こえる|きこえる|nghe thấy||||V II
+見える|みえる|nhìn thấy||||V II
+どうぞ、あがって（ください）|どうぞあがって/どうぞあがってください|Mời bạn vào nhà.||||Exp
+お邪魔します。|おじゃまします|Tôi xin phép làm phiền nhé.|Lời nói khi vào phòng/ vào nhà… của người khác|||Exp
+なるほど||Thì ra là vậy!||||Exp
+
+## bai-21|Bài 21|第21課|21|bai-hoc|word
+# trang 18 (21A)
+日本食|にほんしょく|món ăn Nhật||||N
+文|ぶん|câu văn||||N
+歯医者|はいしゃ|nha sĩ||||N
+道路|どうろ|con đường||||N
+イタリア||nước Ý||||N
+ビジネス||kinh doanh||||N
+メニュー||thực đơn||||N
+つまらない||chán||||Aい
+すばらしい||tuyệt vời||||Aい
+恥ずかしい|はずかしい|xấu hổ||||Aい
+もったいない||lãng phí, phí hoài||||Aい
+面倒|めんどう|phiền phức||||Aな
+無理|むり|không thể, quá sức||||Aな
+ラッキー||may mắn||||Aな
+（～を）喜ぶ|よろこぶ|vui mừng, phấn khởi||||V I
+（～を）しゃべる|しゃべる|nói chuyện||||V I
+考える|かんがえる|suy nghĩ||||V II
+（～を）続ける|つづける|tiếp tục||||V II
+# trang 19 (21B)
+半額|はんがく|nửa giá||||N
+奥さん|おくさん|vợ (người khác)||||N
+島|しま|hòn đảo||||N
+森|もり|rừng rậm||||N
+林|はやし|khu rừng||||N
+番組|ばんぐみ|chương trình (truyền hình)||||N
+セール||giảm giá, sale||||N
+詳しい|くわしい|chi tiết, tường tận||||Aい
+（～を）取る|とる|lấy, bắt, biểu thị～||||V I
+見つかる|みつかる|tìm thấy||||V I
+鳴く|なく|kêu, hót, hú||||V I
+さわぐ||làm ồn, huyên náo||||V I
+光る|ひかる|tỏa sáng, phát sáng||||V I
+（～を）盗む|ぬすむ|ăn cắp, lấy trộm||||V I
+（～を）諦める|あきらめる|bỏ cuộc, từ bỏ||||V II
+（～を）録画（する）|ろくが/ろくがする|băng ghi hình, sự ghi hình||||N/V III
+ちなみに||nhân tiện, tiện thể||||
+
+## bai-22|Bài 22|第22課|22|bai-hoc|word
+# trang 20 (22A)
+熱中症|ねっちゅうしょう|say nắng, cảm nắng||||N
+逆|ぎゃく|ngược lại||||N
+出口|でぐち|lối ra||||N
+見合わせ|みあわせ|tạm dừng để quan sát||||N
+税込み|ぜいこみ|gồm cả thuế||||N
+税抜き|ぜいぬき|không gồm thuế||||N
+消費税|しょうひぜい|thuế tiêu thụ||||N
+熱い|あつい|nóng (dùng cho cảm giác)||||Aい
+安全|あんぜん|an toàn||||Aな
+（～を）流す|ながす|xả, làm chảy đi||||V I
+（～に）近づく|ちかづく|đến gần||||V I
+（〜に）合う|あう|khớp, đúng||||V I
+逃げる|にげる|chạy trốn||||V II
+火傷（する）|やけど/やけどする|bị bỏng||||N/V III
+（～を）飲食（する）|いんしょく/いんしょくする|ăn uống||||N/V III
+（～を）禁止（する）|きんし/きんしする|cấm||||N/V III
+避難（する）|ひなん/ひなんする|lánh nạn, tránh nạn||||N/V III
+遅延（する）|ちえん/ちえんする|chậm trễ, trì hoãn||||N/V III
+無理（する）|むり/むりする|gắng sức, cố sức||||N/V III
+わざわざ||cất công||||Adv
+どういう||như thế nào||||
+強い言葉|つよいことば|nặng lời||||Exp
+～ぞ||～ đấy!|vĩ tố có ý nghĩa giống「よ」, thường được nam giới sử dụng|||Exp
+# trang 21 (22B)
+男性|だんせい|nam giới||||N
+女性|じょせい|nữ giới||||N
+伝統的|でんとうてき|tính truyền thống||||N
+方言|ほうげん|tiếng địa phương||||N
+道具|どうぐ|dụng cụ||||N
+神社|じんじゃ|ngôi đền||||N
+寺|てら|ngôi chùa||||N
+しょうゆ||nước tương shoyu||||N
+カレンダー||tờ lịch, lịch||||N
+セロテープ||băng dính trong||||N
+ソース||nước xốt||||N
+フォーク||cái nĩa, dĩa||||N
+バンジージャンプ||nhảy bungee||||N
+しょっぱい||mặn||||Aい
+（～を）検索（する）|けんさく/けんさくする|tìm kiếm, tra cứu||||N/V III
+（～を）ラッピング（する）|ラッピング/ラッピングする|bao, gói||||N/V III
+（～を）お祝い（する）|おいわい/おいわいする|chúc mừng||||N/V III
+（人に）（〜を）感謝（する）|かんしゃ/かんしゃする|cảm ơn, biết ơn (ai) về (điều gì đó)||||N/V III
+～用|～よう|dùng cho/ dành cho ～||||
+男性用|だんせいよう|dùng cho nam giới||||N
+女性用|じょせいよう|dùng cho nữ giới||||N
+プレゼント用|プレゼントよう|dùng để làm quà||||N
+
+## bai-23|Bài 23|第23課|23|bai-hoc|word
+# trang 22 (23A)
+奥様|おくさま|vợ, phu nhân (người khác)|Cách gọi lịch sự hơn 奥さん|||N
+夫|おっと|chồng (mình)||||N
+妻|つま|vợ (mình)||||N
+甥/甥っ子|おい/おいっこ|cháu trai (con của anh chị em)|Cháu trai của người khác: 甥っ子さん|||N
+姪/姪っ子|めい/めいっこ|cháu gái (con của anh chị em)|Cháu gái của người khác: 姪っ子さん|||N
+手袋|てぶくろ|găng tay||||N
+おもちゃ||đồ chơi||||N
+ぬいぐるみ||thú nhồi bông||||N
+みかん||quả quýt||||N
+～方|～かた|ngài, vị|Cách gọi người khác một cách lịch sự, trang trọng|||N
+こちらの方|こちらのかた|vị này||||N
+あの方|あのかた|vị đó||||N
+近所|きんじょ|lân cận, hàng xóm||||N
+作文|さくぶん|bài văn||||N
+作業|さぎょう|công việc||||N
+コーヒーカップ||cốc cà phê||||N
+シャーペン||bút chì kim||||N
+セーター||áo len||||N
+ティッシュ||khăn giấy||||N
+メロン||quả dưa lưới||||N
+（～を）配る|くばる|phân phát, phân phối||||V I
+# trang 23 (23A)
+（～を）直す|なおす|sửa ～||||V I
+親切にする|しんせつにする|đối xử tử tế (với ai)||||V III
+承知しました|しょうちしました|Tôi hiểu rồi/ Tôi biết rồi ạ.|cách nói lịch sự với người bề trên|||Exp
+よろしく（ね）|よろしく/よろしくね|Nhờ bạn nhé!|cách nhờ vả thân mật với người bề dưới, hoặc bạn bè, đồng nghiệp thân…|||Exp
+# trang 24 (23B)
+給料|きゅうりょう|tiền lương||||N
+折り紙|おりがみ|gấp giấy, origami||||N
+値段|ねだん|giá tiền||||N
+締め切り|しめきり|hạn chót, deadline||||N
+都合|つごう|sự thuận tiện về hoàn cảnh||||N
+文句|もんく|lời phàn nàn||||N
+保育園|ほいくえん|nhà trẻ||||N
+アドバイス||lời khuyên||||N
+スピーチ||bài phát biểu||||N
+（～を）教わる|おそわる|được dạy||||V I
+（～を）預かる|あずかる|giữ, trông (giữ hộ người khác)||||V I
+太る|ふとる|béo, mập||||V I
+痩せる|やせる|gầy||||V II
+（A語を）（B語に）翻訳（する）|ほんやく/ほんやくする|biên dịch (ngôn ngữ A) sang (ngôn ngữ B)||||N/V III
+（～を）交換（する）|こうかん/こうかんする|đổi, trao đổi||||N/V III
+長生き（する）|ながいき/ながいきする|sống thọ||||N/V III
+# trang 25 (23C)
+おわび||lời xin lỗi||||N
+建築家|けんちくか|kiến trúc sư||||N
+物語|ものがたり|truyện cổ tích||||N
+チーム||đội, team||||N
+はずかしい||xấu hổ||||Aい
+（～を）かむ|かむ|cắn||||V I
+（～を）なぐる|なぐる|đấm||||V I
+（～を）叱る|しかる|mắng mỏ||||V I
+（～を）行う|おこなう|tiến hành, tổ chức||||V I
+（～を）怒る|おこる|nổi giận, tức giận||||V I
+（～を）踏む|ふむ|giẫm||||V I
+ほえる||sủa||||V II
+（～を）いじめる|いじめる|bắt nạt||||V II
+（～を）リサイクル（する）|リサイクル/リサイクルする|tái chế||||N/V III
+（～を）発見（する）|はっけん/はっけんする|phát hiện||||N/V III
+（～を）発明（する）|はつめい/はつめいする|phát minh||||N/V III
+（～を）開催（する）|かいさい/かいさいする|tổ chức||||N/V III
+発売（する）|はつばい/はつばいする|mở bán||||N/V III
+勝手に|かってに|tự ý, tự tiện (làm gì đó)||||Adv
+
+## bai-24|Bài 24|第24課|24|bai-hoc|word
+# trang 26 (24A)
+嘘|うそ|lời nói dối||||N
+目玉焼き|めだまやき|trứng ốp-la||||N
+咳|せき|ho, cơn ho||||N
+戦争|せんそう|chiến tranh||||N
+熱|ねつ|cơn sốt||||N
+結果|けっか|kết quả||||N
+階段|かいだん|cầu thang||||N
+エスカレーター||cầu thang cuốn||||N
+ストレス||căng thẳng||||N
+真っ黒|まっくろ|đen thui, đen sì||||N/Aな
+ひどい||quá đáng, quá quắt||||Aい
+偉い|えらい|siêu, đỉnh, vĩ đại||||Aい
+（嘘を）つく|うそをつく|nói (dối)||||V I
+転ぶ|ころぶ|ngã, lăn||||V I
+驚く|おどろく|ngạc nhiên||||V I
+気になる|きになる|để ý, bận tâm; thích||||V I
+焼ける|やける|cháy||||V II
+（鍵を）掛ける|かける|khoá (chìa khoá)||||V II
+（ソースを）掛ける|かける|rưới (nước xốt)||||V II
+（～に）（～を）質問（する）|しつもん/しつもんする|hỏi, đặt câu hỏi||||N/V III
+入院（する）|にゅういん/にゅういんする|nhập viện||||N/V III
+故障（する）|こしょう/こしょうする|bị hỏng||||N/V III
+# trang 27 (24A)
+貯金（する）|ちょきん/ちょきんする|tiết kiệm tiền||||N/V III
+自分で|じぶんで|tự mình||||
+おかげさまで||ơn trời, nhờ trời||||Exp
+ご心配をおかけする|ごしんぱいをおかけする|khiến ai đó lo lắng (cách nói khiêm nhường)||||Exp
+# trang 28 (24B)
+空気|くうき|không khí||||N
+家賃|やちん|tiền nhà||||N
+季節|きせつ|mùa||||N
+画面|がめん|màn hình||||N
+しわ||nếp nhăn||||N
+疲れ|つかれ|sự mệt mỏi||||N
+汗|あせ|mồ hôi||||N
+骨|ほね|xương||||N
+持ち運び|もちはこび|mang theo||||N
+二日酔い|ふつかよい|say nguội (cảm giác nôn nao, khó chịu do say rượu vào hôm sau)||||N
+ガラス||kính||||N
+ココナッツオイル||dầu dừa||||N
+コンクリート||bê tông||||N
+ゴム||gôm, cao su||||N
+ハンバーガー||bánh hamburger||||N
+ヒール||gót giày||||N
+プラスチック||nhựa||||N
+最高|さいこう|cao nhất; tuyệt vời||||N/Aな
+やわらかい||mềm||||Aい
+（乗り物に）酔う|よう|say (tàu, xe...)||||V I
+燃える|もえる|cháy được, bốc cháy||||V II
+滑る|すべる|trơn trượt||||V II
+冷める|さめる|nguội đi, lạnh đi||||V II
+# trang 29 (24B)
+何（を）やってるの|なにやってるの/なにをやってるの|(bạn) đang làm cái gì thế!|Lời nói thể hiện sự ngạc nhiên trước hành động của đối phương. Lịch sự hơn: 何（を）やって（い）るんですか|||Exp
+目が悪い|めがわるい|mắt kém||||Exp
+
+## bai-25|Bài 25|第25課|25|bai-hoc|word
+# trang 30 (25A)
+再来週|さらいしゅう|tuần sau nữa||||N
+新年会|しんねんかい|tiệc đầu năm||||N
+石けん|せっけん|xà phòng, xà bông||||N
+不足|ふそく|thiếu, không đủ||||N
+ネクタイ||cà-vạt||||N
+テーマ||chủ đề||||N
+スパゲッティ||mỳ spaghetti||||N
+パスタ||mì pasta||||N
+ステーキ||steak, bít-tết||||N
+サンドイッチ||san-uých||||N
+冷たい|つめたい|lạnh (cảm giác)||||Aい
+急|きゅう|đột ngột, đột nhiên||||Aな
+大事|だいじ|quan trọng||||Aな
+（～を）決める|きめる|quyết định||||V II
+禁煙（する）|きんえん/きんえんする|cấm hút thuốc||||N/V III
+早起き（する）|はやおき/はやおきする|dậy sớm||||N/V III
+（～に）賛成（する）|さんせい/さんせいする|tán thành||||N/V III
+（～と）離婚（する）|りこん/りこんする|ly hôn||||N/V III
+以前から|いぜんから|từ hồi trước||||Exp
+～かな（あ）？|かな/かなあ|có khi mình sẽ...|Thể hiện ý định có tính chắc chắn thấp của người nói|||Exp
+# trang 31 (25B)
+納豆|なっとう|natto, đậu tương lên men||||N
+暖房|だんぼう|máy sưởi||||N
+水道|すいどう|nước máy||||N
+睡眠|すいみん|giấc ngủ||||N
+アイデア||ý tưởng||||N
+～代|～だい|tiền (điện, nước…)|Đứng sau danh từ và hoạt động như một danh từ: 電気代, 水道代|||N
+電気代|でんきだい|tiền điện||||N
+水道代|すいどうだい|tiền nước||||N
+無駄|むだ|lãng phí||||Aな
+（～を）踊る|おどる|nhảy múa||||V I
+（年を）取る|としをとる|già đi||||V I
+（～に）あいさつ（する）|あいさつ/あいさつする|chào hỏi||||N/V III
+（～に）チャレンジ（する）|チャレンジ/チャレンジする|thử sức||||N/V III
+（～を）チェック（する）|チェック/チェックする|kiểm tra; soát lại||||N/V III
+（～を）録音（する）|ろくおん/ろくおんする|ghi âm||||N/V III
+（～を）予習（する）|よしゅう/よしゅうする|soạn bài, chuẩn bị bài trước||||N/V III
+大体|だいたい|đại khái||||Adv
+すっかり||hoàn toàn||||Adv
+できるだけ||trong phạm vi có thể, trong khả năng||||Adv
+なるべく||trong phạm vi có thể, trong khả năng||||Adv
+最初は|さいしょは|đầu tiên thì…, ban đầu thì…||||Exp
+# trang 32 (25C)
+大統領|だいとうりょう|tổng thống||||N
+大学院|だいがくいん|cao học||||N
+奨学金|しょうがくきん|học bổng||||N
+郊外|こうがい|ngoại thành, ngoại ô||||N
+連休|れんきゅう|kỳ nghỉ, nghỉ liền nhiều ngày||||N
+山登り|やまのぼり|sự leo núi||||N
+食べ放題|たべほうだい|ăn thoải mái, ăn buffet||||N
+食材|しょくざい|nguyên liệu nấu ăn||||N
+説明会|せつめいかい|buổi giải thích (về 1 vấn đề gì đó)||||N
+忘年会|ぼうねんかい|tiệc tất niên||||N
+ピンク||màu hồng||||N
+（～を）思い出す|おもいだす|nhớ ra||||V I
+（～を）渡す|わたす|trao, đưa～||||V I
+（～に）乗り換える|のりかえる|đổi (tàu, chuyến xe～ )||||V II
+（試験を）受ける|うける|tham dự (kỳ thi)||||V II
+（～に）進学（する）|しんがく/しんがくする|học lên～ (trình độ cao hơn)||||N/V III
+（～を）キャンセル（する）|キャンセル/キャンセルする|huỷ bỏ||||N/V III
+（～に）就職する|しゅうしょく/しゅうしょくする|bắt đầu công việc ở ～, có được công việc ở ～||||N/V III
+ひさしぶりに～||lâu lắm mới～||||Exp
+～、よろしく|～よろしく|hãy～ / nhớ (làm gì đó)||||Exp
+
+## bai-26|Bài 26|第26課|26|bai-hoc|word
+# trang 33 (26A)
+警察|けいさつ|cảnh sát||||N
+論文|ろんぶん|bài luận, luận văn||||N
+豚肉|ぶたにく|thịt lợn||||N
+午前中|ごぜんちゅう|trong buổi sáng||||N
+現金|げんきん|tiền mặt||||N
+腰|こし|eo lưng, hông||||N
+カーテン||rèm||||N
+混む|こむ|đông đúc, đông||||V I
+（目が）覚める|めがさめる|tỉnh dậy, thức dậy||||V II
+（～を）知らせる|しらせる|cho biết, thông báo||||V II
+（～を）出発（する）|しゅっぱつ/しゅっぱつする|xuất phát||||N/V III
+（～を）実験（する）|じっけん/じっけんする|thực nghiệm||||N/V III
+（～を）整理（する）|せいり/せいりする|chỉnh lý, sắp xếp lại||||N/V III
+ジョギング（する）|ジョギング/ジョギングする|chạy bộ||||N/V III
+しっかり||hẳn hoi, chắc chắn, kỹ càng||||Adv
+# trang 34 (26B)
+旅行会社|りょこうがいしゃ|công ty du lịch||||N
+眠る|ねむる|ngủ||||V I
+（～を）迎えに行く|むかえにいく|đi đón||||V I
+（～を）選ぶ|えらぶ|lựa chọn||||V I
+（～に）向かう|むかう|hướng đến, đi đến ～||||V I
+（～に）戻る|もどる|trở về, quay lại||||V I
+（～に）申し込む|もうしこむ|đăng ký||||V I
+（～を）降りる|おりる|xuống (tàu, xe…)||||V II
+（～を）修理（する）|しゅうり/しゅうりする|sửa, chỉnh sửa||||N/V III
+支度（する）|したく/したくする|chuẩn bị||||N/V III
+ちょうど||vừa đủ, vừa khéo||||Adv
+お気をつけて|おきをつけて|xin hãy cẩn thận.|cách nói lịch sự của「気をつけて」|||Exp
+
+## bai-27|Bài 27|第27課|27|bai-hoc|word
+# trang 35 (27A)
+元の場所/元の所|もとのばしょ/もとのところ|chỗ cũ||||N
+講義|こうぎ|bài giảng (trình độ đại học trở lên)||||N
+意見|いけん|ý kiến||||N
+蓋|ふた|nắp||||N
+缶|かん|cái lon||||N
+悪口|わるぐち|nói xấu||||N
+ルール||quy tắc, quy định||||N
+ラベル||nhãn mác||||N
+ヘルメット||mũ bảo hiểm||||N
+ペットボトル||chai nhựa||||N
+サービス||dịch vụ||||N
+～以下|～いか|từ ～ trở xuống||||N
+3回以下|さんかいいか|3 lần trở xuống||||N
+110センチ以下|ひゃくじゅっせんちいか|110 cm trở xuống||||N
+～以上|～いじょう|từ ～ trở lên||||N
+3回以上|さんかいいじょう|3 lần trở lên||||N
+110センチ以上|ひゃくじゅっせんちいじょう|110 cm trở lên||||N
+～以内|～いない|trong vòng ～||||N
+3日以内|みっかいない|trong 3 ngày||||N
+3カ月以内|さんかげついない|trong vòng 3 tháng||||N
+（場所を）渡る|わたる|đi qua, băng qua (1 địa điểm)||||V I
+（～を）戻す|もどす|để/ cất trở lại||||V I
+（～を）剥がす|はがす|bóc||||V I
+はっきり||rõ ràng||||Adv
+# trang 36 (27A)
+もう||Thật là…|Lời cảm thán khi muốn nhấn mạnh cảm xúc (thất vọng, chán chường, ngạc nhiên…) hoặc phán đoán nào đó của bản thân|||Exp
+# trang 37 (27B)
+充電器|じゅうでんき|củ sạc, ổ sạc||||N
+暗証番号|あんしょうばんごう|mật khẩu||||N
+乗り場|のりば|điểm bắt xe (buýt, taxi…)||||N
+シャンプー||dầu gội||||N
+リンス||dầu xả||||N
+ドイツ||nước Đức||||N
+ペット||thú nuôi||||N
+最悪|さいあく|tồi tệ, tệ nhất, xấu nhất||||Aな
+（道に）迷う|まよう|lạc (đường)||||V I
+残る|のこる|còn lại, sót lại||||V I
+（～を）終わらせる|おわらせる|kết thúc||||V II
+（～を）充電（する）|じゅうでん/じゅうでんする|sạc điện||||N/V III
+（～を）復習（する）|ふくしゅう/ふくしゅうする|ôn tập||||N/V III
+（～を）そのままにする|そのままにする|để nguyên như thế||||N/V III
+つい||lỡ, trót||||Adv
+# trang 38 (27C)
+疑問|ぎもん|nghi vấn, câu hỏi||||N
+駐車場|ちゅうしゃじょう|chỗ gửi xe||||N
+様子|ようす|trạng thái||||N
+物価|ぶっか|vật giá||||N
+数|かず|con số||||N
+世界中|せかいじゅう|trên toàn thế giới||||N
+留学生|りゅうがくせい|lưu học sinh, du học sinh||||N
+健康|けんこう|sức khoẻ||||N
+会場|かいじょう|hội trường||||N
+和食|わしょく|đồ ăn Nhật||||N
+筆箱|ふでばこ|hộp bút||||N
+ストーブ||lò sưởi||||N
+ガイドブック||sách hướng dẫn||||N
+インフルエンザ||bệnh cúm||||N
+アラーム||báo thức||||N
+（～に）気がつく|きがつく|để ý đến, nhận ra||||V I
+決まる|きまる|được quyết định||||V I
+近づく|ちかづく|lại gần, đến gần||||V I
+できる||đã xong, đã chín (đồ ăn, sản phẩm)||||V II
+離れる|はなれる|rời xa, cách xa||||V II
+（～を）用意（する）|ようい/よういする|chuẩn bị||||N/V III
+少しずつ|すこしずつ|từng chút một||||Adv
+どんどん||nhanh chóng||||Adv
+だんだん||dần dần||||Adv
+
+## bai-28|Bài 28|第28課|28|bai-hoc|word
+# trang 39 (28A)
+課題|かだい|bài tập; nhiệm vụ||||N
+生徒|せいと|học sinh||||N
+教育|きょういく|giáo dục||||N
+塾|じゅく|trường luyện thi, lớp học thêm||||N
+技術|ぎじゅつ|kỹ thuật||||N
+息子|むすこ|con trai||||N
+娘|むすめ|con gái||||N
+後輩|こうはい|đàn em||||N
+会議室|かいぎしつ|phòng họp||||N
+自由|じゆう|tự do||||N/Aな
+悲しむ|かなしむ|đau buồn||||V I
+（～を）拾う|ひろう|nhặt||||V I
+（～を）学ぶ|まなぶ|học||||V I
+（（人）を（場所）に/まで）迎えに来る|むかえにくる|đến (nơi nào đó) đón ai đó||||V III
+（～を）経験（する）|けいけん/けいけんする|trải nghiệm||||N/V III
+～部|～ぶ|～ bản, ～ bộ||||
+# trang 40 (28B)
+上司|じょうし|cấp trên||||N
+体育|たいいく|thể dục||||N
+バイオリン||đàn vĩ cầm, violin||||N
+バレエ||múa ba lê||||N
+高級|こうきゅう|cao cấp||||Aな
+（（人）に～を）頼む|たのむ|nhờ ai đó làm gì||||V I
+（～を）写す|うつす|sao chép, chép bài||||V I
+感動（する）|かんどう/かんどうする|cảm động||||N/V III
+まず||trước tiên, trước hết||||
+他にも|ほかにも|ngoài ra||||Exp
+
+## bai-29|Bài 29|第29課|29|bai-hoc|word
+# trang 41 (29A)
+発表会|はっぴょうかい|buổi trình diễn (của học viên)||||N
+工場|こうじょう|nhà máy, công xưởng||||N
+連絡先|れんらくさき|địa chỉ liên lạc||||N
+ニックネーム||nickname, biệt danh||||N
+フロント||quầy lễ tân||||N
+ポスター||poster, áp-phích||||N
+コート||áo khoác||||N
+～名|～めい|～ người (đếm người)||||N/Adv
+一名|いちめい|1 người||||N
+二名|にめい|2 người||||N
+三名|さんめい|3 người||||N
+（～を）支払う|しはらう|chi trả, thanh toán||||V I
+（～を）発表（する）|はっぴょう/はっぴょうする|phát biểu||||N/V III
+（～を）自慢する|じまん/じまんする|tự mãn||||N/V III
+# trang 42 (29B)
+おつり||tiền thừa||||N
+金額|きんがく|khoản tiền, số tiền||||N
+お客様|おきゃくさま|quý khách||||N
+保険証|ほけんしょう|thẻ bảo hiểm, sổ bảo hiểm||||N
+満席|まんせき|kín chỗ, hết chỗ||||N
+丸|まる|hình tròn, khoanh tròn||||N
+答え|こたえ|câu trả lời||||N
+正しい|ただしい|chính xác||||Aい
+（～を）しまう|しまう|cất đi||||V I
+（〜に）泊まる|とまる|trú lại, trọ lại||||V I
+（～を）過ごす|すごす|trải qua||||V I
+（～を）確かめる|たしかめる|xác nhận||||V II
+（丸を）つける|つける|khoanh (tròn)||||V II
+（～に）相談（する）|そうだん/そうだんする|bàn bạc||||N/V III
+（～を）見学（する）|けんがく/けんがくする|kiến tập, đi đâu đó với mục đích học tập||||N/V III
+（～を）契約（する）|けいやく/けいやくする|hợp đồng||||N/V III
+（～を）購入（する）|こうにゅう/こうにゅうする|mua||||N/V III
+少々|しょうしょう|một chút||||Adv
+恐れ入ります。|おそれいります|Tôi xin cảm ơn ạ.|Cách nói khiêm nhường|||Exp
+
+## bai-30|Bài 30|第30課|30|bai-hoc|word
+# trang 43 (30A)
+小学校|しょうがっこう|trường tiểu học||||N
+小学生|しょうがくせい|học sinh tiểu học||||N
+中学校|ちゅうがっこう|trường trung học cơ sở||||N
+中学生|ちゅうがくせい|học sinh trung học cơ sở||||N
+高校|こうこう|trường trung học phổ thông||||N
+高校生|こうこうせい|học sinh trung học phổ thông||||N
+耳|みみ|tai||||N
+電卓|でんたく|máy tính cầm tay||||N
+ゆかた||Yukata (1 trang phục truyền thống Nhật Bản)||||N
+コピー機|コピーき|máy phô-tô||||N
+エレベーター||thang máy||||N
+（汗を）かく|あせをかく|đổ/ toát (mồ hôi)||||V I
+隠れる|かくれる|trốn||||V II
+（～に）入学（する）|にゅうがくする|nhập học||||N/V III
+# trang 44 (30B)
+屋上|おくじょう|sân thượng||||N
+筋トレ|きんトレ|luyện tập cơ bắp||||N
+電気屋|でんきや|cửa hàng đồ điện||||N
+代金|だいきん|tiền mua đồ, tiền phải thanh toán||||N
+次|つぎ|tiếp theo||||N
+ロシア||nước Nga||||N
+アフリカ||châu Phi||||N
+（～年、～日）前|まえ|～ trước|前 ở đây chỉ khoảng thời gian|||N
+一年前|いちねんまえ|1 năm trước||||N
+一日前|いちにちまえ|1 ngày trước||||N
+二日前|ふつかまえ|2 ngày trước||||N
+三日前|みっかまえ|3 ngày trước||||N
+いつごろ||khoảng khi nào?||||N/Adv
+生きる|いきる|sống||||V II
+（～を）（人に）任せる|まかせる|giao phó, bàn giao... (cho ai đó)||||V II
+ところで||nhân tiện, à này|từ nối để chuyển chủ đề|||
+# trang 45 (30C)
+玄関|げんかん|khu lối vào, khu vực cửa ra vào||||N
+相撲|すもう|môn đấu vật sumo||||N
+生け花|いけばな|nghệ thuật cắm hoa||||N
+茶道|さどう|trà đạo||||N
+宝くじ|たからくじ|xổ số||||N
+不安|ふあん|bất an, lo lắng||||Aな
+直る|なおる|được sửa||||V I
+話し合う|はなしあう|nói chuyện với nhau||||V I
+要る|いる|cần thiết||||V I
+（宝くじに / が）当たる|あたる|trúng (xổ số)||||V I
+絶対（に）|ぜったい/ぜったいに|tuyệt đối||||Adv
+
+## bai-31|Bài 31|第31課|31|bai-hoc|word
+# trang 46 (31A)
+成績|せいせき|thành tích||||N
+有休|ゆうきゅう|nghỉ phép có lương||||N
+お見舞い|おみまい|đi thăm||||N
+キャンプ||cắm trại||||N
+ボタン||khuy áo, nút bấm||||N
+危ない|あぶない|nguy hiểm||||Aい
+細い|ほそい|thon, mảnh mai||||Aい
+危険|きけん|sự nguy hiểm||||Aな
+（～を）押す|おす|ấn; nhấn; bấm||||V I
+（熱を）出す|だす|hạ (sốt), cho ra khỏi||||V I
+（～を）楽しみにする|たのしみにする|mong chờ, mong đợi||||V III
+# trang 47 (31B)
+屋根|やね|mái nhà||||N
+理由|りゆう|nguyên nhân, lý do||||N
+キャンプ場|キャンプじょう|nơi cắm trại||||N
+メーカー||nhà sản xuất||||N
+タイプ||kiểu, loại, chủng loại||||N
+点/～点|てん/～てん|điểm (điểm số bài kiểm tra)||||N
+15点|じゅうごてん|15 điểm||||N
+50点|ごじゅってん|50 điểm||||N
+100点|ひゃくてん|100 điểm||||N
+いい点|いいてん|điểm tốt||||N
+平気|へいき|bình thản, bình tĩnh||||Aな
+（点/～点を）取る|てんをとる|được ～ điểm||||V I
+100点を取る|ひゃくてんをとる|được 100 điểm||||V I
+いい点を取る|いいてんをとる|được điểm tốt||||V I
+（～を）許す|ゆるす|tha thứ; cho phép||||V I
+（～を）謝る|あやまる|xin lỗi||||V I
+帰国（する）|きこく/きこくする|về nước||||N/V III
+どんなに||cho dù có… đến mức nào thì…||||Adv
+いくら||dù có… bao nhiêu đi nữa thì vẫn…||||Adv
+もし||nếu, nếu như||||Adv
+
+## bai-32|Bài 32|第32課|32|bai-hoc|word
+# trang 48 (32A)
+つまみ||cái núm, nút điều khiển||||N
+不動産屋|ふどうさんや|công ty/ người làm bất động sản||||N
+春|はる|mùa xuân||||N
+夏|なつ|mùa hè||||N
+秋|あき|mùa thu||||N
+冬|ふゆ|mùa đông||||N
+紅葉|こうよう|cây thích/ cây phong||||N
+機会|きかい|cơ hội||||N
+角|かど|góc||||N
+橋|はし|cây cầu||||N
+踏み切り|ふみきり|đoạn đường giao với đường sắt||||N
+忘れ物|わすれもの|đồ bỏ quên||||N
+夕方|ゆうがた|chiều tối||||N
+信号|しんごう|tín hiệu đèn giao thông||||N
+葉 / 葉っぱ|は/はっぱ|lá||||N
+ぬるい||âm ấm||||Aい
+（～を）減らす|へらす|giảm đi||||V I
+貯まる|たまる|tích lại||||V I
+曲がる|まがる|rẽ||||V I
+（～を）知らせる|しらせる|cho biết, thông báo||||V II
+お茶をする|おちゃをする|uống trà||||V III
+（～を）交渉（する）|こうしょう/こうしょうする|đàm phán, thương lượng||||N/V III
+# trang 49 (32A)
+（～を）マッサージ（する）|マッサージ/マッサージする|mát xa||||N/V III
+まっすぐ||thẳng tắp||||Adv/Aな
+～億|～おく|～ trăm triệu||||N
+一億|いちおく|một trăm triệu||||N
+二億|におく|hai trăm triệu||||N
+～側|～がわ|phía ～||||N
+右側|みぎがわ|phía bên phải||||N
+左側|ひだりがわ|phía bên trái||||N
+～目|～め|thứ (tự) ～||||N
+一つ目|ひとつめ|thứ nhất||||N
+二つ目|ふたつめ|thứ hai||||N
+ほら||Đấy! Kìa!||||Exp
+# trang 50 (32B)
+110番|ひゃくとおばん|số 110 (số điện thoại cảnh sát ở Nhật)||||N
+119番|ひゃくじゅうきゅうばん|số 119 (số điện thoại cứu hỏa ở Nhật)||||N
+たまねぎ||hành tây||||N
+乗り換え|のりかえ|đổi (tàu/ xe)||||N
+数字|すうじ|chữ số, con số||||N
+図|ず|hình vẽ, biểu đồ...|Trợ từ đi sau 図 sẽ lên giọng|||N
+図がある|ずがある|có hình||||V I
+図を描く|ずをかく|vẽ hình||||V I
+線|せん|đường kẻ, đường thẳng||||N
+うまい||ngon||||Aい
+（～を）測る|はかる|đo đạc (chiều dài, diện tích...)|Nếu đo cân nặng thì dùng 「量る」|||V I
+（事故などを）起こす|おこす|gây ra (tai nạn)||||V I
+進む|すすむ|tiến lên||||V I
+（～を）混ぜる|まぜる|trộn lẫn||||V II
+（～に）満足（する）|まんぞく/まんぞくする|mãn nguyện, thỏa mãn||||N/V III
+（～を）計画（する）|けいかく/けいかくする|lên kế hoạch||||N/V III
+（～を）希望（する）|きぼう/きぼうする|mong muốn, ước muốn||||N/V III
+（～を）想像（する）|そうぞう/そうぞうする|tưởng tượng||||N/V III
+（～を）予想（する）|よそう/よそうする|dự đoán||||N/V III
+少なくとも|すくなくとも|ít nhất thì||||Adv
+最低でも|さいていでも|tối thiểu, bét nhất thì cũng phải|Cụm từ này dùng như một phó từ|||
+# trang 51 (32C)
+お子さん|おこさん|con (của người khác)||||N
+先方|せんぽう|đối tác||||N
+欠航|けっこう|huỷ chuyến bay||||N
+国際|こくさい|quốc tế||||N
+大雨|おおあめ|cơn mưa to||||N
+発音|はつおん|phát âm||||N
+（～を）やる|やる|tưới (nước)||||V I
+（～を）祈る|いのる|cầu nguyện||||V I
+（～を）貯める|ためる|tiết kiệm||||V II
+わくわく（する）|わくわく/わくわくする|háo hức||||N/V III
+（～を）発売（する）|はつばい/はつばいする|bắt đầu bán, phát hành～||||N/V III
+
+## bai-33|Bài 33|第33課|33|bai-hoc|word
+# trang 52 (33A)
+ご存知|ごぞんじ|biết (kính ngữ của 知る)||||N
+（～に）寄る|よる|ghé qua||||V I
+（～を）ご覧になる|ごらんになる|nhìn (kính ngữ của 見る)||||V I
+（～を）召し上がる|めしあがる|xơi, dùng bữa, uống… (kính ngữ của 食べる、飲む)||||V I
+おっしゃる||nói (kính ngữ của 言う)||||V I
+なさる||làm (kính ngữ của する)||||V I
+ちなみに||nhân tiện||||
+（ようこそ）お越しくださいました|おこしくださいました/ようこそおこしくださいました|Xin cảm ơn anh/ chị đã đến đây.||||Exp
+# trang 53 (33B)
+（お）刺身定食|さしみていしょく/おさしみていしょく|suất cơm sashimi||||N
+（お）刺身|さしみ/おさしみ|sashimi||||N
+定食|ていしょく|suất ăn||||N
+お手洗い|おてあらい|nhà vệ sinh||||N
+お宅|おたく|nhà|Khi nói đến nhà của người bề trên|||N
+さきほど||ban nãy, lúc nãy|Cách nói lịch sự của 「さっき」|||N
+契約書|けいやくしょ|hợp đồng||||N
+先日|せんじつ|hôm trước||||N
+部下|ぶか|cấp dưới||||N
+全て|すべて|toàn bộ||||N/Adv
+のちほど||sau đó||||N/Adv
+（～に）お目にかかる|おめにかかる|gặp mặt||||V I
+（～を）いただく|いただく|ăn, uống, nhận||||V I
+伺う|うかがう|hỏi, đến thăm||||V I
+おる||ở|Cách nói khiêm tốn của いる|||V I
+（～を）いたします（いたす）|いたします/いたす|làm (khiêm nhường ngữ của する)|Thường chỉ dùng ở thể lịch sự ます|||V I
+ございます（ござる）|ございます/ござる|có (khiêm nhường ngữ của 「あります」)|Thường chỉ dùng ở thể lịch sự ます|||V I
+参ります（参る）|まいります/まいる|đi, đến|Khiêm nhường ngữ. Thường chỉ dùng ở thể lịch sự ます|||V I
+申します（申す）|もうします/もうす|nói|Khiêm nhường ngữ. Thường chỉ dùng ở thể lịch sự ます|||V I
+（～を）申し上げる|もうしあげる|nói (khiêm nhường ngữ của 「言う」)||||V II
+（～を）存じます（存じる）|ぞんじます/ぞんじる|biết; nghĩ, cảm thấy (khiêm nhường ngữ của 「知る」 và 「思う」)|Thường chỉ dùng ở thể lịch sự ます|||V II
+（～を）存じ上げる|ぞんじあげる|biết; nghĩ (khiêm nhường ngữ của 「知る」, 「思う」)||||V II
+（～を）伝える|つたえる|truyền đạt||||V II
+# trang 54 (33B)
+おかけください||xin mời ngồi||||Exp

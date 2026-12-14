@@ -11,7 +11,9 @@ import type {
   GrammarPart,
   GrammarSection,
   Kanji,
+  KanjiSet,
   Radical,
+  Table,
   VocabPart,
   VocabSet,
 } from './types';
@@ -52,7 +54,10 @@ export interface VocabParseOptions extends IdOptions {
   hanviet?: (word: string) => string | undefined;
 }
 
-/** Tiêu đề bộ: `## slug|tên|tên tiếng Nhật|biểu tượng|phần|kiểu` */
+/**
+ * Tiêu đề bộ: `## slug|tên|tên tiếng Nhật|biểu tượng|phần|kiểu`.
+ * Dòng từ (kiểu word): `từ|kana|nghĩa|ghi chú|câu ví dụ|nghĩa câu ví dụ|loại từ`.
+ */
 export function parseVocab(text: string, opts: VocabParseOptions = {}): VocabSet[] {
   const sets: VocabSet[] = [];
   let kind: RowKind = 'word';
@@ -77,10 +82,10 @@ export function parseVocab(text: string, opts: VocabParseOptions = {}): VocabSet
     if (!set) fail('từ vựng (chưa có tiêu đề bộ)', line);
     const c = cells(line);
     let word: string, kana: string, meaning: string;
-    let note = '', masu = '', origin = '', exJp = '', exVi = '';
+    let note = '', masu = '', origin = '', exJp = '', exVi = '', pos = '';
     if (kind === 'verb') [word, kana, masu, meaning, note = ''] = c;
     else if (kind === 'katakana') [word, kana, meaning, note = '', origin = ''] = c;
-    else [word, kana, meaning, note = '', exJp = '', exVi = ''] = c;
+    else [word, kana, meaning, note = '', exJp = '', exVi = '', pos = ''] = c;
     if (!word || !meaning) fail('từ vựng', line);
     kana = kana || word;
     set.words.push({
@@ -93,6 +98,7 @@ export function parseVocab(text: string, opts: VocabParseOptions = {}): VocabSet
       note: note || undefined,
       masu: masu || undefined,
       origin: origin || undefined,
+      pos: pos || undefined,
       example: exJp ? { jp: exJp, vi: exVi } : undefined,
     });
   }
@@ -160,29 +166,49 @@ function splitList(s: string): string[] {
     : [];
 }
 
-/** Dòng: `số|chữ|Hán Việt|On|Kun|từ;kana;nghĩa // ...` */
+/** Dòng: `số|chữ|Hán Việt|On|Kun|từ;kana;nghĩa // ...`. Dòng tiêu đề bài `## slug|tên` được bỏ qua (xem parseKanjiLessons). */
 export function parseKanji(text: string, opts: IdOptions = {}): Kanji[] {
-  return contentLines(text).map((line) => {
-    const [no, char, hv, on, kun, words] = cells(line);
-    if (!/^\d+$/.test(no) || !char) fail('chữ Hán', line);
-    return {
-      id: idOf(opts, `kj-${no}`),
-      no: Number(no),
-      char,
-      hanviet: hv === '—' ? '' : hv,
-      on: splitList(on),
-      kun: splitList(kun),
-      words: (words ?? '')
-        .split('//')
-        .map((w) => w.trim())
-        .filter(Boolean)
-        .map((w) => {
-          const [word, kana, meaning] = cells(w, ';');
-          if (!word || !kana || !meaning) fail('từ ví dụ của chữ Hán', line);
-          return { word, kana, meaning };
-        }),
-    };
-  });
+  return contentLines(text)
+    .filter((line) => !line.startsWith('## '))
+    .map((line) => {
+      const [no, char, hv, on, kun, words] = cells(line);
+      if (!/^\d+$/.test(no) || !char) fail('chữ Hán', line);
+      return {
+        id: idOf(opts, `kj-${no}`),
+        no: Number(no),
+        char,
+        hanviet: hv === '—' ? '' : hv,
+        on: splitList(on),
+        kun: splitList(kun),
+        words: (words ?? '')
+          .split('//')
+          .map((w) => w.trim())
+          .filter(Boolean)
+          .map((w) => {
+            const [word, kana, meaning] = cells(w, ';');
+            if (!word || !kana || !meaning) fail('từ ví dụ của chữ Hán', line);
+            return { word, kana, meaning };
+          }),
+      };
+    });
+}
+
+/** Chữ Hán chia theo bài: mỗi dòng `## slug|tên` mở một bộ, các chữ bên dưới thuộc bộ đó. */
+export function parseKanjiLessons(text: string, opts: IdOptions = {}): { kanji: Kanji[]; sets: KanjiSet[] } {
+  const kanji = parseKanji(text, opts);
+  const byNo = new Map(kanji.map((k) => [k.no, k]));
+  const sets: KanjiSet[] = [];
+  for (const line of contentLines(text)) {
+    if (line.startsWith('## ')) {
+      const [slug, title] = cells(line.slice(3));
+      if (!slug || !title) fail('tiêu đề bài chữ Hán', line);
+      sets.push({ slug, title, kanji: [] });
+      continue;
+    }
+    const set = sets.at(-1) ?? fail('chữ Hán (chưa có tiêu đề bài)', line);
+    set.kanji.push(byNo.get(Number(cells(line)[0]))!);
+  }
+  return { kanji, sets };
 }
 
 // ─── Ngữ pháp ───────────────────────────────────────────────────────────────
@@ -192,9 +218,17 @@ function parseExample(body: string, label?: string): Example {
   return { jp, vi, label };
 }
 
+/**
+ * Dòng: `=== id|tên|nhãn|phần`, `> giới thiệu`, `T tên bảng` + `| ô | ô`, `P số|mẫu|nghĩa|ghi chú`,
+ * `E[nhãn] câu|nghĩa`, `N ghi chú`, `- ý giải thích`, `X[nhãn] câu|nghĩa` (ví dụ của ý giải thích ngay trên).
+ * Bảng `T` đặt trước mọi mẫu thì thuộc cả bài; đặt sau một mẫu `P` thì thuộc mẫu đó (trước ví dụ: hiện ở đầu mẫu,
+ * sau ví dụ/giải thích: hiện ở cuối mẫu).
+ */
 export function parseGrammar(text: string): GrammarSection[] {
   const sections: GrammarSection[] = [];
+  let lastTable: Table | undefined;
   for (const line of contentLines(text)) {
+    if (!line.startsWith('| ')) lastTable = undefined;
     if (line.startsWith('=== ')) {
       const [id, title, tag, part] = cells(line.slice(4));
       if (!id || !title || !part) fail('tiêu đề phần ngữ pháp', line);
@@ -203,10 +237,17 @@ export function parseGrammar(text: string): GrammarSection[] {
     }
     const s = sections.at(-1);
     if (!s) fail('ngữ pháp (chưa có tiêu đề phần)', line);
+    const p = s.patterns.at(-1);
     if (line.startsWith('> ')) s.intro.push(line.slice(2).trim());
-    else if (line.startsWith('T ')) s.tables.push({ title: line.slice(2).trim(), rows: [] });
-    else if (line.startsWith('| ')) {
-      const t = s.tables.at(-1) ?? fail('bảng (chưa có dòng T)', line);
+    else if (line.startsWith('T ')) {
+      const table = { title: line.slice(2).trim(), rows: [] };
+      if (!p) s.tables.push(table);
+      // Bảng đứng trước ví dụ của mẫu (bảng chia) hiện ở đầu mẫu, đứng sau ví dụ/giải thích (bảng so sánh) hiện ở cuối.
+      else if (p.examples.length === 0 && !p.points) (p.tables ??= []).push(table);
+      else (p.endTables ??= []).push(table);
+      lastTable = table;
+    } else if (line.startsWith('| ')) {
+      const t = lastTable ?? fail('bảng (chưa có dòng T)', line);
       t.rows.push(cells(line.slice(2)));
     } else if (line.startsWith('P ')) {
       const [no, pattern, meaning, note] = cells(line.slice(2));
@@ -214,11 +255,17 @@ export function parseGrammar(text: string): GrammarSection[] {
       s.patterns.push({ no, pattern, meaning, note: note || undefined, examples: [] });
     } else if (line.startsWith('E')) {
       const m = line.match(/^E(?:\[(.+?)\])?\s+(.*)$/) ?? fail('ví dụ', line);
-      const p = s.patterns.at(-1) ?? fail('ví dụ (chưa có mẫu P)', line);
-      p.examples.push(parseExample(m[2], m[1]));
+      (p ?? fail('ví dụ (chưa có mẫu P)', line)).examples.push(parseExample(m[2], m[1]));
     } else if (line.startsWith('N ')) {
-      const p = s.patterns.at(-1) ?? fail('ghi chú (chưa có mẫu P)', line);
+      if (!p) fail('ghi chú (chưa có mẫu P)', line);
       p.note = p.note ? `${p.note} ${line.slice(2).trim()}` : line.slice(2).trim();
+    } else if (line.startsWith('-')) {
+      if (!p) fail('ý giải thích (chưa có mẫu P)', line);
+      (p.points ??= []).push({ text: line.slice(1).trim(), examples: [] });
+    } else if (line.startsWith('X')) {
+      const m = line.match(/^X(?:\[(.+?)\])?\s+(.*)$/) ?? fail('ví dụ của ý giải thích', line);
+      const point = p?.points?.at(-1) ?? fail('ví dụ của ý giải thích (chưa có dòng -)', line);
+      point.examples.push(parseExample(m[2], m[1]));
     } else fail('ngữ pháp', line);
   }
   return sections;
@@ -305,7 +352,8 @@ function titleCase(s: string): string {
  */
 export function makeHanviet(map: Map<string, string>) {
   return (word: string): string | undefined => {
-    const first = word.split('/')[0];
+    // Bỏ phần gợi ý trong ngoặc, ví dụ "（～を）中止（する）" → "中止".
+    const first = word.split('/')[0].replace(/[（(][^）)]*[）)]/g, '');
     const parts: string[] = [];
     for (const ch of first) {
       if (ch === '々' && parts.length) parts.push(parts[parts.length - 1]);

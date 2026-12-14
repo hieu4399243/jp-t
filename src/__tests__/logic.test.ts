@@ -4,7 +4,8 @@ import { allKana } from '../data/kana';
 import { defaultTab, findSet as findSetIn, levelTabs, makeKanjiSets, sectionsOf as sectionsIn } from '../data/level';
 import { coBan } from '../data/co-ban';
 import { n5 } from '../data/n5';
-import { parseAnalysis, parseCounters, parseGrammar, parseKanji, parseVocab } from '../data/parse';
+import { makeHanviet, parseAnalysis, parseCounters, parseGrammar, parseKanji, parseKanjiLessons, parseVocab } from '../data/parse';
+import { posLabel } from '../data/pos';
 import type { Level } from '../data/types';
 import { checkMeaning, checkReading, normalizeRomaji } from '../lib/answer';
 import {
@@ -44,7 +45,7 @@ import {
 } from '../lib/plan';
 import { buildIndex, suggest } from '../lib/suggest';
 import { levels } from '../data/levels';
-import { findInSentence, fold } from '../lib/text';
+import { dialogLines, findInSentence, fold } from '../lib/text';
 
 const { vocabSets, words: allWords, kanji: kanjiList, kanjiSets, radicals, grammarSections } = n5;
 const findSet = (slug: string) => findSetIn(n5, slug);
@@ -263,6 +264,60 @@ describe('đọc dữ liệu', () => {
     expect(a.rows[1].right[0]).toMatchObject({ kind: 'example', mark: '×', text: 'Bだ。' });
   });
 
+  it('từ vựng theo bài: cột loại từ, âm Hán Việt bỏ phần gợi ý trong ngoặc', () => {
+    const hv = makeHanviet(new Map([['中', 'TRUNG'], ['止', 'CHỈ']]));
+    const [s] = parseVocab('## bai-15|Bài 15|第15課|15|bai-hoc|word\n（～を）中止（する）|ちゅうし/ちゅうしする|dừng, hoãn||||N/V III', { level: 'n4', hanviet: hv });
+    expect(s.part).toBe('bai-hoc');
+    expect(s.words[0]).toMatchObject({ id: 'n4:bai-15-01', pos: 'N/V III', hanviet: 'Trung Chỉ', romaji: 'chuushi / chuushisuru' });
+    expect(posLabel('N/V III')).toBe('Danh từ / Động từ nhóm 3');
+    expect(posLabel('Exp')).toBe('Cụm từ');
+  });
+
+  it('chữ Hán chia theo bài', () => {
+    const { kanji, sets } = parseKanjiLessons(
+      ['## bai-15|Bài 15', '001|力|LỰC|リョク|ちから|力;ちから;sức mạnh', '## bai-16|Bài 16', '002|工|CÔNG|コウ、ク||工場;こうじょう;nhà máy'].join('\n'),
+      { level: 'n4' },
+    );
+    expect(kanji.map((k) => k.id)).toEqual(['n4:kj-001', 'n4:kj-002']);
+    expect(sets.map((s) => [s.slug, s.title, s.kanji.map((k) => k.char).join('')])).toEqual([
+      ['bai-15', 'Bài 15', '力'],
+      ['bai-16', 'Bài 16', '工'],
+    ]);
+    // parseKanji đọc được cùng file, bỏ qua dòng tiêu đề bài.
+    expect(parseKanji('## bai-15|Bài 15\n001|力|LỰC|リョク|ちから|力;ちから;sức mạnh')).toHaveLength(1);
+  });
+
+  it('ngữ pháp: ý giải thích, ví dụ của ý, bảng riêng của mẫu', () => {
+    const [s] = parseGrammar(
+      [
+        '=== a | Bị động | れる | p2',
+        'P 058 | Thể bị động | bị V |',
+        'T Cách chia',
+        '| Nhóm | Ví dụ',
+        '| 1 | 押される',
+        'E 犬に起こされた。| Bị chó đánh thức.',
+        '- Tập trung vào người nhận hành động.',
+        '- ☆ Thường là tha động từ.',
+        'X[×] 私は来年日本に行くはずです。 |',
+        'T Phân biệt',
+        '| A | B',
+        '| 1 | 2',
+      ].join('\n'),
+    );
+    const p = s.patterns[0];
+    expect(s.tables).toEqual([]);
+    expect(p.tables?.map((t) => t.title)).toEqual(['Cách chia']);
+    expect(p.endTables?.[0].rows).toEqual([
+      ['A', 'B'],
+      ['1', '2'],
+    ]);
+    expect(p.points).toEqual([
+      { text: 'Tập trung vào người nhận hành động.', examples: [] },
+      { text: '☆ Thường là tha động từ.', examples: [{ jp: '私は来年日本に行くはずです。', vi: '', label: '×' }] },
+    ]);
+    expect(() => parseGrammar('=== a | b | c | p1\nP 1 | x | y |\nX câu | nghĩa')).toThrow(/sai định dạng/);
+  });
+
   it('báo lỗi khi sai định dạng', () => {
     expect(() => parseVocab('thiếu tiêu đề|x|y')).toThrow(/sai định dạng/);
     expect(() => parseGrammar('=== a | b | c | dong-tu\nE câu | nghĩa')).toThrow(/sai định dạng/);
@@ -274,6 +329,10 @@ describe('định tuyến', () => {
     { page: 'home' },
     { page: 'notebook' },
     { page: 'notebook', level: 'n5' },
+    { page: 'docs' },
+    { page: 'docs', level: 'n5' },
+    { page: 'docs', slug: '1000-cau-hoi-kaiwa-minna-n5-n4' },
+    { page: 'docs', slug: '1000-cau-hoi-kaiwa-minna-n5-n4', level: 'co-ban' },
     { page: 'hub', level: 'n5', tab: 'tu-vung', script: 'hiragana' },
     { page: 'hub', level: 'co-ban', tab: 'co-ban', script: 'katakana' },
     { page: 'hub', level: 'n4', tab: 'phan-tich', script: 'hiragana' },
@@ -310,6 +369,8 @@ describe('định tuyến', () => {
     expect(parseRoute('?cap=n5&muc=co-ban')).toEqual({ page: 'hub', level: 'co-ban', tab: 'co-ban', script: 'hiragana' });
     expect(parseRoute('?cap=n5&tv=chao-hoi')).toEqual({ page: 'vocab', level: 'co-ban', slug: 'chao-hoi', mode: 'danh-sach' });
     expect(parseRoute('?so-tay')).toEqual({ page: 'notebook' });
+    expect(parseRoute('?tai-lieu=')).toEqual({ page: 'docs' });
+    expect(routeToSearch({ page: 'docs', slug: 'abc', level: 'n5' })).toBe('?tai-lieu=abc&cap=n5');
     expect(parseRoute('?tv=danh-tu&che-do=xyz')).toEqual({ page: 'vocab', level: 'n5', slug: 'danh-tu', mode: 'danh-sach' });
     expect(parseRoute('?np=the-te')).toEqual({ page: 'grammar', level: 'n5', id: 'the-te' });
     expect(parseRoute('?bt=')).toEqual({ page: 'radicals', level: 'n5', filter: 'tat-ca' });
@@ -395,6 +456,12 @@ describe('xử lý văn bản', () => {
     expect(plainText('V~~ます~~たい **muốn**')).toBe('V(ます)たい muốn');
     expect(speechText('なん/なに')).toBe('なん、なに');
     expect(speechText('この～')).toBe('この');
+    expect(speechText('A: 大丈夫？　B: うん。')).toBe('大丈夫？　うん。');
+  });
+
+  it('câu hội thoại tách thành từng lượt lời', () => {
+    expect(dialogLines('A: 大丈夫？　B: うーん…。風邪を引いたみたい。')).toEqual(['A: 大丈夫？', 'B: うーん…。風邪を引いたみたい。']);
+    expect(dialogLines('今週はずっと雨でしょう。')).toEqual(['今週はずっと雨でしょう。']);
   });
 
   it('tô đậm từ trong câu ví dụ, kể cả động từ đã chia', () => {
@@ -458,7 +525,7 @@ describe('gợi ý khi thêm từ vào sổ tay', () => {
   });
 
   it('gõ một phần cũng gợi ý', () => {
-    const list = suggest(index, 'jp', 'せん');
+    const list = suggest(index, 'jp', 'せんしゅ');
     expect(list.length).toBeGreaterThan(1);
     expect(list.some((s) => s.word === '先週')).toBe(true);
     // Từ ví dụ của chữ Hán cũng được gợi ý (先生 chỉ có ở chữ Hán 先).

@@ -1,0 +1,800 @@
+# Ngữ pháp N4 — chép từ "Tổng hợp ngữ pháp N4" (Dũng Mori), 137 mẫu đánh số 001–137, chia thành các bài theo chủ đề.
+# === id | tên | nhãn ngắn | phần
+# > đoạn giới thiệu
+# T tên bảng, theo sau là các dòng "| ô | ô" (dòng đầu là tiêu đề cột). Đặt sau một mẫu P thì bảng thuộc mẫu đó.
+# P số | mẫu câu | nghĩa | ghi chú
+# E câu tiếng Nhật | nghĩa               (E[①] để gắn nhãn; hội thoại viết liền "A: …　B: …")
+# - ý giải thích cách dùng (☆ ở đầu: lưu ý)
+# X câu ví dụ cho ý giải thích ngay trên | nghĩa   (X[×], X[〇] để gắn nhãn câu sai/đúng)
+
+=== phong-doan | Phỏng đoán và truyền đạt (001–010) | でしょう | p1
+P 001 | Thể thường/ N/ Aな ＋ でしょう／だろう | Chắc hẳn ~ (phán đoán) |
+E 今週はずっと雨でしょう。（天気予報） | Tuần này chắc sẽ mưa suốt đấy. (Dự báo thời tiết)
+- Dùng khi đưa ra phán đoán, dự đoán của người nói về một sự việc nào đó.
+- Không dùng để nói về hành động có tính ý chí của bản thân trong tương lai.
+- Thường đi kèm:「多分」(chắc là);「きっと」(nhất định).
+X 多分、今日のコンサートは中止でしょう。 | Buổi concert hôm nay chắc là bị huỷ đấy.
+-「〜だろう」là thể thường của「でしょう」, tuy nhiên cách nói này dễ tạo cảm giác thô lỗ. Để mất sắc thái thô lỗ ta thêm「ね」「な」.
+X あ、雪が降ってる。外は寒いだろうなあ。 | A, tuyết đang rơi. Bên ngoài chắc là lạnh lắm nhỉ.
+P 002 | Thể thường/ N/ Aな ＋ でしょう | ~ phải không?/ ~ đúng không? (xác nhận, kêu gọi sự đồng tình) |
+E A: 一人暮らしは寂しいでしょう？　B: うーん、そんなに寂しくないですよ。楽しいです。 | A: Cuộc sống một mình chắc cô đơn lắm nhỉ?　B: Hm..., cũng không cô đơn lắm đâu. Tớ thấy vui mà.
+E たくさん運動したから、疲れたでしょう？ | Bạn đã vận động/ tập thể dục nhiều nên chắc mệt rồi đúng không?
+- Cách nói này thường lên giọng ở cuối câu, nhưng không phải bắt buộc hoàn toàn. Vì vậy cần dựa vào cả bối cảnh hội thoại để phán đoán nghĩa cho thích hợp.
+- ☆ Nét nghĩa này tuy có thể chuyển về「だろう」nhưng thường chỉ có nam giới dùng khi nói chuyện với bạn bè, người bề dưới... Nữ giới hiếm khi dùng, sẽ có cảm giác không được nhã nhặn, lịch sự.
+- ☆ Có thể dùng「でしょう」với bạn bè, đồng nghiệp…, nhưng nếu dùng với người bề trên thì dễ gây cảm giác thất lễ.
+P 003 | Thể thường/ N/ Aな ＋ かもしれない | Có lẽ ~/ có khi ~ không chừng |
+E 今年はボーナスが出ないかもしれない。 | Năm nay có lẽ không có thưởng.
+E 今度のテストはだめかもしれないなあ。 | Bài thi lần này có lẽ là không ổn rồi!
+- Mẫu câu diễn đạt nhận định, phán đoán của người nói về khả năng "có thể như vậy" của một sự việc, trạng thái hoặc hành động nào đó.
+- Mức độ chắc chắn cao hay thấp đều có thể sử dụng mẫu câu này.
+P 004 | Thể thường/ N/ Aな ＋ みたいだ | Hình như ~/ có vẻ ~ |
+E A: 大丈夫？　B: うーん…。風邪を引いたみたい。 | (A thấy B có vẻ không khỏe) A: Bạn ổn chứ?　B: Ừ-m... Hình như mình bị cảm rồi.
+E あの人はお金持ちみたいですね。 | Người kia có vẻ là người giàu đấy.
+- Mẫu câu dùng để đưa ra phán đoán dựa trên điều bản thân nhìn thấy, nghe thấy, cảm nhận thấy...
+- Cấu trúc này thường được dùng trong văn nói.
+P 005 | Thể thường/ Nの/ Aな ＋ ようだ | Hình như ~/ có vẻ ~ |
+E 会議室１は誰かが使っているようですから、会議室２を使いましょう。 | (Tại công ty) Vì phòng họp số 1 hình như có người đang sử dụng, nên chúng ta dùng phòng họp số 2 nhé.
+E （ニュースの特集で）今、A国では日本の音楽が人気のようです。 | Hiện nay, ở nước A có vẻ như âm nhạc Nhật Bản đang được ưa chuộng.
+- Đây là cách nói lịch sự, trang trọng của「〜みたいだ」. Cách nói này thường được sử dụng trên truyền hình, trong các báo cáo, văn viết...
+P 006 | Thể thường/ Nの/ Aな ＋ はずだ | Chắc chắn ~ |
+E ミンくんはいつもコーヒーを飲んでいるから、コーヒー、好きなはずだよ。 | Minh lúc nào cũng uống cà phê nên chắc chắn là thích cà phê rồi.
+E このレストランは有名だから、おいしいはずです。 | Nhà hàng này nổi tiếng nên chắc chắn ngon.
+- Mẫu câu được sử dụng khi người nói đưa ra phán đoán khách quan dựa trên bối cảnh, tình huống nào đó; hoặc khi đưa ra một điều mà người nói tin tưởng chắc chắn dựa vào chứng cứ nào đó.
+- ☆ Không sử dụng「〜はず」để nói về ý chí của bản thân.
+X[×] 私は来年日本に行くはずです。 |
+P 007 | Thể thường/ N/ Aな ＋ らしい | Nghe nói ~ |
+E A: 森さんは昔、サッカーの選手だったらしいですよ。　B: へえ。そうなんですか。 | A: Nghe nói anh Mori ngày trước là cầu thủ bóng đá đấy.　B: Ồ. Vậy à.
+- Mẫu câu dùng để truyền đạt thông tin mà mình nghe, nhận được từ người khác.
+- Vì mẫu câu này có thể áp dụng với cả những thông tin không rõ nguồn gốc nên thường được dùng khi nói về một tin đồn, lời đồn... nào đó.
+P 008 | Thể thường/ N/ Aな ＋ みたいだ | Nghe nói ~/ thấy bảo là ~ |
+E 今日は雨が降るみたいだよ。 | Thấy bảo hôm nay trời mưa đấy.
+- Mẫu câu dùng để truyền đạt cho người khác về thông tin mình nghe được từ ai đó.
+- Mẫu câu này thường được dùng khi nguồn gốc thông tin không rõ ràng hoặc không cần thiết phải đề cập đến.
+P 009 | Thể thường ＋ そうだ | Nghe nói ~/ thấy bảo là ~ |
+E 試験に合格したそうですね。おめでとうございます。 | Nghe nói bạn đã đỗ kỳ thi rồi nhỉ. Chúc mừng nhé!
+- Mẫu câu được dùng để nói lại thông tin nghe được từ người khác, hoặc từ các phương tiện truyền thông như ti-vi, đài báo...
+- ☆「そうだ」không có dạng phủ định, quá khứ, nghi vấn.
+- ☆ Khi kể về sự việc trong quá khứ, sự việc không xảy ra, ta thay đổi ở phần trước「そうだ」.
+X[×] 昔、田中さんはエンジニアだそうでした。 |
+X[〇] 昔、田中さんはエンジニアだったそうです。 |
+X[×] ナムさんは、冬休みに国へ帰るそうじゃないです。 |
+X[〇] ナムさんは、冬休みに国へ帰らないそうです。 |
+P 010 | Thể thường/「〜」＋ と言っていました | Đã nói rằng ~/ nghe nói rằng ~ |
+E A: 山田さん、来ませんね。　B: 今日は用事があるから、来られないと言っていましたよ。　A: そうなんですか。残念。 | (Tại bữa tiệc) A: Anh Yamada không đến nhỉ.　B: Anh ấy nói rằng hôm nay có việc bận nên không thể đến được.　A: Vậy à. Tiếc quá.
+- Mẫu câu được dùng để truyền đạt, trích dẫn lại thông tin nghe được từ người khác hoặc từ các phương tiện truyền thông như ti-vi, đài báo..., thường được sử dụng khi nguồn gốc của thông tin đó rõ ràng.
+-「〜と言っていました」có 2 cách dùng: ❶ Trích dẫn nguyên nội dung của tin tức, phát ngôn → để phần nội dung vào「...」mà không cần thay đổi gì cả. ❷ Khi diễn đạt, truyền đạt lại nội dung tin tức, phát ngôn → thành phần đứng trước「〜と言っていました」phải đưa về thể thường.
+
+=== n-desu | Liệt kê, ý kiến và 〜んです (011–020) | んです | p1
+P 011 | Thể thường ＋ し、Thể thường ＋ し、〜 | Vừa ~, vừa ~ |
+E このベトナム語の本は説明が簡単だし、絵もついているし、おすすめですよ。 | Quyển sách tiếng Việt này giải thích đơn giản, lại có hình minh họa nên tôi khuyên dùng.
+- Mẫu câu dùng để liệt kê những đặc điểm của một người hay sự vật, sự việc nào đó.
+- Có thể sử dụng để đưa ra những lý do cho một phán đoán, đánh giá nào đó.
+- ☆ Khi sử dụng「〜し」để liệt kê những đánh giá thì những đánh giá đó phải cùng hướng nghĩa với nhau (tích cực – tích cực, tiêu cực – tiêu cực).
+- ☆ Trợ từ「を」「が」trong từng vế thường sẽ được chuyển thành trợ từ「も」.
+- ☆ Nhiều trường hợp trong câu văn/ câu nói chỉ xuất hiện 1 vế「〜し」cũng được chấp nhận.
+X マイさんは頭もいいし、明るいから、モテるでしょう。 | Mai thông minh lại vui vẻ nên chắc sẽ được nhiều người thích.
+P 012 | Thể thường ＋ と思う | Tôi nghĩ là ~ |
+E 私は、この会社の商品は、どれもデザインがいいと思います。 | Tôi nghĩ tất cả sản phẩm của công ty này đều có thiết kế đẹp.
+- Mẫu câu dùng để đưa ra ý kiến, suy đoán... của bản thân.
+- ☆ Cấu trúc này không thể dùng để nói về cảm xúc, điều bản thân thích hay ghét.
+P 013 | Thể thường/ Aな/ Nな ＋ んです(か) | Cách nối với 〜んです |
+T Cách nối với 〜んです
+| Từ loại | Ví dụ
+| Động từ (thể thường) | 行くんです(か)
+| Tính từ い | 痛いんです(か)
+| Tính từ な (quá khứ) | 大変だったんです(か)
+| Danh từ ＋ な | 学生なんです(か)
+- ☆ Thể thường của「〜んです」là「〜んだ」. Ngoài ra,「〜んだ」còn có cách nói khác là「〜の」.
+X 行くんです → 行くんだ／行くの |
+P 014 | 〜んです | (Bộc bạch thông tin) |
+E A: 聞いてください！（実は）、この前、駅で有名人に会ったんですよ。　B: えっ。誰ですか。　A: 歌手のARATAです。かっこよかった～。 | A: Nghe này! (Thật ra là...) Hôm trước tớ gặp người nổi tiếng ở ga đó.　B: Hả? Ai vậy?　A: Là ca sĩ ARATA. Đẹp trai lắm~.
+- Mẫu câu dùng khi lần đầu bộc bạch về những thông tin liên quan đến bản thân như: sở thích, sự tình cá nhân, suy nghĩ cá nhân.
+- Lần đầu kể về sự việc nào đó có liên quan đến bản thân người nói...
+- Nét nghĩa này thường được kết hợp với「実は」.
+P 015 | 〜んです | (Trình bày hoàn cảnh, lý do,...) |
+E A: もしもし、今話せる？　B: あー、ごめん。今ちょっと忙しいんだ。あとで電話する。 | A: Alo, giờ cậu có nói chuyện được không?　B: A, xin lỗi nhé! Giờ đúng lúc tớ đang bận xíu. Lát tớ gọi cho cậu nhé!
+- Mẫu câu dùng để trình bày, thông báo về một điều mà người nghe không biết.
+- Thường được sử dụng khi người nói giải thích tình hình bản thân đang gặp khó khăn, khi muốn từ chối lời mời vì không tiện, hoặc khi giải thích một lý do, hoàn cảnh nào đó.
+P 016 | 〜んですが／けど | (Trình bày hoàn cảnh trước khi hỏi, xin phép, mời rủ) |
+E あのー。すみません。図書館に行きたいんですけど、どうやっていけばいいですか。 | À... xin lỗi, tôi muốn đến thư viện, đi như thế nào thì được ạ?
+- Được dùng để trình bày tình hình, hoàn cảnh trước khi đưa ra một câu hỏi, lời xin phép hoặc mời rủ nào đó.
+-「〜んですが」sẽ đọc hạ giọng xuống.
+- Trong trường hợp này,「〜が／けど」chỉ có tính chất thông báo tình hình, đưa ra lời mở đầu mà không liên quan đến sắc thái hai vế.
+P 017 | 〜んですか (1) | (Hỏi thông tin chi tiết về đối phương) |
+E 山本さんは、休みの日、いつも何をしているんですか。 | Anh Yamamoto vào ngày nghỉ thường làm gì vậy?
+- Mẫu câu dùng để hỏi, khơi gợi thông tin chi tiết nào đó của người nghe.
+- Đây là một cách nói người Nhật rất hay sử dụng để hỏi thông tin, kinh nghiệm cá nhân..., nhất là với những người mới gặp lần đầu.
+- ☆ Tuy nhiên, khi hỏi về những điều liên quan đến vấn đề riêng tư của người nghe như: sở thích, suy nghĩ... thì không sử dụng「〜んですか」. Vì khi hỏi về những chủ đề đó bằng「〜んですか」thì người nghe sẽ cảm thấy như đang bị căn vặn, trách móc.
+P 018 | 〜んですか (2) | (Hỏi thông tin chi tiết về chủ đề đang nói) |
+E A: これ、旅行のお土産です。どうぞ。　B: あ、ありがとうございます。どこに行ったんですか。 | A: Đây là quà du lịch. Mời bạn.　B: A, cảm ơn bạn. Bạn đã đi đâu vậy?
+- Mẫu câu dùng để hỏi hoặc kể chi tiết về chủ đề được nêu ra trong cuộc nói chuyện.
+P 019 | 〜んですか (3) | (Hỏi thông tin chi tiết về điều đang xảy ra trước mắt) |
+E A: あれ、今日、雨が降るんですか。　B: はい、午後から降るって、テレビで言っていました。 | (A nhìn thấy B cầm ô) A: Ủa, hôm nay trời sẽ mưa hả?　B: Vâng, tivi nói là sẽ mưa từ chiều.
+- Mẫu câu dùng để hỏi chi tiết về sự vật, sự việc đang xảy ra trước mắt. Cách nói này thường đi cùng những từ để hỏi như 何、いつ、どこ、...
+- Mẫu câu dùng để xác nhận điều mình phán đoán về sự vật, sự việc trước mắt hoặc về câu chuyện đang nói đến có đúng hay không.
+X いいことがあったんですか。 | (Nhìn thấy ai đó có vẻ đang vui) Có chuyện gì vui à?
+P 020 | (Số từ) ＋ も〜 | Tận ~, những ~ |
+E 昨日、田中さんは飲み会でビールを10杯も飲んだそうです。 | Nghe nói hôm qua ở buổi nhậu anh Tanaka đã uống những 10 cốc bia đó.
+- Mẫu câu dùng khi muốn diễn đạt số lượng nhiều theo cảm giác chủ quan của người nói.
+-「Số tiền ＋ も ＋ する」: tốn tận bao nhiêu tiền;「Nhiệt độ ＋ も ＋ ある」: tận bao nhiêu độ.
+
+=== trang-thai | Dáng vẻ, biến đổi, tự – tha động từ (021–030) | そう | p1
+P 021 | (＋) Aい／Aな ＋ そう；(ー) A~~い~~く ＋ なさそう；Aなでは／じゃ ＋ なさそう | Trông có vẻ ~ |
+E このカレーは辛そうですね。 | Món cà ri này có vẻ cay nhỉ.
+- Mẫu câu dùng để đưa ra phán đoán về tính chất của một sự vật, sự việc nào đó dựa trên những gì nhìn thấy/ nghe thấy.
+- ☆ Tính từ「いい」khi kết hợp với「そう」: (＋) いい → よさそう; (ー) よくない → よくなさそう.
+- ☆「〜そう」được sử dụng như một tính từ đuôi「な」.
+- ☆ Với những trường hợp chỉ cần nhìn vào là hiểu thì không sử dụng「〜そう」: きれい → × きれいそう.
+- ☆「〜そうだ」không kết hợp với danh từ. Tuy nhiên, danh từ, động từ ở dạng phủ định có thể kết hợp với「そう」tương tự như tính từ đuôi「い」.
+X あの人は日本人じゃなさそうですね。 | Người đó có vẻ không phải là người Nhật nhỉ.
+P 022 | V~~ます~~ ＋ そう | Sắp V đến nơi |
+E もう少しで雨が止みそうだね。 | Trời sắp tạnh mưa rồi đấy nhỉ!
+- Mẫu câu dùng để diễn tả trạng thái sắp sửa xảy ra của sự vật, sự việc nào đó.
+- ☆ Cách nói này chỉ kết hợp cùng động từ vô ý chí như: 落ちる、勝つ、取れる、...
+P 023 | (＋) V~~ます~~ ＋ そう；(ー) Vな~~い~~ ＋ さそう | Có vẻ ~ |
+E この小説、面白いから売れそうだね。 | Cuốn tiểu thuyết này có vẻ sẽ bán chạy vì rất thú vị.
+- Mẫu câu dùng để đưa ra phán đoán, dự đoán về điều có khả năng xảy ra trong tương lai.
+- Giống với「そう」diễn tả điều sắp sửa xảy ra, cách nói này cũng chỉ kết hợp với động từ vô ý chí. Tuy nhiên, khi nói về hành động của người thứ ba, ta có thể kết hợp cấu trúc này cùng động từ có ý chí:
+X あの人なら、親切だから手伝ってくれそう。 | Nếu là người đó thì vì tốt bụng nên có vẻ sẽ giúp mình.
+- Khi đưa ra phán đoán điều gì đó sẽ "không xảy ra", ta có hai cách nói: ❶ chia động từ ở phía trước「そう」về dạng phủ định: Vない → Vな＋さそう
+X このイベントは、あんまり人が集まらなさそうだね。 | Sự kiện này có vẻ sẽ không tập trung được nhiều người nhỉ.
+- ❷ V~~ます~~ そうに(も)ない
+X このイベントは、あんまり人が集まりそうにもありません。 | Sự kiện này có vẻ sẽ không tập trung được nhiều người.
+P 024 | A~~い~~く／A~~な~~に／Nに ＋ V | (Làm cho) ~ (thay đổi trạng thái có chủ đích) |
+E 前髪を短く切ってください。 | Hãy cắt ngắn phần tóc mái giúp tôi.
+- Mẫu câu diễn tả việc thay đổi trạng thái của sự vật, sự việc nào đó một cách có chủ đích.
+- Tính từ và danh từ đứng trước động từ là các từ chỉ trạng thái sau khi thay đổi của sự vật, sự việc.
+P 025 | A~~い~~く／A~~な~~に／Nに ＋ する | Làm cho ~ |
+E （チラシの作成で）この写真をもう少し大きくしてください。 | (Khi thiết kế tờ rơi) Làm ơn phóng to ảnh này thêm một chút.
+E （レストランで）この料理のご飯をパンにできますか。 | (Trong nhà hàng) Phần cơm trong món ăn này có thể đổi thành bánh mỳ không?
+- Khi diễn tả ai đó thay đổi trạng thái của sự vật một cách có chủ đích, ta có thể sử dụng động từ「する」để thay cho các động từ cụ thể khác. Trước「する」là các từ chỉ trạng thái sau khi thay đổi của sự vật.
+P 026 | A~~い~~く／A~~な~~に／Nに ＋ なる | Trở nên ~/ trở thành ~ |
+E 将来は大学の先生になりたいです。 | Tương lai tôi muốn trở thành giảng viên đại học.
+- Mẫu câu diễn tả sự thay đổi trạng thái của sự vật, sự việc hoặc trạng thái của ai đó. Cách nói này có thể áp dụng với sự thay đổi một cách tự nhiên, hoặc cả sự thay đổi do tác nhân nào đó gây ra nhưng không cần nêu rõ tác nhân đó.
+- Chủ thể sẽ được biểu thị bởi trợ từ「が／は」.
+- Ngoài ra,「なる」còn có thể kết hợp với danh từ, để diễn tả sự thay đổi về mặt chức vụ, thân phận, vị trí... của ai đó.
+P 027 | (Nは) 〜を V他 | Tha động từ |
+E 本を売る。 | Bán sách.
+E 私は日本語を勉強します。 | Tôi sẽ học tiếng Nhật.
+- Tha động từ là từ chỉ hành động, động tác của một chủ thể tác động lên đối tượng khác như: 買う、食べる、飲む、...
+- Khi đã rõ chủ thể hành động là ai thì chủ ngữ của câu/ mệnh đề đó thường được lược đi.
+- Ngoài ra, trong văn nói, trợ từ「を」cũng có lúc được lược bỏ.
+P 028 | N (は／が) V自 | Tự động từ |
+E 本が売れる。 | Sách bán chạy.
+E 授業が始まる。 | Tiết học bắt đầu.
+- Tự động từ là những từ chỉ hành động, động tác của chính chủ thể mà không tác động đến đối tượng khác, hoặc diễn tả sự thay đổi, dịch chuyển của chủ thể mà không cần chịu sự ảnh hưởng từ bên ngoài như: 帰る、寝る、来る、...
+- Ngoài ra, tự động từ còn được sử dụng khi muốn nhấn mạnh việc gì đó đang diễn ra, không cần quan tâm ai thực hiện hành động.
+- ☆ Một vài tự động từ thể hiện trạng thái di chuyển trong một địa điểm hoặc một lộ trình nào đó thì sẽ đi kèm trợ từ「を」.
+X 公園を散歩する。 | Đi dạo trong công viên.
+P 029 | Nが ＋ V他て ＋ ある | N được V (trạng thái kết quả) |
+E 先生の部屋には、本がたくさん置いてあるんですね。 | Trong phòng thầy nhiều sách thật nhỉ.
+- Mẫu câu diễn tả trạng thái kết quả của một hành động nào đó. Hành động này được thực hiện một cách có mục đích; và kết quả, dấu vết của hành động đó vẫn còn đến hiện tại.
+- Chỉ có tha động từ thể hiện sự thay đổi, trạng thái của đối tượng như: 置く、開ける、作る、買う...
+T Phân biệt Vている (bài 12) và Vてある (trạng thái)
+| | Vている | Vてある (trạng thái)
+| Điểm chung | Diễn tả trạng thái kết quả của một sự vật, sự việc nào đó | Diễn tả trạng thái kết quả của một sự vật, sự việc nào đó
+| Loại động từ | Tự động từ | Tha động từ
+| Ý nghĩa | Không thể hiện ý chí, mục đích... của người thực hiện hành động. 例: ドアが開いている。(Đơn thuần nói đến trạng thái: cửa đang mở) | Thể hiện ý chí, mục đích... của người thực hiện hành động. 例: A: あれ、ドア、閉めないの？ B: うん、暑いから、開けてあるの。
+P 030 | Nを ＋ V他て ＋ ある | N đã được V sẵn |
+E A: ただいま。　B: おかえり。ビール、冷やしてあるよ。 | A: Anh về rồi đây.　B: Anh về rồi à. Bia được làm lạnh sẵn rồi đấy.
+- Mẫu câu dùng khi diễn tả thứ gì đã được làm sẵn.
+- Thông thường, phía sau đối tượng tác động không phải trợ từ「が」mà là trợ từ「を」.
+T Phân biệt Vてある (trạng thái) và Vてある (làm sẵn)
+| | Vてある (trạng thái) | Vてある (làm sẵn)
+| Trợ từ | Sử dụng trợ từ「が」. 例: 窓が開けてある。 | Sử dụng trợ từ「を」. 例: 窓を開けてある。
+| Chủ thể hành động | Không rõ/ không cần thiết phải nhắc đến. 例: 電気が消してある。 | Biết ai là người thực hiện hành động. 例: (私は)山田さんに連絡してあります。
+| Ý nghĩa | Nhấn mạnh vào trạng thái, kết quả của hành động. 例: 机の上に、資料が置いてあります。(Tài liệu được đặt trên bàn) | Hành động nào đó được thực hiện sẵn. 例: 資料をコピーしてあります。(Tài liệu được phô-tô sẵn.)
+
+=== bo-nghia | Bổ nghĩa danh từ, giác quan và danh từ hóa (031–043) | の | p1
+P 031 | Mệnh đề bổ nghĩa cho danh từ (1) | Bổ nghĩa cho danh từ vốn làm tân ngữ |
+E これは【私が使っている】日本語の本です。 | Đây là quyển sách tiếng Nhật [tôi đang dùng].
+- Tạo mệnh đề bổ nghĩa cho danh từ vốn làm tân ngữ trong câu: (私は) コーヒーフィルターを ベトナムから 持ってきました。(Chủ ngữ – Tân ngữ – Trạng ngữ – Động từ: Tôi đã mang phin cà phê từ Việt Nam sang.)
+X （私は）ベトナムからコーヒーフィルターを持ってきました。 → （私が）ベトナムから持ってきたコーヒーフィルター | Phin cà phê mà tôi đã mang từ Việt Nam sang.
+P 032 | Mệnh đề bổ nghĩa cho danh từ (2) | Bổ nghĩa cho danh từ vốn làm chủ ngữ |
+E マリーさんは、【10年前に日本に来た】アメリカ人です。 | Marie là người Mỹ [đã đến Nhật cách đây 10 năm].
+- Tạo mệnh đề bổ nghĩa cho danh từ vốn làm chủ ngữ trong câu:
+X メイドは掃除をする。 → （この女性が）掃除をするメイドです。 | (Người giúp việc dọn dẹp) Người phụ nữ này là người giúp việc dọn dẹp.
+X メイドは料理をする。 → （こっちが）料理をするメイドです。 | (Người giúp việc nấu ăn) Người này là người giúp việc nấu ăn.
+P 033 | Mệnh đề bổ nghĩa cho danh từ (3) | Bổ nghĩa cho một danh từ bất kỳ |
+E 明日は、【アメリカから弟が来る】日です。 | Ngày mai là ngày [em trai tôi từ Mỹ đến].
+- Tạo mệnh đề bổ nghĩa cho một danh từ chung: ngoài những danh từ đóng vai trò chủ ngữ, tân ngữ trong câu, chúng ta còn có thể đưa một danh từ bất kỳ trong câu xuống cuối, và để các phần giải thích chi tiết lên phía trước để tạo thành một mệnh đề bổ nghĩa cho danh từ.
+X （私は）昔（その）ゲームで遊んでいた。 | Ngày xưa tôi đã từng chơi game đó.
+- Khi đưa「ゲーム」lên làm danh từ chính thì「昔遊んでいた」trở thành thành phần bổ nghĩa cho danh từ:
+X （私が）昔遊んでいたゲーム | Game ngày xưa tôi chơi.
+P 034 | 〜声／音／におい／味／感じ ＋ がする | Có tiếng/ âm thanh/ mùi/ vị/ cảm giác ~ |
+E 隣の家から、いつも子供が泣いている声がしている。 | Từ nhà bên cạnh lúc nào cũng nghe tiếng trẻ con khóc.
+E この部屋、いいにおいがしますね。 | Phòng này thơm ghê nhỉ.
+- Mẫu câu dùng để diễn đạt cảm nhận từ 5 giác quan.
+- Nơi/ thứ có âm thanh, mùi hương... sẽ đi với trợ từ「は」. Còn khi muốn nhấn mạnh nguồn gốc phát ra âm thanh, mùi hương..., ta sẽ sử dụng trợ từ「から」.
+- Vì người cảm nhận được mùi thơm, âm thanh, mùi vị... sẽ chính là người nói hoặc người nghe, vậy nên về cơ bản trong mẫu câu này sẽ không xuất hiện chủ ngữ con người.
+P 035 | (人に) 〜が 見える／聞こえる | (Ai đó) có thể nhìn thấy/ nghe thấy ~ |
+E この部屋の窓からは、隣の家の壁しか見えない。 | Từ cửa sổ phòng này chỉ thấy được bức tường nhà bên cạnh.
+- Mẫu câu được sử dụng khi chúng ta không hề cố gắng, chủ đích để nhìn/ nghe một thứ gì đó, mà hình ảnh/ âm thanh của sự vật, sự việc đó lọt vào tầm nhìn/ tầm nghe của chúng ta.
+- Về lý thuyết, chủ thể hành động sẽ đi kèm trợ từ「に」, tuy nhiên trong thực tế, phần chủ ngữ này thường sẽ được lược bỏ.
+- Trợ từ「が」sẽ đứng sau đối tượng được nhìn thấy/ nghe thấy.
+- Trợ từ「から」dùng để đưa ra địa điểm người nói nhìn thấy thứ gì, hoặc là nguồn gốc của âm thanh, tiếng động phát ra.
+P 036 | Nが ＋ わかる | Hiểu N/ Biết N |
+E リンさんは、ひらがなとカタカナはわかりますが、漢字は全然わかりません。 | Linh hiểu chữ hiragana và katakana, nhưng hoàn toàn không hiểu chữ Hán.
+- Khi nói về việc có thể sử dụng ngôn ngữ, việc biết cách làm điều gì đó... thì ta sẽ sử dụng động từ「わかる」.
+- Trợ từ「は」/「が」đứng sau chủ ngữ (người có kiến thức/ hiểu biết).
+- Trợ từ「が」đứng sau đối tượng được biết đến.
+P 037 | Vる ＋ の ＋ が ＋ A [好き／嫌い／上手／下手／得意／苦手／早い／遅い／...] | Thích/ ghét/ giỏi/ kém/ nhanh/ chậm... V |
+E 私は、静かなところで一人で本を読むのが好きです。 | Tôi thích đọc sách một mình ở nơi yên tĩnh.
+- Mẫu câu dùng để đưa ra đánh giá, nhận xét đối với một hành động, động tác của ai đó.
+- Mẫu câu này thường đi cùng những tính từ thể hiện: ❖ cảm xúc: 好き、嫌い; ❖ đánh giá, nhận xét: 得意、苦手、早い、遅い、...
+P 038 | V (thể thường) ＋ の ＋ は ＋ A | Việc V thì ~ (đánh giá) |
+E けがをしているから、試合に出るのは難しいと思います。 | Vì bị thương nên tôi nghĩ khó có thể tham gia trận đấu.
+- Mẫu câu được sử dụng khi muốn đưa ra đánh giá, nhận xét về một hành động nào đó.
+- Khi diễn tả đánh giá mang tính khái quát, khách quan, là đánh giá chung của mọi người → động từ ở dạng「Vる／Vない」, còn đánh giá về hành động của một cá nhân trong thời điểm cụ thể nào đó, ta còn có thể dùng động từ ở dạng「Vた」.
+X 合格できなかったのは残念でしたね。 | Không đỗ/ trượt thì thật là tiếc quá!
+P 039 | Thể thường (Aな／Nな) ＋ の ＋ は、〜です | Cái/ người/ lúc... ~ là ~ (nhấn mạnh) |
+E パーティーに来たのは5人だけだった。 | Người đến dự tiệc thì chỉ có 5 người.
+- Mẫu câu này được sử dụng để nhấn mạnh địa điểm, con người hoặc thời gian làm gì đó. Vậy nên cách nói này còn được dùng khi đính chính, sửa lại một thông tin nào đó.
+- Vế trước「のは」là chủ đề muốn nói.
+- Vế sau「のは」là nội dung muốn nhấn mạnh.
+P 040 | Thể thường (Aな／Nな) ＋ の ＋ は、〜からです | Sở dĩ ~ là vì ~ |
+E 恋人と別れたのは、嫌いになったからじゃなくて、他の人が好きになったからなんだ。 | Lý do chia tay người yêu không phải vì trở nên chán ghét người đó mà vì tôi đã thích người khác.
+- Mẫu câu dùng để nhấn mạnh hoặc chỉnh sửa lại lý do, nguyên nhân của một sự việc nào đó.
+-「から」đứng ở cuối câu để biểu thị nguyên nhân, lý do; và hoạt động như một danh từ.
+- Vế trước「のは」diễn tả kết quả, vế sau diễn tả nguyên nhân dẫn đến kết quả đó.
+- Trước「のは」và「から」thì sẽ dùng thể thường.
+P 041 | Thể thường (Aな／Nな) ＋ の ＋ を 知っています(か) | Biết về ~ (hay không?) |
+E A: 部長が社長の息子なのを知っていますか。　B: えっ。本当ですか？知りませんでした。 | A: Bạn có biết trưởng bộ phận là con trai giám đốc không?　B: Hả? Thật sao? Tôi không biết đấy.
+- Mệnh đề được danh từ hóa bằng「の」, kết hợp với động từ「知る」để đưa ra nội dung chi tiết về điều người nói biết, hoặc dùng để hỏi người nghe có biết nội dung chi tiết về một sự việc nào đó hay không.
+- Chủ thể trong mệnh đề nội dung phía trước sẽ được thể hiện bằng trợ từ「が」.
+P 042 | Thể thường ＋ の ＋ を 見る／聞く | Nhìn thấy/ nghe thấy ~ (sự việc nào đó) |
+E 昨日、山田さんが犬の散歩をしているのを見ました。 | Hôm qua, tôi đã thấy anh Yamada đang dắt chó đi dạo.
+E 誰かが歌っているのが聞こえる。 | Nghe thấy có ai đó đang hát.
+- Mẫu câu này được sử dụng khi đưa ra thông tin chi tiết về điều người nói trực tiếp nghe thấy/ nhìn thấy.
+- ☆ Động từ ở trước「の」dù để ở thể「た」hay thể từ điển (辞書形) thì ý nghĩa của câu đều không thay đổi.
+- ☆ Trong trường hợp tự nhiên nghe thấy âm thanh hoặc nhìn thấy hình ảnh nào đó, ta sẽ sử dụng cấu trúc:「〜のが見える」「〜のが聞こえる」.
+P 043 | Vる ＋ の ＋ を 忘れる／やめる／あきらめる | Quên/ dừng/ từ bỏ V |
+E テストに名前を書くのを忘れた。 | Tôi quên ghi tên vào bài kiểm tra.
+E お金がないから、明日飲み会に行くのをやめた。 | Vì không có tiền nên tôi đã quyết định không đi nhậu ngày mai.
+- Mẫu câu được sử dụng khi nói về việc ai đó: ❖ quên điều cần làm; ❖ dừng việc mà người đó đang hoặc dự định sẽ làm; ❖ từ bỏ mục tiêu.
+- Trong thực tế, những việc mà người nói "quên/ dừng/ từ bỏ" là những việc chưa làm hoặc chưa hoàn thành, vậy nên hành động trước「の」sẽ không để dạng「た」hay「〜ている」mà chỉ để ở thể từ điển.
+- Ngoài ra, trong văn nói, trợ từ「を」đứng sau「の」thường được lược bỏ.
+
+=== menh-lenh | Mệnh lệnh, cấm đoán và って (044–050) | 〜ろ | p2
+P 044 | Thể mệnh lệnh | V đi! (ra lệnh) |
+T Cách chia thể mệnh lệnh
+| Nhóm | Cách chia | Ví dụ
+| Nhóm 1 | 〜iます → 〜e | 買います → 買え、持ちます → 持て、帰ります → 帰れ、聞きます → 聞け
+| Nhóm 2 | 〜ます → 〜ろ | 食べます → 食べろ、見ます → 見ろ、起きます → 起きろ
+| Nhóm 3 | Bất quy tắc | します → しろ、来ます → 来い
+E （パトカーが犯人を追いかけて）止まれ！ | (Cảnh sát rượt theo tội phạm) Dừng lại!
+E （試合を観戦して）頑張れ～！ | (Cổ vũ trận đấu) Cố lên~!
+- Thể mệnh lệnh là cách nói có thể truyền đạt nội dung một cách nhanh chóng với đối phương nên thường được dùng trong các trường hợp sau:
+- Trong những công việc đòi hỏi tốc độ, thể lực, công việc có tính chất nguy hiểm.
+- Khi cổ vũ thể thao.
+- Những bối cảnh nguy cấp như thiên tai, tai nạn...
+- Cấp trên nói với cấp dưới, nam giới nói chuyện với nhau.
+- ☆ Những động từ thể hiện trạng thái như「ある」、「わかる」... hầu như không dùng ở thể mệnh lệnh. Ví dụ, tuy có thể nói:「そんな簡単なことくらい、わかれよ！」nhưng trong thực tế hiếm khi sử dụng.
+- ☆ Những động từ như động từ thể khả năng,「見える」、「聞こえる」... không dùng với thể mệnh lệnh.
+P 045 | Thể cấm đoán: Vる ＋ な | Không được V!/ Cấm V! |
+E （勝手に動画を撮られて怒っている人が）おい、撮るなよ。 | (Người bị quay video mà không xin phép, tức giận nói) Này, đừng có quay!
+E （看板）ここで泳ぐな。 | (Biển cảnh báo) Cấm bơi ở đây.
+- Mẫu câu này được sử dụng khi đưa ra lời ngăn cấm người khác làm hành động gì.
+- Giống như thể mệnh lệnh, thể cấm đoán thường được sử dụng trong các trường hợp: ❖ trong những công việc đòi hỏi tốc độ, thể lực, công việc có tính chất nguy hiểm; ❖ khi cổ vũ thể thao; ❖ những bối cảnh nguy cấp như thiên tai, tai nạn...; ❖ cấp trên nói với cấp dưới, nam giới nói chuyện với nhau; ❖ trong các biển cấm, biển cảnh báo.
+P 046 | Thể mệnh lệnh/ Thể cấm đoán/ Thể thường/ N ＋ と ＋ 書いてあります／読みます／言います | ~ được viết là ~/ đọc là ~/ nói là ~ |
+E 看板にここでたばこを吸うなと書いてありますよ。 | Biển ghi là "Cấm hút thuốc ở đây" đó.
+E A: この漢字は何と読むんですか？　B:「ちゅうしゃきんし」と読むんですよ。 | A: Chữ Hán này đọc là gì vậy?　B: Đọc là "chūsha kinshi" đó.
+- Mẫu câu được sử dụng để giải thích, giới thiệu về nội dung, cách đọc của một từ vựng, tên người, tên đồ vật, hay dòng chữ nào đó... cho đối phương.
+- Khi muốn hỏi một danh từ được viết/ đọc/ nói là gì, chúng ta sẽ hỏi bằng「何と」(chứ không phải「なに」) như sau: (Nは) 何と書いてありますか／読みますか／言いますか。
+P 047 | Thể mệnh lệnh/ Thể cấm đoán/ Thể thường ＋ という意味です | ~ có nghĩa là ~ |
+E 「ほんま」は大阪の言葉で、本当という意味だそうです。 | Nghe nói "Honma" là tiếng vùng Osaka, có nghĩa là "thật đấy".
+- Mẫu câu dùng để diễn giải, giải thích ý nghĩa của một từ hoặc một câu nào đó. Trong đó, phần trước「〜という」sẽ là nội dung cần giải thích, làm rõ.
+- Khi muốn hỏi ý nghĩa của một từ/ một câu nào đó, ta sẽ hỏi bằng「どういう」như sau: どういう意味ですか。
+P 048 | N って〜 | Nêu chủ đề muốn hỏi |
+E A: すみません、110円切手ってありますか？　B: はい。こちらですね。 | (Tại bưu điện) A: Xin lỗi, có tem 110 yên không?　B: Có ạ. Đây ạ.
+- Mẫu câu nêu ra chủ đề mà người nói quan tâm hoặc muốn hỏi đến.
+- Khi kết hợp với「ある？／ありますか。」mẫu câu này thường được dùng để hỏi về đồ vật nào đó mà người nói mong muốn.
+- Ngoài ra,「って」còn thường được dùng khi hỏi về các chủ đề như: sở thích, kinh nghiệm..., hỏi một người có biết thông tin về điều gì hay không, hoặc hỏi kỹ hơn về chủ đề đã được nhắc đến trước đó.
+X 田中さんは趣味って何かありますか。 | Anh Tanaka có sở thích gì không?
+P 049 | N って〜 từ để hỏi？ | N là gì?/ N là ai?... |
+E A:「推し」って何ですか？　B: とても好きで、応援したり、おすすめしたりしている有名人や、キャラクターのことですよ。 | (Một người Việt hỏi người Nhật) A: "Oshi" là gì vậy?　B: Là người nổi tiếng hay nhân vật mà bạn rất thích, cổ vũ hoặc giới thiệu cho mọi người đó.
+- Mẫu câu dùng để hỏi về nội dung, ý nghĩa của một từ nào đó mà người nói không hiểu, hoặc là một phần lời nói của đối phương để xác minh về ý nghĩa.
+-「って」thường dùng trong văn nói, còn trong văn viết hoặc trong cuộc nói chuyện có tính trang trọng, người Nhật sẽ sử dụng「とは」.
+- Khi tra từ mới trên mạng, người Nhật thường tra theo từ khóa「〇〇とは」.
+P 050 | Thể mệnh lệnh/ Thể cấm đoán/ Thể thường/ N ＋ って ＋ 言う／書いてある／読む／(いう)意味 | ~ được viết là ~/ đọc là ~/ nói là ~/ có nghĩa là ~ |
+E A:「ググる」ってどういう意味ですか。　B: インターネットで検索するっていう意味ですよ。Googleを使うから、「ググる」です。 | A: "Guguru" nghĩa là gì vậy?　B: Nghĩa là tìm kiếm trên Internet. Vì dùng Google nên gọi là "guguru".
+- Đây là cách nói ngắn của mẫu 046 và 047, được dùng phổ biến trong hội thoại giữa bạn bè, những người đồng trang lứa, hoặc trong những hội thoại không có tính chất trang trọng.
+
+=== cho-nhan | Cho – nhận (051–056) | もらう | p2
+P 051 | Aは／が Bに／から Nを もらう | A nhận được N từ B |
+E A: 美味しそうなお菓子。一つもらってもいい？　B: いいよ、あげる。 | A: Bánh trông ngon ghê. Cho tớ một cái được không?　B: Được chứ, tớ cho đấy.
+-「もらう」là động từ dùng khi một người nhận được vật hay món đồ nào đó từ người khác: ❖ A là người nhận, đứng trước trợ từ「が／は」; ❖ B là người cho, đứng trước trợ từ「に／から」.
+- Khi hiểu được ngữ cảnh, mạch văn của câu chuyện thì A hoặc B đều có thể được lược bỏ.
+- ☆ Vì「もらう」thể hiện sự cho nhận giữa các bên thứ ba, hoặc sự nhận về của chính bản thân mình, nên nếu "người cho" chính là nhân vật "tôi":「〇〇さんは私にもらう」thì câu văn sẽ không được tự nhiên.
+X[？] 田中さんは私にお菓子をもらいました。 |
+X[〇] 私は田中さんにお菓子をあげました。 | Tôi đã cho anh Tanaka bánh kẹo.
+P 052 | Aは／が Bに／から Nを いただく | A nhận được N từ B (lịch sự) |
+E A:（上司に）すみません、明日お休みをいただいてもいいでしょうか。　B: いいけど、どうしたの？ | A: (Với cấp trên) Xin lỗi, mai em xin nghỉ được không ạ?　B: Được thôi nhưng có chuyện gì vậy?
+- Cách nói này được sử dụng khi bản thân, hoặc những người thân cận với mình nhận được thứ gì từ người bề trên (cấp trên, giáo viên, khách hàng,...).
+-「いただく」là cách nói lịch sự của「もらう」.
+P 053 | Aは／が Bに／から Nを Vてもらう | A được B làm gì cho |
+E ボンさんは漢字が読めないので、いつも友達に、ひらがなに直してもらっています。 | Vì Bống không đọc được chữ Hán nên lúc nào cũng được bạn bè viết lại thành chữ hiragana cho.
+- Mẫu câu dùng để biểu thị việc một người nhận được sự giúp đỡ, hành động nào đó từ người khác.
+- A là người nhận, đứng trước trợ từ「が／は」. Thông thường, A cũng chính là người nói nên phần lớn sẽ được lược bỏ.
+- B là người thực hiện hành động, đứng trước trợ từ「に／から」.
+P 054 | Aは／が Bに／から Nを Vていただく | A được B làm gì cho (khiêm nhường) |
+E A:（後輩に）大阪出張、どうだった？　B: わからないことがたくさんありましたが、山田さんに色々教えていただきました。勉強になりました。 | (Đàn anh A hỏi hậu bối B) A: Chuyến công tác Osaka thế nào?　B: Mặc dù có nhiều điều em chưa hiểu nhưng em đã được anh Yamada chỉ bảo nhiều. Em học hỏi được nhiều điều.
+- Cũng giống như mẫu「〜てもらう」, đây là mẫu câu dùng để biểu thị việc một người nhận được sự giúp đỡ, hành động nào đó từ người khác, trong đó: ❖ A: người nhận được hành động. Thông thường, A cũng chính là người nói nên hay được lược bỏ; ❖ B: người thực hiện hành động.
+- Tuy nhiên,「〜ていただく」là cách nói khiêm nhường, thể hiện người thực hiện hành động là người bề trên so với người được nhận hành động.
+P 055 | Vて ＋ もらえませんか／いただけませんか | Bạn có thể V cho tôi không? |
+E A: 佐々木さん、あとで来てもらえますか。明日の会議の資料で、確認したいことがあります。　B: わかりました。 | A: (Nói với cấp dưới) Sasaki ơi, lát nữa đến chỗ chị được không? Có điểm trong tài liệu họp ngày mai mà chị muốn xác nhận.　B: Em hiểu rồi ạ.
+E （上司に）最近、森さんが遅刻をするんです。部長から、注意していただけませんか。 | (Nói với cấp trên) Dạo này anh Mori hay đi trễ. Trưởng ban nhắc nhở giúp em được không ạ?
+- Khi muốn sử dụng「〜てもらう」「〜ていただく」để đề nghị, nhờ vả một ai đó làm gì cho mình, chúng ta sẽ sử dụng cách nói:「〜てもらえませんか」「〜ていただけませんか」.
+- Tuy cả hai cách đều lịch sự nhưng khi nói với người bề trên thì sử dụng「〜ていただけませんか」sẽ thích hợp hơn.
+- ☆ Người Nhật không sử dụng cách nói「〜ていただきませんか」、「〜てもらいませんか」.
+P 056 | Vて ＋ ほしい | Muốn (ai đó) V/ mong là ~ |
+E A: ねえ、ちょっとこの英語を教えてほしいんだけど。　B: うん、どれ？ | (Hai người bạn học đang nói chuyện với nhau) A: Này, chỉ giúp mình chút tiếng Anh này với.　B: Ừ, đoạn nào?
+E 明日は試合だから、雨が降らないでほしい。 | Ngày mai có trận đấu nên mong là trời không mưa.
+- ❶ Diễn tả kì vọng, mong muốn người khác sẽ làm một việc gì đó. Trong đó: ❖ người có nguyện vọng đứng trước trợ từ「は／が」; ❖ người thực hiện hành động, động tác đứng trước trợ từ「に」. Mẫu câu này cũng được dùng như một cách nói nhờ vả. Khi đó, phía sau「〜てほしい」thường đi cùng「んだけど...」「なあ」.
+- ❷ Diễn tả kì vọng, mong muốn một trạng thái nào đó hình thành.
+- ☆ Ở dạng phủ định, cấu trúc này có 2 cách nói:「Vないで ＋ ほしい」và「Vて ＋ ほしくない」.
+- ☆ Khi thể hiện cảm xúc mong muốn của người khác, không thể dùng riêng lẻ「Vてほしい」, mà phải kết hợp thêm các cách nói khác như「〜と言っていた」「〜と思っている」...; hoặc để câu ở dạng câu nghi vấn.
+X 彼女は、恋人にもっと高いかばんを買ってほしいと言っていたよ。 | Cô ấy nói là muốn người yêu mua cho chiếc túi đắt hơn đấy.
+P 057 | Aが Bに Nを 貸す／教える／預ける → Bが Aに Nを 借りる／教わる／預かる | Các cặp động từ mang nghĩa cho – nhận |
+E A: 悪いんだけど、充電器を貸してもらえない？スマホの電池がなくなりそうなんだ。　B: いいよ。どうぞ。 | A: Xin lỗi nhưng cậu cho mình mượn sạc điện thoại được không? Điện thoại sắp hết pin rồi.　B: Được chứ, đây này.
+- Ngoài あげる、もらう、くれる, tiếng Nhật còn có những cặp động từ thể hiện sự cho nhận đồ vật, kiến thức... như:
+- 貸します (cho vay, cho mượn) ←→ 借ります (vay, mượn)
+- 教えます (dạy) ←→ 教わります (được dạy)
+- 預けます (gửi ~ trông giữ hộ) ←→ 預かります (trông giữ, trông nom)
+
+=== bi-dong | Thể bị động (058–061) | 〜れる | p2
+P 058 | Thể bị động (受身形) | Bị/ được V |
+T Cách chia thể bị động
+| Nhóm | Cách chia | Ví dụ
+| Nhóm 1 | 〜iます → 〜aれます | 押します → 押されます、かみます → かまれます、踏みます → 踏まれます
+| Nhóm 2 | 〜ます → 〜られます | 建てます → 建てられます、います → いられます、起きます → 起きられます
+| Nhóm 3 | Bất quy tắc | します → されます、来ます → 来られます、発見します → 発見されます
+E A: 眠そうですね。　B: 今朝、5時に犬に起こされたんです。 | A: Trông bạn có vẻ buồn ngủ nhỉ.　B: Sáng nay, 5h là tớ đã bị con cún đánh thức rồi.
+- Khi muốn diễn tả việc chịu tác động bởi một hành vi, động tác nào đó từ người, vật khác... chúng ta sẽ sử dụng động từ thể bị động. Đây là cách nói tập trung vào người nhận hành động hơn là người thực hiện hành động.
+- Những động từ trong câu thể bị động về cơ bản đều là tha động từ.
+P 059 | Aは／が Bを Vます → Bは／が Aに Vられます | B được/ bị A làm V (câu bị động trực tiếp) |
+E 先生に日本語を褒められました。 | Tôi được thầy/cô khen tiếng Nhật.
+- B là người nhận hành động đứng trước trợ từ「は」hoặc「が」.
+- A là người thực hiện hành động đứng trước trợ từ「に」.
+- Trong giao tiếp, khi đã hiểu rõ người thực hiện hành động và người nhận hành động thì A hoặc B đều có thể được lược bỏ.
+P 060 | Aは／が (Bの) Nを Vます → Bは／が Aに Nを Vられます | B được/ bị A làm V (câu bị động gián tiếp) |
+E ルームメイトにいつも勝手にソースを使われるんです。とても迷惑です。 | Bạn cùng phòng cứ tự ý dùng nước sốt của tôi. Rất phiền.
+- Dùng khi hành động V tác động lên N và B gián tiếp chịu ảnh hưởng.
+- B là người nhận hành động đứng trước trợ từ「は」hoặc「が」.
+- A là người/ vật thực hiện hành động đứng trước trợ từ「に」.
+- N có thể là một đồ vật do B làm ra hoặc sở hữu, hoặc là một bộ phận cơ thể của B, đứng trước trợ từ「を」.
+- ☆ Loại câu bị động này thường thể hiện sự khó chịu, phiền toái của người nhận hành động.
+- ☆ Tuy nhiên, khi động từ mang nét nghĩa tích cực như「褒められる」thì câu văn sẽ không mang sắc thái phiền toái nữa.
+P 061 | (Aは・が) Nを Vます → Nは・が (Aによって) Vられます | N được ~ bởi A (câu bị động có chủ ngữ là đồ vật) |
+E この小説は、100年前に書かれましたが、今もとても人気があります。 | Cuốn tiểu thuyết này được viết 100 năm trước nhưng đến nay vẫn rất nổi tiếng.
+- Trong câu bị động, không chỉ con người, mà ngay cả sự vật, đồ vật... cũng có thể đứng làm chủ ngữ trong câu. Khi đó, mẫu câu thường dùng để diễn tả một sự vật, sự việc được chế tạo, tổ chức, xây dựng... bởi ai hay vào thời điểm nào.
+- N thường là các danh từ chỉ: ❖ đồ vật do con người tạo ra như sản phẩm, tòa nhà,...; ❖ tác phẩm nổi tiếng; ❖ sự kiện, cuộc họp,...
+-「によって」được dùng để nhấn mạnh người đã tạo ra, phát minh ra, sáng chế,...
+
+=== noi-cau | Nguyên nhân, cách thức và mức độ (062–069) | ながら | p2
+P 062 | Vて、〜／N・Aな ＋ で、〜／A~~い~~ ＋ くて、〜 | Vì ~, bởi ~ |
+E 雷で停電しました。夜は、いつも疲れて、勉強ができません。 | Bị mất điện vì sấm sét. Ban đêm lúc nào cũng mệt nên không thể học được.
+- Mẫu câu dùng để đưa ra nguyên nhân, lý do cho một kết quả hay cảm xúc nào đó.
+- Về cơ bản, đây là cách sử dụng thể「て」để đưa ra nguyên nhân, lý do, nên khi muốn nói nguyên nhân của sự việc là do **không** thực hiện một (V), không có tính chất (A) hoặc không phải N, ta sẽ sử dụng cách nói: ❖「Vな~~い~~くて、〜」; ❖「N/Aな ＋ じゃなくて、〜」; ❖「A~~い~~くな~~い~~ ＋ くて、〜」.
+- ☆ Vế sau「て／で」sẽ không sử dụng hành động mang tính ý chí mà thường là những từ thể hiện cảm xúc như:「びっくりする」「うれしい」「残念」..., hoặc hành động, sự việc nào đó mà bản thân không thể làm hay kiểm soát được.
+- ☆ Cấu trúc này còn thường được sử dụng trong lời xin lỗi hoặc cảm ơn.
+P 063 | V1て／ないで、V2 | V2 trong trạng thái (không) V1 |
+E 外は寒いから、マフラーをして出かける。 | Vì bên ngoài lạnh nên tôi quàng khăn rồi ra ngoài.
+E 彼は、いつも靴下を履かないで靴を履きます。 | Anh ấy lúc nào cũng đi giày mà không mang tất.
+- Vて／Vないで có thể sử dụng để thể hiện trạng thái của một người khi đang làm hành động nào đó. Vế trái và vế phải của câu đều sử dụng động từ có ý chí.
+P 064 | V1ないで、V2 | Không V1 mà V2 |
+E 今日からお酒を飲まないで、お茶を飲みます。 | Từ hôm nay tôi sẽ không uống rượu mà uống trà.
+- Mẫu câu dùng để diễn tả việc chủ thể quyết định không làm V1 mà thực hiện hành động V2.
+P 065 | V1~~ます~~ ＋ ながら、V2 | Vừa V1 vừa V2 |
+E 子供の頃は勉強が嫌で、泣きながら宿題をやっていたんですよ。 | Hồi nhỏ tôi ghét học, vừa khóc vừa làm bài tập về nhà đấy.
+- Mẫu câu diễn tả một người đang làm việc này lại đồng thời làm việc khác. Hành động sau mới là hành động chính.
+- Chỉ sử dụng mẫu này khi cả hai hành động đều có tính liên tục như「食べる」、「勉強する」...
+- Đối với những động từ diễn đạt sự thay đổi nhất thời, ví dụ:「出かける」、「めがねをかける」、「立つ」... thì chúng ta sẽ sử dụng cấu trúc「Vて」thay vì「〜ながら」.
+X[×] スマホを持ちながら出かけた。 |
+X[〇] スマホを持って出かけた。 | Tôi cầm điện thoại rồi ra ngoài.
+P 066 | (〜が) V~~ます~~ ＋ やすい／にくい (1) | Dễ/ khó V |
+E このペン、書きやすいね。 | Cây bút này viết dễ ghê nhỉ.
+E A: あの…言いにくいんだけど、もう少し小さな声で話してくれないかな。　B: あ、ごめん。 | A: Bạn ơi... Tuy hơi khó nói nhưng bạn nói nhỏ hơn chút được không ạ?　B: À, mình xin lỗi.
+- Mẫu câu dùng để diễn tả hành động gì đó dễ hoặc khó thực hiện khi: ❖ hoàn cảnh xung quanh hoặc sự vật, sự việc đang trong điều kiện, trạng thái tốt/ xấu; ❖ chủ thể không/ có gánh nặng nào về tinh thần.
+- Ngoài ra,「やすい／にくい」còn diễn tả tính chất dễ/ khó sử dụng của công cụ, phụ kiện nào đó: Dụng cụ は／が ＋ V~~ます~~ ＋ やすい／にくい.
+- Thông thường, người sử dụng sẽ không xuất hiện trong các câu này.
+- ☆ Phía trước「〜やすい／にくい」là động từ có ý chí.
+- ☆「Vやすい／にくい」có cách chia hoàn toàn tương tự như một tính từ đuôi「い」.
+- ☆ Mặc dù không phải động từ ý chí nhưng những động từ「わかる」「見える」「聞こえる」có thể kết hợp với「〜やすい／にくい」để diễn tả việc khó/ dễ lý giải, tri giác về điều gì đó.
+P 067 | (〜が) V~~ます~~ ＋ やすい／にくい (2) | Dễ/ khó V (khuynh hướng) |
+E この交差点は事故が起きやすいから、運転に気を付けて。 | Ngã tư này dễ xảy ra tai nạn, nên hãy cẩn thận khi lái xe nhé.
+E 日本の車は壊れにくいから、海外で人気があるそうです。 | Nghe nói xe ô tô của Nhật khó hư hỏng nên rất được ưa chuộng ở nước ngoài.
+-「〜やすい／にくい」không chỉ biểu thị hành động, động tác nào đó dễ/ khó thực hiện mà còn diễn tả một thay đổi hoặc sự việc nào đó có khuynh hướng dễ/ khó xảy ra.
+- ☆ Trong trường hợp này chỉ kết hợp với động từ vô ý chí và thể hiện sự phát sinh, thay đổi:「起きる」「風邪を引く」「乾く」...
+P 068 | A~~い~~／A~~な~~ ＋ すぎる | Quá A |
+E このアパートの家賃は、私には高すぎると思います。 | Tôi nghĩ tiền thuê căn hộ này quá cao so với tôi.
+E 東京の地下鉄は複雑すぎます。 | Tàu điện ngầm ở Tokyo quá phức tạp.
+-「〜すぎる」dùng để diễn tả mức độ tính chất của sự vật, sự việc nào đó quá mức bình thường.
+- Thông thường, hội thoại có chứa「〜すぎる」thường mang màu sắc tiêu cực. Tuy nhiên, gần đây, việc sử dụng「〜すぎる」với nghĩa tích cực, khen ngợi cũng đang ngày càng nhiều lên.
+X ちょっと、田中さん、歌うますぎない？プロみたい。 | Này, anh Tanaka hát hay quá đi chứ? Cứ như ca sĩ chuyên nghiệp ấy.
+-「〜すぎる」khi kết hợp cùng các dạng ngữ pháp khác sẽ được chia như một động từ nhóm II như:「〜すぎない」「〜すぎて」...
+X 料理が辛すぎて、口が痛くなりました。 | Món ăn cay quá nên miệng tôi đau luôn.
+- Trong hội thoại thường ngày, chữ「る」trong「〜すぎる」có thể lược bỏ.
+X この映画、面白すぎ！ | Bộ phim này hay quá!
+P 069 | V~~ます~~ ＋ すぎる | V nhiều quá |
+E 今月はお金を使いすぎました。 | Tháng này tôi đã tiêu quá nhiều tiền.
+- Ngoài tính từ,「〜すぎる」còn có thể kết hợp với động từ để diễn đạt mức độ thực hiện một hành động nào đó quá nhiều.
+- Khi bỏ đuôi「る」thì「〜すぎ」sẽ được coi như một cụm danh từ.「〜すぎ」thường được dùng để nhắc nhở ai đó làm việc gì nhiều quá. Và nếu trước động từ có tân ngữ thì trợ từ「を」sẽ chuyển thành trợ từ「の」.
+X A：テレビの見すぎだよ。　B：うん…わかってるけど、面白くて…。 | A: Xem tivi nhiều quá rồi đấy.　B: Ừ… biết rồi nhưng mà hay quá…
+
+=== quyet-dinh | Quyết định, cố gắng và thay đổi (070–077) | ことにする | p2
+P 070 | N ＋ にする | Chọn/ quyết định N |
+E 今年の夫の誕生日プレゼントは財布にしました。 | Năm nay tôi chọn ví làm quà sinh nhật cho chồng.
+- Mẫu câu dùng để đưa ra quyết định khi gọi món/ chọn đồ hoặc khi quyết định một địa điểm, lịch trình… nào đó.
+- Cũng có trường hợp trợ từ「から」「まで」sẽ đứng ngay sau danh từ:
+X 明日の会議は2時からにします。 | Cuộc họp ngày mai sẽ bắt đầu từ 2 giờ.
+P 071 | Vる／Vない ＋ ことにする | Quyết định V/ không V |
+E 決めた！明日からジムに行くことにする！ | Tôi quyết định rồi! Từ mai tôi sẽ đi tập gym!
+E 体に悪いから、これからお酒は飲まないことにします。 | Vì có hại cho cơ thể nên tôi quyết định rằng từ giờ sẽ không uống rượu nữa.
+- Mẫu câu được dùng để diễn tả những việc người nói quyết định dựa trên ý chí của bản thân.
+-「する」: biểu thị những việc mình quyết định tại thời điểm nói, ngay trong cuộc hội thoại: "Quyết định sẽ ~".
+-「した」: biểu thị những việc mình đã quyết định từ trước cuộc hội thoại: "Đã quyết định là ~".
+P 072 | Vる／Vない ＋ ことになる | Có quyết định ~/ được quyết định là ~ |
+E 今日の午後、アルバイトをすることになりました。 | Tôi đã được xếp làm thêm chiều nay.
+E 薬を飲んで体調がよくなったから、入院しないことになりました。 | Vì uống thuốc và thấy khỏe hơn nên tôi được (bác sĩ) quyết định không phải nhập viện nữa.
+- Mẫu câu được sử dụng để diễn tả: ❖ điều được quyết định trong một tổ chức; ❖ điều được quyết định sau khi bàn bạc với người khác, không dựa trên ý chí cá nhân người nói; ❖ điều mà người nói được yêu cầu thực hiện.
+- Về cơ bản, cấu trúc này thường được dùng với dạng「〜ことになった」.
+- ☆ Khi thông báo về quyết định hôn nhân, người Nhật thường nói:「結婚することになる」, bởi kết hôn là chuyện không chỉ dựa trên ý chí cá nhân mà còn phụ thuộc vào đối phương và là chuyện liên quan đến gia đình 2 bên.
+P 073 | Vる／ない ＋ ようにする | Sẽ cố gắng (thường) V/ không (thường) V |
+E A: すみません、電話、くださいましたか。先ほどは会議中でした。　B: あ、そうだったんですね。すみません。次は電話の前にメールをするようにします。 | A: Xin lỗi, anh/chị đã gọi điện cho tôi à? Lúc nãy tôi đang trong cuộc họp.　B: À, ra là vậy. Xin lỗi nhé. Lần sau tôi sẽ gửi email trước khi gọi điện.
+- Mẫu câu dùng để diễn tả những việc người nói từ giờ/ từ một thời điểm nào đó trở đi sẽ ý thức thực hiện thường xuyên vì mục đích nào đó.
+P 074 | Vる／ない ＋ ようにしている | Cố gắng (thường) V/ không (thường) V |
+E 朝起きたら、お湯を1杯飲むようにしています。 | Tôi cố gắng uống một cốc nước ấm sau khi thức dậy.
+E 夜寝る前は、スマホを使わないようにしています。 | Trước khi ngủ, tôi cố gắng không dùng điện thoại.
+- Mẫu câu dùng để diễn tả những việc người nói đã và đang ý thức thực hiện một cách thường xuyên vì một mục đích nào đó.
+P 075 | Vる／ない ＋ ようにしてください | (Xin) hãy cố gắng V/ không V |
+E 薬を飲むのを忘れないようにしてください。 | Hãy cố gắng đừng quên uống thuốc nhé.
+- Mẫu câu được dùng để chỉ thị cho người khác cần nỗ lực làm gì, hoặc chú ý vì một mục đích nào đó.
+- Khi sử dụng「〜てください」câu nói sẽ mang sắc thái chỉ thị hành động, tạo ấn tượng rằng người nói đang đưa ra yêu cầu mà không quan tâm đến việc đối phương có đồng ý hay không. Còn「〜ようにしてください」là một lời yêu cầu sự nỗ lực nên câu văn mang đến cảm giác nhẹ nhàng hơn「〜てください」.
+- Những phó từ như「できるだけ」「なるべく」thường được sử dụng trong mẫu câu này.
+P 076 | Vる ＋ ようになる | ① Bắt đầu V (có thói quen ~) ② Bắt đầu có thể V |
+E 兄は、一人暮らしを始めてから料理をするようになりました。 | Anh tôi bắt đầu tự nấu ăn sau khi sống một mình.
+- ❶ Bắt đầu V (có thói quen ~): dùng để diễn tả sự thay đổi, hình thành của một thói quen mà trước đây chủ thể không có. Trước「〜ようになる」sẽ là động từ mang tính ý chí.
+- ❷ Bắt đầu có thể V: dùng để diễn tả sự thay đổi từ không thể thành có thể. Trong trường hợp này, trước「〜ようになる」sẽ là động từ thể khả năng hoặc những động từ thể hiện khả năng, năng lực như「わかる」...
+P 077 | Vな~~い~~ ＋ くなる | ① Mất đi (thói quen) V ② Không còn V được nữa |
+E 日本に来てから、辛い食べ物を食べなくなりました。 | Từ khi đến Nhật, tôi không còn ăn đồ cay nữa.
+- Đây là cách nói ngược lại với ngữ pháp「〜ようになる」với 2 nét nghĩa như sau:
+- ❶ Mất đi (thói quen) V: dùng để diễn tả một thói quen mà chủ thể đã từng có nhưng bây giờ không còn làm nữa.
+- ❷ Không còn V được nữa: dùng để diễn tả sự thay đổi từ tình trạng có thể sang không thể.
+
+=== du-dinh | Dự định, lời khuyên và liệt kê (078–083) | つもり | p2
+P 078 | Vる／Nの ＋ 予定だ | Dự định ~ |
+E ホアさんは来年卒業の予定です。 | Bạn Hoa dự định sẽ tốt nghiệp vào năm sau.
+E 大学を卒業した後、ベトナムに帰って父の会社を手伝う予定です。 | Sau khi tốt nghiệp đại học, tôi dự định về Việt Nam phụ giúp công ty của bố.
+- Mẫu câu dùng để bày tỏ một kế hoạch trong tương lai đã được cân nhắc hoặc quyết định từ trước; hoặc một sự việc mà bạn đã quyết định thực hiện.
+P 079 | Vる／Vない ＋ つもりだ | Định làm V/ không làm V |
+E 大学に入ったら、英語とフランス語を勉強するつもりです。 | Sau khi vào đại học, tôi định học tiếng Anh và tiếng Pháp.
+- Mẫu câu dùng để diễn tả dự định, kế hoạch trong tương lai của một cá nhân. Những dự định, kế hoạch này là những việc chủ thể đã quyết tâm rằng sẽ làm hoặc không làm.
+P 080 | Vよう ＋ と思っている | Định làm V |
+E 日曜日は出かけないで、家にいようと思っています。 | Chủ nhật tôi định không ra ngoài mà ở nhà.
+- Cách nói này biểu thị dự định, kế hoạch của một cá nhân. Tuy nhiên, khác với「〜つもりだ」biểu thị ý chí quyết tâm cao và mọi chuyện gần như đã quyết định rồi,「〜ようと思っている」thường được sử dụng trong trường hợp quyết định vừa mới được đưa ra hoặc chưa chắc chắn.
+P 081 | Vた／Vない ＋ ほうがいい | Nên/ không nên V |
+E 本当に国に帰るんですか。よく考えたほうがいいですよ。 | Bạn thực sự định về nước sao? Nên suy nghĩ kỹ thì hơn đấy.
+- Mẫu câu dùng để đưa ra lời khuyên về một dự định hoặc kế hoạch nào đó của đối phương. Trong câu thường hàm chứa ý cảnh báo: nếu không làm như thế thì tình hình sẽ tệ đi.
+- Ngoài ra, cách nói này cũng có thể dùng với mục đích đơn thuần đưa ra phương án lựa chọn cho đối phương.
+- Trừ trường hợp muốn nhấn mạnh, chủ ngữ chỉ người thường sẽ được lược đi.
+- ☆ Khi muốn đưa ra lời khuyên một cách chừng mực, người Nhật thường thêm「〜と思う」hoặc「〜かもしれません」ở cuối câu.
+P 082 | V1たり、V2たりする | Khi thì V1, khi thì V2 |
+E 休みの日は、公園を散歩したり、絵を描いたりしています。 | Vào ngày nghỉ, tôi thường đi dạo trong công viên, hoặc vẽ tranh.
+- Mẫu câu dùng để liệt kê nhiều hành động mà không nhất thiết phải theo trình tự thời gian.
+- Cũng có những trường hợp「〜たり」chỉ xuất hiện một lần trong câu.
+P 083 | V1たら、V2た | Khi V1 thì V2 (bất ngờ xảy ra) |
+E 書類を確かめたら、間違いが2つありました。 | Sau khi kiểm tra tài liệu, tôi phát hiện có hai chỗ sai.
+- Mẫu câu diễn tả việc chủ ngữ đã/ đang thực hiện một hành động nào đó thì phát hiện ra một sự vật/ sự việc mới.
+- Nếu hành động V1 đã thực hiện xong rồi V2 mới được phát hiện/ xảy ra thì động từ ở dạng「Vたら」.
+- Nếu hành động V1 đang xảy ra và khi đó V2 đã được phát hiện/ xảy ra thì động từ ở dạng「Vていたら」.
+
+=== the-te | Thể て nâng cao và ところ (084–094) | 〜ておく | p2
+P 084 | (まだ) Vていない | Vẫn chưa V |
+E A: この前貸した本、もう読みましたか。　B: すみません、忙しくてまだ読んでいないんです。 | A: Quyển sách lần trước tôi cho mượn, bạn đọc chưa?　B: Xin lỗi, dạo này bận quá nên vẫn chưa đọc.
+- Mẫu câu dùng để diễn tả một sự việc nào đó chưa được tiến hành hoặc hoàn thành.
+- Mẫu câu này thường được sử dụng cùng phó từ「まだ」.
+- Trong văn nói, chữ「い」trong「いない」thường được lược bỏ.
+P 085 | Vる ＋ ところ | Sắp/ chuẩn bị V |
+E これから電車に乗るところだから、駅についたら連絡するね。 | Giờ tôi sắp lên tàu, đến ga tôi sẽ liên lạc nhé.
+- Mẫu câu dùng để diễn tả thời điểm ngay trước khi một hành động nào đó xảy ra.
+- Cách nói này thường đi cùng các từ như:「ちょうど」「今から」「これから」.
+P 086 | Vている／Vた ＋ ところ | ① Đúng vào lúc đang V ② Vừa mới V |
+E A: この前貸した本、もう読んだ？　B: 今読んでいるところ。面白いね。 | A: Quyển sách lần trước tôi cho mượn, bạn đọc chưa?　B: Mình đang đọc đây. Thú vị lắm.
+E あ、田中さんなら、今ちょうど帰ってきたところですよ。呼びますね。 | À, nếu là Tanaka thì anh ấy vừa mới về. Tôi sẽ gọi anh ấy lại nhé.
+- ❶ Vている ＋ ところ: Đúng vào lúc đang V. Mẫu câu diễn tả thời điểm đang xảy ra hành động nào đó. Cách nói này thường đi cùng các từ như:「ちょうど」「今」.
+- ❷ Vた ＋ ところ: Vừa mới V. Mẫu câu diễn tả thời điểm ngay sau khi một hành động nào đó hoàn thành. Cách nói này thường đi cùng các từ như:「たった今」「今」「ちょうど」「さっき」「ついさっき」.
+- ☆ Không dùng「Vている ＋ ところ」để nói về một việc kéo dài trong thời gian dài.
+- ☆ Tuy nhiên, khi muốn nói đến một giai đoạn, thời điểm trong quá trình, ta có thể nói「Vている ＋ ところ」.
+P 087 | Vては／では・Vちゃ／じゃ ＋ いけない／だめだ | Không được V |
+E 授業中にスマホを見てはいけません。 | Trong giờ học không được xem điện thoại.
+E 危ないから、それに触っちゃだめだよ。 | Vì nguy hiểm nên không được chạm vào cái đó.
+- Mẫu câu dùng để diễn tả những việc bị cấm đoán theo quy tắc của xã hội, công ty…, hoặc những việc được cho là không nên làm.
+- Trong văn nói,「ては／では」thường được đổi thành「ちゃ／じゃ」. Tuy nhiên, trong trường hợp trích dẫn lại quy định hoặc lời của ai đó thì「ては」vẫn được giữ nguyên.
+-「いけない」được sử dụng như một tính từ, còn「だめ」được sử dụng như một danh từ.
+P 088 | Vなくては・Vなくちゃ ＋ いけない／だめだ | Phải V |
+E この会社では、社員はみんな英語で話さなくてはいけないそうです。 | Nghe nói ở công ty này, nhân viên phải nói chuyện bằng tiếng Anh.
+E 日本語の試験に合格したいなら、もっと勉強しなくちゃだめだよ。 | Nếu muốn đỗ kỳ thi tiếng Nhật thì phải học chăm hơn nữa.
+- Giống với「〜なければならない」, đây là mẫu câu dùng để diễn tả những việc cần phải làm theo quy tắc của xã hội, quy định của công ty, hoặc những việc được cho là nên làm với quy tắc ứng xử chung.
+- Vなくてはいけない／だめだ: dùng cả trong văn viết và văn nói. Không thể lược bỏ đuôi「いけない／だめだ」.
+- Vなくちゃいけない／だめだ: thường dùng trong văn nói. Có thể lược bỏ đuôi「いけない／だめだ」khi nói.
+- ☆ Với cấu trúc「〜てはいけない／だめだ」thì trong văn nói cũng không được lược bỏ phần sau「いけない・だめだ」.
+P 089 | Vてしまう＝Vちゃう／Vでしまう＝Vじゃう | Trót/ lỡ V (tiếc nuối) |
+E 家の鍵をかけるのを忘れてしまいました。 | Tôi đã lỡ quên khóa cửa nhà rồi.
+- Mẫu câu dùng để diễn đạt một sự việc mà người nói cảm thấy tiếc nuối, hối hận, phiền toái…
+- Trong văn viết hoặc trong bối cảnh thương mại, cấu trúc này thường giữ nguyên dạng「〜て／で ＋ しまう」, còn trong các hội thoại có tính suồng sã, thân mật: Vてしまう → Vちゃう; Vでしまう → Vじゃう.
+- Có thể sử dụng「〜ちゃいます」như một cách nói lịch sự của「〜ちゃう」để giao tiếp với người bề trên nhưng có mối quan hệ thân thiết, tốt đẹp với mình.
+P 090 | Vてしまう＝Vちゃう／Vでしまう＝Vじゃう | Làm xong V (hoàn thành) |
+E 昨日買ったまんがはもう全部読んでしまったので、今日新しいまんがを買いに行きます。 | Vì tôi đã đọc hết toàn bộ truyện tranh mua hôm qua rồi, nên hôm nay tôi sẽ đi mua truyện tranh mới.
+- Mẫu câu dùng để diễn tả sự việc, hành động đã/ sẽ kết thúc hoàn toàn.
+P 091 | Vて ＋ おく | V sẵn |
+E 午後からお客さんが来るから、お菓子とジュースを買っておかなきゃ。 | Vì từ chiều sẽ có khách đến, nên tôi phải mua sẵn bánh kẹo và nước trái cây.
+- Mẫu câu thể hiện việc làm sẵn, làm trước điều gì đó với mục đích cụ thể.
+- Có thể chia thành nhiều dạng như một động từ nhóm 1: Vておいた、Vておいて、Vておこう、...
+- ☆ Trong văn nói,「〜ておく／でおく」có thể nói tắt thành「〜とく／どく」.
+P 092 | Vて ＋ くる | V rồi quay lại/ V rồi mới đến |
+E ちょっとトイレに行ってくるから、ここで待ってて。 | Tôi đi vệ sinh một chút, nên hãy đợi ở đây nhé.
+- Mẫu câu được sử dụng khi một người rời đi để thực hiện hành động nào đó rồi quay trở lại.
+- Cách nói này thường được sử dụng khi người đó rời đi và trở lại trong thời gian ngắn.
+- Ngoài ra, cấu trúc này còn có thể dùng để nói về việc chủ thể làm gì đó ở chỗ khác rồi mới đến địa điểm hiện tại.
+P 093 | 〜Vていく／〜Vてくる (1) | V đi/ V tới |
+E 昨日、有名な歌手があの店に入っていくのを見ました。 | Hôm qua, tôi đã thấy một ca sĩ nổi tiếng bước vào cửa hàng đó.
+-「〜てくる」「〜ていく」kết hợp cùng động từ thể hiện sự di chuyển dùng để diễn tả con người, vật thể… nào đó đang lại gần hay rời xa người nói.
+P 094 | 〜Vていく／〜Vてくる (2) | Dần dần ~ (thay đổi trạng thái) |
+E さっきまで曇りだったけど、晴れてきましたね。 | Lúc nãy còn nhiều mây mà giờ trời bắt đầu nắng lên rồi nhỉ.
+E A: 6月だね。　B: そうだね。これからどんどん暑くなっていくね… | A: Tháng 6 rồi.　B: Ừ, từ giờ sẽ càng ngày càng nóng lên nhỉ...
+- Mẫu câu dùng để diễn tả sự thay đổi của một trạng thái, tình trạng nào đó. Trong đó:
+- Vてくる: diễn tả sự thay đổi trạng thái từ quá khứ cho đến hiện tại. Thường chia về thể quá khứ「Vてきた」.
+- Vていく: diễn tả sự thay đổi trạng thái kéo dài từ hiện tại đến tương lai.
+
+=== sai-khien | Thể sai khiến và bị động sai khiến (095–101) | させる | p3
+P 095 | Thể sai khiến (使役形) | Bắt/ cho (ai đó) V |
+T Cách chia thể sai khiến
+| Nhóm | Cách chia | Ví dụ
+| Nhóm 1 | 〜u → 〜aせる | 待つ → 待たせる、行く → 行かせる、買う → 買わせる (う → わせる)
+| Nhóm 2 | 〜る → 〜させる | 食べる → 食べさせる、いる → いさせる、見る → 見させる
+| Nhóm 3 | Bất quy tắc | する → させる、来る → 来させる、勉強する → 勉強させる
+E 見る → 見させる | nhìn, xem → bắt xem
+E 勉強する → 勉強させる | học → bắt học
+- Trong tiếng Nhật, khi diễn tả việc một người bắt ép hoặc cho phép người khác làm một việc gì đó, chúng ta sẽ sử dụng thể sai khiến.
+P 096 | Aは／が Bを V(tự động từ)させます | A bắt B làm gì |
+E 子供をスーパーに行かせます。 | Tôi bắt/ sai con đi siêu thị.
+E ナムくんがミンくんを1時間待たせました。 | Nam bắt Minh chờ đợi 1 tiếng đồng hồ.
+- A: người yêu cầu, bắt ép, đứng trước「は／が」.
+- B: người thực hiện hành động, đứng trước「を」.
+- Trường hợp câu có tự động từ đi kèm trợ từ「を」trong các cụm:「公園を走る」、「道を歩く」... thì trong câu thể sai khiến, địa điểm vẫn sẽ được biểu thị bởi trợ từ「を」và người thực hiện hành động sẽ được biểu thị bởi trợ từ「に」.
+X 親が／は子供に安全なところを歩かせる。 | Bố mẹ bắt đứa trẻ đi sang chỗ an toàn.
+P 097 | Aは／が Bに Nを V(tha động từ)させます | A bắt B làm gì |
+E 母はよく、父に部屋を掃除させています。 | Mẹ tôi hay bắt bố dọn phòng.
+- A: người yêu cầu, bắt ép, đứng trước「は／が」.
+- B: người thực hiện hành động, đứng trước「に」.
+- ☆ Không sử dụng thể sai khiến để diễn tả việc bản thân nhờ vả người bề trên.
+X[×] 先生に日本語の書類をチェックさせた。 |
+X[〇] 先生に日本語の書類をチェックしてもらった。 | Tôi đã được thầy kiểm tra giúp tài liệu tiếng Nhật.
+P 098 | Aは／が Bを V(tự động từ)させます・Aは／が Bに Nを V(tha động từ)させます | A cho/ để B làm V |
+E 私は将来、娘を留学させたいです。 | Tôi muốn cho con gái đi du học sau này.
+E 子供にギターを習わせています。 | Tôi đang cho con học đàn ghi-ta.
+- Ngoài nét nghĩa "bắt buộc ai làm gì", thể sai khiến còn diễn tả việc ai đó cho phép, hoặc tạo ra môi trường thuận lợi để người khác có thể thực hiện điều người đó muốn làm.
+- Nếu người nói là người cho phép, câu văn thường kết hợp「〜てあげる」.
+- Nếu người nói là người nhận được sự cho phép, câu văn thường kết hợp「〜てくれる」.
+- ☆ Thể sai khiến còn có thể dùng để diễn tả nguyên nhân phát sinh cảm giác, cảm xúc nào đó.
+X 私は人を喜ばせるのが好きだ。 | Tôi thích khiến mọi người hạnh phúc.
+P 099 | Thể bị động sai khiến | Bị (ai đó) bắt V |
+T Cách chia thể bị động sai khiến
+| Nhóm | Cách chia | Ví dụ
+| Nhóm 1 | 〜u → 〜aせられる／〜aされる | 言う → 言わせられる／言わされる、聞く → 聞かせられる／聞かされる、待つ → 待たせられる／待たされる
+| Nhóm 2 | 〜る → 〜させられる | 食べる → 食べさせられる、見る → 見させられる、教える → 教えさせられる
+| Nhóm 3 | Bất quy tắc | する → させられる、来る → 来させられる
+E 言う → 言わせられる | nói → bị bắt nói
+E 食べる → 食べさせられる | ăn → bị bắt ăn
+- Khi muốn diễn tả một chủ thể bị ai đó, điều gì đó bắt làm gì, chúng ta sẽ sử dụng thể bị động sai khiến.
+P 100 | Aは／が Bに V(bị động sai khiến) | A bị B bắt V |
+E この国では、子どもが働かされています。 | Ở đất nước này, trẻ em bị bắt phải lao động.
+E 子供のころ、親に塾に通わされていました。 | Khi còn nhỏ, tôi bị bố mẹ bắt đi học thêm.
+- Diễn tả việc bị buộc phải làm điều gì đó mà bản thân người nói không muốn.
+- Diễn tả cảm xúc, suy nghĩ có tính tự phát, nằm ngoài kiểm soát của người nói.
+- Trong đó: ❖ A là người thực hiện hành động, đứng trước trợ từ「は／が」; ❖ B là người đã ép buộc, cưỡng chế hành động xảy ra, đứng trước trợ từ「に」.
+P 101 | Aは／が Bに Vさせて ＋ もらう | A được B cho làm V |
+E 昔、親にギターを習わせてもらいました。 | Hồi nhỏ tôi được bố mẹ cho học đàn ghi-ta.
+- Giống như「させられる」, mẫu câu này cũng là một dạng bị động của sai khiến.
+- Tuy nhiên, khác với ý nghĩa "bị ai đó bắt làm điều gì mà mình không muốn", mẫu câu này diễn đạt cảm giác biết ơn khi ai đó cho phép mình làm gì.
+
+=== kinh-ngu | Xin phép lịch sự, khiêm nhường và tôn kính (102–107) | お〜 | p3
+P 102 | おV~~ます~~／ごN ＋ します | (Tôi) xin được V (khiêm nhường) |
+E 商品は支払いが確認できた後でお送りします。 | Hàng sẽ được gửi sau khi xác nhận đã thanh toán.
+E 駅についたら、ご連絡します。 | Đến ga tôi sẽ liên lạc.
+- Cách nói khiêm tốn, được sử dụng khi bản thân làm điều gì đó cho người bề trên, người có mối quan hệ không được thân thiết lắm, để thể hiện sự kính trọng, lịch sự với họ.
+- Người thực hiện hành động luôn là người nói, hoặc là người cùng bên với người nói, có vai vế thấp hơn người tiếp nhận hành động.
+- Trừ trường hợp muốn nhấn mạnh "chính là tôi/ người phía tôi, chứ không phải ai khác làm điều đấy" thì「chủ thể hành động ＋ は／が」sẽ được lược bỏ.
+- Với những động từ gốc Hán như: 案内する、紹介する、連絡する... thì cách nói này sẽ trở thành「ご〜します」.
+- ☆ Một số động từ ngoại lệ: 持って行く → お持ちします; 電話する → お電話します.
+- ☆ Những động từ chỉ có 1 âm tiết trước「ます」như 見ます、寝ます、します、来ます... thì sẽ không áp dụng với cấu trúc này.
+P 103 | Vさせて ＋ ください | Hãy để tôi V/ hãy cho tôi V |
+E 今日は私にごちそうさせてください。この前、ごちそうになりましたから。 | Hôm nay để tôi mời nhé. Vì lần trước tôi đã được bạn mời rồi.
+- Mẫu câu này dùng để bày tỏ việc bản thân mình muốn làm, từ đó kêu gọi, xin phép sự đồng ý từ đối phương.
+- Thêm「〜ください」cuối câu để đưa ra lời đề nghị một cách lịch sự, lễ phép với đối phương.
+- Nếu nói với người thân trong gia đình, bạn bè, có thể chỉ dùng「させて」.
+- Người thực hiện hành động luôn được thể hiện bằng trợ từ「に」.
+P 104 | Vさせて ＋ いただけませんか | Có thể cho phép tôi V được không? |
+E すみません、ちょっとここで待たせていただけませんか。 | Xin lỗi, bạn có thể cho tôi chờ ở đây một chút được không?
+- Mẫu câu dùng để kêu gọi sự đồng ý từ đối phương với điều mình muốn làm.
+- Đây là cách nói vô cùng lịch sự, thể hiện sự lễ phép, tôn trọng với người nghe.
+- Tuy「〜させていただけませんか」có ý nghĩa giống với「〜てもいいですか」nhưng cấu trúc này mang sắc thái lịch sự, lễ phép hơn hẳn.
+- Ngoài ra, chúng ta còn một số cách nói mở rộng từ cấu trúc này để xin phép làm gì như:「〜させていただきたいんですが…」「〜させていただいてもいいですか」「〜させてもらってもいいですか」.
+P 105 | おV~~ます~~／ごN ＋ になる | (Người bề trên) V (tôn kính) |
+E （図書館）こちらの椅子は、どなたでもご利用になれます。 | (Thư viện) Ghế này ai cũng có thể sử dụng được.
+E 先生は小説をお読みになりますか。 | Thầy/cô có đọc tiểu thuyết không ạ?
+- Mẫu câu dùng để nói về hành động của người bề trên - những người mà ta cần thể hiện sự kính trọng như: cấp trên, nhân viên công ty đối tác, khách hàng…
+- ☆ Những động từ chỉ có 1 âm tiết trước「ます」như 見ます、寝ます、します、来ます... thì sẽ không áp dụng với cấu trúc này:
+X[×] よく映画をお見になりますか。 |
+P 106 | おV~~ます~~／ごN ＋ ください | Xin (quý khách) vui lòng V |
+E こちらで少々お待ちください。 | Xin quý khách vui lòng chờ ở đây một chút.
+E （ホテルの荷物預かりで）こちらはお客様のお荷物の番号です。ご確認ください。 | (Tại quầy giữ hành lý khách sạn) Đây là số hành lý của quý khách. Xin vui lòng kiểm tra.
+- Mẫu câu dùng để đưa ra yêu cầu, nhờ vả với người mà mình cần tỏ ra tôn trọng, lễ phép như: cấp trên, công ty đối tác, khách hàng,...
+- Chúng ta cũng có thể vận dụng「お〜になります」để chuyển sang dạng cầu khiến「お〜になってください」, tuy nhiên đây là một cách nói quá lịch sự, lễ phép nên trong đời sống, cách nói「お〜ください」có phần thoải mái, thân thiện hơn lại được thường xuyên sử dụng hơn là「お〜になってください」.
+- Về cơ bản chúng ta sẽ sử dụng cấu trúc「お〜ください」, tuy nhiên, nếu động từ là động từ gốc Hán thì sẽ có dạng:「ごNください」.
+- ☆ Một số động từ ngoại lệ: 持っていく → お持ちください; 電話する → お電話ください; 掃除する → お掃除ください.
+P 107 | V~~ます~~ ＋ なさい | Hãy V |
+E もう7時だから、早く起きなさい。 | Đã 7 giờ rồi, dậy nhanh lên!
+- Mẫu câu này được dùng khi người trên đưa ra chỉ thị hay mệnh lệnh cho cấp dưới. Đây là cách nói lịch sự hơn thể mệnh lệnh「〜しろ」.
+- Cách nói này thường được ông bà, bố mẹ nói với con cháu. Ngoài ra, cũng có trường hợp nữ giới như: vợ, chị gái… sử dụng「V~~ます~~なさい」để nói với chồng, em mình… Tuy nhiên, nam giới lại ít khi dùng cách nói này.
+- Ngoài ra, thay vì「〜てください」, các bài thi, bài kiểm tra… cũng có khi sử dụng「〜なさい」để đưa ra hướng dẫn, chỉ thị.
+
+=== thoi-gian | Thời điểm, câu hỏi lồng và thử làm (108–119) | とき | p3
+P 108 | Nの ＋ とき | Khi/ lúc ~ |
+E 停電のとき、パソコンもスマホも使えなくて、本当に困りました。 | Khi mất điện, không dùng được cả máy tính lẫn điện thoại, thật sự rất khổ sở.
+- Mẫu câu dùng để nêu lên khoảng thời gian hay thời kỳ xảy ra hành động, trạng thái nào đó: ❖ trước「とき」là thời điểm xảy ra hành động, sự việc; ❖ sau「とき」là sự vật, sự việc, hành động xảy ra.
+- Với những danh từ mà bản thân nó đã thể hiện thời gian thì sẽ không đi cùng「〜とき」.
+X[×] 土曜日の時 |
+P 109 | V1る ＋ とき、V2 | (Trước) khi ~ |
+E 家を出るとき、鍵をかけるのを忘れないでね。 | Khi ra khỏi nhà, đừng quên khóa cửa nhé.
+- Mẫu câu diễn tả hành động, sự việc V2 xảy ra trước khi sự việc, trạng thái V1 bắt đầu. Ngoài ra, nếu sự việc ở vế trái kéo dài thì cách nói này còn diễn tả "trong lúc, trong khi" khoảng thời gian đó.
+- Thì của động từ ở vế phải sẽ phụ thuộc vào thời điểm nói. Nếu động từ ở vế phải là: ❖ hành động, trạng thái đã xảy ra trong quá khứ thì động từ sẽ ở dạng「〜ました／た」; ❖ hành động, trạng thái phi quá khứ thì động từ sẽ ở dạng「〜ます／る」.
+P 110 | V1た ＋ とき、V2 | (Sau) khi ~ |
+E 初めて富士山を見たとき、感動しました。 | Lần đầu nhìn thấy núi Phú Sĩ, tôi đã rất xúc động.
+- Mẫu câu diễn tả: sau khi hành động, trạng thái V1 kết thúc thì hành động, trạng thái V2 xảy ra.
+- ☆ Đối với động từ trạng thái (ví dụ「いる」、「ある」), nếu vế sau là động từ thể quá khứ thì dù động từ trước「時」có ở thể từ điển hay thể「た」thì ý nghĩa của câu cũng giống nhau.
+P 111 | V1ない ＋ とき、V2 | Khi không V1, ... |
+E 友達のKくんには、お金がないとき、よくご飯をごちそうしてもらいました。 | Lúc không có tiền, tôi thường được bạn K mời/ bao cơm.
+- Mẫu câu diễn tả: khi hành động, trạng thái V1 không xảy ra thì hành động, trạng thái V2 xảy ra.
+P 112 | Aい／Aな ＋ とき、V | Những lúc A thì V |
+E 寒いとき、家から出られません。 | Khi trời lạnh, tôi không thể ra khỏi nhà.
+E 暇なとき、よく映画を見に行きます。 | Khi rảnh, tôi thường đi xem phim.
+- Mẫu câu diễn tả hành động, trạng thái V diễn ra trong khoảng thời gian vế trái có trạng thái như thế nào đó.
+P 113 | Vる／Vている／Aい／Aな／Nの ＋ 間 | Trong lúc/ trong khi ~ (suốt khoảng thời gian) |
+E Aさんは、授業の間、ずっとスマホでゲームをしていました。 | Bạn A chơi game bằng điện thoại suốt trong giờ học.
+- Trong khoảng thời gian một hành động, trạng thái nào đó xảy ra thì một hành động, trạng thái khác cũng xảy ra đồng thời trong suốt khoảng thời gian ấy.
+P 114 | Vる／Vている／Aい／Aな／Nの ＋ 間に | Trong lúc/ trong khi ~ (tại một thời điểm) |
+E 母が仕事をしている間に、昼ご飯を作っておいてあげよう。 | Trong lúc mẹ đang làm việc, mình sẽ nấu sẵn bữa trưa cho mẹ.
+- Trong khoảng thời gian một hành động, trạng thái nào đó xảy ra thì một hành động, trạng thái khác phát sinh, xảy ra mang tính thời điểm trong khoảng thời gian ấy.
+P 115 | N／Vる ＋ まで | Tới ~/ đến ~ |
+E 先生は、私たちがわかるまで、ていねいに教えてくれます。 | Giáo viên giảng dạy tận tình cho đến khi chúng tôi hiểu.
+-「〜まで」thể hiện một hành động, trạng thái nào đó phát sinh và kéo dài liên tục trong suốt một khoảng thời gian nào đó.
+P 116 | N／Vる ＋ までに | Trước (khi) ~/ chậm nhất là ~ |
+E 明日の昼までに、資料を作っておいてください。 | Hãy chuẩn bị tài liệu trước khi đến trưa mai nhé.
+- Mẫu câu dùng để đưa ra hạn chót phải hoàn thành một hành động, trạng thái nào đó. Động từ vế phải sẽ là động từ mang tính thời điểm, không có tính liên tục.
+P 117 | V (thể thường)／Aい／Aな／N ＋ かどうか、〜 | Có ~ hay không ~ |
+E 今年、日本語の試験を受けるかどうか、まだ迷っています。 | Năm nay tôi vẫn đang phân vân có nên thi tiếng Nhật hay không.
+- Đây là cách nói lồng một mệnh đề nghi vấn vào để đưa ra câu hỏi/ lời nhờ vả với đối phương; hoặc đưa ra điều bản thân cảm thấy nghi vấn, nội dung bản thân cảm thấy phân vân.
+- Mệnh đề nghi vấn được lồng vào là dạng câu hỏi lựa chọn được trả lời bằng「はい／いいえ」.
+- Phía sau「〜かどうか」thường là những động từ thể hiện suy nghĩ như: 決める、迷う、悩む、...; hoặc là động từ thể hiện sự giao tiếp như: 相談する、聞く、確認する、話し合う.
+- Giống「〜とき」, nếu chủ thể trong cả 2 vế「〜かどうか」đều giống nhau, thì chủ thể sẽ được thể hiện bởi trợ từ「は」, nếu chủ thể khác nhau thì chủ thể của vế「〜かどうか」sẽ được thể hiện bởi trợ từ「が」.
+P 118 | Từ để hỏi ＋ V (thể thường)／Aい／Aな／N ＋ か、〜 | (Câu hỏi có từ để hỏi lồng trong câu) |
+E 夏休みは、どこに行くかまだ決めていません。 | Kỳ nghỉ hè tôi vẫn chưa quyết định sẽ đi đâu.
+- Giống như cấu trúc「〜かどうか」, đây là cách nói lồng một câu nghi vấn vào trong câu khác.
+- Câu nghi vấn được lồng vào là dạng câu hỏi có từ để hỏi như:「いつ」、「どこ」、「誰」、「何」...
+P 119 | Vて ＋ みる | Thử V |
+E できるかどうかわからないけど、やってみます。 | Không biết có làm được không, nhưng tôi sẽ thử.
+- Mẫu câu diễn tả hành động thử làm điều gì đó để xem sự việc đó như thế nào, hoặc để biết việc đó có tốt hay không. Đôi khi, nội dung người nói muốn thử hoặc muốn biết sẽ được thể hiện bằng cách kết hợp với cấu trúc「〜かどうか／từ để hỏi ＋ か」.
+- Dạng phủ định của「〜てみたいです」là「〜てみたくない」. Tuy nhiên, so với cách nói này thì người Nhật thường trả lời bằng「〜たくないです」hơn.
+
+=== dieu-kien | Lý do, nhượng bộ và điều kiện (120–129) | ので | p3
+P 120 | Thể thường (Aな／Nな) ＋ ので | (Vì) ~ nên ~ |
+E 床が滑りやすいので、お気をつけください。 | Sàn dễ trơn trượt nên xin hãy cẩn thận.
+- Mẫu câu「ので」dùng để đưa ra nguyên nhân, lý do cho vế sau.
+-「〜ので」là cách nói lịch sự, được sử dụng thường xuyên trong đời sống hàng ngày. Vì vậy, nếu vế sau「〜ので」là thể mệnh lệnh hoặc những cách nói suồng sã thì câu nói sẽ có cảm giác không tự nhiên.
+- ☆ Trường hợp chủ thể 2 vế của「〜ので」khác nhau thì: nếu câu diễn tả hoặc nhấn mạnh vào yếu tố nguyên nhân - kết quả, thì chủ thể ở vế「〜ので」sẽ được diễn đạt bằng「が」.
+- ☆ Nếu câu diễn đạt lý do thúc đẩy hành động đi sau, hoặc thể hiện sự thúc giục, mời gọi… thì chủ thể ở vế「〜ので」sẽ được diễn đạt bằng「は」.
+P 121 | Thể thường (Aな／Nな) ＋ のに | ~ vậy mà/ nhưng mà ~ |
+E 私の友達は、日本に2年も住んでいるのに、日本語がほとんど話せません。 | Bạn tôi sống ở Nhật đã 2 năm rồi mà hầu như không nói được tiếng Nhật.
+- Mẫu câu diễn tả sự việc diễn ra trái với dự đoán, kỳ vọng của người nói. Vậy nên cách nói này thường bày tỏ sự ngạc nhiên hoặc bất mãn.
+P 122 | Vて ＋ も／N・Aな ＋ でも／A~~い~~ ＋ くても (1) | Cho dù có ~ (đi chăng nữa) thì vẫn ~ |
+E 日本語が話せても、試験に合格しなければ日本の大学には入れません。 | Dù nói được tiếng Nhật, nếu không đỗ kỳ thi thì cũng không thể vào đại học Nhật.
+- Mẫu câu gồm 2 vế, trong đó: vế trước là một sự việc giả định sẽ xảy ra; vế sau là một điều khác/ trái với dự đoán của giả định đó.
+- ☆ Với nét nghĩa này, phó từ「もし」thường xuất hiện ở đầu mệnh đề「〜ても」.
+P 123 | Vて ＋ も／N・Aな ＋ でも／A~~い~~ ＋ くても (2) | Mặc dù đã/ tuy đã ~ nhưng ~ |
+E 日本人でも、真面目じゃない人はいますよ。 | Dù là người Nhật thì cũng có người không nghiêm túc.
+- Mẫu câu thể hiện sự đối lập trong đó: ❖ vế trước là sự thật đã xảy ra trong quá khứ; ❖ vế sau là một trạng thái phát sinh, khác với những gì thường được dự đoán.
+- Trong cách nói「〜ても」này thường kết hợp với những từ để hỏi như「どんなに」「いくら」「何回」để nhấn mạnh: "Dù có ở mức độ nào thì cũng...".
+- ☆ Ngoài ra「〜ても ＋ いい」còn được dùng để thể hiện sự nhượng bộ, đề nghị hay cho phép...
+P 124 | Vた／A~~い~~かった／Aな・Nだった ＋ ら、〜 | Nếu ~ thì ~ |
+E もし100万円あったら、何に使いますか。 | Nếu có 1 triệu yên, bạn sẽ dùng để làm gì?
+- Mẫu câu diễn tả điều kiện, giả định về một sự việc nào đó sẽ xảy ra trong tương lai.
+- Vế trước「たら」: đưa ra một hành động, trạng thái giả định.
+- Vế sau「たら」: điều sẽ xảy ra khi giả định trên thành sự thật.
+P 125 | Vたら ＋ いいんじゃない(ですか)／どう(ですか) | Nếu V thì chẳng phải tốt hay sao?/ Nếu V thì thế nào? |
+E A: ダイエットしないといけないのに、お菓子がやめられない…。　B: たくさん運動したらいいんじゃない？ | A: Biết là phải giảm cân mà vẫn không bỏ được đồ ngọt...　B: Vậy sao không tập thể dục nhiều hơn?
+- Mẫu câu dùng để đưa ra phương án, đề nghị cho một vấn đề, dự định nào đó của đối phương.
+- Cách nói này cũng có thể dùng để đưa ra lời khuyên, tuy nhiên, nếu mẫu「〜ほうがいい」có ý muốn người nghe làm theo lời khuyên mình đưa ra, thì mẫu「〜たらどう」không có ý thay đổi hành động của đối phương hay muốn đối phương làm theo lời mình, mà chỉ là một lời khuyên khiêm tốn dưới dạng lời gợi ý.
+- ☆ Trong hội thoại giao tiếp với bạn bè, người thân trong gia đình, từ「どう」trong「〜たらどう」có thể được lược bỏ.
+P 126 | Vる ＋ と、〜 | Nếu ~ thì ~/ hễ ~ thì ~ |
+E このぬいぐるみは、お腹を押すと音が出るんですよ。 | Con thú nhồi bông này, ấn vào bụng là phát ra âm thanh đấy.
+- Mẫu câu dùng để diễn tả một động tác, sự việc luôn xảy ra khi nội dung vế trước「〜と」xuất hiện. Mẫu câu này thường dùng để giải thích tính chất của con người/ sự vật, hoặc để giải thích cách dùng công cụ, máy móc nào đó.
+- Sau「〜と」không xuất hiện những cách thể hiện ý chí của người nói hoặc các cách nói tác động đến đối phương như「〜よう」「〜する (quyết định, quyết tâm)」「〜てください」「〜たほうがいい」.
+P 127 | Vる ＋ といい | Nên V thì hơn |
+E 日本語が上手になりたいなら、日本のドラマを見て練習するといいですよ。 | Nếu muốn giỏi tiếng Nhật thì nên xem phim Nhật để luyện tập đấy.
+- Đây là cách diễn đạt được sử dụng khi đưa ra lời khuyên tích cực hoặc giới thiệu điều gì đó cho ai đó. Chúng ta thường thêm「〜よ」vào cuối câu để nhắc nhở người khác.
+- Không được sử dụng khi đưa ra lời khuyên tiêu cực, bảo mọi người đừng làm điều gì đó.
+P 128 | Thể thường／Nの／Aな ＋ 場合(は) | Trong trường hợp ~ thì ~ |
+E 東京で一人暮らしする場合、1か月15万円くらいかかります。 | Trường hợp sống một mình ở Tokyo thì mỗi tháng mất khoảng 150,000 yên.
+- Mẫu câu dùng để đưa ra một trong số các tình huống có khả năng xảy ra. Thông thường, những tình huống này là những tình huống người nói không muốn xảy ra hoặc những tình huống đặc biệt, tình huống ngoại lệ…
+- Vì đây là cách nói về một khả năng có thể xảy ra, vì vậy không dùng cấu trúc này để nói về kinh nghiệm, hiện thực hoặc một điều không thể xảy ra.
+P 129 | Thể thường／Nの ＋ 通り(に)・N ＋ 通り(に) | Đúng như ~/ hệt như ~ |
+E 心配していた通り、午後から大雨になってしまった。 | Đúng như lo lắng, chiều nay trời đã đổ mưa to.
+- Mẫu câu dùng để diễn tả hành động, trạng thái vế sau「とおり」sẽ giống như hoặc dựa theo nội dung ở vế trước: ❖ khi kết hợp trực tiếp với danh từ,「とおり」sẽ đọc là「どおり」; ❖ sau「とおり」có thể có hoặc không có「に」.
+- Không có「に」sẽ tự nhiên hơn khi nói một sự việc nào đó diễn ra, hoặc có kết quả giống như dự đoán, dự tính.
+
+=== muc-dich | Mục đích, nguyên nhân và kính ngữ đặc biệt (130–137) | ために | p3
+P 130 | Vるの／N ＋ に | Cho việc ~ |
+E このアプリは、わからない言葉を調べるのにすごく便利だね。 | Ứng dụng này rất tiện để tra những từ không biết.
+- Mẫu câu này được sử dụng với 3 nét nghĩa chính như sau:
+- ❶ Mục đích sử dụng của đồ vật: mẫu câu dùng để giải thích về cách dùng hay mục đích sử dụng của đồ vật. Trước「(の)に」là những danh từ biểu thị hành vi hoặc động từ biểu thị một hành động, động tác cụ thể. Sau「に」thường là những từ như: 使います、使用します.
+- ❷ Mẫu câu được dùng để thể hiện sự đánh giá về một sự vật, sự việc nào đó (có ích hay không, tiện lợi hay bất tiện,...). Trước「(の)に」là nội dung cần đánh giá. Sau「のに」thường là các từ thể hiện nội dung đánh giá như: 良い、役に立つ、便利、...
+- ❸ Trước「(の)に」thường là những động từ thể hiện một hành động, động tác cụ thể. Sau「のに」thường là những từ thể hiện số lượng và các từ「かかります」、「必要です」.
+P 131 | Vる／Nの ＋ ために | Để V/ vì N |
+E 新しいMoriPhoneを買うために、昨日の夜から並んでいます。 | Để mua điện thoại Mori mới, tôi đã xếp hàng từ tối hôm qua.
+E 将来のために、毎月貯金しています。 | Vì tương lai mà hàng tháng tôi đều tiết kiệm tiền.
+- Mẫu câu được dùng để nói về một hành động, nỗ lực nhằm thực hiện hoặc có được vế trái.
+- Trước「ために」là những động từ mang tính ý chí biểu thị mục đích.
+- Sau「ために」là những việc sẽ thực hiện để đạt được mục đích đó: ❖ chủ thể hành động ở trước và sau「ために」phải giống nhau; ❖ trước「〜ために」sẽ là người/ điều quan trọng với người thực hiện hành động.
+P 132 | Thể thường／Nの／Aな ＋ ため(に) | Vì ~ |
+E この道路は工事中のため、5月まで通ることができません。 | Con đường này đang thi công nên đến tháng 5 không thể đi qua.
+- Mẫu câu dùng để đưa ra nguyên nhân, lý do của một sự việc nào đó.
+- Thông thường, kết quả ở vế phải của「ため(に)」là những sự việc, trạng thái không phổ biến, ít xảy ra.
+- Đây là một mẫu khá trang trọng, thường được sử dụng trong văn viết, thông báo...
+P 133 | Vる／Vない ＋ ように | Để V/ để không V |
+E わからない言葉がすぐに調べられるように、いつも辞書を持っています。 | Để có thể tra từ ngay lập tức, tôi luôn mang theo từ điển.
+E 予定を忘れないように、カレンダーに書いています。 | Để không quên lịch trình, tôi ghi vào lịch.
+- Mẫu câu dùng để nói về việc thực hiện hành động vế sau để đạt được hay có được một trạng thái, kết quả mong muốn nào đó ở vế trước: ❖ trước「ように」thường là động từ không có tính ý chí, biểu thị trạng thái kết quả; ❖ sau「ように」là những hành động được thực hiện vì mục đích phía trước; ❖ chủ ngữ ở vế trước và vế sau có thể khác nhau.
+P 134 | Tôn kính ngữ đặc biệt | (Động từ kính ngữ dùng cho hành động của người bề trên) |
+T Tôn kính ngữ đặc biệt
+| Từ gốc | Tôn kính ngữ
+| いる・行く・来る | いらっしゃる
+| 言う | おっしゃる
+| している | していらっしゃる
+| 飲む・食べる | 召し上がる
+| 知っている | ご存じだ
+| する | なさる
+| くれる | くださる
+E 先生は明日の授業は休みだとおっしゃいました。 | Thầy/cô nói rằng ngày mai sẽ nghỉ học.
+- Khi nói về hành động của người bề trên, người Nhật thường sử dụng tôn kính ngữ để thể hiện sự kính trọng của mình với đối phương.
+- Thông thường, các động từ sẽ được sử dụng với cấu trúc「お〜になる」(mẫu 105) để biến chúng thành kính ngữ. Tuy nhiên, có một số cách diễn đạt mà bản thân động từ đã mang ý kính trọng mà không cần dùng đến cấu trúc kia, hay còn được gọi là "kính ngữ đặc biệt".
+- Vì số lượng kính ngữ đặc biệt cũng không quá nhiều nên chúng ta hãy phấn đấu thuộc hết chúng nhé!
+P 135 | Vられる (tôn kính ngữ) | (Người bề trên) V (dùng thể bị động để tôn kính) |
+E 先生、今日何時ごろ帰られますか。ご相談したいことがあるんですが…。 | Thầy/cô ơi, hôm nay thầy/cô về khoảng mấy giờ ạ? Em có chuyện muốn trao đổi một chút ạ...
+- Trong tiếng Nhật, chúng ta có thể sử dụng động từ dạng bị động「〜れる(られる)」để nói về hành động của người bề trên để thể hiện sự kính trọng với đối phương.
+- Với cách nói này, chúng ta sẽ chỉ sử dụng động từ thể hiện hành động, vậy nên nếu sử dụng những động từ thể hiện trạng thái「ある／いる」hoặc khả năng「できる」thì câu văn sẽ không được tự nhiên.
+- ☆ Cho dù mình là người bề trên so với đối phương, và đối phương sử dụng kính ngữ để nói về hành động của mình thì không được dùng kính ngữ để nói về hành động của bản thân.
+P 136 | Khiêm nhường ngữ dạng đặc biệt | (Động từ khiêm nhường dùng cho hành động của bản thân) |
+T Khiêm nhường ngữ đặc biệt
+| Từ gốc | Khiêm nhường ngữ
+| います | おります
+| (場所に)行きます・(場所に)来ます | 参ります
+| します | いたします
+| 思います | 存じます
+| 知ります | 存じます／存じ上げます
+| 知っています | 存じております／存じ上げております
+| 知りません | 存じません／存じ上げません
+| 言います | 申します／申し上げます
+| 食べます・飲みます・もらいます | いただきます
+| あげます | 差し上げます
+| 訪問します・聞きます (hỏi) | 伺います
+| 見ます | 拝見します
+| 会います | お目にかかります
+E 送っていただいた資料を拝見しました。 | Em đã xem tài liệu mà anh/chị gửi rồi ạ.
+- Cách nói thể hiện sự kính trọng với người bề trên được gọi là khiêm nhường ngữ.
+- Ngoài cách nói「お／ご〜する」, còn có dạng khiêm nhường ngữ đặc biệt là dạng động từ mà tự bản thân nó mang ý nghĩa khiêm nhường.
+P 137 | 〜でございます／〜ございます | Là ~/ có ~ (cách nói lịch sự) |
+E こちらが会議室でございます。コーヒー売り場はあちらにございます。 | Đây là phòng họp ạ. Quầy bán cà phê ở phía bên kia ạ.
+-「〜でございます」là cách nói lịch sự của「〜です」.「〜ございます」là cách nói lịch sự của「あります」.
+- Đây là những cách nói thường được dùng trong hội thoại giao tiếp với khách hàng.

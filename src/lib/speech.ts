@@ -30,9 +30,10 @@ export function onVoicesChanged(cb: () => void): () => void {
   return () => window.speechSynthesis.removeEventListener('voiceschanged', handler);
 }
 
-/** Văn bản để đọc: "なん/なに" đọc thành hai từ, bỏ dấu ～ và ký hiệu gạch bỏ. */
+/** Văn bản để đọc: "なん/なに" đọc thành hai từ, bỏ dấu ～, ký hiệu gạch bỏ và nhãn người nói "A:" của câu hội thoại. */
 export function speechText(text: string): string {
   return text
+    .replace(/(^|　)\s*[A-ZＡ-Ｚ]\s?[:：]\s*/g, '$1')
     .replace(/~~/g, '')
     .replace(/\s*\/\s*/g, '、')
     .replace(/[～〜]/g, '');

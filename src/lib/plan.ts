@@ -112,11 +112,11 @@ export function spread<T>(items: T[], slots: number): T[][] {
 
 /**
  * Từ vựng chia thành các dòng chạy song song: mỗi bộ từ loại (danh từ, động từ nhóm 1...) là một dòng,
- * các bộ theo chủ đề, số đếm, thời gian nối thành một dòng (để từ cùng chủ đề học cùng ngày).
+ * các bộ theo bài, theo chủ đề, số đếm, thời gian nối thành một dòng (để từ cùng bài, cùng chủ đề học cùng ngày).
  * Ngày nào cũng lấy một phần của mọi dòng, nên ngày nào cũng có danh từ, động từ, tính từ.
  */
 function wordStreams(level: Level): Word[][] {
-  const themes = (['chu-de', 'so-dem', 'thoi-gian'] as const).flatMap((part) =>
+  const themes = (['bai-hoc', 'chu-de', 'so-dem', 'thoi-gian'] as const).flatMap((part) =>
     level.vocabSets.filter((s) => s.part === part).flatMap((s) => s.words),
   );
   const byType = level.vocabSets.filter((s) => s.part === 'tu-loai').map((s) => s.words);

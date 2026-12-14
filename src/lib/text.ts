@@ -24,3 +24,8 @@ export function findInSentence(sentence: string, word: string): { start: number;
   }
   return null;
 }
+
+/** Câu hội thoại viết liền "A: …　B: …" (ngăn bằng dấu cách toàn góc) tách thành từng lượt lời. */
+export function dialogLines(text: string): string[] {
+  return text.split(/\s*　(?=[A-ZＡ-Ｚ]\s?[:：])/).filter(Boolean);
+}

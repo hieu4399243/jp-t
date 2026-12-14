@@ -7,9 +7,10 @@ import { CheckForm, RevealBar, SelfCheckToggle, useSelfCheck } from '../componen
 import { SpeakButton } from '../components/SpeakButton';
 import { VoiceNotice } from '../components/VoiceNotice';
 import { findSection, sectionsOf } from '../data/level';
-import type { Example, GrammarSection, Level, Table } from '../data/types';
+import type { Example, GrammarPoint, GrammarSection, Level, Table } from '../data/types';
 import { recordScore, scoreKey, useProgress } from '../lib/progress';
 import { buildGrammarQuestions, grammarModesFor, type ChoiceQuestion, type GrammarQuizMode } from '../lib/quiz';
+import { dialogLines } from '../lib/text';
 import { NotFound } from './NotFound';
 
 export function GrammarPage({ level, id }: { level: Level; id: string }) {
@@ -93,8 +94,16 @@ function Section({ level, section }: { level: Level; section: GrammarSection }) 
                     )}
                   </>
                 )}
+                {p.tables?.map((t, i) => (
+                  <GrammarTable key={i} table={t} inPattern />
+                ))}
                 {/* key: bật/tắt chế độ thì ẩn lại mọi bản dịch câu ví dụ. */}
                 {p.examples.length > 0 && <Examples key={String(sc.on)} examples={p.examples} hideVi={sc.on} />}
+                {/* Phần giải thích gợi ý nghĩa nên cũng ẩn khi đang tự kiểm tra. */}
+                {p.points && !sc.hidden(p.no) && <Points points={p.points} />}
+                {p.endTables?.map((t, i) => (
+                  <GrammarTable key={i} table={t} inPattern />
+                ))}
               </li>
             ))}
           </ol>
@@ -130,11 +139,13 @@ function Section({ level, section }: { level: Level; section: GrammarSection }) 
   );
 }
 
-export function GrammarTable({ table }: { table: Table }) {
+/** inPattern: bảng nằm trong thẻ của một mẫu (tiêu đề nhỏ hơn, không viền thẻ riêng). */
+export function GrammarTable({ table, inPattern }: { table: Table; inPattern?: boolean }) {
   const [head, ...rows] = table.rows;
+  const Title = inPattern ? 'h3' : 'h2';
   return (
-    <section className="card table-card">
-      <h2>{table.title}</h2>
+    <section className={inPattern ? 'pattern-table' : 'card table-card'}>
+      <Title>{table.title}</Title>
       <div className="table-scroll">
         <table className="grammar-table">
           <thead>
@@ -169,6 +180,19 @@ export function GrammarTable({ table }: { table: Table }) {
   );
 }
 
+/** Câu ví dụ; câu hội thoại "A: …　B: …" hiện mỗi lượt lời một dòng. */
+function ExampleText({ text }: { text: string }) {
+  const lines = dialogLines(text);
+  if (lines.length < 2) return <span>{text}</span>;
+  return (
+    <span className="ex-lines">
+      {lines.map((l, i) => (
+        <span key={i}>{l}</span>
+      ))}
+    </span>
+  );
+}
+
 /** hideVi: chế độ tự kiểm tra, bản dịch câu ẩn đi, bấm để xem và bấm để ẩn lại. */
 function Examples({ examples, hideVi }: { examples: Example[]; hideVi?: boolean }) {
   const [shown, setShown] = useState<Record<number, boolean>>({});
@@ -179,14 +203,16 @@ function Examples({ examples, hideVi }: { examples: Example[]; hideVi?: boolean 
         <li key={i}>
           <div className="jp ex-jp">
             {e.label && <span className="ex-label">{e.label}</span>}
-            <span>{e.jp}</span> <SpeakButton text={e.jp} size="sm" label="Nghe câu ví dụ" />
+            <ExampleText text={e.jp} /> <SpeakButton text={e.jp} size="sm" label="Nghe câu ví dụ" />
           </div>
           {e.vi &&
             (!hideVi ? (
-              <div className="muted">{e.vi}</div>
+              <div className="muted">
+                <ExampleText text={e.vi} />
+              </div>
             ) : shown[i] ? (
               <div className="muted">
-                {e.vi}{' '}
+                <ExampleText text={e.vi} />{' '}
                 <button type="button" className="link-btn ex-toggle" onClick={() => toggle(i)}>
                   Ẩn
                 </button>
@@ -198,6 +224,37 @@ function Examples({ examples, hideVi }: { examples: Example[]; hideVi?: boolean 
             ))}
         </li>
       ))}
+    </ul>
+  );
+}
+
+/** Phần giải thích cách dùng của một mẫu: mỗi ý một dòng, ý bắt đầu bằng ☆ là lưu ý; câu ví dụ riêng của ý hiện ngay dưới. */
+function Points({ points }: { points: GrammarPoint[] }) {
+  return (
+    <ul className="points">
+      {points.map((pt, i) => {
+        const caution = pt.text.startsWith('☆');
+        return (
+          <li key={i} className={caution ? 'point caution' : 'point'}>
+            {pt.text && (
+              <div className="jp-mixed">
+                <RichText text={caution ? pt.text.replace(/^☆\s*/, '') : pt.text} />
+              </div>
+            )}
+            {pt.examples.length > 0 && (
+              <ul className="point-examples">
+                {pt.examples.map((e, j) => (
+                  <li key={j}>
+                    <span className={`ex-label ${e.label === '×' || e.label === '？' ? 'bad' : ''}`}>{e.label ?? '例'}</span>
+                    <span className="jp">{e.jp}</span>
+                    {e.vi && <span className="muted small"> {e.vi}</span>}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        );
+      })}
     </ul>
   );
 }
