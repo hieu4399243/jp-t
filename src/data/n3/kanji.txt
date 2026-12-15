@@ -1,0 +1,48 @@
+# Chữ Hán N3: chép từ giáo trình "Gungun Joutatsu N3" (Dũng Mori), xếp theo chương và bài; đánh số liên tục 001, 002...
+# Tiêu đề bài: ## slug|tên bài
+# Dòng: số|chữ|âm Hán Việt|âm On (、)|âm Kun (、, ・ tách đuôi okurigana)|từ ví dụ: từ;kana;nghĩa // ...|câu chuyện gợi nhớ
+# Câu chuyện gợi nhớ: chữ in hoa kèm chữ Hán/bộ thủ được tô đậm như trong sách (**...**).
+# Từ có trợ từ trong ngoặc như "（が）割れる": cột kana chỉ ghi cách đọc của từ.
+
+## c1-bai-1|Chương 1 · Bài 1
+001|回|HỒI|カイ、エ|まわ・る、まわ・す|回す;まわす;xoay, vặn, chuyền, chuyển // 回る;まわる;xoay quanh, đi vòng quanh, quay // 回収;かいしゅう;thu hồi, thu gom // 次回;じかい;lần sau, lần tiếp theo // 遠回り;とおまわり;đi đường vòng, vòng vo|**XOAY 回** chuyển tình hình **XUNG QUANH 囗** chỉ bằng 1 lời **NÓI 口**
+002|因|NHÂN|イン|よ・る|原因;げんいん;nguyên nhân, lý do|**NGUYÊN NHÂN 因** gì khiến đám đông **VÂY QUANH 囗** tòa **ĐẠI 大** sứ quán vậy?
+003|困|KHỐN|コン|こま・る|困る;こまる;gặp khó khăn, rắc rối, bối rối // 困難;こんなん;khó khăn, gian nan|Việc **QUÂY LẠI 囗** sẽ khiến cho **CÂY 木** **KHÓ 困** phát triển
+004|恥|SỈ|チ|は・ずかしい、は・じる、はじ、は・じらう|恥ずかしい;はずかしい;xấu hổ|Khi **XẤU HỔ 恥**, **TAI 耳** đỏ lên và **TIM 心** đập mạnh
+005|取|THỦ|シュ|と・る|取る;とる;lấy, giữ; đạt được, giành được; loại bỏ, bỏ đi // やり取り;やりとり;trao đổi qua lại, đối đáp // 受け取る;うけとる;nhận, tiếp nhận, hiểu được|**LẤY 取** **TAY 又** bịt **TAI 耳** lại vì tiếng ồn quá lớn
+006|最|TỐI|サイ|もっと・も|最も;もっとも;nhất, vô cùng, cực kỳ // 最高;さいこう;cao nhất, nhất; tuyệt vời, tuyệt nhất // 最初;さいしょ;đầu tiên, ban đầu, lúc đầu|Ngày tôi thích **NHẤT 最** là **NGÀY 日** **LẤY 取** thưởng Tết
+007|亡|VONG|ボウ、モウ|な・い|亡くす;なくす;mất đi, đánh mất // 亡くなる;なくなる;qua đời, mất // 死亡;しぼう;tử vong, qua đời|Mất **ĐẦU 亠** là sẽ **CHẾT 亡**
+008|忘|VONG|ボウ|わす・れる|忘れる;わすれる;quên, bỏ quên, không nhớ // 忘れ物;わすれもの;đồ bị bỏ quên, đồ thất lạc // 忘年会;ぼうねんかい;tiệc tất niên, tiệc cuối năm|Chỉ đến khi **CHẾT 亡** **TRÁI TIM 心** anh mới **QUÊN 忘** được em
+009|望|VỌNG|ボウ、モウ|のぞ・む|望む;のぞむ;mong muốn, kỳ vọng, hy vọng // 希望;きぼう;hy vọng, mong muốn, nguyện vọng|Tôi **HY VỌNG 望** sau khi **CHẾT 亡** sẽ được lên **MẶT TRĂNG 月** và trở thành **VUA 王**
+010|忙|MANG|ボウ|いそが・しい|忙しい;いそがしい;bận rộn|Khi quá **BẬN RỘN 忙**, **TRÁI TIM 忄** như **CHẾT 亡** dần
+011|慣|QUÁN|カン|な・れる、な・らす|慣れる;なれる;thích nghi với, quen với // 習慣;しゅうかん;thói quen, tập quán, phong tục|Quan **TÂM 忄** sưu tầm các **XÂU 毌** **TIỀN 貝** cổ là thói **QUEN 慣** khó bỏ của tôi
+012|情|TÌNH|ジョウ|なさ・け|感情;かんじょう;cảm xúc, tình cảm // 事情;じじょう;sự tình, hoàn cảnh, tình hình, lý do // 情報;じょうほう;thông tin, tin tức // 表情;ひょうじょう;biểu cảm, nét mặt, vẻ mặt // 友情;ゆうじょう;tình bạn, tình hữu nghị // 感情的;かんじょうてき;mang tính cảm xúc, dễ xúc động, thiên về cảm xúc|**TRÁI TIM 忄** người **THANH 青** niên mang nặng **TÌNH 情** cảm
+
+## c1-bai-2|Chương 1 · Bài 2
+013|刀|ĐAO|トウ|かたな|刀;かたな;Kiếm|Hình ảnh thanh **ĐAO 刀**
+014|初|SƠ|ショ|はじ・め、はじ・めて、はつ、うい、そ・める|初め;はじめ;lúc đầu, khởi đầu, phần đầu // 初めて;はじめて;lần đầu tiên, lần đầu trải nghiệm điều gì đó // 最初;さいしょ;đầu tiên, ban đầu // 初心者;しょしんしゃ;người mới bắt đầu, người chưa có kinh nghiệm|**LẦN ĐẦU TIÊN 初** cắt **Y PHỤC 衤** bằng **DAO 刀**
+015|券|KHOÁN|ケン||券;けん;vé, phiếu, cuống vé // ～券;～けん;vé ～, phiếu ～ // 商品券;しょうひんけん;phiếu quà tặng, voucher mua sắm // 入場券;にゅうじょうけん;vé vào cửa, vé vào cổng // 割引券;わりびきけん;phiếu giảm giá, coupon giảm giá|Chứng **KHOÁN 券** tụt dốc **HAI 二** ngày nay khiến lòng tôi như có **LỬA 火** đốt, **DAO 刀** đâm
+016|則|TẮC|ソク||法則;ほうそく;quy luật, định luật // 規則;きそく;quy tắc, nội quy|**QUY TẮC 則** ở đây, 1 là trả **TIỀN 貝**, 2 là nhận 1 **ĐAO 刂**
+017|側|TRẮC|ソク|がわ|内側;うちがわ;bên trong, phía trong // 裏側;うらがわ;mặt sau, phía sau, mặt trái // 窓側;まどがわ;phía cửa sổ|**BÊN 側** **NGƯỜI 亻** tôi lúc nào cũng có túi **TIỀN 貝** và con **DAO 刂**
+018|測|TRẮC|ソク|はか・る|測る;はかる;đo, đo lường // 予測;よそく;dự đoán, tiên đoán, ước tính trước // 測定;そくてい;đo đạc, đo lường|**ĐO 測** độ sâu của **NƯỚC 氵** rồi dùng **ĐAO 刂** khắc số liệu lên **VỎ SÒ 貝**
+019|制|CHẾ|セイ||制服;せいふく;đồng phục // 制限;せいげん;hạn chế, giới hạn, quy định về mức độ nào đó|Muốn **KHỐNG CHẾ 制** **CON BÒ 牛** thì cần phải dùng **KHĂN 巾** và **ĐAO 刂**
+020|割|CÁT|カツ|わ・る、わり、わ・れる、さ・く|（が）割れる;われる;vỡ, bể, nứt ra, chia tách // （を）割る;わる;làm vỡ, chia nhỏ, chia tách, làm gãy // 割り算;わりざん;phép chia trong toán học // 割引;わりびき;giảm giá, chiết khấu // 割引券;わりびきけん;phiếu giảm giá, coupon giảm giá // 時間割;じかんわり;thời khóa biểu, lịch học // 割合;わりあい;tỷ lệ, phần trăm, tương đối|Dưới **MÁI NHÀ 宀**, người **CHỦ 主** dùng **DAO 刂** để **CHIA 割** phần ăn sao cho đủ cho các **MIỆNG 口** ăn
+021|判|PHÁN|ハン、バン||判断;はんだん;phán đoán, đánh giá, quyết định|**PHÁN 判** quyết của tòa án như 1 nhát **DAO 刂** chia rõ trắng đen thành 2 **NỬA 半**
+022|到|ĐÁO|トウ||到着;とうちゃく;đến nơi, đến đích|Tôi muốn **MỘT 一** **MÌNH 厶** **ĐẾN 到** vùng **ĐẤT 土** không có cảnh binh **ĐAO 刂**
+023|倒|ĐẢO|トウ|たお・れる、たお・す|（が）倒れる;たおれる;ngã, đổ, gục ngã, phá sản // （を）倒す;たおす;làm đổ, đánh bại, hạ gục // 倒産;とうさん;phá sản, sụp đổ doanh nghiệp // 面倒;めんどう;phiền phức, rắc rối, chăm sóc ai đó // 面倒臭い;めんどうくさい;rất phiền phức, rắc rối, lười biếng làm gì đó|**NGƯỜI 亻** lính **MỘT 一** thân một **MÌNH 厶** nơi **ĐẤT 土** chiến trường, gục **NGÃ 倒** trước những mũi **ĐAO 刂**
+024|争|TRANH|ソウ|あらそ・う|争う;あらそう;tranh chấp, đấu tranh, tranh giành, cãi vã // 競争;きょうそう;cạnh tranh, ganh đua // 戦争;せんそう;chiến tranh, cuộc chiến|Cầm **DAO ⺈** và **DĨA 彐** **QUYẾT 亅** **TRANH 争** miếng thịt
+025|危|NGUY|キ|あぶ・ない、あや・うい、あや・ぶむ|危ない;あぶない;nguy hiểm, không an toàn, có thể xảy ra rủi ro // 危険;きけん;nguy hiểm|Múa **ĐAO ⺈** trên **SƯỜN NÚI 厂** theo hình **XOẮN ỐC 㔾** thật **NGUY HIỂM 危**
+
+## c1-bai-3|Chương 1 · Bài 3
+026|残|TÀN|ザン|のこ・る、のこ・す|残す;のこす;để lại, chừa lại // 残る;のこる;còn lại, sót lại, vẫn còn // 残り;のこり;phần còn lại, dư lại, còn thừa // 残業;ざんぎょう;tăng ca, làm thêm giờ // 残念;ざんねん;đáng tiếc, thất vọng|Chỉ còn **SÓT LẠI 残** **MỘT 一** người lính đi dưới ánh **CHIỀU TÀ 夕**, **HAI 二** tay nắm chặt cây **GIÁO 戈**
+027|列|LIỆT|レツ||列;れつ;hàng, dãy, cột, hàng lối|Dành **MỘT 一** buổi **CHIỀU TỐI 夕** xếp những thanh **ĐAO 刂** thành **HÀNG 列**
+028|例|LỆ|レイ|たと・える|例外;れいがい;ngoại lệ, trường hợp đặc biệt không theo quy tắc chung // 例;れい;ví dụ|Như thường **LỆ 例**, **NGƯỜI 亻** đó luôn dành **MỘT 一** buổi **CHIỀU TỐI 夕** để tập múa **ĐAO 刂**
+029|浅|THIỂN|セン|あさ・い|浅い;あさい;nông, cạn, nông cạn|Kiểm tra mực **NƯỚC 氵** sông **HAI 二** lần bằng cây **GIÁO 戈**, có vẻ rất **NÔNG 浅**
+030|湖|HỒ|コ|みずうみ|湖;みずうみ;hồ, ao lớn // 琵琶湖;びわこ;hồ Biwa|Tại một **HỒ 湖** nước **CỔ XƯA 古**, mặt **TRĂNG 月** lấp lánh phản chiếu trên làn **NƯỚC 氵**
+031|滞|TRỆ|タイ|とどこお・る|滞在;たいざい;lưu trú, ở lại tạm thời|**NƯỚC 氵** lũ như 1 cái **KHĂN 巾** **BAO TRÙM 冖** cả **THẾ 丗** giới, khiến mọi thứ bị **ĐÌNH TRỆ 滞**
+032|洗|TẨY|セン|あら・う|洗う;あらう;rửa, giặt, tẩy, làm sạch // 洗濯機;せんたくき;máy giặt // 洗濯物;せんたくもの;quần áo giặt, đồ giặt // 洗剤;せんざい;chất tẩy rửa, bột giặt, xà phòng|Muốn **RỬA 洗** mặt trước **TIÊN 先** phải có **NƯỚC 氵**
+033|汚|Ô|オ|よご・れる、よご・す、けが・れる、けが・す|汚す;よごす;làm bẩn, làm dơ // 汚れる;よごれる;bị bẩn, bị dơ, vấy bẩn // 汚れ;よごれ;vết bẩn, vết dơ, vết nhơ // 汚い;きたない;bẩn, dơ, bừa bộn, tục tĩu|**Ô NHIỄM 汚** nguồn **NƯỚC 氵** không chỉ **MỘT 一** mà là cả 5 丂 con sông quanh đây rồi
+034|法|PHÁP|ホウ、ハッ、ホッ||方法;ほうほう;phương pháp, cách làm, cách thức // 法律;ほうりつ;pháp luật, luật pháp, quy định pháp lý // 法則;ほうそく;quy luật, định luật|Nguồn **NƯỚC 氵** và **ĐẤT 土** đai được bộ **TƯ 厶** **PHÁP 法** bảo vệ
+035|温|ÔN|オン|あたた・かい、あたた・まる、あたた・める|（が）温まる;あたたまる;ấm lên, trở nên ấm // （を）温める;あたためる;làm ấm, hâm nóng // 温かい;あたたかい;ấm áp // 温度;おんど;nhiệt độ|Đổ **NƯỚC 氵** vào **ĐĨA 皿** và để dưới ánh nắng **MẶT TRỜI 日**, nước sẽ **ẤM 温** lên
+036|消|TIÊU|ショウ|き・える、け・す|消す;けす;tắt, xóa, dập tắt // 消える;きえる;bị tắt, biến mất, tan biến, mất dấu // 取り消す;とりけす;hủy bỏ, xóa bỏ // 消費量;しょうひりょう;lượng tiêu thụ, mức tiêu dùng|Dưới mặt **NƯỚC 氵**, ánh **TRĂNG 月** **NHỎ ⺌** dần **TIÊU 消** tan
+037|液|DỊCH|エキ||血液;けつえき;máu, huyết dịch // 血液型;けつえきがた;nhóm máu|Bị mất **NƯỚC 氵** vào lúc nửa **ĐÊM 夜** nên phải đi truyền **DỊCH 液**

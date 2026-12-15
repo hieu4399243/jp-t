@@ -7,9 +7,9 @@ import { CheckForm, RevealBar, SelfCheckToggle, useSelfCheck } from '../componen
 import { SpeakButton } from '../components/SpeakButton';
 import { VoiceNotice } from '../components/VoiceNotice';
 import { findSection, sectionsOf } from '../data/level';
-import type { Example, GrammarPoint, GrammarSection, Level, Table } from '../data/types';
+import type { Example, GrammarPattern, GrammarPoint, GrammarSection, Level, Table } from '../data/types';
 import { recordScore, scoreKey, useProgress } from '../lib/progress';
-import { buildGrammarQuestions, grammarModesFor, type ChoiceQuestion, type GrammarQuizMode } from '../lib/quiz';
+import { buildGrammarQuestions, grammarModesFor, grammarSentences, type ChoiceQuestion, type GrammarQuizMode } from '../lib/quiz';
 import { dialogLines } from '../lib/text';
 import { NotFound } from './NotFound';
 
@@ -27,7 +27,7 @@ function Section({ level, section }: { level: Level; section: GrammarSection }) 
   const idx = level.grammarSections.indexOf(section);
   const prev = level.grammarSections[idx - 1];
   const next = level.grammarSections[idx + 1];
-  const hasExamples = section.patterns.some((p) => p.examples.length > 0);
+  const hasExamples = section.patterns.some((p) => grammarSentences(p).length > 0);
   const sc = useSelfCheck();
 
   return (
@@ -92,18 +92,10 @@ function Section({ level, section }: { level: Level; section: GrammarSection }) 
                         <RichText text={p.note} />
                       </p>
                     )}
+                    {p.forms && <Forms forms={p.forms} />}
                   </>
                 )}
-                {p.tables?.map((t, i) => (
-                  <GrammarTable key={i} table={t} inPattern />
-                ))}
-                {/* key: bật/tắt chế độ thì ẩn lại mọi bản dịch câu ví dụ. */}
-                {p.examples.length > 0 && <Examples key={String(sc.on)} examples={p.examples} hideVi={sc.on} />}
-                {/* Phần giải thích gợi ý nghĩa nên cũng ẩn khi đang tự kiểm tra. */}
-                {p.points && !sc.hidden(p.no) && <Points points={p.points} />}
-                {p.endTables?.map((t, i) => (
-                  <GrammarTable key={i} table={t} inPattern />
-                ))}
+                <PatternBody pattern={p} selfCheck={sc.on} hidePoints={sc.hidden(p.no)} />
               </li>
             ))}
           </ol>
@@ -136,6 +128,97 @@ function Section({ level, section }: { level: Level; section: GrammarSection }) 
         )}
       </nav>
     </>
+  );
+}
+
+/**
+ * Phần thân của một mẫu: bảng, câu ví dụ, giải thích (sách N3 đặt giải thích trước câu ví dụ), bảng cuối, bài dịch.
+ * selfCheck: đang tự kiểm tra thì ẩn bản dịch câu ví dụ; hidePoints: mẫu đang bị che nghĩa thì ẩn cả phần giải thích
+ * vì nó gợi ý nghĩa.
+ */
+function PatternBody({ pattern: p, selfCheck, hidePoints }: { pattern: GrammarPattern; selfCheck: boolean; hidePoints: boolean }) {
+  // key: bật/tắt chế độ thì ẩn lại mọi bản dịch câu ví dụ.
+  const examples = p.examples.length > 0 && <Examples key={String(selfCheck)} examples={p.examples} hideVi={selfCheck} />;
+  const points = p.points && !hidePoints && <Points points={p.points} />;
+  return (
+    <>
+      {p.tables?.map((t, i) => (
+        <GrammarTable key={i} table={t} inPattern />
+      ))}
+      {p.pointsFirst ? (
+        <>
+          {points}
+          {examples}
+        </>
+      ) : (
+        <>
+          {examples}
+          {points}
+        </>
+      )}
+      {p.endTables?.map((t, i) => (
+        <GrammarTable key={i} table={t} inPattern />
+      ))}
+      {p.practice && <Practice items={p.practice} />}
+    </>
+  );
+}
+
+/** Khung "cách kết hợp": mỗi dòng một công thức. */
+function Forms({ forms }: { forms: string[] }) {
+  return (
+    <div className="pattern-forms">
+      <span className="forms-label">Cách kết hợp</span>
+      <ul>
+        {forms.map((f, i) => (
+          <li key={i} className="jp-mixed">
+            <RichText text={f} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** Bài dịch sang tiếng Nhật: đọc câu tiếng Việt, tự dịch rồi bấm xem đáp án tham khảo. */
+function Practice({ items }: { items: Example[] }) {
+  const [shown, setShown] = useState<Record<number, boolean>>({});
+  const toggle = (i: number) => setShown((s) => ({ ...s, [i]: !s[i] }));
+  const allShown = items.every((_, i) => shown[i]);
+  return (
+    <section className="practice">
+      <div className="practice-head">
+        <h3>Dịch sang tiếng Nhật</h3>
+        <button
+          type="button"
+          className="link-btn"
+          onClick={() => setShown(allShown ? {} : Object.fromEntries(items.map((_, i) => [i, true])))}
+        >
+          {allShown ? 'Ẩn đáp án' : 'Xem tất cả đáp án'}
+        </button>
+      </div>
+      <ol className="practice-list">
+        {items.map((e, i) => (
+          <li key={i}>
+            <div>
+              {e.label && <span className="ex-label">{e.label}</span>} {e.vi}
+            </div>
+            {shown[i] ? (
+              <div className="jp practice-answer">
+                <ExampleText text={e.jp} /> <SpeakButton text={e.jp} size="sm" label="Nghe đáp án" />{' '}
+                <button type="button" className="link-btn ex-toggle" onClick={() => toggle(i)}>
+                  Ẩn
+                </button>
+              </div>
+            ) : (
+              <button type="button" className="link-btn ex-toggle" onClick={() => toggle(i)}>
+                Xem đáp án
+              </button>
+            )}
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }
 

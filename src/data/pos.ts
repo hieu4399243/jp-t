@@ -8,6 +8,10 @@ const names: Record<string, string> = {
   Aな: 'Tính từ な',
   Adv: 'Phó từ',
   Exp: 'Cụm từ',
+  // Ký hiệu trong sách N3
+  V: 'Động từ',
+  Nする: 'Danh từ + する',
+  PT: 'Phó từ',
 };
 
 export function posLabel(pos: string): string {

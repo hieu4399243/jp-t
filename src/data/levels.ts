@@ -1,15 +1,16 @@
 /**
- * Danh sách cấp độ và lộ trình trên trang chủ. Thêm cấp mới (ví dụ N4):
- *   1. Tạo thư mục src/data/n4/ với các file văn bản và index.ts giống src/data/n5/.
- *   2. Thêm cấp đó vào `levels`. Trạm N4 trên lộ trình sẽ tự mở.
+ * Danh sách cấp độ và lộ trình trên trang chủ. Thêm cấp mới (ví dụ N2):
+ *   1. Tạo thư mục src/data/n2/ với các file văn bản và index.ts giống src/data/n3/.
+ *   2. Thêm cấp đó vào `levels`. Trạm N2 trên lộ trình sẽ tự mở.
  */
 import { coBan } from './co-ban';
+import { n3 } from './n3';
 import { n4 } from './n4';
 import { n5 } from './n5';
 import type { Level } from './types';
 
 /** Các cấp đã có nội dung. */
-export const levels: Level[] = [coBan, n5, n4];
+export const levels: Level[] = [coBan, n5, n4, n3];
 
 export function findLevel(id: string): Level | undefined {
   return levels.find((l) => l.id === id);

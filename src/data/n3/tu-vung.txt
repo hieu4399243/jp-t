@@ -1,0 +1,434 @@
+# Từ vựng N3: chép từ giáo trình "Gungun Joutatsu N3" (Dũng Mori), mỗi chương 3 bài.
+# Tiêu đề bộ:  ## slug|tên|tên tiếng Nhật|biểu tượng|phần (bai-hoc)|kiểu (word)
+# Dòng từ:     từ|kana|nghĩa|ghi chú|câu ví dụ|nghĩa câu ví dụ|loại từ|âm Hán Việt (theo sách)
+# Dòng "+ câu|nghĩa" ngay dưới một từ: thêm câu ví dụ cho từ đó.
+# Loại từ theo ký hiệu của sách: N, V, Aい, Aな, N/Aな, N/Nする (danh từ + する), PT (phó từ), Hậu tố...
+# Cột kana để trống nếu giống cột từ. Nhiều nghĩa ngăn bằng "; ". Dòng "# trang N" ghi trang trong file PDF chương để đối chiếu.
+# Đã sửa lỗi in của sách: 続ける "３歳からから" → "３歳から".
+
+## c1-bai-1|Chương 1 · Bài 1|第1章 第1課|1|bai-hoc|word
+# trang 6
+次回|じかい|lần sau, lần tiếp theo||次回は気をつけます。|Lần sau tôi sẽ chú ý hơn.|N|Thứ Hồi
+原因|げんいん|nguyên nhân, lý do||失敗の原因を調べる。|Tìm hiểu nguyên nhân thất bại.|N|Nguyên Nhân
++ 原因不明の病気になる。|Mắc một căn bệnh không rõ nguyên nhân.
+習慣|しゅうかん|thói quen, tập quán||この仕事を始めてから、早起きの習慣が身に付いた。|Kể từ khi bắt đầu công việc này, tôi đã hình thành thói quen dậy sớm.|N|Tập Quán
++ この国には、玄関で靴を脱ぐ習慣がある。|Ở đất nước này, người ta có thói quen cởi giày ở cửa ra vào.
+最後|さいご|cuối cùng, lần cuối||アルバイト最後の日に、パーティーを開いてもらった。|Tôi đã được mọi người tổ chức cho một buổi party vào ngày đi làm thêm cuối cùng.|N|Tối Hậu
++ こちらにあるものが、最後の１つでございます。|Cái ở đây là cái cuối cùng rồi đấy ạ.
++ 最後まであきらめてはいけない。|Không được bỏ cuộc cho đến cùng
+最終|さいしゅう|sau cùng, cuối cùng (giai đoạn)||最終電車は11時58分です。|Chuyến tàu cuối xuất phát lúc 11:58|N|Tối Chung
++ 旅行の最終日に風邪を引いてしまいました。|Tôi đã bị cảm vào ngày cuối của chuyến du lịch.
+最初|さいしょ|đầu tiên, ban đầu, lúc đầu||最初は漢字が全然読めなかったけど、今は読める。|Ban đầu tôi hoàn toàn không đọc được chữ Hán, nhưng bây giờ tôi đã đọc được rồi.|N|Tối Sơ
++ 合格できないことは、最初からわかっていた。|Việc không thể đỗ tôi đã biết ngay từ đầu.
+最新|さいしん|mới nhất, hiện đại nhất||このデータは、今年最新のデータです。|Dữ liệu này là dữ liệu mới nhất của năm nay.|N|Tối Tân
+最多|さいた|nhiều nhất (số lượng)||今年は台風の数がこの5年で最多だった。|Năm nay là năm có số lượng bão nhiều nhất trong vòng 5 năm gần đây.|N|Tối Đa
+最大|さいだい|lớn nhất, cực đại, tối đa||この会場は最大で1万人入ります。|Hội trường này có thể chứa tối đa 10.000 người.|N|Tối Đại
+最中|さいちゅう|đang trong lúc, giữa chừng||試合の最中に地震が起きた。|Động đất đã xảy ra ngay trong lúc trận đấu đang diễn ra.|N|Tối Trung
+# trang 7
+感情|かんじょう|cảm xúc, tình cảm||私は感情が表に出やすい。|Tôi dễ để lộ cảm xúc ra bên ngoài.|N|Cảm Tình
+事情|じじょう|sự tình, hoàn cảnh; lý do||彼は中国に住んでいたから、中国の事情に詳しい。|Vì từng sống ở Trung Quốc nên anh ấy rất am hiểu tình hình ở Trung Quốc.|N|Sự Tình
++ 家庭の事情で仕事をやめた。|Vì lý do gia đình nên tôi đã nghỉ việc.
+情報|じょうほう|thông tin||事件の情報を集める。|Thu thập thông tin về vụ việc.|N|Tình Báo
++ この本には、役に立つ情報がたくさんある。|Cuốn sách này có rất nhiều thông tin hữu ích.
+表情|ひょうじょう|biểu cảm, nét mặt||彼女は表情がよく変わる。|Biểu cảm của cô ấy rất hay thay đổi.|N|Biểu Tình
+友情|ゆうじょう|tình bạn||私たちは友情を大切にしている。|Chúng tôi luôn trân trọng tình bạn.|N|Hữu Tình
++ 彼と私の間に、友情が生まれた。|Giữa tôi và anh ấy đã nảy sinh tình bạn.
+調子|ちょうし|tình trạng, trạng thái (của cơ thể, máy móc, công việc,...)||最近、体の調子がいい。|Gần đây sức khỏe của tôi rất tốt.|N|Điều Tử
++ パソコンの調子が悪くて、メールが送信できない。|Máy tính gặp trục trặc nên tôi không thể gửi được email.
+熱|ねつ|sốt; nhiệt, sức nóng||40度の熱が出て、会社を休んだ。|Tôi bị sốt 40 độ nên đã nghỉ làm.|N|Nhiệt
++ 太陽の熱で、道路が熱くなっている。|Mặt đường trở nên nóng lên vì sức nóng của mặt trời.
+急ぎ|いそぎ|khẩn cấp, vội vàng, gấp rút||課長から急ぎの仕事を頼まれた。|Tôi được trưởng phòng nhờ việc gấp.|N|Cấp
+性格|せいかく|tính cách||前の彼氏とは、性格が合わなくて別れた。|Tôi đã chia tay với bạn trai cũ vì không hợp tính cách.|N|Tính Cách
++ 弟は顔はいいが、性格が悪い。|Em trai tôi mặt thì đẹp nhưng tính cách lại không tốt.
+始め|はじめ|lúc bắt đầu, lúc khởi đầu||授業の始めに単語テストをする。|Làm bài kiểm tra từ vựng vào đầu giờ học.|N|Thủy
+始まり|はじまり|sự khởi đầu, sự bắt đầu||雨の影響で試合の始まりが遅れた。|Trận đấu bắt đầu muộn do ảnh hưởng của mưa.|N|Thủy
+# trang 8
+将来|しょうらい|tương lai||社長は会社の将来を考えている。|Giám đốc đang suy nghĩ về tương lai của công ty.|N|Tương Lai
+給料|きゅうりょう|tiền lương||給料が少ないので、違う仕事がしたい。|Vì lương thấp nên tôi muốn làm công việc khác.|N|Cấp Liệu
+暮らし|くらし|cuộc sống||日本の暮らしに少しずつ慣れてきました。|Tôi đã dần quen với cuộc sống ở Nhật.|N|Mộ
+壁|かべ|bức tường||部屋の壁に写真を飾った。|Tôi đã trang trí ảnh lên tường của phòng.|N|Bích
+機械|きかい|máy móc||この機械の使い方を教えていただけませんか。|Bạn có thể chỉ cho tôi cách dùng cái máy này không?|N|Cơ Giới
+電球|でんきゅう|bóng đèn tròn||あれ？電気がつかない。電球が切れたのかな。|Ơ? Đèn không sáng. Không biết có phải đèn bị cháy rồi không.|N|Điện Cầu
+前日|ぜんじつ|ngày hôm trước||旅行の前日は、わくわくして眠れなかった。|Trước ngày đi du lịch tôi háo hức đến mức chẳng ngủ được.|N|Tiền Nhật
+全力|ぜんりょく|toàn lực, hết sức||駅まで全力で走って、ぎりぎり電車に間に合った。|Tôi đã chạy hết sức đến ga và kịp lên tàu vào phút chót.|N|Toàn Lực
+悲しみ|かなしみ|nỗi buồn||彼女と別れた悲しみで、勉強する気分になれない。|Buồn vì chia tay với cô ấy nên tôi không có tâm trạng học.|N|Bi
+困難|こんなん|khó khăn, gian nan, trở ngại||事故で足をけがしているので、歩くのが困難だ。|Tôi bị thương ở chân trong một vụ tai nạn, nên việc đi lại rất khó khăn.|N/Aな|Khốn Nạn
+最高|さいこう|cao nhất; tuyệt vời||世界最高の山はエベレストです。|Ngọn núi cao nhất thế giới là Everest.|N/Aな|Tối Cao
++ 好きなチームが試合で勝って、最高の気分だ。|Đội mình yêu thích thắng trận nên tâm trạng mình rất tuyệt vời.
+最低|さいてい|thấp nhất, tối thiểu; tồi tệ||今日の最低気温は0度でした。|Nhiệt độ thấp nhất ngày hôm nay là 0 độ.|N/Aな|Tối Đê
++ あの男は嘘つきで、最低だ。|Người đàn ông đó chuyên nói dối, thật là tồi tệ.
+# trang 9
+無理|むり|quá sức, không thể||今日中にこの量の仕事を終わらせるなんて無理な話だ。|Phải hoàn thành hết từng này khối lượng công việc chỉ trong hôm nay là điều không thể.|N/Aな|Vô Lí
++ 無理なお願いをしてしまい、すみません。|Tôi xin lỗi vì đã đưa ra một yêu cầu khó.
+無駄|むだ|vô ích, lãng phí||部屋にある無駄な物を捨てる。|Tôi vứt bỏ những đồ vật không cần thiết trong phòng.|N/Aな|Vô Đà
++ 母は毎日近所の人と無駄話をしている。|Mẹ tôi mỗi ngày đều nói chuyện phiếm với hàng xóm.
++ 料理を落として無駄にしてしまった。|Tôi đã làm lãng phí khi đánh rơi đồ ăn.
+豊か|ゆたか|phong phú, dư dả, giàu có||鈴木さんは音楽に関する知識が豊かだ。|Anh Suzuki có kiến thức phong phú về âm nhạc.|Aな|Phong
++ 妻と二人で豊かな暮らしを送る。|Tôi sống một cuộc sống đầy đủ bên vợ.
+感情的|かんじょうてき|dễ xúc động, mang tính cảm xúc||彼は感情的になりやすい。|Anh ấy rất dễ trở nên cảm xúc.|Aな|Cảm Tình Đích
++ 感情的になって、泣いてしまった。|Vì quá xúc động nên tôi đã khóc.
+固い|かたい|cứng, chặt (không dễ mở); (ý chí) quả quyết, không lay chuyển; bảo thủ||この瓶は、ふたが固くて開かない。|Cái nắp của cái chai này quá chặt nên không mở được.|Aい|Cố
++ 息子の留学するという意志は固く、止められなかった。|Ý định đi du học của con trai tôi rất kiên quyết, không thể ngăn được.
++ 父は頭が固くて、人の話を聞かない。|Bố tôi rất bảo thủ, không chịu nghe người khác nói.
+悲しい|かなしい|buồn, đau khổ||ペットの犬が死んで、とても悲しい。|Tôi rất buồn vì con chó cưng của tôi đã chết.|Aい|Bi
+引く|ひく|kéo; gạch (chân); rút; trừ; thu hút||押しても引いてもドアが開かない。|Đẩy cũng không mở được cửa mà kéo cũng không mở được cửa.|V|Dẫn
++ 重要な単語に線を引く。|Gạch chân những từ quan trọng.
++ おみくじを引く。|Rút quẻ omikuji.
++ ５引く３は２。|5 trừ 3 bằng 2.
++ 大きい声で叫んだら、周囲の目を引いた。|Khi tôi hét to, đã thu hút sự chú ý của mọi người xung quanh.
+運ぶ|はこぶ|vận chuyển||荷物を運ぶ。|Vận chuyển hành lý.|V|Vận
+# trang 10
+治る|なおる|khỏi (bệnh), lành lại||なかなか風邪が治らない。|Mãi mà không khỏi cảm cúm.|V|Trị
++ 傷口が治る。|Vết thương lành lại.
+向かう|むかう|hướng đến, tiến về phía (hướng, mục tiêu); đối diện||今、ホテルに向かっています。|Bây giờ tôi đang đi tới khách sạn.|V|Hướng
++ 目標に向かって努力する。|Nỗ lực hướng tới mục tiêu.
++ 先生に向かって失礼なことを言うべきではない。|Không nên nói điều thất lễ với thầy giáo.
+届く|とどく|đến nơi, được giao tới; với tới||海外にいる友達から荷物が届いた。|Tôi đã nhận được bưu kiện từ người bạn ở nước ngoài.|V|Giới
++ 危ない物は、子供の手が届かない所に置いてください。|Hãy để những vật nguy hiểm ở nơi mà trẻ em không với tới được.
+抜く|ぬく|nhổ, rút; loại bỏ; vượt qua; xuyên qua||ワインの栓を抜く。|Mở nút chai rượu vang.|V|Bạt
++ 肩の力を抜いて、気楽に生きよう。|Hãy thả lỏng và sống thoải mái đi.
++ 彼を抜いて、私は一番になった。|Tôi đã vượt qua anh ấy và trở thành người đứng đầu.
+抜ける|ぬける|thoát ra; rơi, rụng; rời khỏi||トンネルを抜ける。|Đi qua đường hầm.|V|Bạt
++ バイクのタイヤの空気が抜けた。|Lốp xe máy bị xì hơi.
++ まつ毛が抜ける。|Lông mi bị rụng.
++ 午前中は会社から抜けられない。|Buổi sáng tôi không thể rời khỏi công ty.
+抜け出す|ぬけだす|thoát ra, rời khỏi||授業中に教室を抜け出す。|Rời khỏi lớp trong giờ học.|V|Bạt Xuất
+壊す|こわす|phá hỏng, làm hỏng||彼はよく物を壊す。|Anh ấy hay làm hỏng đồ.|V|Hoại
++ 体を壊したら大変です。|Nếu bị ốm thì phiền lắm.
++ 冷たい水をたくさん飲んだから、おなかを壊しちゃった。|Vì uống nhiều nước lạnh nên tôi bị đau bụng.
+壊れる|こわれる|bị hỏng||テレビが壊れてつかない。|Tivi bị hỏng nên không bật lên được.|V|Hoại
+# trang 11
+超える|こえる|vượt quá, vượt qua||入場者が100万人を超える。|Số người vào cổng vượt quá 1 triệu người.|V|Siêu
+開く|ひらく|mở; (hoa) nở; khai trương, tổ chức||自動ドアが開く。|Cửa tự động mở ra.|V|Khai
++ 店は朝9時に開く。|Cửa hàng mở cửa lúc 9 giờ sáng.
++ チューリップの花が開く。|Hoa tulip nở.
++ カーテンを開く。|Mở rèm cửa.
++ ネットでオンラインショップを開く。|Mở cửa hàng online trên mạng.
+解ける|とける|được giải quyết, được giải tỏa||謎が解ける。|Bí ẩn được giải đáp.|V|Giải
++ 緊張が解ける。|Sự căng thẳng được giải tỏa.
+解ける|ほどける|tuột ra, được cởi ra, tháo ra||歩いていたら、靴のひもが解けてしまった。|Đang đi bộ thì dây giày bị tuột ra.|V|Giải
+暮らす|くらす|sống, sinh sống||家族と一緒に暮らしている|Tôi đang sống cùng với gia đình.|V|Mộ
+過ごす|すごす|trải qua, dành thời gian||休日は、家族と一緒に過ごしたい。|Vào ngày nghỉ, tôi muốn dành thời gian với gia đình.|V|Quá
+望む|のぞむ|mong muốn, kỳ vọng||最近は、結婚を望まない人が増えているらしい。|Nghe nói dạo này số người không muốn kết hôn đang tăng lên.|V|Vọng
+回す|まわす|xoay, vặn, chuyền, chuyển||車のハンドルを回す。|Xoay vô lăng ô tô.|V|Hồi
++ 資料を読んだら、次の人に回してください。|Đọc xong tài liệu thì hãy chuyển cho người tiếp theo.
+回る|まわる|xoay quanh, đi vòng quanh, quay||月は地球の周りを回っている。|Mặt trăng quay xung quanh Trái Đất.|V|Hồi
++ 日本の有名な観光地を回った。|Tôi đã đi tham quan các địa điểm du lịch nổi tiếng ở Nhật Bản.
+困る|こまる|gặp khó khăn, rắc rối; bối rối||道がわからなくて、困っています。|Tôi đang bối rối vì không biết đường.|V|Khốn
+# trang 12
+亡くなる|なくなる|qua đời, mất (cách nói trang trọng hơn của 死ぬ)||電車の事故で、大勢の人が亡くなった。|Nhiều người đã thiệt mạng do tai nạn tàu điện.|V|Vong
+亡くす|なくす|mất đi, đánh mất (thường dùng khi mất người thân)||大切な人を亡くすのは辛い。|Mất đi người quan trọng thật đau khổ.|V|Vong
+忘れる|わすれる|quên, bỏ quên||友達の電話番号を忘れてしまった。|Tôi đã quên mất số điện thoại của người bạn.|V|Vong
+感じる|かんじる|cảm thấy||今日は昨日より暖かく感じる。|Hôm nay tôi cảm thấy ấm hơn hôm qua.|V|Cảm
+知り合う|しりあう|quen biết, làm quen||このイベントで、たくさんの人と知り合うことができました。|Nhờ sự kiện này, tôi đã quen được rất nhiều người.|V|Tri Hợp
+始まる|はじまる|bắt đầu, khởi đầu||会議が始まる前に、参加者にこの資料を回してください。|Trước khi cuộc họp bắt đầu, hãy chuyền tài liệu này cho những người tham dự.|V|Thủy
+願う|ねがう|mong muốn, cầu xin||家族がみんな健康に過ごせることを願う。|Tôi cầu mong cả gia đình luôn khỏe mạnh.|V|Nguyện
+祈る|いのる|cầu nguyện||世界平和のために祈る。|Tôi cầu nguyện cho hòa bình thế giới.|V|Kì
+取る|とる|lấy, giữ; đạt được, giành được; loại bỏ, bỏ đi; dành (thời gian)||ちょっと、そこにある塩を取ってもらえますか。|Bạn có thể lấy giúp tôi chút muối ở đằng kia được không?|V|Thủ
++ 彼はオリンピックで金メダルを取った。|Anh ấy đã giành huy chương vàng tại Olympic.
++ レポートを書くために、十分な時間が取れなかった。|Tôi đã không có đủ thời gian để viết báo cáo.
+取り出す|とりだす|lấy ra, rút ra||かばんから傘を取り出す。|Lấy ô ra từ trong cặp.|V|Thủ Xuất
+# trang 13
+取り付ける|とりつける|lắp đặt, gắn vào, trang bị; thu xếp, sắp xếp được (cuộc hẹn)||車にカメラを取り付ける。|Lắp đặt camera vào xe.|V|Thủ Phó
++ 有名な会社の偉い人との約束を取り付けた。|Tôi đã sắp xếp một cuộc hẹn với một nhân vật quan trọng của công ty nổi tiếng.
+受け取る|うけとる|nhận, tiếp nhận; hiểu được||母からの荷物を受け取った。|Tôi đã nhận được bưu phẩm từ mẹ.|V|Thụ Thủ
++ まだ家族ビザを受け取ってない。|Tôi vẫn chưa nhận được visa gia đình.
++ 彼の言葉をどう受け取ったらいいかわからなかった。|Tôi không biết phải hiểu lời anh ấy nói như thế nào.
+取り上げる|とりあげる|đề cập, nêu lên; lấy đi, tịch thu||この薬の問題が、テレビで取り上げられた。|Vấn đề về loại thuốc này đã được đề cập trên TV.|V|Thủ Thượng
++ 子供の手からおもちゃを取り上げた。|Tôi đã lấy đồ chơi từ tay đứa trẻ.
+取り替える|とりかえる|thay thế, đổi lại||届いた商品が壊れていたので、取り替えてもらった。|Vì sản phẩm nhận được bị hỏng, tôi đã được đổi sang cái khác.|V|Thủ Thế
+取り消す|とりけす|hủy bỏ, xóa bỏ||旅行に行けなくなったので、ホテルの予約を取り消した。|Vì không thể đi du lịch được nữa nên tôi đã hủy đặt khách sạn.|V|Thủ Tiêu
++ 昨日言ったことは取り消すよ。|Tôi sẽ hủy bỏ những gì đã nói hôm qua.
+やり取り|やりとり|trao đổi, trao đổi qua lại||友達とSNSでやり取りする。|Tôi trao đổi qua lại với bạn bè bằng mạng xã hội.|N/Nする|Thủ
++ 遠くにいる祖母と手紙のやり取りをする。|Tôi trao đổi thư từ với bà đang sống xa.
+遠回り|とおまわり|đi đường vòng; vòng vo||電車で行くと遠回りになるから、タクシーで行こう。|Đi bằng tàu điện thì thành đi đường vòng nên hãy đi taxi thôi.|N/Nする/Aな|Viễn Hồi
++ 遠回りな言い方をしないではっきり言ってくれ。|Đừng nói lòng vòng, hãy nói rõ ràng đi.
+回収|かいしゅう|thu hồi, thu gom||毎朝8時にごみを回収する。|Mỗi sáng lúc 8 giờ sẽ thu gom rác.|N/Nする|Hồi Thu
+死亡|しぼう|tử vong, qua đời||この病気で死亡する人が増えているそうだ。|Nghe nói số người tử vong vì bệnh này đang tăng lên.|N/Nする|Tử Vong
++ この男性の死亡原因はまだわかっていない。|Nguyên nhân tử vong của người đàn ông này vẫn chưa được làm rõ.
+# trang 14
+希望|きぼう|mong muốn, nguyện vọng||面接を希望する時間を知らせてください。|Hãy thông báo thời gian bạn mong muốn phỏng vấn.|N/Nする|Hi Vọng
++ 最近の若い人は、将来にあまり希望が持てないようだ。|Người trẻ ngày nay dường như không thể đặt nhiều hy vọng vào tương lai.
+後悔|こうかい|hối hận, ăn năn||あの時、彼女を呼び止めなかったことを、今でも後悔しています。|Tôi vẫn hối hận vì lúc đó đã không gọi cô ấy lại.|N/Nする|Hậu Hối
++ 誰でも失敗して後悔することはある。|Ai cũng có lúc thất bại và hối tiếc.
+寝坊|ねぼう|ngủ quên, ngủ nướng||寝坊して授業に遅れてしまった。|Vì ngủ quên nên tôi đã đến lớp muộn.|N/Nする|Tẩm Phường
+遅刻|ちこく|trễ giờ, muộn giờ||昨日は寝坊して遅刻しそうになったから、今日は早く起きた。|Hôm qua suýt bị muộn vì ngủ quên, nên hôm nay tôi dậy sớm.|N/Nする|Trì Khắc
+貯金|ちょきん|tiền tiết kiệm; tiết kiệm tiền||車を買うために貯金している。|Tôi đang tiết kiệm để mua xe ô tô.|N/Nする|Trữ Kim
+参加|さんか|tham gia||イベントに参加する。|Tôi sẽ tham gia sự kiện.|N/Nする|Tham Gia
++ 飲み会への参加を希望する方は、私にメールしてください。|Những ai muốn tham gia buổi liên hoan thì hãy gửi email cho tôi.
+検査|けんさ|kiểm tra, xét nghiệm, kiểm định||空港では、持ち物検査がある。|Có kiểm tra hành lý ở sân bay.|N/Nする|Kiểm Tra
+最も|もっとも|nhất||日本で最も暑いのは、7月と8月です。|Ở Nhật, thời gian nóng nhất là tháng 7 và tháng 8.|PT|Tối
++ 彼は世界で最も有名なバスケットボール選手の一人だ。|Anh ấy là một trong những cầu thủ bóng rổ nổi tiếng nhất thế giới.
+ぎりぎり||sát nút, suýt soát, vừa kịp||締め切りぎりぎりにレポートを提出した。|Tôi đã nộp báo cáo sát nút trước hạn chót.|PT|
+
+## c1-bai-2|Chương 1 · Bài 2|第1章 第2課|2|bai-hoc|word
+# trang 30
+初め|はじめ|lúc đầu, khởi đầu, phần đầu||彼のことを、初めは嫌な人だと思ったが、だんだんいい人だとわかってきた。|Ban đầu tôi nghĩ anh ấy là người khó chịu, nhưng dần dần tôi nhận ra anh ấy là người tốt.|N|Sơ
+初心者|しょしんしゃ|người mới bắt đầu, người chưa có kinh nghiệm||スキーの初心者は、スキー板をつけて歩くことから始めます。|Người mới trượt tuyết sẽ bắt đầu từ việc đi bộ với ván trượt tuyết.|N|Sơ Tâm Giả
+～券|～けん|vé ~, phiếu ~||商品券|Phiếu quà tặng|N|Khoán
++ 入場券|Vé vào cổng
++ 割引券|Phiếu giảm giá
+法則|ほうそく|quy luật, định luật (quy tắc mang tính tự nhiên hoặc khoa học như định luật vật lý)||動物も人間も、自然の法則の中で生きている。|Cả động vật lẫn con người đều sống trong các quy luật của tự nhiên.|N|Pháp Tắc
++ 日本語の発音の法則を学ぶ。|Học các quy tắc phát âm của tiếng Nhật.
+規則|きそく|quy tắc, nội quy (quy định do con người đặt ra)||学校の規則を守る。|Tuân thủ nội quy của trường học.|N|Quy Tắc
+内側|うちがわ|bên trong, phía trong||窓の内側を拭いてください。|Hãy lau bên trong cửa sổ.|N|Nội Trắc
+裏側|うらがわ|mặt sau, phía sau; mặt trái||お皿の裏側まで、きちんと洗ってください。|Hãy rửa sạch cả mặt dưới của cái đĩa.|N|Lí Trắc
+窓側|まどがわ|phía cửa sổ||飛行機の窓側の席を予約する。|Đặt chỗ ngồi gần cửa sổ máy bay.|N|Song Trắc
+制服|せいふく|đồng phục||私の学校の制服はデザインがいい。|Đồng phục trường tôi có thiết kế đẹp.|N|Chế Phục
+祝日|しゅくじつ|ngày lễ||昨日は祝日だったので、会社が休みでした。|Hôm qua là ngày lễ nên công ty được nghỉ.|N|Chúc Nhật
+年賀状|ねんがじょう|thiệp năm mới||お正月には、友達に年賀状を送る。|Vào dịp Tết, tôi gửi thiệp chúc mừng năm mới cho bạn bè.|N|Niên Hạ Trạng
+# trang 31
+和菓子|わがし|bánh kẹo truyền thống Nhật Bản||お茶を飲みながら、和菓子を食べる。|Vừa uống trà, vừa ăn bánh kẹo Nhật.|N|Hòa Quả Tử
+洋菓子|ようがし|bánh kẹo phương Tây||友達の誕生日に、洋菓子をプレゼントしました。|Tôi đã tặng bánh kẹo kiểu Tây vào sinh nhật của bạn.|N|Dương Quả Tử
+生き物|いきもの|vật sống, sinh vật||動物園には、珍しい生き物がたくさんいます。|Ở sở thú có rất nhiều loài động vật hiếm.|N|Sinh Vật
+入場料|にゅうじょうりょ|phí vào cổng||入場料は、入口で支払ってください。|Vui lòng thanh toán phí vào cổng ở lối vào.|N|Nhập Tràng うliệu
+以前|いぜん|lúc trước, trước kia, thuở trước||私は以前、受付の仕事をしていました。|Trước đây tôi từng làm công việc lễ tân.|N|Dĩ Tiền
+割合|わりあい|tỷ lệ||この学校の男子学生と女子学生の割合は同じくらいだ。|Tỷ lệ nam sinh và nữ sinh ở trường này gần như bằng nhau.|N|Cát Hợp
+親戚|しんせき|họ hàng||お正月には親戚が集まる。|Họ hàng tụ họp lại với nhau vào dịp Tết.|N|Thân Thích
+作品|さくひん|tác phẩm||子供が作った作品を部屋に飾る。|Trang trí căn phòng bằng tác phẩm do bọn trẻ làm.|N|Tác Phẩm
++ 芸術作品を見ても、良さがよくわからない。|Dù nhìn các tác phẩm nghệ thuật, tôi cũng không hiểu rõ điểm hay của chúng.
+事件|じけん|vụ việc, vụ án||今朝、職場の近くで事件があった。|Sáng nay đã xảy ra một vụ việc gần chỗ làm.|N|Sự Kiện
+中心|ちゅうしん|trung tâm||街の中心に、大きなビルがある。|Ở trung tâm thành phố có một tòa nhà lớn.|N|Trung Tâm
++ 社会人になり、仕事中心の生活になる。|Khi trở thành người đi làm, cuộc sống xoay quanh công việc.
+景色|けしき|phong cảnh, cảnh sắc||ここからの景色はとてもきれいだ。|Phong cảnh nhìn từ đây rất đẹp.|N|Cảnh Sắc
++ イタリアの町の景色は素晴らしい。|Những thị trấn ở Ý có phong cảnh tuyệt vời.
+# trang 32
+体力|たいりょく|thể lực||年を取ると体力が落ちる。|Khi có tuổi thì thể lực giảm sút.|N|Thể Lực
++ 運動をすると、体力がつく。|Nếu tập thể dục thì sẽ tăng cường thể lực.
+警察|けいさつ|cảnh sát||財布を盗まれたので、警察に相談した。|Vì bị trộm mất ví nên tôi đã báo cảnh sát.|N|Cảnh Sát
+犯人|はんにん|hung thủ, thủ phạm||警察が万引きした犯人をつかまえた。|Cảnh sát đã bắt được kẻ trộm vặt.|N|Phạm Nhân
+戦争|せんそう|chiến tranh, cuộc chiến||この国では、10年前からずっと戦争が続いている。|Ở đất nước này, chiến tranh đã kéo dài suốt từ 10 năm trước.|N|Chiến Tranh
+育児|いくじ|nuôi trẻ, chăm sóc trẻ||育児をしていると、自分の時間がなかなか取れない。|Khi nuôi dạy con cái, tôi rất khó dành thời gian cho bản thân.|N|Dục Nhi
+パスタ||mì pasta (pasta)||パスタが大好きです。|Tôi rất thích món pasta.|N|
+センター||trung tâm (centre)||新しい文化センターが、駅の近くにできました。|Một trung tâm văn hóa mới đã được xây dựng gần nhà ga.|N|
+迷惑|めいわく|phiền phức, bất tiện||夜に大きな声で話すのは、迷惑だ。|Việc nói lớn tiếng vào ban đêm thật sự rất phiền.|N/Aな|Mê Hoặc
++ 両親には迷惑をかけてばかりで、申し訳ない。|Tôi cảm thấy rất áy náy vì lúc nào cũng gây phiền phức cho bố mẹ.
+面倒|めんどう|phiền phức, rắc rối; chăm sóc ai đó (面倒を見る)||今から食事を作るのは面倒だから、コンビニで買おう。|Bây giờ mà nấu ăn thì phiền phức quá, nên mua ở cửa hàng tiện lợi thôi.|N/Aな|Diện Đảo
++ 妹と弟の面倒を見る。|Trông nom em gái và em trai.
+危険|きけん|nguy hiểm||この川で泳ぐのは危険です。|Bơi ở con sông này rất nguy hiểm.|N/Aな|Nguy Hiểm
+嫌|いや|ghét, không thích||朝早く起きるのは嫌だ。|Tôi ghét phải dậy sớm vào buổi sáng.|Aな|Hiềm
+# trang 33
+いい加減|いいかげん|vô trách nhiệm, qua loa; vừa phải, đủ rồi||いつも冗談ばかり言って、いい加減にしてくれ。|Toàn nói đùa thôi, làm ơn nghiêm túc chút đi.|Aな|Gia Giảm
++ いい加減に、勉強しないと合格できないよ。|Nếu không học hành đàng hoàng thì không thể đỗ được đâu.
+積極的|せっきょくてき|một cách tích cực||田中社長は、会社を大きくすることに積極的だ。|Giám đốc Tanaka rất tích cực trong việc mở rộng công ty.|Aな|Tích Cực Đích
++ 積極的に日本語で話すようにしている。|Tôi cố gắng tích cực nói chuyện bằng tiếng Nhật.
+面倒くさい|めんどうくさい|phiền hà, rắc rối||休日に仕事をするなんて面倒くさい。|Làm việc vào ngày nghỉ thật phiền phức.|Aい|Diện Đảo
++ 面倒くさいことは後回しにする。|Những việc phiền phức thì để sau.
+若い|わかい|trẻ, trẻ trung||若いころからたばこを吸っていたが、子供が生まれたので禁煙することにした。|Hồi còn trẻ tôi hay hút thuốc, nhưng vì có con nên đã quyết định bỏ thuốc.|Aい|Nhược
+争う|あらそう|tranh chấp, tranh giành||その国は、長い間隣の国と争っている。|Quốc gia đó đã tranh chấp với nước láng giềng trong một thời gian dài.|V|Tranh
++ 今、４つのチームが優勝を争っている。|Hiện tại, bốn đội đang tranh nhau chức vô địch.
+しゃべる||nói chuyện, tán gẫu||日本語でしゃべる機会があまりない。|Tôi không có nhiều cơ hội nói chuyện bằng tiếng Nhật.|V|
+増える|ふえる|tăng lên, gia tăng||この町の人口は増えている。|Dân số của thành phố này đang tăng lên.|V|Tăng
+貯める|ためる|tiết kiệm, tích lũy||留学のために、アルバイトをしてお金を貯める。|Tôi làm thêm để tiết kiệm tiền đi du học.|V|Trữ
+埋まる|うまる|bị lấp đầy, bị chôn, bị lấp, kín||地面の下に、宝が埋まっていた。|Dưới mặt đất có một kho báu được chôn giấu.|V|Mai
++ 会場は参加者で埋まった。|Hội trường chật kín người tham gia.
+倒れる|たおれる|ngã, đổ, ngất; phá sản||強風で木が倒れそうだ。|Gió mạnh quá, cái cây sắp đổ rồi.|V|Đảo
++ 具合が悪くなって、倒れてしまった。|Tôi thấy không khỏe trong người và đã ngất đi.
++ 不景気で会社が倒れた。|Công ty bị sụp đổ do suy thoái kinh tế.
+# trang 34
+倒す|たおす|làm đổ; đánh bại, hạ gục||木を切って倒す。|Chặt cây cho đổ xuống.|V|Đảo
++ 試合で相手を倒す。|Đánh bại đối thủ trong trận đấu.
+積む|つむ|(ai đó) chất lên, chồng chất; tích lũy||車に荷物を積む。|Chất hành lý lên xe.|V|Tích
++ 机の上に本が積んである。|Trên bàn chất đầy sách.
++ 日本の会社で経験を積む。|Tích lũy kinh nghiệm tại công ty Nhật.
+積もる|つもる|(cái gì đó) chất đống, tích tụ||朝になると、雪が積もっていた。|Sáng ra thì tuyết đã chất đống.|V|Tích
+進む|すすむ|tiến lên, tiến triển, tiến bộ||信号が青になったので、車が前に進み始めた。|Vì đèn giao thông đã chuyển sang màu xanh nên chiếc xe bắt đầu chạy về phía trước.|V|Tiến
++ 予定通りに作業が進んでいる。|Công việc đang tiến triển theo đúng kế hoạch.
++ 腕時計が２分進んでいる。|Đồng hồ đeo tay chạy nhanh 2 phút.
+落ちる|おちる|rơi, rớt; trượt (kì thi); giảm xuống||道に手袋が落ちている。|Có một chiếc găng tay rơi trên đường.|V|Lạc
++ 汗をたくさんかいて、化粧が落ちてしまった。|Đổ nhiều mồ hôi nên lớp trang điểm bị trôi.
++ 試験に落ちて、がっかりした。|Trượt kỳ thi nên tôi rất thất vọng.
++ 昔より、走るスピードが落ちた。|Tốc độ chạy đã giảm so với trước đây.
+切れる|きれる|bị đứt, bị gãy; hết hạn; sắc bén||新聞をしばっていたひもが切れた。|Sợi dây buộc tờ báo đã bị đứt.|V|Thiết
++ 電話に出ようとしたとたんに切れてしまった。|Vừa định nghe điện thoại thì bị ngắt.
++ この牛乳は賞味期限が切れている。|Sữa này đã hết hạn sử dụng.
+思い出す|おもいだす|nhớ lại, nhìn lại; hồi tưởng, gợi lại||母の笑顔を思い出すと、もう少し頑張ろうと思えた。|Khi nhớ lại nụ cười của mẹ, tôi cảm thấy mình có thể cố gắng thêm chút nữa.|V|Tư Xuất
++ この曲を聴くと、当時付き合っていた彼氏を思い出す。|Nghe bài hát này lại khiến tôi nhớ đến bạn trai mà mình đã hẹn hò hồi đó.
+# trang 35
+祝う|いわう|ăn mừng; chúc mừng||友達が私の誕生日を祝ってくれた。|Bạn tôi đã chúc mừng sinh nhật tôi.|V|Chúc
+割る|わる|làm vỡ; chia nhỏ, chia tách||コップを落として割ってしまった。|Làm rơi cái cốc và làm vỡ mất.|V|Cát
++ 12割る4は3だ。|12 chia cho 4 là 3.
+測る|はかる|đo, đo lường (chiều dài, độ sâu, nhiệt độ, ...)||熱を測ったら40度だった。|Khi đo nhiệt độ thì thấy là 40 độ.|V|Trắc
+並ぶ|ならぶ|xếp hàng; ngang hàng, sánh ngang với||店の前に、人がたくさん並んでいる。|Có rất nhiều người đang xếp hàng trước cửa tiệm.|V|Tịnh
++ この会社の技術は大企業と並ぶレベルにある。|Công nghệ của công ty này ngang tầm các doanh nghiệp lớn.
+褒める|ほめる|khen ngợi, tán dương||先生に褒められてうれしかった。|Tôi rất vui vì được thầy/cô khen.|V|Bao
+驚く|おどろく|ngạc nhiên, bất ngờ||ドアを開けたら、友達がいて驚いた。|Khi mở cửa ra, tôi ngạc nhiên vì thấy bạn mình đang ở đó.|V|Kinh
++ こんなに早く仕事ができるようになるなんて、驚きました。|Tôi đã rất ngạc nhiên vì không ngờ mình có thể làm việc nhanh như vậy.
+判断|はんだん|phán đoán, đánh giá||彼の話だけだと、本当かどうか判断できない。|Chỉ nghe mỗi lời anh ta thì không thể phán đoán được là thật hay không.|N/Nする|Phán Đoạn
+到着|とうちゃく|đến nơi, đến đích||駅に電車が到着した。|Tàu đã đến ga.|N/Nする|Đáo Trước
++ 会場には、3時半ごろに到着する予定です。|Dự kiến sẽ đến hội trường vào khoảng 3 giờ 30.
+成長|せいちょう|trưởng thành, phát triển||子供の成長は早い。もう私より背が高くなった。|Trẻ con lớn nhanh thật. Nó đã cao hơn cả tôi rồi.|N/Nする|Thành Trưởng
++ 誰でも経験を積んで成長していく。|Ai rồi cũng sẽ trưởng thành nhờ tích lũy kinh nghiệm.
+関係|かんけい|quan hệ, liên quan||私がどんな生活をしていても、あなたには関係ないです。|Tôi sống thế nào thì không liên quan gì đến bạn cả.|N/Nする|Quan Hệ
+# trang 36
+自慢|じまん|tự hào, hãnh diện||彼女は娘の成績を自慢していた。|Cô ấy khoe về thành tích học tập của con gái.|N/Nする|Tự Mạn
++ この子は、私の自慢の息子です。|Đứa bé này là cậu con trai đáng tự hào của tôi.
+倒産|とうさん|phá sản||この会社は2020年に倒産した。|Công ty này đã phá sản vào năm 2020.|N/Nする|Đảo Sản
+作業|さぎょう|công việc, làm việc||作業はパソコンでできるので、職場へ行く必要はない。|Vì có thể làm việc bằng máy tính nên không cần đến chỗ làm.|N/Nする|Tác Nghiệp
+行動|こうどう|hành động||一日の行動を日記に記録する。|Ghi lại các hoạt động trong ngày vào nhật ký.|N/Nする|Hành Động
++ 彼らはいつも一緒に行動している。|Họ lúc nào cũng hành động cùng nhau.
+競争|きょうそう|cạnh tranh, ganh đua||子供たちは、誰が一番走るのが速いか競争している。|Bọn trẻ đang thi xem ai chạy nhanh nhất.|N/Nする|Cạnh Tranh
+制限|せいげん|hạn chế, giới hạn||混雑を避けるため、人数を制限して入場させている。|Để tránh cảnh đông đúc, người ta đang hạn chế số người được vào.|N/Nする|Chế Hạn
++ 食事制限をしている。|Tôi đang hạn chế ăn.
+割引|わりびき|giảm giá, chiết khấu||この服は今、20％割引です。|Bộ quần áo này hiện đang được giảm giá 20%.|N/Nする|Cát Dẫn
++ 1000円の商品が、割引で800円で売っている。|Món hàng giá 1.000 yên, vì được giảm giá nên bán với giá 800 yên.
+予測|よそく|dự đoán, tiên đoán, ước tính trước||これからの人口の変化を予測する。|Dự đoán sự thay đổi dân số trong tương lai.|N/Nする|Dư Trắc
++ 商品の売り上げの予測は当たらなかった。|Dự đoán về doanh số bán hàng đã không chính xác.
+# trang 37
+測定|そくてい|đo đạc, đo lường (mang tính chính xác, khoa học)||走る速さを測定する。|Đo tốc độ chạy.|N/Nする|Trắc Định
+受験|じゅけん|dự thi||息子は来年、大学を受験する予定だ。|Con trai tôi dự định thi đại học vào năm tới.|N/Nする|Thụ Nghiệm
+ダイエット||ăn kiêng, giảm cân (diet)||少し太ったから、明日からダイエットすることにした。|Vì hơi mập lên nên tôi quyết định ăn kiêng từ ngày mai.|N/Nする|
+がっかり||thất vọng||試験に不合格でがっかりした。|Tôi thất vọng vì trượt kỳ thi.|PT|
+～中|ちゅう|đang trong lúc ~||会議中|Đang họp|Hậu tố|Trung
++ 食事中|Đang ăn
++ 電話中|Đang nghe điện thoại
+～中|じゅう|suốt ~, trong ~, trên khắp ~||今日中|Trong hôm nay|Hậu tố|Trung
++ 一日中|Suốt cả ngày
++ 一年中|Suốt cả năm
++ 世界中|Khắp thế giới
+ますます||ngày càng||日本に留学して、ますます日本が好きになった。|Sau khi du học ở Nhật, tôi lại càng thích nước Nhật hơn.|PT|
++ 雨が降り始めて、ますます寒くなってきた。|Trời bắt đầu mưa, ngày càng lạnh hơn.
+
+## c1-bai-3|Chương 1 · Bài 3|第1章 第3課|3|bai-hoc|word
+# trang 50
+残り|のこり|phần còn lại, dư lại, còn thừa||今日は50ページまで読んで、残りは明日読む。|Hôm nay tôi đọc đến trang 50, phần còn lại để ngày mai đọc.|N|Tàn
++ 夏休みは残り3日だ。|Kỳ nghỉ hè chỉ còn lại 3 ngày.
+効果|こうか|hiệu quả, tác dụng||この薬は、のどの痛みに効果がある。|Loại thuốc này có tác dụng với đau họng.|N|Hiệu Quả
+商品|しょうひん|sản phẩm, hàng hóa||先月注文した商品が届いた。|Hàng đặt từ tháng trước đã đến.|N|Thương Phẩm
+流れ|ながれ|dòng chảy, luồng; xu hướng, chiều hướng; tiến trình, diễn biến||船は川の流れに乗って、海へ向かっていった。|Con thuyền theo dòng chảy của sông hướng ra biển.|N|Lưu
++ 「正しい日本語」は、時代の流れの中で変わっていく。|"Tiếng Nhật chuẩn xác" thay đổi theo dòng chảy của thời đại.
++ 話の流れで、みんなと飲みに行くことになった。|Theo đà câu chuyện, tôi đã quyết định đi uống với mọi người.
+大会|たいかい|đại hội, giải đấu, cuộc thi||テニスの大会に出る。|Tôi tham gia một giải đấu tennis.|N|Đại Hội
+選手|せんしゅ|tuyển thủ, vận động viên||子供のころ、テニス選手になりたかった。|Hồi nhỏ tôi từng muốn trở thành tuyển thủ tennis.|N|Tuyển Thủ
++ オリンピックの選手に選ばれる。|Được chọn làm vận động viên tham dự Olympic.
+平方メートル|へいほうメートル|mét vuông||この部屋の広さは約20平方メートルです。|Phòng này rộng khoảng 20 mét vuông.|N|Bình Phương Meter
+平日|へいじつ|ngày thường (không phải cuối tuần hay ngày lễ)||平日は仕事があって、銀行に行く時間がない。|Ngày thường tôi phải làm việc nên không có thời gian đi ngân hàng.|N|Bình Nhật
+都市|とし|thành phố, đô thị||日本の東京は大都市だ。|Tokyo của Nhật Bản là một đô thị lớn.|N|Đô Thị
+都会|とかい|thành thị, thành phố||田舎は都会よりも物価が安い。|Ở quê giá cả rẻ hơn ở thành phố.|N|Đô Hội
+# trang 51
+掛け算|かけざん|phép nhân||息子は、小学校の算数で掛け算を習っている。|Con trai tôi đang học phép nhân trong môn toán ở tiểu học.|N|Quải Toán
+態度|たいど|thái độ||態度が悪すぎて、いつもやさしい先生もついに怒ってしまった。|Thái độ quá tệ nên đến cả cô giáo luôn hiền từ cũng đã phải nổi giận.|N|Thái Độ
+上司|じょうし|cấp trên||彼はいつも上司の指示を聞かない。|Anh ấy không bao giờ nghe chỉ thị của cấp trên.|N|Thượng Ti
+年上|としうえ|lớn tuổi hơn, người lớn tuổi hơn||兄は私より2歳年上です。|Anh trai lớn hơn tôi 2 tuổi.|N|Niên Thượng
+列|れつ|hàng, dãy, cột, hàng lối||列に並んでください。|Hãy xếp hàng.|N|Liệt
+例外|れいがい|ngoại lệ, trường hợp đặc biệt không theo quy tắc chung||どんなことにも例外がある。|Trong bất cứ việc gì cũng có ngoại lệ.|N|Lệ Ngoại
++ この学校に入学できる年齢は18歳以上だが、彼女は例外で17歳で入学した。|Độ tuổi có thể nhập học vào trường này là từ 18 tuổi trở lên, nhưng cô ấy là trường hợp ngoại lệ và đã nhập học khi mới 17 tuổi.
+疑問|ぎもん|nghi vấn, câu hỏi||どうしてこんな結果になったのかと疑問に思った。|Tôi tự hỏi tại sao lại ra kết quả như thế này.|N|Nghi Vấn
++ 先生の話に疑問を抱いた。|Tôi cảm thấy nghi ngờ câu chuyện của thầy giáo.
+湖|みずうみ|hồ, ao lớn||日本で一番大きい湖は琵琶湖だ。|Hồ lớn nhất ở Nhật Bản là hồ Biwa.|N|Hồ
+言語|げんご|ngôn ngữ||世界には様々な言語がある。|Trên thế giới có nhiều ngôn ngữ khác nhau.|N|Ngôn Ngữ
+洗濯機|せんたくき|máy giặt||携帯電話を洗濯機で洗ってしまった。|Tôi đã lỡ giặt điện thoại di động bằng máy giặt.|N|Tẩy Trạc Cơ
+# trang 52
+洗濯物|せんたくもの|quần áo giặt, đồ giặt||天気がいいから、外に洗濯物を干そう。|Trời đẹp nên hãy phơi đồ ngoài trời.|N|Tẩy Trạc Vật
++ 梅雨の時期は洗濯物が乾きにくい。|Mùa mưa đồ rất khó khô.
++ 洗濯物を畳んでくれる？|Bạn gấp quần áo đã giặt giúp mình nhé?
+洗剤|せんざい|chất tẩy rửa, bột giặt, xà phòng||洗剤を使って洋服を洗う。|Dùng bột giặt để giặt quần áo.|N|Tẩy Tễ
++ 洗剤を使い過ぎないようにと母に注意された。|Tôi được mẹ nhắc là không dùng quá nhiều bột giặt.
+汚れ|よごれ|vết bẩn, vết dơ, vết nhơ||この洗剤はどんな汚れでも落ちる。|Loại bột giặt này có thể tẩy mọi vết bẩn.|N|Ô
+方法|ほうほう|phương pháp, cách làm, cách thức||漢字を覚えるのにいい方法を教えてください。|Hãy chỉ cho tôi phương pháp tốt để nhớ chữ Hán.|N|Phương Pháp
+法律|ほうりつ|pháp luật, quy định pháp lý||法律を守って生活しなければならない。|Phải sống tuân thủ pháp luật.|N|Pháp Luật
+血液|けつえき|máu, huyết dịch||血液検査を受ける。|Kiểm tra máu.|N|Huyết Dịch
+温度|おんど|nhiệt độ (của vật, môi trường, nước, v.v.)||夕方になると温度が下がる。|Vào buổi chiều nhiệt độ sẽ giảm.|N|Ôn Độ
++ エアコンを消したので、部屋の温度が上がった。|Vì đã tắt điều hòa nên nhiệt độ trong phòng tăng lên.
+現代|げんだい|hiện đại, thời nay||現代は、インターネットがないと生活しづらい。|Thời hiện đại mà không có internet thì khó sống.|N|Hiện Đại
+浅い|あさい|nông, cạn, nông cạn (dùng cho nước, suy nghĩ, kinh nghiệm, mối quan hệ,...)||この川は浅すぎて泳げない。|Con sông này quá nông nên không thể bơi được.|Aい|Thiển
++ 彼は会社に入ったばかりで、まだ経験が浅い。|Anh ấy vừa mới vào công ty nên kinh nghiệm còn ít.
+# trang 53
+深い|ふかい|sâu, sâu sắc (dùng cho nước, suy nghĩ, cảm xúc, mối quan hệ…)||このプールは深いから、泳げない人は入らないでください。|Hồ bơi này sâu, nên ai không biết bơi thì không được vào.|Aい|Thâm
++ 私は、深い緑色が好きだ。|Tôi thích màu xanh lá cây đậm.
++ 彼の言葉についてあまり深く考えないほうがいい。|Không nên suy nghĩ quá sâu về lời nói của anh ấy.
+辛い|つらい|khó khăn, khổ sở||10年間一緒に過ごしたペットが死んで、とても辛い。|Tôi rất đau lòng vì thú cưng đã sống cùng tôi 10 năm chết.|Aい|Tân
++ 山田さんは私の親友で、辛いときはいつも話を聞いてくれる。|Yamada là bạn thân của tôi, mỗi khi tôi gặp khó khăn anh ấy luôn bên cạnh lắng nghe.
+厳しい|きびしい|nghiêm khắc||私の上司は部下に厳しい。|Sếp của tôi rất nghiêm khắc với cấp dưới.|Aい|Nghiêm
++ 私は規律が厳しい高校に通っていた。|Tôi từng học ở trường cấp 3 rất nghiêm về kỷ luật.
+汚い|きたない|bẩn, dơ, bừa bộn; tục tĩu; tham, chơi xấu, thủ đoạn||手が汚いから、洗ってきなさい。|Tay bẩn quá, hãy đi rửa tay đi.|Aい|Ô
++ 机の上が汚くて、物が置けない。|Trên bàn bừa bộn quá, không thể để đồ được.
++ 子供がいるところで汚い言葉を使ってはいけない。|Không được dùng từ ngữ thô tục ở nơi có trẻ em.
++ 彼は金に汚い男だ。|Anh ta là người rất tham tiền.
+残念|ざんねん|đáng tiếc||試験に合格できなかったのは、本当に残念だ。|Không đỗ kỳ thi thật là đáng tiếc.|Aな|Tàn Niệm
+重要|じゅうよう|quan trọng, trọng yếu||重要な書類をなくしてしまった。|Tôi đã làm mất tài liệu quan trọng.|Aな|Trọng Yếu
++ 明日は重要な授業があるので休まないでください。|Ngày mai có buổi học quan trọng nên đừng nghỉ.
+平気|へいき|bình tĩnh, thản nhiên||彼は若いので、３時間歩いても平気だ。|Anh ấy còn trẻ nên đi bộ 3 tiếng cũng không sao.|Aな|Bình Khí
++ 彼女は平気で嘘をつく。|Cô ấy nói dối một cách thản nhiên.
+# trang 54
+丁寧|ていねい|lịch sự, cẩn thận||彼女の字はとても丁寧で美しい。|Nét chữ của cô ấy rất nắn nót và đẹp.|Aな|Đinh Ninh
++ このグラスは割れやすいので、丁寧に使ってください。|Ly thủy tinh này dễ vỡ nên hãy dùng cẩn thận nhé.
+平和|へいわ|hòa bình, yên bình||世の中が平和になることを願う。|Tôi mong thế giới sẽ trở nên hòa bình.|N/Aな|Bình Hoà
++ 平和的な話し合いで解決する。|Giải quyết bằng đối thoại mang tính hòa bình.
+自然|しぜん|tự nhiên, thiên nhiên||海や川へ行き、自然の中で遊ぶ。|Ra biển, ra sông và vui chơi trong thiên nhiên.|N/Aな|Tự Nhiên
++ 人間は自然の一部であることを忘れてはいけない。|Không được quên rằng con người là một phần của tự nhiên.
+特別|とくべつ|đặc biệt||私にとって、彼は特別な人です。|Đối với tôi, anh ấy là người đặc biệt.|N/Aな|Đặc Biệt
++ 特別なプレゼントを用意した。|Tôi đã chuẩn bị món quà đặc biệt.
+必要|ひつよう|cấp thiết, cần thiết||テストに必要なものは、鉛筆と消しゴムです。|Những thứ cần thiết cho bài kiểm tra là bút chì và tẩy.|N/Aな|Tất Yếu
++ 今日中にお金が必要になった。|Tôi cần tiền trong ngày hôm nay.
+おしゃれ||phong cách, thời trang, sành điệu||おしゃれなレストランに彼女と行く。|Tôi đi nhà hàng sang với bạn gái.|N/Aな|
++ あの子の服は、いつもおしゃれだ。|Quần áo của bé đó lúc nào cũng thời trang.
+おしゃべり||nói chuyện, tám chuyện; lắm lời, hay chuyện||授業中におしゃべりしていた学生が、先生に怒られた。|Học sinh nói chuyện trong giờ học đã bị giáo viên mắng.|N/Aな/Nする|
++ 母はとてもおしゃべりな人だ。|Mẹ tôi là người rất hay nói chuyện.
+不自由|ふじゆう|bất tiện, khó khăn||お金がなくて生活に不自由している。|Tôi không có tiền nên cuộc sống gặp nhiều khó khăn.|N/Aな/Nする|Bất Tự Do
++ 事故で体が不自由になってしまった。|Tôi bị thương tật vì tai nạn.
+痩せる|やせる|gầy đi||彼女は痩せる方法を探している。|Cô ấy đang tìm cách để giảm cân.|V|Sấu
+# trang 55
+吸う|すう|hít vào, hút||外でたばこを吸う。|Hút thuốc lá ở ngoài.|V|Hấp
++ 掃除機でごみを吸う。|Hút bụi bằng máy hút bụi.
+残す|のこす|để lại, chừa lại, chưa hoàn thành||両親は、たくさんのお金と家を残してくれた。|Bố mẹ tôi đã để lại nhiều tiền và nhà cửa.|V|Tàn
++ 先生は、学生を教室に残して勉強させた。|Giáo viên bắt học sinh ở lại lớp để học.
+残る|のこる|còn lại, sót lại, vẫn còn||カレーをたくさん作りすぎて、残ってしまった。|Nấu quá nhiều cà ri nên còn thừa lại.|V|Tàn
++ 山の上には、まだ雪が残っている。|Trên đỉnh núi vẫn còn tuyết.
+話し合う|はなしあう|trò chuyện; bàn bạc, trao đổi||恋こ人と将来について話し合う。|Nói chuyện với người yêu về tương lai sau này.|V|Thoại Hợp
+行う|おこなう|tổ chức; tiến hành, thực hiện||明日ここで試験が行われる。|Ngày mai sẽ diễn ra kỳ thi ở đây.|V|Hành
+抱く|だく|bế, ôm||息子はいつも枕を抱いて寝る。|Con trai tôi lúc nào cũng ôm gối ngủ.|V|Bão
+抱く|いだく|mang, ấp ủ (cái gì đó)||不安を抱きながら試験にいどむ。|Dù cảm thấy bất an nhưng tôi vẫn bước vào kỳ thi.|V|Bão
++ 課長の提案に疑問を抱く。|Tôi cảm thấy nghi ngờ với đề xuất của trưởng phòng.
+配る|くばる|phân phát||会議の資料を配る。|Phát tài liệu họp.|V|Phối
++ 職場の同僚にお土産のおかしを配った。|Đã phát bánh kẹo đặc sản cho đồng nghiệp ở nơi làm việc.
+溶ける|とける|tan ra, tan chảy||洗剤が水に溶ける。|Bột giặt tan trong nước.|V|Dong
+減る|へる|(cái gì đó) giảm||前より家族と話す機会が減った。|Cơ hội nói chuyện với gia đình đã giảm so với trước đây.|V|Giảm
+続ける|つづける|tiếp tục, duy trì||３歳から現在まで、ピアノを続けている。|Từ 3 tuổi đến giờ tôi vẫn tiếp tục học piano.|V|Tục
+# trang 56
+続く|つづく|(cái gì đó) tiếp diễn, kéo dài||この道は東京まで続いている。|Con đường này kéo dài đến Tokyo.|V|Tục
++ 先生の後ろに学生が続いていった。|Học sinh đi theo sau thầy giáo.
+重ねる|かさねる|chồng lên, chất lên; lặp đi lặp lại; tích lũy||Tシャツを２枚重ねて着る。|Mặc hai áo phông lồng vào nhau.|V|Trọng
++ 練習を重ねて、試合に勝った。|Thắng trận đấu nhờ liên tục tập luyện.
+消す|けす|tắt, xóa, dập tắt (dùng cho đèn, lửa, chữ viết, ký ức,...)||字を間違えたので消しゴムで消した。|Do viết sai chữ nên đã dùng tẩy để xóa.|V|Tiêu
++ 家を出るときに電気を消し忘れてしまった。|Khi ra khỏi nhà, tôi quên không tắt điện.
+消える|きえる|bị tắt, biến mất, tan biến, mất dấu||風でろうそくの火が消えた。|Ngọn lửa của cây nến bị tắt bởi gió.|V|Tiêu
+温まる|あたたまる|ấm lên, trở nên ấm||運動をすると体が温まる。|Tập thể dục thì cơ thể sẽ ấm lên.|V|Ôn
++ 熱いスープを飲むと体が温まる。|Uống canh nóng thì cơ thể sẽ ấm lên.
+温める|あたためる|làm ấm, hâm nóng (làm cho cái gì đó ấm lên)||電子レンジでお弁当を温めてから食べる。|Làm nóng cơm hộp bằng lò vi sóng rồi mới ăn.|V|Ôn
+汚れる|よごれる|bị bẩn, bị dơ, vấy bẩn||雨で靴が汚れた。|Giày bị bẩn vì mưa.|V|Ô
+汚す|よごす|làm bẩn, làm dơ||転んで、ズボンを汚してしまった。|Bị ngã nên tôi đã làm bẩn quần.|V|Ô
+触る|さわる|chạm, sờ, đụng||この絵には触ってはいけません。|Không được chạm vào bức tranh này.|V|Xúc
+# trang 57
+嫌う|きらう|ghét, chán ghét||彼女は彼を嫌っています。|Cô ấy ghét anh ấy.|V|Hiềm
+経つ|たつ|trôi qua||大学卒業から５年経った。|Đã 5 năm kể từ khi tốt nghiệp đại học.|V|Kinh
++ いつまで経っても、夫が帰ってこない。|Đợi mãi mà chồng vẫn chưa về.
+育つ|そだつ|được nuôi dạy, lớn lên, trưởng thành||今年は野菜がよく育つ。|Năm nay rau phát triển tốt.|V|Dục
++ 子供が元気に育つ。|Trẻ con lớn lên khỏe mạnh.
+学ぶ|まなぶ|học||大学で文学を学びました。|Tôi đã học văn học ở đại học.|V|Học
+努力|どりょく|nỗ lực, cố gắng||努力の結果、上司に認められた。|Nhờ nỗ lực mà tôi đã được sếp công nhận.|N/Nする|Nỗ Lực
++ あなたはもっと努力が必要です。|Bạn cần phải nỗ lực hơn nữa.
+理解|りかい|hiểu, lĩnh hội, lý giải||わかりやすい説明で、文法が理解できた。|Nhờ giải thích dễ hiểu mà tôi đã hiểu được ngữ pháp.|N/Nする|Lý Giải
++ 彼は理解力がある人だ。|Anh ấy là người có khả năng hiểu biết.
+反対|はんたい|phản đối||上司の提案に反対意見を言う。|Nói ra ý kiến phản đối với đề xuất của cấp trên.|N/Nする|Phản Đối
++ 両親に彼との結婚を反対されてしまった。|Bố mẹ phản đối việc tôi kết hôn với anh ấy.
+計画|けいかく|kế hoạch, phương án||友達と旅行の計画を立てる。|Lên kế hoạch du lịch cùng bạn bè.|N/Nする|Kế Hoạch
++ 冬休みは、北海道でスキーをしようと計画している。|Kỳ nghỉ đông, tôi dự định đi trượt tuyết ở Hokkaido.
+残業|ざんぎょう|tăng ca, làm thêm giờ||毎日５時間も残業させられている。|Ngày nào cũng bị bắt làm thêm 5 tiếng.|N/Nする|Tàn Nghiệp
++ 残業代がほしいのでたくさん働く。|Vì muốn có tiền làm thêm nên tôi làm rất nhiều.
+信頼|しんらい|tin cậy, tín nhiệm||私は誰よりも彼を信頼している。|Tôi tin tưởng anh ấy hơn bất kỳ ai.|N/Nする|Tín Lại
+# trang 58
+想像|そうぞう|tưởng tượng, hình dung, suy đoán||大人になった自分を想像してみる。|Thử tưởng tượng bản thân khi trở thành người lớn.|N/Nする|Tưởng Tượng
++ 子供の想像力は大人よりもすごい。|Khả năng tưởng tượng của trẻ con còn tuyệt vời hơn cả người lớn.
+感謝|かんしゃ|biết ơn, cảm tạ||産んでくれた母に感謝する。|Biết ơn mẹ đã sinh ra mình.|N/Nする|Cảm Tạ
++ 彼女にはとても感謝している。|Tôi rất biết ơn cô ấy.
+教授|きょうじゅ|giáo sư, giảng viên; giảng dạy, giáo dục||教授は、学生たちの質問に丁寧に答えてくれた。|Giáo sư đã trả lời tận tình các câu hỏi của sinh viên.|N/Nする|Giáo Thụ
+進学|しんがく|học lên (học cấp cao hơn)||高校を卒業したあと、大学に進学する。|Sau khi tốt nghiệp cấp ba, tôi học lên đại học.|N/Nする|Tiến Học
++ 今年の進学率は、去年よりも高い。|Tỉ lệ học tiếp lên năm nay cao hơn năm ngoái.
+命令|めいれい|mệnh lệnh; ra lệnh, chỉ thị||部長が、今日は全員早く帰れと命令した。|Trưởng ban ra lệnh hôm nay mọi người về sớm.|N/Nする|Mệnh Lệnh
+指示|しじ|chỉ thị, hướng dẫn||私の上司は指示が明確なので働きやすい。|Cấp trên của tôi chỉ đạo rõ ràng nên dễ làm việc.|N/Nする|Chỉ Thị
++ 部下に仕事の指示をする。|Chỉ dẫn công việc cho cấp dưới.
+存在|そんざい|tồn tại, sự tồn tại||私にとって、妻は一番大切な存在です。|Đối với tôi, vợ là người quan trọng nhất.|N/Nする|Tồn Tại
+ペラペラ||(nói) lưu loát, trôi chảy; lật (giấy, trang) liên tục||山田さんは10年間アメリカに住んでいたので、英語がペラペラだ。|Vì sống ở Mỹ 10 năm nên anh Yamada nói tiếng Anh rất trôi chảy.|PT|
++ 雑誌をペラペラとめくる。|Lật liên tục các trang tạp chí.
+約|やく|khoảng, xấp xỉ||マンションから駅まで、歩いて約5分です。|Từ chung cư đến nhà ga đi bộ khoảng 5 phút.|PT|Ước

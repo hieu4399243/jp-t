@@ -79,7 +79,7 @@ function LevelPage({ route, level }: { route: LevelRoute; level: Level }) {
   }
 }
 
-/** Cấp chưa có nội dung (N4...) hoặc mã cấp sai. */
+/** Cấp chưa có nội dung (N2...) hoặc mã cấp sai. */
 function MissingLevel({ id }: { id: string }) {
   const soon = roadmap.find((s) => s.id === id);
   if (!soon) return <NotFound what="cấp độ" />;

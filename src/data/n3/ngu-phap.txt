@@ -1,0 +1,269 @@
+# Ngữ pháp N3: chép từ giáo trình "Gungun Joutatsu N3" (Dũng Mori), phần "Ngữ pháp thường gặp trong đề thi các năm".
+# Mỗi bài của sách là một mục (===), mỗi chương là một phần; số mẫu đánh lại từ 1 trong từng bài như sách.
+# === id | tên | nhãn ngắn | phần
+# P số | mẫu câu | nghĩa | ghi chú
+# S công thức kết hợp (khung "cách kết hợp" trong sách, mỗi dòng một công thức; ~~い~~ = bỏ い khi chia)
+# T tên bảng, theo sau là các dòng "| ô | ô" (dòng đầu là tiêu đề cột)
+# - ý giải thích (☆ ở đầu: lưu ý)        X[×] / X[〇] câu sai / câu đúng cho ý ngay trên
+# E[①] câu ví dụ (sách chỉ có tiếng Nhật; hội thoại viết liền "A：…　B：…")
+# Q[①] câu tiếng Việt | đáp án tiếng Nhật   (bài "Dịch những câu sau sang tiếng Nhật", đáp án lấy từ trang đáp án cuối bài)
+#
+# Đã sửa so với sách:
+#  - Bài 2: trang đáp án in đổi chỗ đáp án của mẫu ❷ và ❸; ở đây ghép lại theo nội dung câu.
+#  - Bài 2 mẫu 3, ví dụ ③: "よく言われ。" → "よく言われた。"
+#  - Bài 3: trang đáp án xếp mẫu theo thứ tự khác (に対して trước にとって); ghép lại theo nội dung câu.
+#  - Bài 3 mẫu 5, đáp án ②: "長いのに対して。向こうの店" → "長いのに対して、向こうの店"; mẫu 7: "Vế sau theo đổi" → "Vế sau thay đổi".
+#  - Bài 2 mẫu 1 (～って（１）) sách không ghi nghĩa; nghĩa ở đây tóm tắt từ phần giải thích.
+
+=== c1-bai-1 | Bài 1: ～ば～ほど, ～ように, ～ところだ, ～たばかりだ | 1·1 | c1
+P 1 | ～ば～ほど | Càng ～ càng ～ |
+T Cách kết hợp
+| Vế ～ば | Vế ～ほど
+| V**ば** | Vる**ほど**
+| A~~い~~けれ**ば** | Aい**ほど**
+| A~~な~~/N **なら** | Aな/N **ほど**
+| A~~な~~**であれば** | （A~~な~~で）**あるほど**
+| N**であれば** | （Nで）**あるほど**
+- Diễn tả việc cùng với sự thay đổi của một hành vi hay trạng thái nào đó, một điều khác cũng thay đổi theo.
+- Hành vi đứng trước「～ば」càng tiến triển hoặc trạng thái càng trở nên mạnh hơn, thì sự việc phía sau cũng tiến triển hơn (hoặc mức độ tăng lên tương ứng).
+E[①] 男性は背が高ければ高いほど人気がある。
+E[②] あの人のことを知れば知るほど好きになる。
+E[③] 日本語が上手であればあるほど、日本の会社で働きやすくなる。
+Q[①] Tiếng Nhật thì càng học càng thú vị. | 日本語は勉強すればするほど面白くなる。
+Q[②] Tôi có tính cách là: càng khó khăn thì càng cố gắng. | 私は、困難なら困難なほど、頑張ろうと思う性格だ。
+Q[③] Càng cố gắng, bạn sẽ càng tiến gần đến ước mơ. | 「努力すればするほど、夢に近づけます。」
+
+P 2 | ～ようなら | Nếu như... (giả sử xảy ra một tình huống nào đó) |
+S Thể thường / Aな / Nの ＋ **よう** ＋ **なら / であれば**
+- Dùng để giả định tình huống có thể xảy ra trong tương lai, và từ đó đưa ra hướng xử lý, hành động hoặc lời khuyên ở vế sau.
+- Mẫu này được dùng khi giao phó quyết định cho người nghe ➡ “Nếu bạn cảm thấy như thế thì…”, “Tuỳ tình hình của bạn mà…”
+- Vì vậy, sắc thái của「～ようなら」mềm mại, lịch sự, tạo cảm giác tôn trọng quyết định của người nghe.
+E[①] 遅れるようなら、連絡してください。
+E[②] この問題が解けないようなら、大学に行くのは無理だよ。
+E[③] その荷物、一人で運ぶのが無理なようなら、手伝いますよ。
+Q[①] Nếu bạn bận thì không cần miễn cưỡng tham gia đâu. | 忙しいようなら、無理に参加しなくてもいいですよ。
+Q[②] Nếu công việc xong sớm thì cậu nhất định phải tham gia tiệc tất niên đấy nhé! | 仕事が早く終わるようなら、ぜひ忘年会に参加してください。
+Q[③] Nếu ngày mai thời tiết đẹp thì chúng mình chơi bóng đá nhé! | 明日天気がいいようなら、サッカーをしましょう。
+
+P 3 | ～ように | Để V/ Để không V |
+S Vる / Vない ＋ **ように**
+- Mẫu câu dùng để nói về việc thực hiện hành động vế sau để đạt được hay có được một trạng thái, kết quả mong muốn nào đó ở vế trước.
+- ☆ Trước「ように」thường là động từ không có tính ý chí, biểu thị trạng thái kết quả. Sau「ように」là những hành động được thực hiện vì mục đích phía trước.
+- ☆ Chủ ngữ ở vế trước và vế sau có thể khác nhau.
+E[①] この薬は子供でも飲めるように甘い味がついています。
+E[②] この病院は、忙しい人でも来られるように、夜も開いています。
+E[③] 子供がゲームをやりすぎないように、2時間を超えて続けていたら、ゲームの機械を取り上げています。
+Q[①] Tôi cầu chúc bạn sớm khỏi bệnh. | 早く病気が治るように祈っています。
+Q[②] Hãy cẩn thận để không bị nhầm đường nhé. | 道を間違えないように気を付けてね。
+Q[③] Để có thể làm việc trong các công ty Nhật Bản thì tôi đang học tiếng Nhật. | 日本の会社で働けるように、日本語を勉強しています。
+
+P 4 | ～ようにする | (Sẽ) Cố gắng V/ không V (để thực hiện được 1 mục tiêu nào đó) |
+S Vる / Vない ＋ **ようにする**
+- Mẫu câu dùng để diễn tả những việc người nói từ giờ/ từ thời điểm nói, hoặc từ 1 thời điểm nào đó trở đi sẽ ý thức thực hiện thường xuyên vì mục đích nào đó.
+- Nếu cách nói này đi cùng động từ vô ý chí thì câu văn sẽ mang nghĩa “cố gắng để tạo ra trạng thái nào đó”.
+- Cách nói này có thể kết hợp cùng những cấu trúc ngữ pháp khác như: Vるようにしてください。((Xin) hãy cố gắng V), Vるようにしましょう。(Hãy cùng cố gắng V), Vるようにしなきゃ。(Phải cố gắng V)
+E[①] もう大人なんですから、遅刻しないようにしましょう。
+E[②] 目に悪いから、寝る前にスマートフォンやパソコンを使わないようにしましょう。
+E[③] 赤ちゃんが口の中に入る大きさのものを持っていたら、すぐに取り上げるようにしてください。危ないですから。
+Q[①] Tôi sẽ cố gắng gửi mail trước khi gọi điện. | 電話の前にメールをするようにします。
+Q[②] Vì kết quả bài test trước không tốt lắm, nên từ giờ tôi phải cố gắng học mỗi ngày. | この前のテストの結果があまりよくなかったから、これから毎日勉強するようにしなきゃ。
+
+P 5 | ～ようにしている | Cố gắng (duy trì thói quen) làm/ không làm V |
+S Vる / Vない ＋ **ようにしている**
+- Mẫu câu dùng để thể hiện việc người nói đang cố gắng duy trì làm/ không làm việc nào đó như một thói quen.
+E[①] 健康のために、毎日野菜を食べるようにしています。
+E[②] 日本語が上手になりたいから、毎日日本語で話すようにしています。
+E[③] 無駄なものを買わないようにしています。
+Q[①] Tôi cố gắng ngủ trên 7 tiếng mỗi ngày. | 毎日7時間以上、寝るようにしています。
+Q[②] Vì tôi muốn mua nhà nên hàng tháng tôi đều cố gắng dành dụm tiền. | 家を買いたいから、毎月貯金するようにしています。
+Q[③] Dù ở hoàn cảnh nào, tôi cũng luôn cố gắng duy trì thói quen suy nghĩ tích cực. | どんなときでも前向きに考えるようにしている。
+
+P 6 | ～ところだ | Sắp sửa V/ Đúng vào lúc đang V/ Vừa mới V |
+S ❶ Vる ＋ **ところだ** (Sắp sửa/ chuẩn bị V)
+S ❷ Vている ＋ **ところだ** (Đúng vào lúc đang V)
+S ❸ Vた ＋ **ところだ** (Vừa mới V)
+- **❶ Vる ＋ ところだ** (Sắp sửa/ chuẩn bị V): Mẫu câu dùng để diễn tả thời điểm ngay trước khi 1 hành động nào đó xảy ra. Cách nói này thường đi cùng các từ như:「ちょうど」「今から」「これから」.
+- **❷ Vている ＋ ところだ** (Đúng vào lúc đang V): Mẫu câu diễn tả thời điểm đang xảy ra hành động nào đó. Cách nói này thường đi cùng các từ như:「ちょうど」「今」.
+- ☆ Không dùng「Vている＋ところ」để nói về một việc kéo dài trong thời gian dài:
+X[×] 今、日本語の勉強をしているところです。
+X[〇] 今、日本語の勉強をしています。
+- ☆ Khi muốn nói đến một giai đoạn, thời điểm trong quá trình, có thể dùng「Vている＋ところ」:
+X[〇] 今、日本語の「て形」を勉強しているところです。
+- **❸ Vた ＋ ところだ** (Vừa mới V): Mẫu câu diễn tả thời điểm ngay sau khi một hành động nào đó hoàn thành. Cách nói này thường đi cùng các từ như:「たった今」「今」「ちょうど」「さっき」「ついさっき」.
+- Vる / Vている / Vた ＋ ところ được coi như 1 danh từ trong câu, nên khi đứng cuối câu → có thể kết hợp với だ / です / だったんです...
+- Đứng giữa câu: có thể kết hợp với ので、のに、から...: Vる / Vている / Vた ＋ ところ ＋ なので / だから
+E[①] A：電球、取り替えた？　B：これから取り替えるところ。
+E[②] 寝坊して急いでゴミを出しに行ったら、ちょうどゴミを回収しているところでした。
+E[③] A：荷物、届きましたか。　B：はい。ちょうど今、受け取ったところです。
+Q[①] Tôi chuẩn bị ăn cơm bây giờ. | これからご飯を食べるところです。
+Q[②] Tôi chuẩn bị ra ngoài bây giờ. | これから出かけるところです。
+Q[③] Đúng lúc tôi đang ăn cơm. | ちょうど今ご飯を食べているところです。
+Q[④] Bây giờ tôi đang đến chỗ bạn nên hãy đợi một chút nhé. | 今そっちに向かっているところだから、ちょっと待ってね。
+Q[⑤] Bây giờ tôi vừa mới về. | （たった）今帰ったところです。
+Q[⑥] Tôi vừa mới đi đón con ở nhà ga. | たった今子供を駅に迎えに行ったところです。
+
+P 7 | ～たばかりだ | Vừa mới V |
+S Vた ＋ **ばかりだ**
+- Diễn tả hành động vừa mới xảy ra, người nói cảm thấy thời gian trôi qua kể từ lúc hành động kết thúc là ngắn, chưa được bao lâu.
+- Thể hiện cảm giác chủ quan của người nói.
+- Đứng ở cuối câu thường có dạng:「Vたばかりだ / Vたばかりです / Vたばかりである」
+- Đứng ở giữa câu「Vたばかり」đóng vai trò như một danh từ, và thường có các cách kết hợp như: Vたばかり ＋ で / だから / ですが / なんだけど / なのに
+- ☆ Có thể dùng cho hành động, sự việc xảy ra ngay trước thời điểm nói, hoặc vào tuần trước, tháng trước, năm trước… nhưng người nói cảm thấy mới xảy ra gần đây.
+E[①] さっき帰ってきたばかりなので、まだメールをチェックしていないんです。
+E[②] さっき聞いたばかりのことを、もう忘れちゃったの。
+E[③] 父を亡くしたばかりで、まだ悲しみから抜け出せない。
+Q[①] Tôi vừa mới ăn kẹo xong. | さっきお菓子を食べたばかりだ。
+Q[②] Tôi vừa bắt đầu công việc vào tháng trước. | 先月、仕事を始めたばかりだ。
+Q[③] Tôi mới kết hôn vào năm ngoái. | 去年、結婚したばかりだ。
+Q[④] Cái máy tính này mới mua mà đã hỏng rồi. | このパソコンは買ったばかりなのに、もう動かなくなった。
+Q[⑤] Vì vừa mới bắt đầu thôi, nên nếu chuyện không suôn sẻ thì cũng không sao đâu. | まだ始まったばかりなんだから、うまくいかなくても大丈夫だよ。
+
+=== c1-bai-2 | Bài 2: ～って, ～という, ～らしい, ～を中心に | 1·2 | c1
+P 1 | ～って（１） | Thì, là... (nêu chủ đề của câu, thay cho は) |
+S N ＋ **って**
+- Đứng sau chủ đề của câu.
+- Dùng thay cho は.
+- Dùng trong văn nói.
+E[①] あなたの恋人ってどんな人ですか。
+E[②] 日本語ってどうすれば上手になりますか。
+E[③] すみません、会社のパーティーっていつですか。
+Q[①] Nghe nói núi Phú Sĩ là ngọn núi cao nhất Nhật Bản. | 富士山って日本で一番高い山らしいです。
+Q[②] Tiếng Nhật có khó không? | 日本語って難しい？
+Q[③] Nhật Bản là nước như thế nào? | 日本ってどんな国？
+
+P 2 | ～って（２） | Nghe nói là.../ Thấy bảo là... |
+S V（普通形）（＋んだ） ＋ **って**
+S Aい（＋んだ） ＋ **って**
+S N / A~~な~~（＋なん）だ ＋ **って**
+- Trích dẫn lại lời người khác, thông tin nghe từ nơi khác.
+- Cách nói thường nghe khác: んだって.
+E[①] 今週はずっと晴れだって。
+E[②] 彼は今日、ちこくして先生におこられたって。
+E[③] その荷物は小さいけど結構重いって。
+Q[①] Thấy bảo hai người đấy đang hẹn hò với nhau. | あの二人は付き合ってるって。
+Q[②] Nghe nói cô Thanh có em bé rồi. | Thanh先生は子供ができたって。
+Q[③] Nghe nói cô ấy đỗ N3 rồi. | 彼女はN3に合格したんだって。
+
+P 3 | ～って（３） | Là... |
+S Mệnh đề (thể ngắn) ＋ **って**
+- Dùng thay cho と trong: と思う / と言う / と書いてある (nghĩ là/ nói là/ viết là ～).
+- Với câu hỏi: dùng 何て, không dùng 何って.
+E[①] 彼と初めて話したけど、いい人だなって思った。
+E[②] 彼は来月から日本に留学するってみんなに言っていた。
+E[③] 子供のとき、父にご飯は残さず全部食べろってよく言われた。
+Q[①] (Trên tấm biển) Có viết là cấm vào. | 立ち入り禁止って書いてある。
+Q[②] Tôi đã được khen là “Con đã làm rất tốt” đấy! | 「よくできたよ」ってほめてくれた。
+
+P 4 | ～って（４）/ という | N2 gọi là N1 |
+S N1 ＋ **という / って** ＋ N2
+- N1 là tên riêng hoặc 1 danh từ cụ thể. N2 là danh từ cùng loại nhưng có phạm vi nghĩa rộng hơn N1.
+- Văn nói: っていう / って.
+E[①] 私は日本という国から来ました。
+E[②] これはフォーという料理でベトナムではとても有名です。
+E[③] 私はズンモリって日本語センターで、N5からN2まで勉強した。
+Q[①] Đất nước mang tên là Việt Nam | ベトナムという国
+Q[②] Món ăn mà gọi là sushi | 寿司って / という料理
+Q[③] Người mà tên là Thanh | Thanhさんという人 / Thanhさんって人
+
+P 5 | ～らしい | Ra dáng/ đậm chất/ chuẩn... |
+S N ＋ **らしい**
+- Mang tính chất điển hình của 1 sự việc/ sự vật/ đối tượng nào đó.
+- Nらしい dùng như 1 tính từ đuôi い.
+- Có thể kết hợp được với danh từ đứng sau:「N1らしいN2」.
+E[①] 息子は高校生になり、だんだん大人らしい顔になってきた。
+E[②] あの子は遊ばないで勉強ばかりしていて、子供らしくない。
+Q[①] Hôm nay là một ngày đúng kiểu mùa hè. | 今日は夏らしい日だね。
+Q[②] Cô Yuka có khuôn mặt đậm chất người Nhật. | ゆか先生は日本人らしい顔をしている。
+Q[③] Nếu không có pháo hoa thì đâu còn là mùa hè nữa. | 花火がないと夏らしくなくなってしまう。
+
+P 6 | ～を中心に | Mà chủ yếu là.../ trọng tâm là... |
+S N1 ＋ **を中心に / と（して）**
+S N1 ＋ **を中心にした / とした** ＋ N2
+S N1 ＋ **を中心にする / とする** ＋ N2
+- Mẫu câu được dùng khi muốn nhấn mạnh đến cái trọng tâm của hành động hay sự vật sự việc nào đó.
+E[①] 私はダイエットのため、野菜を中心とした食事をしている。
+E[②] 私の授業では、文法ではなく会話を中心に教えている。
+E[③] この店は、パスタを中心とするイタリア料理の店だ。
+Q[①] Thành phố này có rất nhiều du khách mà chủ yếu là du khách Việt Nam. | この町はベトナム人観光客を中心に観光客が多い。
+Q[②] Tôi đang nghiên cứu tiếng Nhật mà trọng tâm là phát âm. | 発音を中心として日本語について研究しています。
+Q[③] Buổi nghiên cứu tuần này đã nói chuyện về vấn đề mà trọng tâm là mức sinh giảm. | 今週の研究会では少子化を中心とした問題について話し合った。
+
+=== c1-bai-3 | Bài 3: ～について, ～において, ～にとって, ～に対して, ～に従って | 1·3 | c1
+P 1 | ～について | Về N1 |
+S N1 ＋ **について**（は / も / の N2）
+- Dùng khi muốn nói（話す）・nghe（聞く）・nghĩ（考える）・viết（書く）・tìm hiểu（調べる）… về điều gì đó.
+E[①] 私の教授は30年間物理学について研究している。
+E[②] 私は将来についてはあまり考えない性格だ。
+E[③] 先生は日本だけでなく、ベトナムの歴史についてもよく知っている。
+Q[①] Mặc dù đã hẹn hò được nửa năm rồi thế nhưng mà tôi chẳng biết gì về anh ấy cả. | もう半年ぐらい付き合っていたのに、彼について何もわかんない。
+Q[②] Hiện tại ở cao học mình đang nghiên cứu về giáo dục tiếng Nhật. | 今大学院で日本語教育について研究しています。
+Q[③] Bài văn về ước mơ của mình. | 自分の夢についての作文
+
+P 2 | ～において / ～における | Ở/ tại/ trong/ trên N1 |
+S N1 ＋ **において**（は / も）、...
+S N1 ＋ **においての** ＋ N2
+S N1 ＋ **における** ＋ N2
+- N: địa điểm, hoàn cảnh, trạng thái, phương diện, lĩnh vực…
+- Văn viết nên không dùng với những hành động thường ngày, đơn giản.
+E[①] 彼女は何事においてもまじめにやる性格だ。
+E[②] 今の日本において、タバコを吸える店はほとんどない。
+E[③] 勉強することにおいて、一番大事なのは続けることだ。
+Q[①] Buổi hòa nhạc tuần này được dự kiến tổ chức ở tòa nhà Tokyo Dome. | 今週のコンサートは東京ドームにおいて行われる予定です。
+Q[②] Trong cuộc đời của tôi thì đã có rất nhiều lần tôi thất bại. | 私の人生において、失敗したことはたくさんあります。
+Q[③] Giáo dục ở trong trường học | 学校における教育
+
+P 3 | ～にとって | Đối với N1 thì... |
+S N1 ＋ **にとって**（は / も / の N2）
+- Danh từ đứng trước thường là người/ chủ thể.
+- Vế sau: đưa ra ý kiến, đánh giá, phán đoán, nhận xét.
+E[①] 私にとって、彼は家族みたいな存在だ。
+E[②] 日本人にとっても、漢字はとても難しい。
+E[③] 私にとって、一番大事なものは家族です。
+Q[①] Đối với đất nước, những người trẻ là tài sản quý giá. | 国にとって若者は貴重な財産である。
+Q[②] Có thể nói rằng tiền là máu đối với công ty. | お金は会社にとって血ともいえる。
+Q[③] Đối với anh thì em là bạn hay người yêu, anh hãy nói một lần cho rõ xem nào. | あなたにとって、私は友達なのか、恋人なのか、一回ハッキリ言ってほしい。
+
+P 4 | ～に対して（１） | Đối với, với/ Cho đối tượng nào đó |
+S N1 ＋ **に対し**（は / も / の N2）
+S N1 ＋ **に対して**（は / も / の N2）
+S N1 ＋ **に対する** ＋ N2
+- Vế sau là hành động, cảm xúc hướng tới đối tượng N đứng trước に対して.
+E[①] 年上の人に対しては、ていねいな言葉を使った方がいい。
+E[②] 先生は私の質問に対して答えてくれなかった。
+E[③] 社長に対する社員たちからの信頼は大きい。
+Q[①] Anh ấy lúc nào cũng tốt với phụ nữ. | 彼は女に対していつも優しいです。
+Q[②] Bố tôi lúc nào cũng phản đối những ý kiến của tôi. | 私の意見に対して、父はいつも反対している。
+Q[③] Vì không còn là trẻ con nữa, nên tôi phải có trách nhiệm với hành động của mình. | もう子供じゃないから、自分の行動に対して、責任を持たなきゃいけない。
+
+P 5 | ～に対して（２） | Trái với/ So với... thì... |
+S N ＋ **に対して**
+S Thể thường / Aな / A~~な~~である / Nな / Nである ＋ **のに対し（て）**
+- Vế trước và vế sau được đặt cạnh nhau để so sánh.
+- Có thể mang nghĩa trái ngược/ hoặc diễn tả 2 tính chất không liên quan đến nhau.
+E[①] 兄は背が高いのに対して、私は背が低い。
+E[②] 今、ベトナムは夏なのに対してオーストラリアは冬だ。
+E[③] みんなが遊んでいるのに対し、彼は一人で勉強している。
+Q[①] Trái với tiếng Việt phát âm khó, tiếng Nhật phát âm dễ nhưng lại nhiều chữ Hán. | 発音が難しいベトナム語に対して、日本語は発音が簡単だが、漢字が多いです。
+Q[②] Trái với cửa hàng bên này người xếp hàng dài, thì cửa hàng bên kia chẳng có một ai cả. | こっちの店は列が長いのに対して、向こうの店は一人もいない。
+
+P 6 | ～に従って（１） | Tuân theo, theo đúng như... |
+S N ＋ **に従って**
+- Thực hiện hành động theo chỉ thị, hướng dẫn, quy tắc, nội dung, lời chỉ dạy... đã có sẵn: 指示 (chỉ thị), 命令 (mệnh lệnh), ルール、規則、教え...
+E[①] 私は親の希望に従って、医者になった。
+E[②] 私が考えたこの方法に従ってダイエットすれば、1か月で5キロ痩せられます。
+E[③] この洗剤は、説明に従って正しく使用してください。
+Q[①] Nếu sống ở nước ngoài thì phải hành động tuân theo luật pháp ở nước đấy. | 外国に住めば、その国の法律に従って、行動しなければならない。
+Q[②] Cả ô tô lẫn người đi bộ đều tuân theo luật giao thông để tham gia giao thông. | 交通ルールに従って、車も歩行者も通行する。
+Q[③] Từ nhỏ, tôi đã sống theo những lời mẹ dặn. | 子どもの頃から、母の言葉に従って生きてきた。
+
+P 7 | ～に従って（２） | Cùng với… thì…/ (Chủ thể 1) càng… thì (chủ thể 2) cũng càng… |
+S N / Vる ＋ **に従って**
+- Cả hai vế diễn tả sự biến đổi theo thời gian, tình huống, hoàn cảnh...
+- Vế sau thay đổi do chịu ảnh hưởng, tác động của vế trước.
+- Thường dùng trong văn viết, phân tích.
+E[①] 時間が経つに従って、頭が痛くなってきた。
+E[②] 日本語の勉強が進むに従って、日本語が面白くなってきた。
+E[③] 時代の流れに従って、刀を作れる人は減ってきている。
+Q[①] Mặt trời càng lên cao thì nhiệt độ càng nóng lên. | 太陽が昇るに従って、気温も高くなる。
+Q[②] Càng tích luỹ được nhiều kinh nghiệm thì chúng ta càng thấy tự tin hơn. | 経験が積み重なるに従って、自信がついてくる。
+Q[③] Càng lớn tuổi, ta càng nhận ra điều gì là thực sự quan trọng. | 歳を重ねるに従って、本当に大切なものが見えてくる。

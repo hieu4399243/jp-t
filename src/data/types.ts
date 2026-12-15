@@ -31,6 +31,8 @@ export interface Word {
   /** Loại từ theo ký hiệu trong sách: N, V I, V II, V III, Aい, Aな, Adv, Exp... (xem posLabel) */
   pos?: string;
   example?: Example;
+  /** Các câu ví dụ tiếp theo (sách N3 có nhiều câu cho một từ, mỗi nghĩa một câu) */
+  moreExamples?: Example[];
 }
 
 /** Phần trong sách: Kiến thức cơ bản, Từ vựng theo chủ đề, theo từ loại, số đếm, thời gian, theo bài (N4) */
@@ -77,6 +79,8 @@ export interface Kanji {
   on: string[];
   kun: string[];
   words: KanjiWord[];
+  /** Câu chuyện gợi nhớ cách viết (N3), chữ in hoa kèm bộ thủ tô đậm bằng **...** */
+  story?: string;
 }
 
 export interface KanjiSet {
@@ -110,6 +114,12 @@ export interface GrammarPattern {
   tables?: Table[];
   /** Bảng của riêng mẫu này, hiện sau phần giải thích (bảng so sánh) */
   endTables?: Table[];
+  /** Công thức kết hợp (khung "cách kết hợp" của sách N3), mỗi dòng một công thức */
+  forms?: string[];
+  /** true: sách đặt phần giải thích trước câu ví dụ (N3) */
+  pointsFirst?: boolean;
+  /** Bài dịch sang tiếng Nhật: `vi` là đề, `jp` là đáp án tham khảo */
+  practice?: Example[];
 }
 
 /** Mã phần ngữ pháp của từng cấp, ví dụ N5: 'dong-tu', 'tinh-tu-danh-tu', 'tro-tu' (trợ từ có cách hiện riêng). */

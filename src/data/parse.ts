@@ -56,7 +56,8 @@ export interface VocabParseOptions extends IdOptions {
 
 /**
  * Tiêu đề bộ: `## slug|tên|tên tiếng Nhật|biểu tượng|phần|kiểu`.
- * Dòng từ (kiểu word): `từ|kana|nghĩa|ghi chú|câu ví dụ|nghĩa câu ví dụ|loại từ`.
+ * Dòng từ (kiểu word): `từ|kana|nghĩa|ghi chú|câu ví dụ|nghĩa câu ví dụ|loại từ|âm Hán Việt`.
+ * Cột âm Hán Việt (nếu có) dùng thay cho âm tự ghép. Dòng `+ câu|nghĩa` thêm câu ví dụ cho từ ngay trên.
  */
 export function parseVocab(text: string, opts: VocabParseOptions = {}): VocabSet[] {
   const sets: VocabSet[] = [];
@@ -80,12 +81,20 @@ export function parseVocab(text: string, opts: VocabParseOptions = {}): VocabSet
     }
     const set = sets.at(-1);
     if (!set) fail('từ vựng (chưa có tiêu đề bộ)', line);
+    if (line.startsWith('+ ')) {
+      const w = set.words.at(-1) ?? fail('câu ví dụ thêm (chưa có từ)', line);
+      const [jp, vi = ''] = cells(line.slice(2));
+      if (!jp) fail('câu ví dụ thêm', line);
+      if (!w.example) w.example = { jp, vi };
+      else (w.moreExamples ??= []).push({ jp, vi });
+      continue;
+    }
     const c = cells(line);
     let word: string, kana: string, meaning: string;
-    let note = '', masu = '', origin = '', exJp = '', exVi = '', pos = '';
+    let note = '', masu = '', origin = '', exJp = '', exVi = '', pos = '', hv = '';
     if (kind === 'verb') [word, kana, masu, meaning, note = ''] = c;
     else if (kind === 'katakana') [word, kana, meaning, note = '', origin = ''] = c;
-    else [word, kana, meaning, note = '', exJp = '', exVi = '', pos = ''] = c;
+    else [word, kana, meaning, note = '', exJp = '', exVi = '', pos = '', hv = ''] = c;
     if (!word || !meaning) fail('từ vựng', line);
     kana = kana || word;
     set.words.push({
@@ -94,7 +103,8 @@ export function parseVocab(text: string, opts: VocabParseOptions = {}): VocabSet
       kana,
       romaji: toRomaji(kana),
       meaning,
-      hanviet: opts.hanviet?.(word),
+      // Âm ghi sẵn trong sách ("THỨ HỒI") viết giống âm tự ghép: "Thứ Hồi".
+      hanviet: hv ? titleCase(hv) : opts.hanviet?.(word),
       note: note || undefined,
       masu: masu || undefined,
       origin: origin || undefined,
@@ -166,12 +176,15 @@ function splitList(s: string): string[] {
     : [];
 }
 
-/** Dòng: `số|chữ|Hán Việt|On|Kun|từ;kana;nghĩa // ...`. Dòng tiêu đề bài `## slug|tên` được bỏ qua (xem parseKanjiLessons). */
+/**
+ * Dòng: `số|chữ|Hán Việt|On|Kun|từ;kana;nghĩa // ...|câu chuyện gợi nhớ`. Dòng tiêu đề bài `## slug|tên` được bỏ qua
+ * (xem parseKanjiLessons).
+ */
 export function parseKanji(text: string, opts: IdOptions = {}): Kanji[] {
   return contentLines(text)
     .filter((line) => !line.startsWith('## '))
     .map((line) => {
-      const [no, char, hv, on, kun, words] = cells(line);
+      const [no, char, hv, on, kun, words, story] = cells(line);
       if (!/^\d+$/.test(no) || !char) fail('chữ Hán', line);
       return {
         id: idOf(opts, `kj-${no}`),
@@ -180,6 +193,7 @@ export function parseKanji(text: string, opts: IdOptions = {}): Kanji[] {
         hanviet: hv === '—' ? '' : hv,
         on: splitList(on),
         kun: splitList(kun),
+        story: story || undefined,
         words: (words ?? '')
           .split('//')
           .map((w) => w.trim())
@@ -220,9 +234,10 @@ function parseExample(body: string, label?: string): Example {
 
 /**
  * Dòng: `=== id|tên|nhãn|phần`, `> giới thiệu`, `T tên bảng` + `| ô | ô`, `P số|mẫu|nghĩa|ghi chú`,
- * `E[nhãn] câu|nghĩa`, `N ghi chú`, `- ý giải thích`, `X[nhãn] câu|nghĩa` (ví dụ của ý giải thích ngay trên).
+ * `E[nhãn] câu|nghĩa`, `N ghi chú`, `- ý giải thích`, `X[nhãn] câu|nghĩa` (ví dụ của ý giải thích ngay trên),
+ * `S công thức kết hợp`, `Q[nhãn] câu tiếng Việt|đáp án tiếng Nhật` (bài dịch sang tiếng Nhật).
  * Bảng `T` đặt trước mọi mẫu thì thuộc cả bài; đặt sau một mẫu `P` thì thuộc mẫu đó (trước ví dụ: hiện ở đầu mẫu,
- * sau ví dụ/giải thích: hiện ở cuối mẫu).
+ * sau ví dụ/giải thích: hiện ở cuối mẫu). Ý giải thích viết trước mọi câu ví dụ thì hiện trước câu ví dụ.
  */
 export function parseGrammar(text: string): GrammarSection[] {
   const sections: GrammarSection[] = [];
@@ -261,7 +276,17 @@ export function parseGrammar(text: string): GrammarSection[] {
       p.note = p.note ? `${p.note} ${line.slice(2).trim()}` : line.slice(2).trim();
     } else if (line.startsWith('-')) {
       if (!p) fail('ý giải thích (chưa có mẫu P)', line);
+      if (!p.points && p.examples.length === 0) p.pointsFirst = true;
       (p.points ??= []).push({ text: line.slice(1).trim(), examples: [] });
+    } else if (line.startsWith('S ')) {
+      const q = p ?? fail('công thức (chưa có mẫu P)', line);
+      (q.forms ??= []).push(line.slice(2).trim());
+    } else if (line.startsWith('Q')) {
+      const m = line.match(/^Q(?:\[(.+?)\])?\s+(.*)$/) ?? fail('bài dịch', line);
+      const [vi, jp] = cells(m[2]);
+      if (!vi || !jp) fail('bài dịch (cần câu tiếng Việt | đáp án)', line);
+      const q = p ?? fail('bài dịch (chưa có mẫu P)', line);
+      (q.practice ??= []).push({ jp, vi, label: m[1] });
     } else if (line.startsWith('X')) {
       const m = line.match(/^X(?:\[(.+?)\])?\s+(.*)$/) ?? fail('ví dụ của ý giải thích', line);
       const point = p?.points?.at(-1) ?? fail('ví dụ của ý giải thích (chưa có dòng -)', line);

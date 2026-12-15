@@ -5,6 +5,7 @@ import { ChoiceQuiz } from '../components/ChoiceQuiz';
 import { Flashcards } from '../components/Flashcards';
 import { Link } from '../components/Link';
 import { ProgressBar } from '../components/ProgressBar';
+import { RichText } from '../components/RichText';
 import { SpeakButton } from '../components/SpeakButton';
 import { TabBar } from '../components/TabBar';
 import { VoiceNotice } from '../components/VoiceNotice';
@@ -114,6 +115,11 @@ export function KanjiList({ kanji }: { kanji: Kanji[] }) {
               <span className="kanji-hv">{k.hanviet || <span className="muted small">quốc tự</span>}</span>
             </div>
             <div className="kanji-body">
+              {k.story && (
+                <p className="kanji-story small">
+                  <RichText text={k.story} />
+                </p>
+              )}
               <dl className="readings">
                 <div>
                   <dt>On</dt>

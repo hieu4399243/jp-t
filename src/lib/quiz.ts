@@ -1,5 +1,5 @@
 import type { KanaChar } from '../data/kana';
-import type { GrammarPattern, GrammarSection, Kanji, Radical, VocabSet, Word } from '../data/types';
+import type { Example, GrammarPattern, GrammarSection, Kanji, Radical, VocabSet, Word } from '../data/types';
 import { sample, shuffle } from './random';
 
 export interface ChoiceQuestion {
@@ -200,9 +200,21 @@ export function patternLabel(section: GrammarSection, p: GrammarPattern): string
   return section.part === 'tro-tu' ? `「${p.pattern}」${p.meaning}` : p.pattern;
 }
 
-/** Các kiểu bài dùng được cho một phần (trợ từ không có "Mẫu → Nghĩa" vì mẫu trùng nhau). */
+/**
+ * Câu dùng để ra đề của một mẫu: câu ví dụ và câu trong bài dịch sang tiếng Nhật (N3: câu ví dụ của sách
+ * không có bản dịch, còn bài dịch có sẵn cả câu tiếng Việt lẫn đáp án tiếng Nhật).
+ */
+export function grammarSentences(p: GrammarPattern): Example[] {
+  return [...p.examples, ...(p.practice ?? [])];
+}
+
+/**
+ * Các kiểu bài dùng được cho một phần: trợ từ không có "Mẫu → Nghĩa" vì mẫu trùng nhau;
+ * không có câu nào kèm nghĩa tiếng Việt thì bỏ "Dịch câu".
+ */
 export function grammarModesFor(section: GrammarSection) {
-  return grammarQuizModes.filter((m) => !(m.id === 'mau-nghia' && section.part === 'tro-tu'));
+  const hasVi = section.patterns.some((p) => grammarSentences(p).some((e) => e.vi));
+  return grammarQuizModes.filter((m) => !(m.id === 'mau-nghia' && section.part === 'tro-tu') && !(m.id === 'dich-cau' && !hasVi));
 }
 
 export function buildGrammarQuestions(
@@ -227,16 +239,18 @@ export function buildGrammarQuestions(
     }));
   }
 
-  const examples = own.flatMap((x) => x.p.examples.map((e, i) => ({ ...x, e, key: `${section.id}-${x.p.no}-${i}` })));
-  const allExamples = [...examples, ...others.flatMap((x) => x.p.examples.map((e) => ({ ...x, e, key: '' })))];
-  return sample(examples, count, rand).map((x) => {
+  const examples = own.flatMap((x) => grammarSentences(x.p).map((e, i) => ({ ...x, e, key: `${section.id}-${x.p.no}-${i}` })));
+  const allExamples = [...examples, ...others.flatMap((x) => grammarSentences(x.p).map((e) => ({ ...x, e, key: '' })))];
+  // "Dịch câu" chỉ hỏi những câu có nghĩa tiếng Việt.
+  const asked = mode === 'dich-cau' ? examples.filter((x) => x.e.vi) : examples;
+  return sample(asked, count, rand).map((x) => {
     const base = {
       key: x.key,
       prompt: x.e.jp,
       promptJp: true,
       promptLong: true,
       speakText: x.e.jp,
-      explain: `${label(x)} — ${x.e.vi}`,
+      explain: x.e.vi ? `${label(x)} — ${x.e.vi}` : label(x),
     };
     if (mode === 'dich-cau') {
       return { ...base, ...choice(x.e.vi, distractors(x, [examples, allExamples], (y) => y.e.vi, rand), rand) };

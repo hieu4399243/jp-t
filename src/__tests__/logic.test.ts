@@ -3,6 +3,7 @@ import { plainText } from '../components/RichText';
 import { allKana } from '../data/kana';
 import { defaultTab, findSet as findSetIn, levelTabs, makeKanjiSets, sectionsOf as sectionsIn } from '../data/level';
 import { coBan } from '../data/co-ban';
+import { n3 } from '../data/n3';
 import { n5 } from '../data/n5';
 import { makeHanviet, parseAnalysis, parseCounters, parseGrammar, parseKanji, parseKanjiLessons, parseVocab } from '../data/parse';
 import { posLabel } from '../data/pos';
@@ -15,6 +16,7 @@ import {
   buildRadicalQuestions,
   buildVocabQuestions,
   grammarModesFor,
+  grammarSentences,
   kanjiQuizModes,
   patternLabel,
   vocabQuizModes,
@@ -190,6 +192,24 @@ describe('trắc nghiệm chữ Hán, bộ thủ, ngữ pháp, kana', () => {
     }
   });
 
+  it.each(n3.grammarSections.map((s) => [s.id, s] as const))('ngữ pháp N3 %s: đề lấy cả câu trong bài dịch', (_id, s) => {
+    expect(grammarModesFor(s).map((m) => m.id)).toEqual(['cach-dung', 'dich-cau', 'mau-nghia']);
+    const all = s.patterns.flatMap((p) => grammarSentences(p).map((e) => ({ p, e })));
+    const dich = buildGrammarQuestions(s, n3.grammarSections, 'dich-cau', 1000, seeded(4));
+    // Câu ví dụ của sách N3 không có nghĩa: "Dịch câu" chỉ hỏi câu trong bài dịch.
+    expect(dich).toHaveLength(all.filter((x) => x.e.vi).length);
+    for (const q of dich) {
+      expectValid(q);
+      expect(q.options[q.answer]).toBe(all.find((x) => x.e.jp === q.prompt)!.e.vi);
+    }
+    const cach = buildGrammarQuestions(s, n3.grammarSections, 'cach-dung', 1000, seeded(4));
+    expect(cach).toHaveLength(all.length);
+    for (const q of cach) {
+      expectValid(q);
+      expect(q.options[q.answer]).toBe(all.find((x) => x.e.jp === q.prompt)!.p.pattern);
+    }
+  });
+
   it('trợ từ: không có bài "Mẫu → Nghĩa" vì mẫu nào cũng giống nhau', () => {
     const ni = grammarSections.find((s) => s.id === 'tro-tu-ni')!;
     expect(grammarModesFor(ni).map((m) => m.id)).not.toContain('mau-nghia');
@@ -316,6 +336,57 @@ describe('đọc dữ liệu', () => {
       { text: '☆ Thường là tha động từ.', examples: [{ jp: '私は来年日本に行くはずです。', vi: '', label: '×' }] },
     ]);
     expect(() => parseGrammar('=== a | b | c | p1\nP 1 | x | y |\nX câu | nghĩa')).toThrow(/sai định dạng/);
+  });
+
+  it('N3: câu ví dụ thêm, âm Hán Việt theo sách, câu chuyện gợi nhớ chữ Hán', () => {
+    const [set] = parseVocab(
+      [
+        '## c1-bai-1|Chương 1 · Bài 1|第1章 第1課|1|bai-hoc|word',
+        '次回|じかい|lần sau||次回は気をつけます。|Lần sau tôi sẽ chú ý hơn.|N|THỨ HỒI',
+        '+ 次回の会議|Cuộc họp lần sau',
+        '+ 次回もよろしく。|Lần sau cũng mong được giúp đỡ.',
+        'ぎりぎり||sát nút||ぎりぎり間に合った。|Kịp sát nút.|PT|',
+      ].join('\n'),
+      { level: 'n3', hanviet: () => 'Tự Ghép' },
+    );
+    expect(set.words[0]).toMatchObject({ hanviet: 'Thứ Hồi', pos: 'N', example: { jp: '次回は気をつけます。' } });
+    expect(set.words[0].moreExamples?.map((e) => e.vi)).toEqual(['Cuộc họp lần sau', 'Lần sau cũng mong được giúp đỡ.']);
+    // Sách không ghi âm thì dùng âm tự ghép.
+    expect(set.words[1].hanviet).toBe('Tự Ghép');
+    expect(set.words[1].moreExamples).toBeUndefined();
+    expect(posLabel('N/Nする')).toBe('Danh từ / Danh từ + する');
+    expect(() => parseVocab('## a|A|あ|x|bai-hoc|word\n+ câu|nghĩa')).toThrow(/sai định dạng/);
+
+    const [k] = parseKanji('001|回|HỒI|カイ、エ|まわ・る、まわ・す|回す;まわす;xoay|**XOAY 回** chuyển tình hình');
+    expect(k).toMatchObject({ kun: ['まわ・る', 'まわ・す'], story: '**XOAY 回** chuyển tình hình' });
+    expect(parseKanji('001|力|LỰC|リョク|ちから|力;ちから;sức mạnh')[0].story).toBeUndefined();
+  });
+
+  it('N3: công thức kết hợp, giải thích trước ví dụ, bài dịch', () => {
+    const [s] = parseGrammar(
+      [
+        '=== c1-bai-1 | Bài 1 | 1·1 | c1',
+        'P 1 | ～ように | Để V |',
+        'S Vる / Vない ＋ **ように**',
+        '- Nói về mục đích.',
+        'E[①] 忘れないようにメモする。',
+        'Q[①] Hãy cẩn thận để không bị nhầm đường nhé. | 道を間違えないように気を付けてね。',
+        'P 2 | ～って | Nghe nói |',
+        'E 晴れだって。| Nghe nói trời nắng.',
+        '- Trích dẫn.',
+      ].join('\n'),
+    );
+    const [a, b] = s.patterns;
+    expect(a).toMatchObject({
+      forms: ['Vる / Vない ＋ **ように**'],
+      pointsFirst: true,
+      examples: [{ jp: '忘れないようにメモする。', vi: '', label: '①' }],
+      practice: [{ vi: 'Hãy cẩn thận để không bị nhầm đường nhé.', jp: '道を間違えないように気を付けてね。', label: '①' }],
+    });
+    expect(b.pointsFirst).toBeUndefined();
+    expect(grammarSentences(a).map((e) => e.jp)).toEqual(['忘れないようにメモする。', '道を間違えないように気を付けてね。']);
+    expect(() => parseGrammar('=== a | b | c | c1\nP 1 | x | y |\nQ chỉ có câu tiếng Việt')).toThrow(/sai định dạng/);
+    expect(() => parseGrammar('=== a | b | c | c1\nS Vる')).toThrow(/sai định dạng/);
   });
 
   it('báo lỗi khi sai định dạng', () => {

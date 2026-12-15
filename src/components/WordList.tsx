@@ -93,17 +93,18 @@ export function WordList({ words, compact, extra }: Props) {
                         <RichText text={w.note} />
                       </div>
                     )}
-                    {w.example && (
-                      <div className="example">
-                        <div className="jp">
-                          <span>
-                            <Highlighted sentence={w.example.jp} word={w.word} />
-                          </span>
-                          <SpeakButton text={w.example.jp} size="sm" label="Nghe câu ví dụ" />
+                    {w.example &&
+                      [w.example, ...(w.moreExamples ?? [])].map((ex, i) => (
+                        <div key={i} className="example">
+                          <div className="jp">
+                            <span>
+                              <Highlighted sentence={ex.jp} word={w.word} />
+                            </span>
+                            <SpeakButton text={ex.jp} size="sm" label="Nghe câu ví dụ" />
+                          </div>
+                          <div className="muted small">{ex.vi}</div>
                         </div>
-                        <div className="muted small">{w.example.vi}</div>
-                      </div>
-                    )}
+                      ))}
                   </>
                 )}
                 {extra && <div className="word-extra">{extra(w)}</div>}
