@@ -2,6 +2,7 @@
  * Đăng nhập Google và lưu tiến độ học, sổ tay, lộ trình học vào tài khoản (Firebase Auth + Firestore, tài liệu users/<uid>).
  *
  * - Chưa đăng nhập: mọi thứ vẫn lưu trong localStorage như trước; Firebase chưa được tải.
+ * - Phiên đăng nhập lưu trên máy (Firebase giữ trong IndexedDB): mở lại web trên máy đó là vẫn đăng nhập, đến khi bấm Đăng xuất.
  * - Đăng nhập lần đầu trên một máy: tiến độ đang có trên máy được gộp vào tài khoản.
  * - Máy đã liên kết với tài khoản: lấy dữ liệu trong tài khoản làm chuẩn, trừ khi máy còn thay đổi chưa kịp lưu lên (thì gộp).
  * - Đang đăng nhập: thay đổi được gom lại và lưu lên vài giây một lần (và ngay khi đóng tab); thay đổi từ máy khác được tải về ngay.
@@ -35,6 +36,11 @@ export interface Account {
 
 /** uid của tài khoản mà dữ liệu trên máy đang là bản sao. */
 const LINK_KEY = 'jpt-cloud-uid';
+/**
+ * Tên, email, ảnh của tài khoản đang đăng nhập trên máy. Ghi ngay khi đăng nhập (trước khi tải dữ liệu tài khoản):
+ * mở lại web là biết máy đang đăng nhập, hiện ảnh đại diện ngay trong lúc Firebase khôi phục phiên.
+ */
+const USER_KEY = 'jpt-cloud-user';
 /** "1" khi máy có thay đổi chưa lưu lên tài khoản. */
 const DIRTY_KEY = 'jpt-cloud-dirty';
 /** Gom thay đổi: lưu lên tối đa một lần mỗi 4 giây (gói miễn phí của Firestore giới hạn số lần ghi mỗi ngày). */
@@ -176,14 +182,31 @@ function profileOf(user: User): AccountUser {
   return { name: user.displayName || user.email || 'Bạn', email: user.email ?? '', photo: user.photoURL ?? undefined };
 }
 
+function savedUser(): AccountUser | null {
+  try {
+    const u = JSON.parse(storageGet(USER_KEY) ?? 'null') as Partial<AccountUser> | null;
+    if (!u || typeof u.name !== 'string' || !u.name) return null;
+    return { name: u.name, email: typeof u.email === 'string' ? u.email : '', photo: typeof u.photo === 'string' ? u.photo : undefined };
+  } catch {
+    return null;
+  }
+}
+
+const SESSION_LOST = 'Phiên đăng nhập trên máy này đã hết. Bấm "Tiếp tục với Google" để đăng nhập lại, tiến độ học trên máy vẫn còn và sẽ được gộp vào tài khoản.';
+
 async function onUser(user: User | null) {
   const mine = ++session;
   stopSync();
   if (!user || !fb) {
-    setAccount({ status: 'guest', user: undefined, saving: false });
+    // Máy nhớ là đang đăng nhập mà Firebase không còn phiên (bị thu hồi, trình duyệt xoá dữ liệu đăng nhập): báo để người dùng biết.
+    const lost = savedUser() !== null;
+    storageSet(USER_KEY, null);
+    setAccount({ status: 'guest', user: undefined, saving: false, ...(lost ? { error: SESSION_LOST } : {}) });
     return;
   }
-  setAccount({ status: 'syncing', user: profileOf(user), error: undefined });
+  const profile = profileOf(user);
+  storageSet(USER_KEY, JSON.stringify(profile));
+  setAccount({ status: 'syncing', user: profile, error: undefined });
   const { doc, getDoc, onSnapshot } = fb.fsMod;
   const ref = doc(fb.db, 'users', user.uid);
   try {
@@ -304,6 +327,8 @@ export async function signOut() {
     return;
   session++;
   stopSync();
+  // Xoá trước khi gọi Firebase: lúc Firebase báo "đã đăng xuất" thì không nhầm là phiên bị mất.
+  storageSet(USER_KEY, null);
   await fb.authMod.signOut(fb.auth);
   storageSet(LINK_KEY, null);
   storageSet(DIRTY_KEY, null);
@@ -322,9 +347,10 @@ export function initCloud() {
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden' && timer) void upload();
   });
-  if (storageGet(LINK_KEY)) {
-    // Máy đã đăng nhập trước đó: khôi phục phiên.
-    setAccount({ status: 'loading' });
-    loadFirebase().catch((err: unknown) => setAccount({ status: 'guest', error: messageOf(err) }));
+  const user = savedUser();
+  if (user || storageGet(LINK_KEY)) {
+    // Máy đã đăng nhập trước đó: khôi phục phiên (Firebase lưu phiên trên máy), hiện sẵn ảnh đại diện trong lúc chờ.
+    setAccount({ status: 'loading', user: user ?? undefined });
+    loadFirebase().catch((err: unknown) => setAccount({ status: 'guest', user: undefined, error: messageOf(err) }));
   } else setAccount({ status: 'guest' });
 }

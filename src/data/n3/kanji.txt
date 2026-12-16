@@ -2,7 +2,8 @@
 # Tiêu đề bài: ## slug|tên bài
 # Dòng: số|chữ|âm Hán Việt|âm On (、)|âm Kun (、, ・ tách đuôi okurigana)|từ ví dụ: từ;kana;nghĩa // ...|câu chuyện gợi nhớ
 # Câu chuyện gợi nhớ: chữ in hoa kèm chữ Hán/bộ thủ được tô đậm như trong sách (**...**).
-# Từ có trợ từ trong ngoặc như "（が）割れる": cột kana chỉ ghi cách đọc của từ.
+# Từ có trợ từ trong ngoặc như "（が）割れる": cột kana chỉ ghi cách đọc của từ. Chữ có hai âm Hán Việt ghi "TRUYỀN, TRUYỆN".
+# Nét sổ trong câu chuyện ghi bằng 丨. Đã sửa lỗi in của sách: âm On của 吸 "きゅう" → "キュウ"; câu chuyện của 由 "LÝ DO 田" → "LÝ DO 由".
 
 ## c1-bai-1|Chương 1 · Bài 1
 001|回|HỒI|カイ、エ|まわ・る、まわ・す|回す;まわす;xoay, vặn, chuyền, chuyển // 回る;まわる;xoay quanh, đi vòng quanh, quay // 回収;かいしゅう;thu hồi, thu gom // 次回;じかい;lần sau, lần tiếp theo // 遠回り;とおまわり;đi đường vòng, vòng vo|**XOAY 回** chuyển tình hình **XUNG QUANH 囗** chỉ bằng 1 lời **NÓI 口**
@@ -46,3 +47,349 @@
 035|温|ÔN|オン|あたた・かい、あたた・まる、あたた・める|（が）温まる;あたたまる;ấm lên, trở nên ấm // （を）温める;あたためる;làm ấm, hâm nóng // 温かい;あたたかい;ấm áp // 温度;おんど;nhiệt độ|Đổ **NƯỚC 氵** vào **ĐĨA 皿** và để dưới ánh nắng **MẶT TRỜI 日**, nước sẽ **ẤM 温** lên
 036|消|TIÊU|ショウ|き・える、け・す|消す;けす;tắt, xóa, dập tắt // 消える;きえる;bị tắt, biến mất, tan biến, mất dấu // 取り消す;とりけす;hủy bỏ, xóa bỏ // 消費量;しょうひりょう;lượng tiêu thụ, mức tiêu dùng|Dưới mặt **NƯỚC 氵**, ánh **TRĂNG 月** **NHỎ ⺌** dần **TIÊU 消** tan
 037|液|DỊCH|エキ||血液;けつえき;máu, huyết dịch // 血液型;けつえきがた;nhóm máu|Bị mất **NƯỚC 氵** vào lúc nửa **ĐÊM 夜** nên phải đi truyền **DỊCH 液**
+
+## c2-bai-1|Chương 2 · Bài 1
+038|干|CAN|カン|ほ・す、ひ・る|干す;ほす;phơi, làm khô|**MỘT 一** lần uống **MƯỜI 十** can rượu thì **KHÔ 干** họng luôn
+039|刊|SAN|カン||週刊誌;しゅうかんし;tạp chí tuần, tạp chí xuất bản hàng tuần // 朝刊;ちょうかん;báo sáng, báo phát hành vào buổi sáng|Chém **TẬP SAN 刊** **KHÔ 干** khan bằng 1 con **DAO 刂**
+040|平|BÌNH|ヘイ、ビョウ|たい・ら、ひら|平均;へいきん;bình quân, trung bình // 平日;へいじつ;ngày thường // 平和;へいわ;hòa bình, yên bình // 平気;へいき;bình tĩnh, thản nhiên, không hề hấn gì // 平凡;へいぼん;bình thường, tầm thường, không có gì đặc biệt // 平方メートル;へいほうメートル;mét vuông|Gieo 2 hạt thóc 丷 **KHÔ 干** trên đồng **BẰNG 平**
+041|汗|HÃN|カン|あせ|汗;あせ;mồ hôi|Những giọt **MỒ HÔI 汗** và **NƯỚC 氵** mắt đã **KHÔ 干** trên trang giấy
+042|泣|KHẤP|キュウ|な・く|泣く;なく;khóc, rơi nước mắt|Dẫu có **KHÓC 泣**, **NƯỚC 氵** mắt rơi vẫn phải **ĐỨNG 立** vững
+043|泊|BẠC|ハク|と・まる、と・める|泊まる;とまる;trọ lại, ở lại qua đêm|Tôi chỉ cần 1 chỗ **TRỌ 泊**, 1 ít **NƯỚC 氵** uống và cơm **TRẮNG 白** để sống qua ngày
+044|舌|THIỆT|ゼツ|した|舌;した;lưỡi|
+045|活|HOẠT|カツ||活動;かつどう;hoạt động, sự vận động // 活躍;かつやく;hoạt động năng nổ, thành công trong lĩnh vực nào đó // 活気;かっき;sự sôi động, náo nhiệt, đầy sức sống // 生活費;せいかつひ;chi phí sinh hoạt, tiền sinh hoạt hàng ngày|**LƯỠI 舌** cần có **NƯỚC 氵** mới **HOẠT 活** động linh hoạt được
+046|辞|TỪ|ジ|や・める|辞める;やめる;từ bỏ, nghỉ việc, thôi học // お辞儀;おじぎ;cúi chào // 辞書;じしょ;từ điển|Dù phải **TỪ 辞** chức do miệng **LƯỠI 舌** thế gian, tôi tự tin có thể tự **LẬP 立** nghiệp với **MƯỜI 十** năm kinh nghiệm
+047|固|CỐ|コ|かた・める、かた・まる、かた・い|固い;かたい;cứng (đầu), cứng nhắc // 固まる;かたまる;đông lại, cứng lại, trở nên vững chắc|**CỐ ĐỊNH 固** bức tường **XUNG QUANH 囗** thành **CỔ 古**
+048|個|CÁ|コ||個人;こじん;cá nhân, mỗi người riêng lẻ|Những **CÁ 個** **NHÂN 亻** chỉ sống trong 4 bức tường 囗 thường có tính **CỔ 古** hủ
+049|苦|KHỔ|ク|にが・い、にが・る、くる・しい、くる・しむ、くる・しめる|苦しむ;くるしむ;đau khổ, khổ sở, vật lộn với điều gì đó // 苦しい;くるしい;khó chịu, đau đớn, khổ sở // 苦い;にがい;đắng // 苦労;くろう;gian khổ, vất vả, khó khăn|**THẢO 艹** dược **CỔ 古** này rất **ĐẮNG 苦**
+050|適|THÍCH|テキ||適当;てきとう;phù hợp, thích hợp|Đi con đường 辶 **ĐẦU 亠** tiên trong **TÁM 丷** con đường là **THÍCH HỢP 適** nhất để tới **THÀNH 冂** **CỔ 古**
+
+## c2-bai-2|Chương 2 · Bài 2
+051|意|Ý|イ||意義;いぎ;ý nghĩa, giá trị // 意志;いし;ý chí, quyết tâm // 意識;いしき;ý thức, nhận thức, để ý đến điều gì đó // 意外;いがい;ngoài dự kiến, bất ngờ, không ngờ tới // 得意;とくい;giỏi, tự tin về lĩnh vực nào đó, sở trường|Ý 意 kiến là những **ÂM THANH 音** phát ra từ **TRÁI TIM 心**
+052|識|THỨC|シキ||意識;いしき;ý thức, nhận thức // 常識;じょうしき;kiến thức thông thường, lẽ thường // 知識;ちしき;tri thức, kiến thức|**TIẾNG 音** **NÓI 言** mà có **TRI THỨC 識** thì sắc bén như **GIÁO MÁC 戈**
+053|職|CHỨC|ショク||就職;しゅうしょく;tìm việc, xin việc // 職業;しょくぎょう;nghề nghiệp, công việc chính // 退職;たいしょく;nghỉ việc, từ chức, thôi việc // 職員;しょくいん;nhân viên, cán bộ|Trong **CÔNG VIỆC 職**, phải biết lắng **NGHE 耳**, lên **TIẾNG 音** đúng lúc, và dùng **VŨ KHÍ 戈** đấu tranh khi cần
+054|接|TIẾP|セツ|つ・ぐ|直接;ちょくせつ;trực tiếp // 面接;めんせつ;phỏng vấn // 間接的;かんせつてき;một cách gián tiếp|Không nên **TIẾP XÚC 接** bằng **TAY 扌** khi đang **ĐỨNG 立** cạnh **PHỤ NỮ 女**
+055|翌|DỰC|ヨク||翌～;よく～;(hôm) sau, (năm) sau // 翌朝;よくちょう/よくあさ;sáng hôm sau // 翌日;よくじつ;ngày hôm sau // 翌年;よくねん/よくとし;năm sau|Dù hôm nay mệt mỏi, nhưng ngày **TIẾP 翌** theo, chú chim sẽ lại **ĐỨNG 立** dậy rồi dang **CÁNH 羽** bay đi
+056|産|SẢN|サン|う・む、う・まれる、うぶ|お土産;おみやげ;quà lưu niệm // 産む;うむ;sinh ra, đẻ // 産業;さんぎょう;ngành công nghiệp // 生産;せいさん;sản xuất // 倒産;とうさん;phá sản // ベトナム産;ベトナムさん;sản xuất/ trồng ... ở Việt Nam|**ĐỨNG 立** vững trong giới tài **PHIỆT 丿** với **SẢN NGHIỆP 産** do người **SINH 生** ra mình để lại
+057|位|VỊ|イ|くらい|位置;いち;vị trí, địa điểm|**NGƯỜI 亻** nào thì **ĐỨNG 立** đúng **VỊ TRÍ 位** của người đó
+058|倍|BỘI|バイ||倍;ばい;lần, gấp... // ～倍;～ばい;gấp ～ lần, tăng lên ～ lần|**NGƯỜI 亻** **ĐỨNG 立** lên bục thì lời **NÓI 口** có trọng lượng gấp **BỘI 倍**
+059|候|HẬU|コウ|そうろう|気候;きこう;khí hậu|**NGƯỜI 亻** đang **ĐỨNG THẲNG 丨** bắn **TÊN 矢** là cậu **YU ユ**, sống ở vùng **KHÍ HẬU 候** ôn hòa
+060|仮|GIẢ|カ、ケ|かり|仮定;かてい;giả định, giả thiết|**CON NGƯỜI 亻** luôn **PHẢN ĐỐI 反** những hành vi **GIẢ 仮** dối
+061|任|NHIỆM|ニン|まか・せる、まか・す|任せる;まかせる;giao phó, ủy thác, để ai đó tự lo liệu // 責任;せきにん;trách nhiệm, nghĩa vụ, bổn phận // 担任;たんにん;giáo viên chủ nhiệm, người phụ trách // 全責任;ぜんせきにん;toàn bộ trách nhiệm, chịu trách nhiệm hoàn toàn // 無責任;むせきにん;vô trách nhiệm|**NGƯỜI 亻** đang phẩy 丿 tay ra hiệu là một **SĨ 士** quan có **TRÁCH NHIỆM 任**
+062|件|KIỆN|ケン||件;けん;vụ việc, sự kiện, vấn đề // 事件;じけん;sự kiện, vụ án // 条件;じょうけん;điều kiện, điều khoản // 無条件;むじょうけん;vô điều kiện, không có điều kiện ràng buộc|Điều **KIỆN 件** để tham gia là **NGƯỜI 亻** phải dắt theo **BÒ 牛**
+063|直|TRỰC|チョク、ジキ|ただ・ちに、なお・す、なお・る|直す;なおす;sửa chữa, chỉnh sửa // 直る;なおる;được sửa, được chữa // ～直す;～なおす;làm lại // 正直;しょうじき;thành thật, trung thực // 素直;すなお;ngoan ngoãn; thẳng thắn // 直接;ちょくせつ;trực tiếp // 直前;ちょくぜん;ngay trước|10 十 con **MẮT 目** chờ xem livestream **L TRỰC 直** tiếp
+064|値|TRỊ|チ|ね、あたい|値段;ねだん;giá cả // 値上げ;ねあげ;sự tăng giá // 値下げ;ねさげ;sự giảm giá // 価値;かち;giá trị|Con **NGƯỜI 亻** **TRỰC 直** tiếp tạo ra giá **TRỊ 値**
+
+## c2-bai-3|Chương 2 · Bài 3
+065|他|THA|タ|ほか|他;ほか;khác, ngoài ra, cái khác // 他人;たにん;người khác, người không liên quan|**NGƯỜI 亻** khôn cũng khó mà biết được **DÃ 也** tâm của **NGƯỜI KHÁC 他**
+066|伝|TRUYỀN, TRUYỆN|デン|つた・わる、つた・える、つた・う|伝える;つたえる;truyền đạt, thông báo, kể lại // 伝わる;つたわる;được truyền đi, lan truyền // 手伝う;てつだう;giúp đỡ, hỗ trợ // 手伝い;てつだい;sự giúp đỡ // 伝統的;でんとうてき;mang tính truyền thống // 伝言;でんごん;lời nhắn, tin nhắn truyền lại cho ai đó // 宣伝;せんでん;tuyên truyền, quảng bá, quảng cáo|**TRUYỀN 伝** thụ cho **NGƯỜI 亻** bạn **HAI 二** bí quyết của **RIÊNG MÌNH 厶**
+067|似|TỰ|ジ|に・る|似合う;にあう;hợp, phù hợp, vừa vặn // 真似;まね;bắt chước, làm theo, mô phỏng|Con **NGƯỜI 亻** vốn **DĨ 以** là **GIỐNG NHAU 似**
+068|信|TÍN|シン||信じる;しんじる;tin tưởng, tin // 信号;しんごう;đèn giao thông, tín hiệu // 信用;しんよう;sự tín nhiệm, tin dùng // 自信;じしん;tự tin // 受信;じゅしん;nhận tín hiệu, nhận tin nhắn, email,... // 送信;そうしん;gửi tin nhắn, gửi tín hiệu, truyền tải thông tin // 通信;つうしん;truyền thông, truyền tin // 返信;へんしん;trả lời tin nhắn, phản hồi, hồi âm|Làm **NGƯỜI 亻** đã **NÓI 言** là phải giữ chữ **TÍN 信**
+069|許|HỨA|キョ|ゆる・す|許す;ゆるす;tha thứ, cho phép, bỏ qua lỗi lầm // 許可;きょか;sự cho phép, cấp phép, chấp thuận // 免許;めんきょ;giấy phép, bằng cấp|Không **CHO PHÉP 許** **NÓI 言** chuyện vào giờ nghỉ **TRƯA 午**
+070|訳|DỊCH|ヤク|わけ|訳す;やくす;dịch, chuyển ngữ // 申し訳ない;もうしわけない;xin lỗi // 通訳;つうやく;thông dịch, phiên dịch // 翻訳;ほんやく;biên dịch, dịch văn bản // 訳;わけ;lý do, nguyên nhân, ý nghĩa|Người phiên **DỊCH 訳** cần phải **CÂN ĐO 尺** từng **LỜI NÓI 言** để truyền tải đúng ý nghĩa
+071|誌|CHÍ|シ||雑誌;ざっし;tạp chí // 週刊誌;しゅうかんし;tạp chí hàng tuần|Tạp **CHÍ 誌** **NÓI 言** về 1 người học **SĨ 士** **TÂM 心** huyết
+072|認|NHẬN|ニン|みと・める|確認;かくにん;xác nhận, kiểm tra lại|**LỜI 言** xác **NHẬN 認** như **MŨI ĐAO 刃** đâm vào **TIM 心**
+073|調|ĐIỀU, ĐIỆU|チョウ|しら・べる、ととの・う、ととの・える|調べる;しらべる;tra cứu, tìm hiểu, điều tra, kiểm tra thông tin // 体調;たいちょう;tình trạng cơ thể, thể trạng, sức khỏe // 強調;きょうちょう;nhấn mạnh, làm nổi bật điều gì đó // 調査;ちょうさ;khảo sát, điều tra // 調子;ちょうし;tình trạng, trạng thái // 調整;ちょうせい;điều chỉnh, sắp xếp lại để phù hợp hơn // 調味料;ちょうみりょう;gia vị|**ĐIỀU TRA 調** những **LỜI 言** bàn tán về vùng **ĐẤT 土** cửa **KHẨU 口** **BIÊN GIỚI 冂**
+074|議|NGHỊ|ギ||不思議;ふしぎ;kỳ lạ, bí ẩn, khó hiểu // 会議;かいぎ;hội nghị, cuộc họp, cuộc thảo luận chính thức|**HỘI NGHỊ 議** này **NÓI 言** về việc đàn **CỪU 𦍌** bị giết bởi 1 kẻ **TAY 手** cầm **GIÁO 戈**
+075|羊|DƯƠNG|ヨウ|ひつじ|羊;ひつじ;con cừu|**VUA 王** bị dính lời nguyền mọc ra 2 sừng và biến thành 1 con **CỪU 羊**
+076|差|SAI|サ|さ・す|差す;さす;giương [ô], chiếu [ánh sáng], nhỏ [thuốc mắt] // 物差し;ものさし;thước đo, thước kẻ, tiêu chuẩn đánh giá // 交差点;こうさてん;ngã tư, giao lộ // 差;さ;sự khác biệt, khoảng cách, chênh lệch // 時差;じさ;chênh lệch múi giờ|Chăn **CỪU 𦍌** bằng roi 丿 ở **CÔNG 工** trường là việc **SAI 差** trái
+077|美|MỸ|ビ|うつく・しい|美しい;うつくしい;đẹp, mỹ lệ // 美術;びじゅつ;mỹ thuật // 美人;びじん;mỹ nhân, người phụ nữ đẹp // 美容院;びよういん;tiệm làm đẹp, tiệm cắt tóc nữ|Con **DÊ 𦍌** có thân hình **TO LỚN 大** thì được coi là **ĐẸP 美**
+
+## c3-bai-1|Chương 3 · Bài 1
+078|相|TƯƠNG, TƯỚNG|ソウ、ショウ|あい|相手;あいて;đối phương // 首相;しゅしょう;thủ tướng // 相談;そうだん;thảo luận, trao đổi, bàn bạc // 相変わらず;あいかわらず;như mọi khi|**ĐỐI PHƯƠNG 相** núp sau cái **CÂY 木** trước **MẮT 目** tôi
+079|箱|TƯƠNG||はこ|箱;はこ;hộp // 筆箱;ふでばこ;hộp bút|Cái **HỘP 箱** **GỖ 木** trước **MẮT 目** tôi được làm bằng **TRÚC 竹**
+080|想|TƯỞNG|ソウ、ソ||感想;かんそう;cảm tưởng, suy nghĩ // 想像;そうぞう;tưởng tượng, hình dung, suy đoán // 予想;よそう;dự đoán, tiên đoán // 発想;はっそう;ý tưởng, sáng tạo // 理想;りそう;lý tưởng // 可哀想;かわいそう;đáng thương, tội nghiệp|**ĐỐI PHƯƠNG 相** thật vô **TÂM 心**, khác xa **TƯỞNG TƯỢNG 想** của tôi
+081|未|VỊ, MÙI|ミ||未来;みらい;tương lai // 未～;み～;chưa ～ // 未経験;みけいけん;chưa có kinh nghiệm|**CÂY 木** con có **MỘT 一** cành **CHƯA 未** đủ lớn
+082|末|MẠT|マツ、バツ|すえ|末っ子;すえっこ;con út trong gia đình // 月末;げつまつ;cuối tháng // 年末;ねんまつ;cuối năm|**CÂY 木** có **MỘT 一** cành dài ở **CUỐI 末** giai đoạn phát triển
+083|札|TRÁT|サツ|ふだ|お札;おさつ;tiền giấy, tờ tiền, tờ bạc // 千円札;せんえんさつ;tờ tiền 1000 yên // 改札;かいさつ;soát vé|Lá **CÂY 木** này mỏng 乚 như **TỜ TIỀN 札**
+084|杯|BÔI|ハイ|さかずき|乾杯;かんぱい;cạn ly|**CỐC 杯** **GỖ 木** **KHÔNG 不** dễ vỡ
+085|検|KIỂM|ケン||検査;けんさ;kiểm tra, xét nghiệm, kiểm định // 検索;けんさく;tìm kiếm thông tin, tra cứu|Người kiểm lâm đi **KIỂM TRA 検** từng **CÂY 木** gỗ quý
+086|査|TRA|サ||検査;けんさ;kiểm tra, xét nghiệm // 調査;ちょうさ;điều tra, khảo sát|**ĐIỀU TRA 査** nguồn gốc **TẤM BIA ĐÁ 且** dưới gốc **CÂY 木**
+087|果|QUẢ|カ|は・たす、は・てる、は・て|果物;くだもの;trái cây, hoa quả // 結果;けっか;kết quả, thành quả // 効果;こうか;hiệu quả, tác dụng // 効果的;こうかてき;mang tính hiệu quả|Ngoài **RUỘNG 田** có **CÂY 木** ăn **QUẢ 果**
+088|葉|DIỆP|ヨウ|は|葉;は;lá cây, lá // 紅葉;もみじ;cây phong lá đỏ, lá phong đỏ // 紅葉;こうよう;lá đỏ, sự chuyển màu sang đỏ của lá cây vào mùa thu // 言葉;ことば;từ ngữ|**CỎ 艹** **CÂY 木** trên **THẾ GIỚI 世** đều có **LÁ 葉**
+089|束|THÚC|ソク|たば|花束;はなたば;bó hoa // 約束;やくそく;lời hứa|Dùng **MIỆNG 口** ngậm chặt **CÂY 木** hoa thì dễ **BÓ 束** hơn
+090|常|THƯỜNG|ジョウ|つね、とこ|常識;じょうしき;thường thức, kiến thức thông thường // 正常;せいじょう;bình thường, không có vấn đề gì, trạng thái ổn định // 日常;にちじょう;thường ngày, hàng ngày // 異常;いじょう;bất thường, khác thường, có vấn đề // 常に;つねに;luôn luôn, lúc nào cũng, thường xuyên // 非常に;ひじょうに;rất, cực kỳ, vô cùng|Khăn **NHỎ ⺌** thì **CHE 冖** **MIỆNG 口**, còn **KHĂN 巾** to thì tôi **THƯỜNG 常** quấn quanh người
+091|独|ĐỘC|ドク|ひと・り|独身;どくしん;độc thân // 独立;どくりつ;độc lập|**ĐỘC THÂN 独** nên ngày ngày chỉ biết chọc **CHÓ 犭**, bắt **SÂU 虫**
+
+## c3-bai-2|Chương 3 · Bài 2
+092|吹|XUY|スイ|ふ・く|吹く;ふく;thổi|**THỔI 吹** bằng **MIỆNG 口** nhưng **THIẾU 欠** lực để tắt lửa
+093|吸|HẤP|キュウ|す・う|呼吸;こきゅう;hô hấp, thở // 吸う;すう;hít vào, hút|3 **NGƯỜI 及** **HÚT 吸** thuốc bằng **MIỆNG 口**
+094|呼|HÔ|コ|よ・ぶ|呼吸;こきゅう;hô hấp, thở // 呼びかける;よびかける;kêu gọi, hô hào // 呼び出す;よびだす;triệu tập, gọi|Người giơ 2 tay vẫy gọi 乎, **MIỆNG 口** **HÔ 呼** to
+095|向|HƯỚNG|コウ|む・く、む・ける、む・かう、む・こう|向ける;むける;hướng về phía // 向く;むく;hướng về, quay về phía nào đó // ～向き;～むき;phù hợp với // 向かう;むかう;tiến về phía, đối diện với～ // 向かい;むかい;phía đối diện, bên kia đường // 西向き/東向き/南向き;にしむき/ひがしむき/みなみむき;hướng về phía Tây/Đông/Nam // 方向;ほうこう;phương hướng|Đi theo **HƯỚNG 向** **ĐƯỜNG KẺ 丿** kia là tới **BIÊN GIỚI 冂** cửa **KHẨU 口**
+096|局|CỤC|キョク||薬局;やっきょく;hiệu thuốc // 結局;けっきょく;kết cục, rốt cuộc, cuối cùng thì // 郵便局;ゆうびんきょく;bưu điện|Dẫu có thành **XÁC CHẾT 尸** thì tôi cũng không **BAO 勹** giờ chịu im **MIỆNG 口** chấp nhận **KẾT CỤC 局**
+097|器|KHÍ|キ|うつわ|楽器;がっき;nhạc cụ // 食器;しょっき;bát đũa, dụng cụ ăn uống // 容器;ようき;đồ đựng, hộp chứa, thùng chứa // 充電器;じゅうでんき;bộ sạc điện, cục sạc|4 cái **MIỆNG 口** **LỚN 大** chính là vũ **KHÍ 器** của mấy bà hàng xóm
+098|君|QUÂN|クン|きみ|君;きみ;cậu, bạn|コ ロ ナ tránh xa **EM 君** ra
+099|否|PHỦ|ヒ|いな|否定;ひてい;phủ định, bác bỏ|Cậu ấy **KHÔNG 不** chịu mở 口 **MIỆNG PHỦ 否** nhận lời vu cáo
+100|告|CÁO|コク|つ・げる|広告;こうこく;quảng cáo // 報告;ほうこく;báo cáo|**BÁO CÁO 告** chuyện con **BÒ ⺧** bị cắn 口 mất đuôi
+101|豆|ĐẬU|トウ、ズ|まめ|豆;まめ;đậu, hạt đậu // 納豆;なっとう;nattou (món đậu nành lên men của Nhật)|Gieo **MỘT 一** hạt 口 xuống bãi **CỎ 䒑**, nó sẽ nảy mầm thành cây **ĐẬU 豆**
+102|頭|ĐẦU|トウ、ズ、ト|あたま、かしら|頭;あたま;đầu // 頭痛;ずつう;đau đầu|Vẽ cái **ĐẦU 頭** bé bằng hạt **ĐẬU 豆** lên **TRANG GIẤY 頁**
+103|登|ĐĂNG|トウ、ト|のぼ・る|登る;のぼる;leo, trèo // 山登り;やまのぼり;leo núi // 登山;とざん;leo núi // 登場;とうじょう;xuất hiện|登 **ĐĂNG** ký thi nhảy 癶 qua cây **ĐẬU 豆**
+104|喜|HỶ|キ|よろこ・ぶ|喜ぶ;よろこぶ;vui mừng // 喜び;よろこび;niềm vui|Mỗi ngày được ăn **MƯỜI 十** hạt **ĐẬU 豆** thì **MIỆNG 口** lúc nào cũng cười **VUI VẺ 喜**
+
+## c3-bai-3|Chương 3 · Bài 3
+105|支|CHI|シ|ささ・える|支払う;しはらう;chi trả // 支給;しきゅう;cấp phát, chu cấp // 支社;ししゃ;chi nhánh công ty // 支出;ししゅつ;chi tiêu, khoản chi // 支店;してん;chi nhánh công ty, chi nhánh cửa hàng // 支度;したく;chuẩn bị, sửa soạn|Đã hỗ trợ **CHI TRẢ 支** **MƯỜI 十** triệu rồi mà **LẠI 又** còn đòi vay thêm
+106|単|ĐƠN|タン||単に;たんに;đơn thuần, chỉ là // 簡単;かんたん;đơn giản // 単語;たんご;từ vựng // 単身;たんしん;đơn thân, một mình // 単純;たんじゅん;đơn giản, mộc mạc|Trồng 3 cây con ⺍ trên **ĐỒNG 田** trong vòng **MƯỜI 十** phút rất **ĐƠN 単** giản
+107|卒|TỐT|ソツ||卒業;そつぎょう;tốt nghiệp // 卒業式;そつぎょうしき;lễ tốt nghiệp|Đứng **ĐẦU 亠** lễ **TỐT NGHIỆP 卒** năm nay là **HAI NGƯỜI 人** 人 toàn điểm **MƯỜI 十**
+108|示|THỊ|ジ、シ|しめ・す|示す;しめす;chỉ ra, cho thấy // 指示;しじ;chỉ thị, hướng dẫn // 展示会;てんじかい;buổi triển lãm, buổi trưng bày|Giơ **HAI 二** ngón tay **NHỎ 小** để ra ám **THỊ 示**
+109|禁|CẤM|キン||～禁止;～きんし;cấm ～ // 駐車禁止;ちゅうしゃきんし;cấm đỗ xe // 禁煙;きんえん;cấm hút thuốc|**CHỈ THỊ 示** “**CẤM 禁** vào **RỪNG 林** ”
+110|察|SÁT|サツ||観察;かんさつ;quan sát // 警察;けいさつ;cảnh sát // 診察;しんさつ;khám bệnh|Cảnh **SÁT 察** đã **CHỈ RA 示** điều bất thường khi dùng **TAY 又** để kiểm tra **THỊT 月** dưới **MÁI NHÀ 宀**
+111|表|BIỂU|ヒョウ|おもて、あらわ・す、あらわ・れる|表れる;あらわれる;biểu hiện, lộ ra // 表す;あらわす;biểu thị, thể hiện // 代表;だいひょう;đại diện // 発表;はっぴょう;phát biểu, công bố // 表情;ひょうじょう;biểu cảm, nét mặt // 表面;ひょうめん;bề mặt, vẻ ngoài // 時刻表;じこくひょう;bảng giờ tàu, lịch trình thời gian|**THỂ HIỆN 表** địa vị qua **QUẦN ÁO 衣** trên **MỘT 一** mảnh **ĐẤT 土**
+112|麦|MẠCH|バク|むぎ|小麦粉;こむぎこ;bột mì|Trên **MỘT 一** mảnh **ĐẤT 土**, những người nông dân đang **ĐI 夂** thu hoạch lúa **MẠCH 麦**
+113|責|TRÁCH|セキ|せ・める|責任;せきにん;trách nhiệm // 無責任;むせきにん;vô trách nhiệm|Chịu **TRÁCH 責** nhiệm trả hết **MỘT 一** món nợ lớn về **ĐẤT 土** đai **TIỀN 貝** bạc
+114|積|TÍCH|セキ|つ・む、つ・もる|（を）積む;つむ;chất lên, tích lũy // （が）積もる;つもる;chất đống, tích tụ // 積極的;せっきょくてき;một cách tích cực|**TÍCH LŨY 積** **LÚA 禾** là **TRÁCH 責** nhiệm của người nông dân
+115|績|TÍCH|セキ||成績;せいせき;thành tích, kết quả học tập|Thành **TÍCH 績** được dệt nên bởi từng **SỢI CHỈ 糸** **TRÁCH 責** nhiệm
+116|負|PHỤ|フ|ま・ける、ま・かす、お・う|負け;まけ;sự thua cuộc // 負ける;まける;thua, bị đánh bại|**THUA 負** bạc nên phải đem bảo **ĐAO ⺈** đổi lấy **TIỀN 貝**
+117|敗|BẠI|ハイ|やぶ・れる|失敗;しっぱい;thất bại|**THẤT BẠI 敗** là vừa mất **TIỀN 貝** lại vừa bị **ĐÁNH 攵**
+118|貯|TRỮ|チョ|た・める、たくわ・える|（を）貯める;ためる;tiết kiệm, tích lũy // （が）貯まる;たまる;được tích lũy, dồn lại // 貯金;ちょきん;tiền tiết kiệm, gửi tiền tiết kiệm|**TÍCH TRỮ 貯** **TIỀN 貝** dưới **MÁI NHÀ 宀** là **CẨN THẬN 丁** nhất
+
+## c4-bai-1|Chương 4 · Bài 1
+119|預|DỰ|ヨ|あず・ける、あず・かる|預ける;あずける;gửi, giao phó // 預かる;あずかる;trông nom, giữ hộ|**GỬI 預** gắm những **DỰ ĐỊNH 予** lên trên **TRANG 頁** giấy
+120|頼|LẠI|ライ|たの・む、たの・もしい、たよ・る|頼む;たのむ;nhờ vả, yêu cầu // 頼る;たよる;dựa dẫm, nhờ cậy // 頼み;たのみ;lời nhờ vả, yêu cầu // 頼もしい;たのもしい;đáng tin cậy // 依頼;いらい;nhờ vả, yêu cầu, ủy thác|Tôi đã **NHỜ 頼** anh **BÓ 束** những **TRANG GIẤY 頁** này lại
+121|願|NGUYỆN|ガン|ねが・う|願う;ねがう;mong muốn, cầu xin|Đứng bên **SƯỜN NÚI 厂** đầy hoa **TRẮNG 白** **NHỎ 小**, cầm **TRANG GIẤY 頁** đọc lời **CẦU NGUYỆN 願**
+122|返|PHẢN|ヘン|かえ・す、かえ・る|返す;かえす;trả lại // 繰り返す;くりかえす;lặp đi lặp lại // 言い返す;いいかえす;đáp lại, cãi lại // 返る;かえる;trở lại, được trả lại // 返信;へんしん;hồi âm, trả lời thư/tin nhắn|**ĐI 辶** lên **SƯỜN NÚI 厂**, **TAY 又** cầm đồ đem **TRẢ LẠI 返**
+123|板|BẢN|ハン、バン|いた|板;いた;tấm ván, tấm gỗ // 看板;かんばん;biển hiệu, bảng quảng cáo // 黒板;こくばん;bảng đen // まな板;まないた;thớt|**PHẢN 反** đối việc chặt **CÂY 木** để làm tấm **VÁN 板**
+124|坂|PHẢN|ハン|さか|坂道;さかみち;đường dốc|Đẩy xe **ĐẤT 土** đi **NGƯỢC 反** lên **CON DỐC 坂**
+125|暖|NOÃN|ダン|あたた・かい、あたた・まる、あたた・める|暖める;あたためる;làm ấm // 暖まる;あたたまる;ấm lên // 暖かい;あたたかい;ấm áp // 暖房;だんぼう;hệ thống sưởi, lò sưởi|Vào **MỘT 一** **NGÀY 日** **ẤM ÁP 暖**, tôi đã đi làm **MÓNG 爫** với **BẠN 友** thân
+126|受|THỤ|ジュ|う・ける、う・かる|受ける;うける;nhận, dự thi, tiếp nhận // 受かる;うかる;đỗ, đậu [kỳ thi] // 受け入れる;うけいれる;chấp nhận, tiếp nhận // 受け付ける;うけつける;tiếp nhận [đơn từ, yêu cầu] // 引き受ける;ひきうける;đảm nhận, tiếp nhận công việc // 受験;じゅけん;dự thi, tham gia kỳ thi // 受信;じゅしん;nhận tin nhắn, nhận email|**NHẬN 受** một **TRẢO 爫** rách tay nên phải dùng **KHĂN CHE 冖** **LẠI 又**
+127|授|THỤ|ジュ|さず・ける、さず・かる|授業;じゅぎょう;buổi học, tiết học // 教授;きょうじゅ;giáo sư, giảng dạy // 授業料;じゅぎょうりょう;học phí|Học sinh dùng **TAY 扌** ghi chép để tiếp **NHẬN 受** kiến thức giáo viên truyền **THỤ 授**
+128|怒|NỘ|ド|おこ・る、いか・る|怒る;おこる;nổi giận, tức giận // 怒り;いかり;cơn giận, sự phẫn nộ // 怒鳴る;どなる;quát tháo, hét lớn|**CÔ GÁI 女** ấy **LẠI 又** đau **TIM 心** vì **TỨC GIẬN 怒**
+129|努|NỖ|ド|つと・める|努力;どりょく;nỗ lực, cố gắng|**CÔ GÁI 女** ấy **LẠI 又** cố hết **SỨC 力** **NỖ LỰC 努**
+130|婚|HÔN|コン||離婚;りこん;ly hôn // 結婚式;けっこんしき;lễ cưới|Người **CON GÁI 女** đổi **HỌ 氏** trong **NGÀY 日** kết **HÔN 婚**
+131|婦|PHỤ|フ||主婦;しゅふ;bà nội trợ // 夫婦;ふうふ;vợ chồng|Một người **PHỤ 婦** **NỮ 女** cầm chổi 帚 quét nhà
+132|案|ÁN|アン||案;あん;đề xuất, ý tưởng // 案内;あんない;hướng dẫn, chỉ dẫn // 提案;ていあん;đề xuất, đề nghị // 答案;とうあん;đáp án // 案外;あんがい;ngoài dự tính, bất ngờ|**PHƯƠNG ÁN 案** **AN TOÀN 安** nhất là trồng **CÂY 木** xanh
+
+## c4-bai-2|Chương 4 · Bài 2
+133|要|YẾU|ヨウ|い・る、かなめ|要る;いる;cần, cần thiết // 重要;じゅうよう;quan trọng // 要求;ようきゅう;yêu cầu, đòi hỏi // 必要;ひつよう;cần thiết // 不要;ふよう;không cần thiết|**CÔ GÁI 女** cất thứ **QUAN TRỌNG 要** vào cái hũ và đậy lại 覀
+134|腰|YÊU|ヨウ|こし|腰;こし;eo, lưng|**THỊT 月** ở vùng **EO 腰** rất **QUAN TRỌNG 要**
+135|煙|YÊN|エン|けむ・る、けむり、けむ・い|煙;けむり;khói // 喫煙;きつえん;hút thuốc // 禁煙;きんえん;cấm hút thuốc; bỏ thuốc/cai thuốc|**KHÓI 煙** **LỬA 火** bốc lên khi giặc **TÂY 覀** vào chiếm **ĐẤT 土**
+136|焼|THIÊU|ショウ|や・く、や・ける|焼く;やく;nướng, đốt cháy // 焼ける;やける;bị cháy, được nướng // 焼き肉;やきにく;thịt nướng // 夕焼け;ゆうやけ;ánh hoàng hôn đỏ rực|Châm **LỬA 火** vào **MƯỜI 十** cọng **CỎ 艹** khô dưới kiềng hình pi π để **NƯỚNG 焼** thịt
+137|談|ĐÀM|ダン||冗談;じょうだん;trò đùa, lời nói đùa // 相談;そうだん;trao đổi, thảo luận|**ĐÀM 談** thoại là khi **LỜI NÓI 言** của 2 bên luôn giữ được **LỬA 火** 火
+138|熱|NHIỆT|ネツ|あつ・い|熱;ねつ;nhiệt, sốt // 熱中;ねっちゅう;say mê, đam mê // 熱心;ねっしん;nhiệt tình, tận tâm // 熱中症;ねっちゅうしょう;chứng sốc nhiệt, say nắng|Lấy **ĐẤT 土** đắp 1 hàng **NGƯỜI 儿** **ĐẤT 土** hình **TRÒN 丸** rồi dùng **LỬA 灬** nung ở **NHIỆT 熱** độ cao
+139|然|NHIÊN|ゼン、ネン||全然;ぜんぜん;hoàn toàn ~ không // 自然;しぜん;tự nhiên, thiên nhiên // 偶然;ぐうぜん;tình cờ, ngẫu nhiên // 当然;とうぜん;đương nhiên // 突然;とつぜん;đột nhiên, bất ngờ|**TỰ NHIÊN 然** **CON CHÓ 犬** lao ra cắn **MIẾNG THỊT 月** trên đống **LỬA 灬**
+140|燃|NHIÊN|ネン|も・える、も・やす、も・す|燃える;もえる;cháy, bốc cháy // 燃やす;もやす;đốt, thiêu|Châm **LỬA 火** vào giấy thì đương **NHIÊN 然** phải **CHÁY 燃**
+141|雑|TẠP|ザツ、ゾウ||混雑;こんざつ;đông đúc, hỗn loạn // 雑誌;ざっし;tạp chí // 複雑;ふくざつ;phức tạp|**CHÍN 九** con **CHIM 隹** đậu trên một cái **CÂY 木** nhìn thật **HỖN TẠP 雑**
+142|難|NAN, NẠN|ナン|むずか・しい、かた・い|難しい;むずかしい;khó // 有り難い;ありがたい;đáng quý, biết ơn // 避難;ひなん;lánh nạn, sơ tán|**NÓI 口** **CHỒNG 夫** đem **CỎ 艹** cho **CHIM 隹** ăn thật là **KHÓ 難**
+143|観|QUAN|カン||観客;かんきゃく;khán giả // 観光;かんこう;du lịch, tham quan // 観光地;かんこうち;địa điểm du lịch // 観察;かんさつ;quan sát|**MỘT 一** người **NẰM 𠂉** **QUAN SÁT 観** bầu trời thì **THẤY 見** **CHIM 隹** bay ngang qua
+144|覚|GIÁC|カク|おぼ・える、さ・ます、さ・める|覚える;おぼえる;nhớ, học thuộc // 覚ます;さます;đánh thức, làm tỉnh // 覚める;さめる;tỉnh dậy, tỉnh ngộ // 目覚まし時計;めざましどけい;đồng hồ báo thức // 覚悟;かくご;sẵn sàng, chuẩn bị tinh thần // 感覚;かんかく;cảm giác, giác quan|**NHÌN 見** **MÁI TRƯỜNG 学** **NHỚ 覚** về những kỷ niệm xưa
+145|現|HIỆN|ゲン|あらわ・れる、あらわ・す|現れる;あらわれる;xuất hiện, lộ diện // 現す;あらわす;biểu lộ, thể hiện // 現金;げんきん;tiền mặt // 現在;げんざい;hiện tại // 現実;げんじつ;hiện thực // 現代;げんだい;hiện đại, thời nay // 表現;ひょうげん;biểu hiện, thể hiện|**NHÌN THẤY 見** đức **VUA 王** xuất **HIỆN 現**
+146|規|QUY|キ||規則;きそく;quy tắc, nội quy|Đem **NỘI QUY 規** cho **CHỒNG 夫** **XEM 見**
+
+## c4-bai-3|Chương 4 · Bài 3
+147|復|PHỤC, PHÚC|フク||復習;ふくしゅう;ôn tập // 往復;おうふく;khứ hồi, đi và về|**BƯỚC CHÂN 彳** **TRỞ LẠI 复** con đường cũ
+148|複|PHỨC|フク||複雑;ふくざつ;phức tạp // 複数;ふくすう;số nhiều|**ÁO 衤** được mặc **LẶP ĐI LẶP LẠI 复** nhiều lớp rất **PHỨC 複** tạp
+149|腹|PHÚC|フク|はら|お腹;おなか;bụng // 腹;はら;bụng|Chiếc **BỤNG 腹** mỡ có nhiều lớp **THỊT 月** chồng **LẶP LẠI 复** lên nhau
+150|各|CÁC|カク|おのおの|各駅;かくえき;mỗi ga, từng ga // 各自;かくじ;mỗi người, từng cá nhân // 各地;かくち;các nơi, các vùng|**TỪNG 各** người tiến vào đều phải **ĐI 夂** nhẹ, **NÓI 口** khẽ
+151|格|CÁCH|カク、コウ||価格;かかく;giá cả // 性格;せいかく;tính cách // 合格;ごうかく;đỗ, đậu [kỳ thi] // 不合格;ふごうかく;trượt, không đỗ|**TỪNG 各** loài **CÂY 木** đều có tính **CÁCH 格** riêng
+152|路|LỘ|ロ|じ|高速道路;こうそくどうろ;đường cao tốc // 線路;せんろ;đường ray // 道路;どうろ;đường phố, đường bộ // 路面;ろめん;mặt đường|Dấu **CHÂN 足** tôi in lên **TỪNG 各** **CON ĐƯỜNG 路**
+153|落|LẠC|ラク|お・ちる、お・とす|落ちる;おちる;rơi, rớt // 落とす;おとす;đánh rơi; giảm (tốc độ) // 落とし物;おとしもの;đồ đánh rơi // 落ち着く;おちつく;bình tĩnh, ổn định|Tại vùng **CỎ 艹** cây, sông **NƯỚC 氵**, nếu không đi **TỪNG 各** bước cẩn thận thì có thể **RƠI 落** xuống vũng lầy
+154|夢|MỘNG|ム|ゆめ|夢;ゆめ;giấc mơ, ước mơ // 夢中;むちゅう;mải mê, say sưa|Tôi nằm **MƠ 夢** màng trên bãi **CỎ 艹**, ánh **CHIỀU TÀ 夕** như tấm **LƯỚI 罒** **BAO TRÙM 冖** lên tất cả
+155|募|MỘ|ボ|つの・る|応募;おうぼ;đăng ký, ứng tuyển // 募集;ぼしゅう;tuyển dụng, chiêu mộ|Muốn cắt **CỎ 艹** cả **NGÀY 日**, cần **TUYỂN 募** những người **TO LỚN 大** có **SỨC LỰC 力**
+156|戻|LỆ|レイ|もど・る、もど・す|戻す;もどす;hoàn lại, trả lại // 払い戻す;はらいもどす;hoàn tiền // 戻る;もどる;quay lại, trở về|Phía sau **CÁNH CỬA 戸** luôn có một **ĐẠI 大** gia đình chờ tôi **TRỞ VỀ 戻**
+157|涙|LỆ|ルイ|なみだ|涙;なみだ;nước mắt|Khi **NƯỚC 氵** mắt 涙 rơi cũng chính là lúc ta **TRỞ VỀ 戻** với con người thật nhất của mình
+158|失|THẤT|シツ|うしな・う|失う;うしなう;làm mất, đánh mất // 失敗;しっぱい;thất bại // 失礼;しつれい;thất lễ, bất lịch sự // 失業;しつぎょう;thất nghiệp|Phẩy tay 丿 một cái, lão **CHỒNG 夫** đã thành một kẻ **THẤT 失** bại
+159|賛|TÁN|サン||賛成;さんせい;tán thành, đồng ý|Tôi **TÁN THÀNH 賛** việc lấy 2 ông **CHỒNG 夫** 夫 nhiều **TIỀN 貝**
+160|替|THẾ|タイ|か・える、か・わる|替える;かえる;thay đổi, thay thế // 替わる;かわる;được thay thế // 買い替える;かいかえる;mua mới, mua thay cái cũ // 取り替える;とりかえる;đổi, thay thế // 両替;りょうがえ;đổi tiền|Hai ông **CHỒNG 夫** 夫 **THAY 替** phiên nhau làm việc trong **NGÀY 日**
+
+## c5-bai-1|Chương 5 · Bài 1
+161|散|TÁN, TẢN|サン|ち・る、ち・らす、ち・らかす、ち・らかる|散らかす;ちらかす;bày bừa, làm lộn xộn // 散らかる;ちらかる;bị bừa bộn, bị lộn xộn // 散らす;ちらす;làm rơi vãi, làm phân tán // 散る;ちる;rơi rụng, tàn [hoa] // 散歩;さんぽ;đi dạo|Đang **TẢN BỘ 散** hái **CỎ 艹** trong **MỘT 一** đêm **TRĂNG 月** thì bị **ĐÁNH 攵**
+162|昔|TÍCH|セキ|むかし|昔;むかし;ngày xưa|Ngày xửa **NGÀY XƯA 昔** trái đất chỉ có **CỎ 艹** cùng với **MỘT 一** ông **MẶT TRỜI 日**
+163|借|TÁ|シャク|か・りる|借りる;かりる;mượn, vay // 借り;かり;khoản vay, nợ // 借金;しゃっきん;tiền nợ, khoản vay|**MƯỢN 借** tiền để thuê **NGƯỜI 亻** cắt **CỎ 艹** trong **MỘT 一** **NGÀY 日**
+164|共|CỘNG|キョウ|とも|共通;きょうつう;chung // 共通点;きょうつうてん;điểm chung|Hai người **CÙNG NHAU 共** dọn **CỎ 艹** trên **MỘT 一** mảnh đất **TÁM 八** mét vuông
+165|供|CUNG|キョウ、ク|そな・える、とも|子供;こども;trẻ em, con cái|Mọi **NGƯỜI 亻** **CÙNG NHAU 共** **CUNG 供** cấp đồ ăn dâng lễ cho thần linh
+166|選|TUYỂN|セン|えら・ぶ|選ぶ;えらぶ;chọn, lựa chọn // 選挙;せんきょ;bầu cử // 選手;せんしゅ;tuyển thủ, vận động viên // 選択;せんたく;lựa chọn|22 己 己 **TUYỂN 選** thủ **CÙNG 共** nhau **ĐI 辶** ra sân
+167|期|KỲ|キ、ゴ||延期;えんき;lùi (kỳ hạn, lịch trình...) xuống...; trì hoãn // 期限;きげん;thời hạn, kỳ hạn // 賞味期限;しょうみきげん;hạn sử dụng [thực phẩm] // 納期;のうき;thời hạn giao hàng, thời hạn nộp // 予期;よき;dự đoán, mong đợi // 定期的に;ていきてきに;một cách định kỳ, thường xuyên // 来学期;らいがっき;học kỳ tới // 期限切れ;きげんぎれ;hết hạn // 学期末;がっきまつ;cuối học kỳ|**CỘNG 共** thêm **HAI 二** **THÁNG 月** nữa là tới **KỲ HẠN 期** trả nợ
+168|基|CƠ|キ|もと、もとい|基礎;きそ;cơ bản, nền tảng; móng (nhà) // 基本;きほん;căn bản // 基礎的;きそてき;mang tính nền tảng // 基本的;きほんてき;mang tính cơ bản|**HAI 二** người **CÙNG NHAU 共** đào **ĐẤT 土** để tạo nên **NỀN MÓNG 基** vững chắc
+169|探|THÁM|タン|さぐ・る、さが・す|探す;さがす;tìm kiếm|Giơ **TAY 扌** **TÌM KIẾM 探** chiếc **KHĂN TRÙM 冖** mà có **NGƯỜI ĐI 儿** qua bỏ quên trên **CÂY 木**
+170|深|THÂM|シン|ふか・い、ふか・まる、ふか・める|深める;ふかめる;làm sâu thêm, tăng cường // 深まる;ふかまる;trở nên sâu sắc hơn // 深い;ふかい;sâu, sâu sắc // 深夜;しんや;khuya, đêm muộn|Sông **SÂU 深** **NƯỚC 氵** xiết **BAO TRÙM 冖** khắp thảy, cuốn trôi cả con **NGƯỜI 儿** và **CÂY CỐI 木**
+171|波|BA|ハ|なみ|波;なみ;sóng, làn sóng|**SÓNG 波** lớn làm **NƯỚC 氵** bắn vào chiếc túi **DA 皮**
+172|彼|BỈ|ヒ|かれ、かの|彼;かれ;anh ấy/ ông ấy..., bạn trai // 彼氏;かれし;bạn trai // 彼女;かのじょ;cô ấy/ bà ấy..., bạn gái|**ANH ẤY 彼** **ĐI 彳** săn để lấy **DA THÚ 皮**
+173|疲|BÌ|ヒ|つか・れる|疲れ;つかれ;sự mệt mỏi // 疲れる;つかれる;mệt mỏi|Bị **BỆNH 疒** về **DA 皮** nên cảm thấy **MỆT MỎI 疲**
+
+## c5-bai-2|Chương 5 · Bài 2
+174|給|CẤP|キュウ||支給;しきゅう;cấp phát, chu cấp // 給食;きゅうしょく;suất ăn ở trường, cơ quan // 給料;きゅうりょう;tiền lương|**CUNG CẤP 給** các loại **CHỈ 糸** **PHÙ HỢP 合**
+175|結|KẾT|ケツ|むす・ぶ、ゆ・う、ゆ・わえる|結ぶ;むすぶ;buộc, kết nối, ký kết // 結果;けっか;kết quả // 結論;けつろん;kết luận // 結局;けっきょく;kết cục, cuối cùng // 結婚式;けっこんしき;lễ cưới // 結構;けっこう;khá, tốt, đủ rồi|**SỢI DÂY 糸** **LIÊN KẾT 結** các binh **SĨ 士** lại với nhau chính là **KHẨU 口** lệnh của chỉ huy
+176|級|CẤP|キュウ||上級;じょうきゅう;cao cấp // 中級;ちゅうきゅう;trung cấp // 高級;こうきゅう;cao cấp, sang trọng // 同級生;どうきゅうせい;bạn cùng lớp, bạn cùng khóa|Chiếc áo **TƠ 糸** tằm của **BA NGƯỜI 及** đó là loại cao **CẤP 級** nhất
+177|絵|HỘI|エ、カイ||絵;え;tranh, hình vẽ // 絵本;えほん;sách tranh, truyện tranh cho trẻ em // 絵画;かいが;hội họa, bức tranh|**SỢI CHỈ 糸** kết duyên cho ta **GẶP 会** 1 cô gái đẹp như **TRANH 絵** vẽ
+178|続|TỤC|ゾク|つづ・く、つづ・ける|続ける;つづける;tiếp tục // 続く;つづく;tiếp diễn, kéo dài // 続き;つづき;phần tiếp theo, sự tiếp tục // 続々と;ぞくぞくと;liên tiếp, liên tục|**TIẾP TỤC 続** đem **CHỈ 糸** đi **BÁN 売**
+179|組|TỔ|ソ|く・む、くみ|組む;くむ;kết hợp, hợp tác, bắt chéo (tay/ chân) // 組み立てる;くみたてる;lắp ráp, tổ chức // 番組;ばんぐみ;chương trình|Cần có đủ **DÂY 糸** nối và điều khiển 且 thì mới xem được chương trình **TV** ( 番 ) 組
+180|約|ƯỚC|ヤク||約;やく;khoảng, xấp xỉ // 予約;よやく;đặt trước, đặt chỗ // 約束;やくそく;lời hứa, hẹn // 節約;せつやく;tiết kiệm // 契約;けいやく;hợp đồng, giao kèo|**ƯỚC CHỪNG 約** chừng 1 **SỢI CHỈ 糸** có thể vá được vết rách 丶 trên cái **BAO 勹**
+181|的|ĐÍCH|テキ|まと|目的;もくてき;mục đích // 一般的;いっぱんてき;mang tính phổ biến, thông thường // 自動的;じどうてき;một cách tự động // 印象的;いんしょうてき;một cách ấn tượng|**MỤC ĐÍCH 的** là dùng màu **TRẮNG 白** đánh dấu 1 điểm 丶 trên cái **BAO 勹**
+182|均|QUÂN|キン||平均;へいきん;bình quân|**BÌNH QUÂN 均** giá **ĐẤT 土** ở chỗ **BĂNG 冫** tuyết **BAO 勹** phủ quanh năm thì rất rẻ
+183|圧|ÁP|アツ||血圧;けつあつ;huyết áp // 高血圧;こうけつあつ;huyết áp cao // 低血圧;ていけつあつ;huyết áp thấp|**ÁP LỰC 圧** từ **SƯỜN NÚI 厂** đè nặng xuống mặt **ĐẤT 土**
+184|在|TẠI|ザイ|あ・る|現在;げんざい;hiện tại, bây giờ // 滞在;たいざい;lưu trú, tạm trú|**CÓ 在** 1 丨 cây **NA ナ** giữa mảnh **ĐẤT 土**
+185|幸|HẠNH|コウ|さいわ・い、さち、しあわ・せ|幸せ;しあわせ;hạnh phúc // 幸運;こううん;may mắn|Thật **HẠNH 幸** phúc khi nhặt được tờ **YÊN** ￥ dưới **ĐẤT 土**
+186|塩|DIÊM|エン|しお|塩;しお;muối|Trên mặt **ĐẤT 土** có **NGƯỜI NẰM 𠂉** há **MIỆNG 口** ăn hết **ĐĨA 皿** **MUỐI 塩**
+
+## c5-bai-3|Chương 5 · Bài 3
+187|式|THỨC|シキ||正式;せいしき;chính thức // ～式;～しき;lễ ~ // 入学式;にゅうがくしき;lễ nhập học // 結婚式;けっこんしき;lễ cưới // 卒業式;そつぎょうしき;lễ tốt nghiệp|**SĂN BẮN 弋** là một **NGHI THỨC 式** trước khi mở **CÔNG 工** xưởng
+188|代|ĐẠI|ダイ、タイ|か・わる、か・える、よ、しろ|現代;げんだい;hiện đại, thời nay // 代金;だいきん;tiền mua hàng, tiền thanh toán // 代表;だいひょう;đại diện // 代理人;だいりにん;người đại diện // ～代;～だい;tiền ~ // 水道代;すいどうだい;tiền nước // ガス代;ガスだい;tiền gas // 昼食代;ちゅうしょくだい;tiền ăn trưa|**THỜI ĐẠI 代** này **NGƯỜI 亻** ta không còn phải **ĐI SĂN 弋** thú nữa
+189|成|THÀNH|セイ、ジョウ|な・る、な・す|成功;せいこう;thành công // 完成;かんせい;hoàn thành // 賛成;さんせい;tán thành, đồng ý // 成績;せいせき;thành tích, kết quả // 成長;せいちょう;trưởng thành, phát triển // 成人;せいじん;người trưởng thành|Cầm giáo mác 戈 giết **VẠN 万** địch cuối cùng cũng có ngày **THÀNH 成** danh
+190|減|GIẢM|ゲン|へ・る、へ・らす|減らす;へらす;làm giảm // 減る;へる;giảm // 減少;げんしょう;sự giảm sút // 増減;ぞうげん;tăng giảm // いい加減;いいかげん;vô trách nhiệm, vừa phải, đủ rồi|Cây **GIÁO 戈** đâm thủng **MỘT 一** **LỖ 口** khiến **NƯỚC 氵** chảy thành **DÒNG 丿**, làm lượng nước **GIẢM 減** đi
+191|感|CẢM|カン||感じる;かんじる;cảm thấy // 感覚;かんかく;cảm giác, giác quan // 感謝;かんしゃ;biết ơn, cảm tạ // 感心;かんしん;cảm phục, thán phục // 感想;かんそう;cảm tưởng // 感情;かんじょう;tình cảm, cảm xúc // 感動;かんどう;cảm động|Buồn nào rồi cũng sẽ qua, **NƯỚC 氵** mắt rồi sẽ **GIẢM 減**, nhưng **CẢM 感** xúc thì vẫn âm ỉ trong **TIM 心**
+192|戦|CHIẾN|セン|たたか・う、いくさ|戦争;せんそう;chiến tranh // 挑戦;ちょうせん;thử thách, thách thức // 戦う;たたかう;chiến đấu, đấu tranh|**ÁNH NẮNG ⺍** chiếu xuống mảnh **RUỘNG 田** hình ảnh **MƯỜI 十** binh lính đang cầm **GIÁO MÁC 戈** **CHIẾN ĐẤU 戦**
+193|機|CƠ|キ|はた|機会;きかい;cơ hội // 機械;きかい;máy móc // 機械的;きかいてき;một cách máy móc // 自動販売機;じどうはんばいき;máy bán hàng tự động // 洗濯機;せんたくき;máy giặt // 掃除機;そうじき;máy hút bụi|Cái **MÁY 機** đó khắc lên **GỖ 木** 1 hình **NGƯỜI 人** cầm **GIÁO 戈** **NHO NHỎ 幺** 幺
+194|械|GIỚI|カイ||機械;きかい;máy móc // 機械的に;きかいてきに;một cách máy móc|**MÁY MÓC 械** đã xẻ **CÂY 木** thành **HAI MƯƠI 十** 十 ( 廾 ) cây **GIÁO 戈**
+195|算|TOÁN|サン||掛け算;かけざん;phép nhân // 足し算;たしざん;phép cộng // 割り算;わりざん;phép chia // 計算;けいさん;tính toán|**TÍNH TOÁN 算** xem cây **TRE ⺮** có bao nhiêu **MẮT 目** trong **HAI MƯƠI 十** 十 ( 廾 ) giây
+196|笑|TIẾU|ショウ|わら・う、え・む|笑う;わらう;cười // 笑い;わらい;tiếng cười // 笑顔;えがお;gương mặt tươi cười, nụ cười // 微笑む;ほほえむ;mỉm cười // 可笑しい;おかしい;buồn cười, kỳ lạ|Tôi bật **CƯỜI 笑** khi thấy cành **TRÚC ⺮** phe **PHẨY 丿** giữa **ĐẠI 大** lộ
+197|等|ĐẲNG|トウ|ひと・しい|平等;びょうどう;bình đẳng // 等しい;ひとしい;bằng nhau, giống nhau|Những cây **TRÚC ⺮** mọc trong **CHÙA 寺** đều cao **BẰNG NHAU 等**
+198|守|THỦ|シュ、ス|まも・る、も・り|守る;まもる;bảo vệ, tuân thủ // 留守;るす;vắng nhà|Dưới **MÁI NHÀ 宀** này, 1 **TẤC 寸** đất tôi cũng phải **BẢO VỆ 守**
+199|付|PHÓ|フ|つ・ける、つ・く|付く;つく;dính, kèm theo; nhận ra // 付ける;つける;gắn vào, thêm vào // 片付ける;かたづける;dọn dẹp, hoàn thành // 付き合う;つきあう;giao thiệp, hẹn hò, đi cùng // 取り付ける;とりつける;lắp đặt // 日付;ひづけ;ngày tháng|**GIAO CHO 付** **NGƯỜI 亻** giúp việc dọn dẹp từng **TẤC 寸** đất trong nhà
+200|得|ĐẮC|トク|え・る、う・る|納得;なっとく;chấp nhận, hiểu rõ // 得意;とくい;giỏi, sở trường, tự hào // 得る;える/うる;đạt được, có được|**ĐI 彳** **MỘT 一** **NGÀY 日** đàng **ĐƯỢC 得** 1 **TẤC 寸** vàng
+
+## c6-bai-1|Chương 6 · Bài 1
+201|余|DƯ|ヨ|あま・る、あま・す|余る;あまる;còn thừa, dư|Chia hành lý thành **HAI 二** phần **NHỎ 小** thì một **NGƯỜI 𠆢** cũng **DƯ 余** sức mang được
+202|令|LỆNH|レイ||命令;めいれい;mệnh lệnh, ra lệnh|**LỆNH 令** cho mọi **NGƯỜI 𠆢** đánh dấu những điểm 丶 có **MA 龴** xuất hiện
+203|冷|LÃNH|レイ|つめ・たい、ひ・える、ひ・やす、ひ・やかす、さ・める、さ・ます|冷たい;つめたい;lạnh // 冷える;ひえる;bị lạnh, nguội đi // 冷やす;ひやす;làm lạnh, làm mát // 冷める;さめる;nguội đi; (cảm xúc) nguôi đi, nguội lạnh // 冷ます;さます;làm nguội // 冷凍;れいとう;đông lạnh // 冷房;れいぼう;máy lạnh, điều hòa // 冷静;れいせい;bình tĩnh, điềm tĩnh|Mặt **LẠNH 冷** như **BĂNG 冫** khi ra **LỆNH 冷**
+204|欠|KHIẾM|ケツ|か・ける、か・く|欠席;けっせき;vắng mặt // 欠点;けってん;khuyết điểm, điểm yếu // 欠航;けっこう;hủy chuyến bay/tàu|**THIẾU 欠** một người nằm gác chân 𠂉 lên **NGƯỜI 人**
+205|次|THỨ|ジ|つ・ぐ、つぎ|次;つぎ;tiếp theo // 次回;じかい;lần sau|Định uống cốc bia **TIẾP THEO 次** mà **ĐÁ 冫** lại bị **THIẾU 欠**
+206|欲|DỤC|ヨク|ほっ・する、ほ・しい|欲しい;ほしい;muốn // 食欲;しょくよく;cảm giác thèm ăn // 欲張り;よくばり;tham lam // 欲求;よっきゅう;nhu cầu, khao khát|**MUỐN 欲** mua cả **THUNG LŨNG 谷** nhưng lại **THIẾU 欠**
+207|実|THỰC|ジツ|み、みの・る|実は;じつは;thực ra, thực tế là // 実際に;じっさいに;thực tế, trên thực tế // 現実;げんじつ;hiện thực, thực tế // 実力;じつりょく;thực lực // 実家;じっか;nhà bố mẹ đẻ|**THỰC 実** ra trong **NHÀ 宀** có **BA 三** **NGƯỜI 人**
+208|完|HOÀN|カン||完成;かんせい;hoàn thành, hoàn tất // 未完成;みかんせい;chưa hoàn thành // 完全;かんぜん;hoàn toàn, toàn diện // 不完全;ふかんぜん;không hoàn chỉnh, chưa hoàn thiện // 完了;かんりょう;kết thúc, hoàn tất|Dưới **MÁI NHÀ 宀** chỉ có **HAI 二** **NGƯỜI 儿** chung sống là **HOÀN 完** mỹ nhất
+209|容|DUNG|ヨウ||内容;ないよう;nội dung // 容器;ようき;đồ đựng, hộp, bình chứa // 容疑;ようぎ;tình nghi // 美容;びよう;làm đẹp, chăm sóc sắc đẹp // 美容師;びようし;thợ làm tóc, chuyên viên làm đẹp|Cô gái ở dưới **MÁI NHÀ 宀** trong **THUNG LŨNG 谷** có **DUNG 容** mạo thật xinh đẹp
+210|穴|HUYỆT|ケツ|あな|穴;あな;lỗ, hố, lỗ hổng|**MÁI NHÀ 宀** bị thủng **TÁM 八** **LỖ 穴**
+211|突|ĐỘT|トツ|つ・く|衝突;しょうとつ;va chạm, xung đột // 突然;とつぜん;đột nhiên, bất ngờ|**ĐỘT 突** nhiên rơi xuống một cái **HANG 穴** **LỚN 大**
+212|由|DO|ユ、ユウ、ユイ|よし|理由;りゆう;lý do // 自由;じゆう;tự do // 不自由;ふじゆう;bất tiện, khó khăn // 経由;けいゆ;quá cảnh, thông qua|**LÝ DO 由** gì mà lại cắm 1 cái **CỌC 丨** ở giữa **RUỘNG 田** vậy?
+213|横|HOÀNH|オウ|よこ|横;よこ;bên cạnh, ngang // 横切る;よこぎる;băng qua, cắt ngang // 横断;おうだん;băng qua, vượt qua|Dưới gốc **CÂY 木**, mọi người **CÙNG NHAU 共** tự **DO 由** nằm **NGANG 横** để nghỉ ngơi
+214|演|DIỄN|エン||演劇;えんげき;kịch, diễn kịch // 演奏;えんそう;biểu diễn nhạc cụ // 講演;こうえん;bài giảng, bài diễn thuyết|Dưới **MÁI NHÀ 宀** có **MỘT 一** người **TỰ DO 由** điều khiển **TÁM 八** con rối **BIỂU DIỄN 演** múa rối **NƯỚC 氵**
+
+## c6-bai-2|Chương 6 · Bài 2
+215|税|THUẾ|ゼイ||税金;ぜいきん;tiền thuế, thuế // 税込み;ぜいこみ;đã bao gồm thuế // 税抜き;ぜいぬき;chưa bao gồm thuế // 消費税;しょうひぜい;thuế tiêu dùng|**ANH TRAI 兄** bán **TÁM 丷** tạ **LÚA 禾** để đóng **THUẾ 税**
+216|和|HÒA|ワ、オ|やわ・らぐ、やわ・らげる、なご・む、なご・やか|平和;へいわ;hòa bình // 和菓子;わがし;bánh kẹo Nhật Bản // 和食;わしょく;ẩm thực Nhật Bản|**HÒA 和** bình mới có **LÚA 禾** gạo bỏ vào **MIỆNG 口**
+217|種|CHỦNG|シュ、ショウ|たね|種;たね;hạt giống // 種類;しゅるい;loại, chủng loại|Bông **LÚA 禾** **NẶNG 重** trĩu **HẠT 種**
+218|秒|MIỂU|ビョウ||秒;びょう;giây|**LÚA 禾** **ÍT 少** thế này thì gặt mấy **GIÂY 秒** là xong
+219|移|DI|イ|うつ・る、うつ・す|移す;うつす;chuyển, dời, lây // 移る;うつる;di chuyển, lây lan // 移動;いどう;di chuyển|**DI CHUYỂN 移** mấy tấn **LÚA 禾** thì cần **NHIỀU 多** người
+220|程|TRÌNH|テイ|ほど|日程;にってい;lịch trình, kế hoạch // ある程度;あるていど;một mức độ nhất định|Loại **LÚA 禾** gạo được phép dâng lên **MIỆNG 口** **VUA 王** đã trải qua quy **TRÌNH 程** kiểm tra gắt gao
+221|類|LOẠI|ルイ|たぐ・い|書類;しょるい;tài liệu, giấy tờ // 種類;しゅるい;loại, chủng loại // 分類;ぶんるい;phân loại|Ghi chép cách trồng **GIỐNG 類** **GẠO 米** hạt **TO 大** trên **TRANG GIẤY 頁**
+222|歯|XỈ|シ|は|歯;は;răng // 歯医者;はいしゃ;nha sĩ // 虫歯;むしば;sâu răng // 歯磨き;はみがき;đánh răng, kem đánh răng|**HÁ MIỆNG 凵** chuẩn bị nhổ **RĂNG 歯** rồi mà vẫn phải **DỪNG LẠI 止** do thấy hạt **GẠO 米** bị mắc
+223|断|ĐOẠN|ダン|た・つ、ことわ・る|診断;しんだん;chẩn đoán // 横断;おうだん;băng qua // 断る;ことわる;từ chối|Cầm cây **RÌU 斤** hình chữ L chặt hạt **GẠO 米** ra thành từng **ĐOẠN 断**
+224|折|CHIẾT|セツ|お・る、おり、お・れる|折れる;おれる;bị gãy, gập lại // 折る;おる;bẻ gãy, gấp // 右折;うせつ;rẽ phải // 左折;させつ;rẽ trái // 骨折;こっせつ;gãy xương|**TAY 扌** cầm **RÌU 斤** **CHIẾT 折** cành cho cây
+225|払|PHẤT|フツ|はら・う|払う;はらう;trả, quét dọn // 支払う;しはらう;thanh toán, chi trả // 払い戻す;はらいもどす;hoàn tiền // 酔っ払う;よっぱらう;say rượu|Tự **TAY 扌** tôi sẽ **THANH TOÁN 払** những khoản nợ của **RIÊNG MÌNH 厶**
+226|比|TỈ|ヒ|くら・べる|比較;ひかく;so sánh // 比べる;くらべる;so sánh|Hình ảnh 2 người đứng giơ tay lên **SO 比** khoảng cách
+227|老|LÃO|ロウ|お・いる、ふ・ける|老人;ろうじん;người già|Cụ **GIÀ 老** chống gậy ノ xuống **ĐẤT 土** cười hì ヒ
+228|能|NĂNG|ノウ||可能;かのう;có thể // 可能性;かのうせい;tính khả thi // 能力;のうりょく;năng lực|Ngồi **MỘT MÌNH 厶** ôm miếng **THỊT 月** cười hihi ヒ ヒ thì **KHẢ NĂNG 能** là có bệnh
+
+## c6-bai-3|Chương 6 · Bài 3
+229|込|||こ・む、こ・める|込む;こむ;đông đúc, vào // 取り込む;とりこむ;lấy vào, thu nhận // 思い込む;おもいこむ;tin tưởng, cho rằng // 税込み;ぜいこみ;đã bao gồm thuế // 振り込み;ふりこみ;chuyển khoản|Con đường 辶 này dẫn **VÀO 入** khu dân cư **ĐÔNG ĐÚC 込**
+230|逆|NGHỊCH|ギャク|さか、さか・らう|逆;ぎゃく;ngược, trái lại // 逆に;ぎゃくに;ngược lại, trái lại|Hình ảnh 1 người nằm ngược trên con đường đất
+231|逃|ĐÀO|トウ|に・げる、に・がす、のが・す、のが・れる|逃げる;にげる;chạy trốn, bỏ chạy|Lên đường 辶 **BỎ TRỐN 逃** sau khi tham ô **NGHÌN TỶ 兆**
+232|違|VI|イ|ちが・う、ちが・える|違う;ちがう;khác, sai // 間違う;まちがう;bị nhầm, sai sót // 間違える;まちがえる;làm sai, nhầm lẫn // すれ違う;すれちがう;lướt qua nhau // 違反;いはん;vi phạm|**NĂM** lần nhắc **MIỆNG 口** rồi mà vẫn dắt **BÒ** đi vào làn **ĐƯỜNG 辶** **SAI 違** quy định
+233|過|QUÁ|カ|す・ぎる、す・ごす、あやま・つ、あやま・ち|過ごす;すごす;trải qua (khoảng thời gian) // 通り過ぎる;とおりすぎる;đi quá, vượt qua // 過去;かこ;quá khứ // 通過;つうか;đi qua, vượt qua // 超過;ちょうか;vượt quá (mức tiền/ thời gian)|Trong **QUÁ KHỨ 過** tôi từng sở hữu căn nhà 2 tầng 咼 ở ngoài mặt **ĐƯỜNG 辶**
+234|達|ĐẠT|タツ||友達;ともだち;bạn bè // 配達;はいたつ;giao hàng, phân phát // 発達;はったつ;phát triển // 達する;たっする;đạt đến, đạt được|Để **THÀNH ĐẠT 達** như bây giờ, hồi bé tôi đã phải chăn **DÊ 羊** trên **ĐƯỜNG 辶** **ĐẤT 土**
+235|存|TỒN|ソン、ゾン||現存;げんそん;tồn tại hiện tại // 保存;ほぞん;bảo tồn, lưu trữ|Xóm này có **TỒN 存** tại 1 丨 cây **NA ナ** mà **TRẺ CON 子** hay hái trộm
+236|厚|HẬU|コウ|あつ・い|厚い;あつい;dày, nồng hậu|Cô gái nhân **HẬU 厚** ngày **NGÀY 日** lên **SƯỜN NÚI 厂** làm nương nuôi **ĐỨA BÉ 子**
+237|遊|DU|ユウ、ユ|あそ・ぶ|遊ぶ;あそぶ;chơi, vui chơi // 遊び;あそび;trò chơi, sự vui chơi // 遊園地;ゆうえんち;khu vui chơi, công viên giải trí|Trên đường **ĐI 辶** chu **DU 遊** bốn **PHƯƠNG 方**, mọi **NGƯỜI NẰM 𠂉** ngủ nhưng đám **TRẺ 子** thì vẫn đùa nghịch
+238|命|MỆNH, MẠNG|メイ、ミョウ|いのち|命;いのち;sinh mệnh, cuộc sống // 寿命;じゅみょう;tuổi thọ // 命令;めいれい;mệnh lệnh, chỉ thị // 一生懸命;いっしょうけんめい;cố gắng hết sức, chăm chỉ|**SỨ MỆNH 命** của tôi là làm **NGƯỜI 𠆢** thứ **NHẤT 一** giơ tay kiểm tra **MIỆNG 口** trong **TIẾT 卩** toán
+239|印|ẤN|イン|しるし|印;しるし;dấu hiệu, biểu tượng // 印刷;いんさつ;in ấn // 印象;いんしょう;ấn tượng // 印象的;いんしょうてき;một cách ấn tượng|Con **DẤU 印** có chữ E và P 卩
+240|迎|NGHÊNH|ゲイ|むか・える|迎える;むかえる;đón, chào đón // 迎え;むかえ;sự đón tiếp // 歓迎;かんげい;hoan nghênh, chào mừng // 出迎える;でむかえる;đi đón|Cầm **ẤN** tín hoàng gia lên đường 辶 **NGHÊNH 迎** đón đại sứ
+241|連|LIÊN|レン|つら・なる、つら・ねる、つ・れる|連れる;つれる;dẫn theo, đưa đi cùng // 連絡先;れんらくさき;thông tin liên lạc // 連休;れんきゅう;ngày nghỉ liên tiếp, kỳ nghỉ dài|Trên **ĐƯỜNG 辶** phố **XE Ô TÔ 車** **NỐI NHAU 連** đi
+242|輸|THÂU|ユ||輸出;ゆしゅつ;xuất khẩu // 輸入;ゆにゅう;nhập khẩu // 輸入品;ゆにゅうひん;hàng nhập khẩu|Là **NGƯỜI 𠆢** lái **XE 車** **VẬN CHUYỂN 輸** liên tục **MỘT 一** **THÁNG 月** luôn phải đem theo con **DAO 刂** phòng thân
+
+## c7-bai-1|Chương 7 · Bài 1
+243|定|ĐỊNH|テイ、ジョウ|さだ・める、さだ・まる、さだ・か|仮定;かてい;giả định, giả thiết // 決定;けってい;quyết định // 指定;してい;chỉ định // 定員;ていいん;số người quy định // 定期;ていき;định kỳ // 否定;ひてい;phủ định // 予定;よてい;dự định, kế hoạch|**DƯỚI 下** **MÁI NHÀ 宀** có **NGƯỜI 人** **ĐỊNH 定** đột nhập
+244|徒|ĐỒ|ト||生徒;せいと;học sinh // 徒歩;とほ;đi bộ|**HỌC SINH 徒** toàn **ĐI BỘ 彳** trong tiết **CHẠY 走** thể dục
+245|疑|NGHI|ギ|うたが・う|疑う;うたがう;nghi ngờ // 疑問;ぎもん;nghi vấn, câu hỏi // 容疑;ようぎ;tình nghi|Leo lên dãy **HIMA ヒ** 龴 lấy **TÊN 矢** bắn xuống **NGƯỜI 人** đáng **NGHI 疑** phía **DƯỚI 下**
+246|術|THUẬT|ジュツ||美術館;びじゅつかん;bảo tàng mỹ thuật // 技術;ぎじゅつ;kỹ thuật // 芸術家;げいじゅつか;nghệ sĩ|Ninja có **KỸ THUẬT 術** **ĐI 行** một bước 丶 lên ngọn **CÂY 木**
+247|御|NGỰ|ギョ、ゴ|おん|御飯;ごはん;cơm, bữa ăn // 御中;おんちゅう;kính gửi|Người giáo viên **ĐI 彳** dạy cả ngày, đến **TRƯA 午** vẫn không **DỪNG 止** **TIẾT 卩** học thật đáng **KÍNH TRỌNG 御**
+248|役|DỊCH|ヤク、エキ||役立てる;やくだてる;phát huy, làm cho có ích với... // 役立つ;やくだつ;có ích, hữu ích // 市役所;しやくしょ;toà thị chính|**BƯỚC CHÂN TRÁI 彳** có **VAI TRÒ 役** rất quan trọng trong việc ném **THƯƠNG 殳**
+249|投|ĐẦU|トウ|な・げる|投げる;なげる;ném // 投げ捨てる;なげすてる;ném bỏ, vứt đi|**TAY 扌** cầm cây **THƯƠNG 殳** **NÉM 投** ra xa
+250|段|ĐOẠN|ダン||手段;しゅだん;phương tiện, biện pháp // 値段;ねだん;giá cả // 普段;ふだん;thường ngày, thông thường|Leo lên 4 **BẬC THANG 段** để ném cây **THƯƠNG 殳**
+251|般|BAN|ハン||一般的;いっぱんてき;mang tính phổ biến, chung chung|**NHÌN CHUNG 般** chẳng có ai chèo **THUYỀN 舟** bằng cây **THƯƠNG 殳** cả
+252|陽|DƯƠNG|ヨウ||太陽;たいよう;mặt trời|Dưới **MẶT TRỜI 日** 陽 gay gắt, không **MỘT 一** **VẬT 勿** gì mọc nổi trên **GÒ ĐẤT 阝**
+253|険|HIỂM|ケン|けわ・しい|険しい;けわしい;dốc, hiểm trở, khắc nghiệt // 危険;きけん;nguy hiểm // 保険証;ほけんしょう;thẻ bảo hiểm|**GÒ ĐẤT 阝** **NGUY HIỂM 険** được người lính canh gác cẩn thận
+254|郵|BƯU|ユウ||郵送;ゆうそう;gửi bưu điện // 郵便;ゆうびん;bưu điện|Gửi **NGÀN 千** loại **THẢO 艹** dược từ **VÙNG 阝** **ĐẤT 土** xa xôi qua đường **BƯU ĐIỆN 郵**
+
+## c7-bai-2|Chương 7 · Bài 2
+255|必|TẤT|ヒツ|かなら・ず|必要;ひつよう;cần thiết // 必ず;かならず;nhất định, chắc chắn|Chém 1 丿 nhát vào **TIM 心** thì **CHẮC CHẮN 必** sẽ chết
+256|応|ỨNG|オウ|こた・える|応援;おうえん;cổ vũ, ủng hộ // 応答;おうとう;đáp lại, trả lời // 応募;おうぼ;đăng ký, ứng tuyển // 応用;おうよう;ứng dụng|Muốn **ỨNG 応** tuyển công việc vệ sinh **MÁI NHÀ 广** thì cần có **TÂM 心** lý vững
+257|息|TỨC|ソク|いき|息;いき;hơi thở // 息子;むすこ;con trai // 一人息子;ひとりむすこ;con trai duy nhất|**TỰ 自** điều hòa nhịp **TIM 心**, **HƠI THỞ 息**
+258|首|THỦ|シュ|くび|首;くび;cổ // 首相;しゅしょう;thủ tướng // 首都;しゅと;thủ đô // 手首;てくび;cổ tay|Trên **CỔ 首** có dính **CỎ 䒑**, phải **TỰ 自** mình gỡ ra
+259|非|PHI|ヒ||非常;ひじょう;phi thường, khẩn cấp|Hình ảnh 2 người quay lưng lại với nhau, thể hiện ý nghĩa không phải hoặc trái với lẽ thường
+260|悲|BI|ヒ|かな・しい、かな・しむ|悲しい;かなしい;buồn, đau khổ // 悲しみ;かなしみ;nỗi buồn|**BUỒN 悲** là cảm giác **TRÁI TIM 心** như bị chia làm **HAI MẢNH ĐỐI LẬP 非**
+261|罪|TỘI|ザイ|つみ|罪;つみ;tội lỗi|Giăng **LƯỚI 罒** bắt kẻ làm điều **KHÔNG ĐÚNG 非** để trị **TỘI 罪**
+262|念|NIỆM|ネン||記念;きねん;kỷ niệm // 記念日;きねんび;ngày kỷ niệm|**BÂY GIỜ 今** trong **TIM 心** chỉ còn lại kỉ **NIỆM 念**
+263|恋|LUYẾN|レン|こ・う、こい、こい・しい|恋;こい;tình yêu // 恋しい;こいしい;nhớ nhung // 恋人;こいびと;người yêu|Đôi câu **LỤC 六** **BÁT 八** tỏ tình, trong **TIM 心** chỉ có mỗi mình **NGƯỜI YÊU 恋**
+264|愛|ÁI|アイ|いと・しい、かな・しい、め・でる、お・しむ、まな|愛する;あいする;yêu thương // 愛;あい;tình yêu // 愛着;あいちゃく;gắn bó, lưu luyến // 愛用者;あいようしゃ;người sử dụng yêu thích // 可愛らしい;かわいらしい;đáng yêu|**TÌNH YÊU 愛** chỉ bắt đầu khi ta chấp **NHẬN 受** **TRÁI TIM 心** chân thật nhất của đối phương
+265|泉|TUYỀN|セン|いずみ|温泉;おんせん;suối nước nóng|**TRẮNG 白** trong như **NƯỚC 水** **SUỐI 泉**
+266|線|TUYẾN|セン|すじ|線;せん;đường kẻ, tuyến // 下線;かせん;gạch chân // 新幹線;しんかんせん;tàu siêu tốc Shinkansen // 線路;せんろ;đường ray, đường sắt|Bản đồ **TUYẾN ĐƯỜNG 線** **THỦY 水** này nhìn như những **SỢI CHỈ 糸** **TRẮNG 白** đan xen vào nhau vậy
+267|皆|GIAI|カイ|みな|皆さん;みなさん;mọi người|Mọi **NGƯỜI 皆** **SO SÁNH 比** với nhau răng ai **TRẮNG 白** hơn
+
+## c7-bai-3|Chương 7 · Bài 3
+268|富|PHÚ|フ|と・む、とみ|富;とみ;sự giàu có, tài sản // 富士山;ふじさん;núi Phú Sĩ|**NHÀ 宀** chỉ có **MỘT 一** **MIỆNG 口** ăn mà có tới vài mẫu **RUỘNG 田** hẳn là **GIÀU CÓ 富**
+269|留|LƯU|リュウ、ル|と・める、と・まる|留学;りゅうがく;du học // 留守;るす;vắng nhà // 書留;かきとめ;thư bảo đảm|Cánh tay cầm chặt con **DAO 刀** khi **Ở LẠI 留** **RUỘNG 田** cấy đêm
+270|胃|VỊ|イ||胃;い;dạ dày|**DẠ DÀY 胃** là phần **THỊT 月** có hình dạng giống như cái **BAO 囗** có chứa đồ ăn bên trong
+271|用|DỤNG|ヨウ|もち・いる|引用;いんよう;trích dẫn // 応用;おうよう;ứng dụng // 信用;しんよう;tin tưởng, tín nhiệm // 費用;ひよう;chi phí // 用事;ようじ;việc bận, công chuyện // 用途;ようと;công dụng, mục đích sử dụng // 利用;りよう;sử dụng, tận dụng // ～用;～よう;dùng cho～|**DÙNG 用** **MỘT CÂY GẬY 丨** để chia ông **TRĂNG 月** làm đôi
+272|痛|THỐNG|ツウ|いた・い、いた・む、いた・ましい、いた・める|痛い;いたい;đau // 痛む;いたむ;đau, bị đau // 痛み;いたみ;cơn đau // 頭痛;ずつう;đau đầu|Ốm **ĐAU 痛** **BỆNH 疒** tật mà 龴 không chịu **DÙNG 用** thuốc
+273|備|BỊ|ビ|そな・える、そな・わる、つぶさ・に|準備;じゅんび;chuẩn bị|Một **NGƯỜI 亻** đang **CHUẨN BỊ 備** hái **THẢO 艹** dược trên **SƯỜN NÚI 厂** để **SỬ DỤNG 用**
+274|申|THÂN|シン|もう・す|申し込む;もうしこむ;đăng ký, yêu cầu // 申し込み;もうしこみ;sự đăng ký // 申込書;もうしこみしょ;đơn đăng ký // 申し訳ない;もうしわけない;xin lỗi, lấy làm tiếc // 申請;しんせい;đơn xin, đăng ký|Đi ra giữa 丨 **RUỘNG 田** chắp tay **TRÌNH BÀY 申** với ông trời
+275|神|THẦN|シン、ジン|かみ、かん、こう|神;かみ;Thần, Thánh // 神社;じんじゃ;đền thờ Thần đạo|Ngước nhìn lên trời, **TRÌNH BÀY 申** nguyện vọng và nhận **CHỈ THỊ 礻** từ **THẦN LINH 神**
+276|伸|THÂN|シン|の・びる、の・ばす、の・べる|伸びる;のびる;dài ra, phát triển // 伸ばす;のばす;kéo dài, phát triển|Một **NGƯỜI 亻** **TRÌNH BÀY 申** cách **TĂNG 伸** chiều cao
+277|律|LUẬT|リツ、リチ|のり|法律;ほうりつ;luật pháp|Cầm **BÚT 聿** viết ra những điều **LUẬT 律** để mọi người **ĐI 彳** theo
+278|建|KIẾN|ケン|た・てる、た・つ|建てる;たてる;xây dựng // 建つ;たつ;được xây dựng // 建物;たてもの;tòa nhà // 建設;けんせつ;xây dựng, kiến thiết // 建築;けんちく;kiến trúc|**KIẾN 建** trúc sư **DẪN 廴** lối cho những công trình bằng nét **BÚT 聿**
+279|健|KIỆN|ケン|すこ・やか|健康;けんこう;sức khỏe // 健康診断;けんこうしんだん;kiểm tra sức khỏe|Một **NGƯỜI 亻** biết **XÂY DỰNG 建** lối sống lành mạnh thì sẽ **KHỎE MẠNH 健**
+
+## c8-bai-1|Chương 8 · Bài 1
+280|全|TOÀN|ゼン|まった・く、すべ・て|全く;まったく;hoàn toàn // 完全;かんぜん;hoàn hảo, hoàn chỉnh // 全員;ぜんいん;toàn bộ thành viên // 全～;ぜん～;toàn bộ ~|**TOÀN 全** bộ **NGƯỜI 𠆢** dân đều phải nghe theo lệnh **VUA 王**
+281|注|CHÚ|チュウ|そそ・ぐ|注ぐ;そそぐ;rót, đổ, dồn vào // 注文;ちゅうもん;đặt hàng, gọi món // 注意;ちゅうい;chú ý, lưu ý // 注射;ちゅうしゃ;tiêm, chích // 注目;ちゅうもく;sự chú ý, quan tâm|**CHÚ Ý RÓT 注** **NƯỚC 氵** mời ông **CHỦ 主** trước
+282|駐|TRÚ|チュウ||駐車;ちゅうしゃ;việc đỗ xe // 駐車場;ちゅうしゃじょう;bãi đỗ xe // 駐輪場;ちゅうりんじょう;bãi đỗ xe hai bánh|Người **CHỦ 主** cho xe **NGỰA 馬** **DỪNG LẠI 駐** nghỉ ngơi
+283|商|THƯƠNG|ショウ|あきな・う|商業;しょうぎょう;thương mại, kinh doanh // 商売;しょうばい;buôn bán // 商品;しょうひん;hàng hóa // 新商品;しんしょうひん;sản phẩm mới // 商品券;しょうひんけん;phiếu quà tặng|Dẫn **ĐẦU 亠** **TÁM 丷** người tới **BIÊN GIỚI 冂** **ĐI 儿** qua cửa **KHẨU 口** để **BUÔN BÁN 商**
+284|両|LƯỠNG|リョウ||両親;りょうしん;bố mẹ // 両方;りょうほう;cả hai // 両替;りょうがえ;đổi tiền|Kẻ **MỘT 一** đường **RANH GIỚI 冂** chia quả **NÚI 山** làm **ĐÔI 両**
+285|満|MÃN|マン|み・ちる、み・たす|満足;まんぞく;hài lòng, thỏa mãn // 不満;ふまん;bất mãn, không hài lòng // 満員;まんいん;đầy người, chật kín // 満点;まんてん;điểm tuyệt đối|**NƯỚC 氵** mát và **CỎ 艹** xanh, cùng lúc có **CẢ HAI 両** thì thật **MÃN 満** nguyện
+286|席|TỊCH|セキ||席;せき;chỗ ngồi // 空席;くうせき;chỗ trống // 欠席;けっせき;vắng mặt // 出席;しゅっせき;có mặt, tham dự // 同席;どうせき;ngồi cùng, tham dự cùng|Dưới **MÁI NHÀ 广** có 20 廿 cái **KHĂN 巾** đang trải ở từng **CHỖ NGỒI 席**
+287|座|TỌA|ザ|すわ・る|正座;せいざ;ngồi quỳ kiểu Nhật|Dưới **MÁI NHÀ 广** có **HAI NGƯỜI 人** 人 **NGỒI 座** dưới **ĐẤT 土**
+288|康|KHANG|コウ||健康;けんこう;sức khỏe // 健康診断;けんこうしんだん;kiểm tra sức khỏe|Ngồi trong **NHÀ 广** chấm đầu **BÚT** vào mực **NƯỚC 氺**, viết những nét thật **KHỎE 康** khoắn
+289|包|BAO|ホウ|つつ・む|包む;つむ;bọc, gói // 小包;こづつみ;bưu kiện, gói hàng nhỏ // 包丁;ほうちょう;dao làm bếp|Tự mình **BAO 勹** **BỌC 包** lấy **BẢN THÂN 己**
+290|配|PHỐI|ハイ|くば・る|配る;くばる;phân phát // 心配;しんぱい;lo lắng // 配達;はいたつ;giao hàng, chuyển phát // 宅配便;たくはいびん;dịch vụ giao hàng tận nhà|**PHÂN PHỐI 配** những **BÌNH RƯỢU 酉** của **MÌNH 己**
+291|改|CẢI|カイ|あらた・める、あらた・まる|改札;かいさつ;soát vé, cửa soát vé|Tự **ĐÁNH KHẼ 攵** để nhắc nhở **BẢN THÂN 己** **SỬA ĐỔI 改** tính nết
+
+## c8-bai-2|Chương 8 · Bài 2
+292|角|GIÁC|カク|かど、つの|角;かど;góc, góc đường // 角;つの;sừng // 方角;ほうがく;phương hướng // 街角;まちかど;góc phố|Dùng **DAO ⺈** cắt 2 **GÓC 角** **RUỘNG 田** bị thừa ra
+293|解|GIẢI|カイ、ゲ|と・く、と・かす、と・ける|解ける;とける;được giải quyết, tan ra // 解く;とく;giải quyết, cởi bỏ // 理解;りかい;hiểu, lĩnh hội // 解説;かいせつ;giải thích, thuyết minh // 誤解;ごかい;hiểu lầm // 解答;かいとう;đáp án // 正解;せいかい;đáp án đúng // 解決;かいけつ;giải quyết|Dùng **ĐAO 刀** để **THÁO 解** **SỪNG 角** của con **BÒ 牛**
+294|象|TƯỢNG|ショウ、ゾウ||印象;いんしょう;ấn tượng // 印象的;いんしょうてき;gây ấn tượng // 抽象的;ちゅうしょうてき;mang tính trừu tượng|**VOI 象** giống con **LỢN 豕** nhưng 2 tai to hơn và mõm dài hơn
+295|像|TƯỢNG|ゾウ||画像;がぞう;hình ảnh // 想像;そうぞう;tưởng tượng|**NGƯỜI 亻** ta đúc một bức **TƯỢNG 像** hình con **VOI 象**
+296|加|GIA|カ|くわ・える、くわ・わる|加える;くわえる;thêm vào // 加わる;くわわる;tham gia, gia nhập // いい加減に;いいかげんに;một cách vừa phải; vô trách nhiệm // 参加;さんか;tham gia // 参加者;さんかしゃ;người tham gia // 参加費;さんかひ;phí tham gia // 増加;ぞうか;gia tăng, tăng lên|Dùng **MIỆNG 口** kêu gọi thêm **SỨC LỰC 力** để tăng **GIA 加** sản xuất
+297|助|TRỢ|ジョ|たす・ける、たす・かる|助かる;たすかる;được giúp, được cứu // 助ける;たすける;giúp đỡ, cứu giúp|Góp **SỨC 力** **GIÚP ĐỠ 助** người bạn đóng một cái **TỦ** 3 **NGĂN 且**
+298|勤|CẦN|キン|つと・める、つと・まる|勤める;つとめる;làm việc cho ~ // 勤務;きんむ;công việc, nhiệm vụ // 出勤;しゅっきん;đi làm, có mặt ở nơi làm việc // 通勤;つうきん;đi làm, sự di chuyển đến nơi làm việc|**LÀM VIỆC 勤** suốt **BA 三** ca, dùng **SỨC 力** nhổ **CỎ 艹**, mồ hôi đã chảy thành **DÒNG 丨** nhưng **MIỆNG 口** không một lời than
+299|協|HIỆP|キョウ||協力;きょうりょく;hợp tác, chung sức|**MƯỜI 十** người cùng **HỢP SỨC 協** thì **SỨC MẠNH** tăng gấp nhiều lần 力 力 力
+300|勝|THẮNG|ショウ|か・つ、まさ・る|勝つ;かつ;thắng // 勝ち;かち;chiến thắng // 優勝;ゆうしょう;vô địch, quán quân|Dưới **ÁNH TRĂNG 月**, **HAI NGƯỜI 二** 人 dùng **LỬA 火** và **SỨC MẠNH 力** để giành **CHIẾN THẮNG 勝** trước quái vật
+301|張|TRƯƠNG|チョウ|は・る|頑張る;がんばる;cố gắng // 欲張り;よくばり;tham lam // 引っ張る;ひっぱる;kéo, lôi kéo // 緊張;きんちょう;căng thẳng, hồi hộp // 主張;しゅちょう;quan điểm, sự khẳng định (một quan điểm, ý kiến) // 出張;しゅっちょう;đi công tác // 出張先;しゅっちょうさき;nơi công tác|**KÉO CĂNG 張** cây **CUNG 弓** **DÀI 長**
+302|費|PHÍ|ヒ|つい・やす、つい・える|～費;～ひ;phí ~ // 会費;かいひ;hội phí // 学費;がくひ;học phí // 食費;しょくひ;tiền ăn // 交通費;こうつうひ;chi phí đi lại // 費用;ひよう;chi phí // 消費;しょうひ;tiêu dùng, tiêu thụ|**CHI PHÍ 費** để mua **CUNG 弓** có sẵn 2 tên 丿 丨 là bao nhiêu **TIỀN 貝**?
+303|第|ĐỆ|ダイ||次第に;しだいに;dần dần, từ từ|Cầm **CÂY CUNG 弓** làm bằng **TRÚC ⺮** bắn lần lượt từng mũi tên ノ 丨 theo **THỨ TỰ 第**
+
+## c8-bai-3|Chương 8 · Bài 3
+304|昨|TẠC|サク||昨日;きのう;hôm qua // 昨年;さくねん;năm ngoái // 昨夜;さくや;tối qua, đêm qua|Từ **NGÀY 日** **HÔM QUA 昨** đến giờ **NẰM 𠂉** dài trong phòng vì bị điểm F
+305|普|PHỔ|フ||普通;ふつう;bình thường // 普段;ふだん;thường ngày, thông thường|**Ở NHẬT 日**, chuyện đứng **XẾP HÀNG 並** là điều **BÌNH THƯỜNG 普**
+306|増|TĂNG|ゾウ|ま・す、ふ・える、ふ・やす|増える;ふえる;tăng lên // 増やす;ふやす;làm tăng, thêm vào // 増加;ぞうか;sự gia tăng // 増減;ぞうげん;sự tăng giảm|**Ở V**iệt Nam bây giờ, giá **ĐẤT 土** đai, **RUỘNG 田** vườn **TĂNG LÊN 増** mỗi **NGÀY 日**
+307|量|LƯỢNG|リョウ|はか・る|量る;はかる;đo lường, cân đo // 大量;たいりょう;số lượng lớn // 多量;たりょう;lượng nhiều // ～量;～りょう;lượng ~ // 運動量;うんどうりょう;lượng vận động // 仕事量;しごとりょう;lượng công việc // 消費量;しょうひりょう;lượng tiêu dùng|**KHỐI LƯỢNG 量** công việc **MỘT 一** **NGÀY 日** ở **LÀNG 里**
+308|裏|LÝ|リ|うら|裏;うら;mặt sau, phía sau // 裏側;うらがわ;mặt sau, phía trái ngược|**Ở PHÍA SAU 裏** **LÀNG 里** có bán **QUẦN ÁO 衣**
+309|確|XÁC|カク|たし・か、たし・かめる|確かめる;たしかめる;xác nhận, kiểm tra // 確か;たしか;(tính từ) chắc chắn; (trạng từ) hình như, nếu không nhầm thì // 確かに;たしかに;chắc chắn là, công nhận là // 確認;かくにん;xác nhận // 正確;せいかく;chính xác // 確実;かくじつ;chắc chắn // 明確;めいかく;rõ ràng, minh bạch|Ném hòn **ĐÁ 石** **CHÍNH XÁC 確** trúng chiếc **KHĂN TRÙM 冖** trên đầu **CON CHIM 隹**
+310|岩|NHAM|ガン|いわ|岩;いわ;đá, tảng đá|**NHAM 岩** thạch **NÚI 山** lửa chính là **ĐÁ 石** nóng chảy
+311|官|QUAN|カン||警官;けいかん;cảnh sát|Ông **QUAN 官** đội mũ 宀 bụng phệ 㠯
+312|追|TRUY|ツイ|お・う|追う;おう;đuổi theo, theo đuổi // 追い越す;おいこす;vượt qua // 追いつく;おいつく;đuổi kịp // 追い抜く;おいぬく;vượt mặt, vượt qua|**ĐI THEO 追** người khác trên **ĐƯỜNG 辶** đến cái **GÒ NHỎ**
+313|師|SƯ|シ||医師;いし;bác sĩ // 教師;きょうし;giáo viên // 美容師;びようし;chuyên viên thẩm mỹ, thợ làm tóc // 看護師;かんごし;y tá, điều dưỡng|**GIÁO VIÊN 師** luôn đeo **CẶP KÍNH** tay thì cầm **MỘT 一** cái **KHĂN 巾** lau bảng
+314|形|HÌNH|ケイ、ギョウ|かた、かたち|形;かたち;hình dạng|**DÁNG HÌNH 形** **MỘT 一** thiếu nữ tuổi **ĐÔI MƯƠI 廾** với **MÁI TÓC 彡** dài
+315|型|HÌNH|ケイ|かた|血液型;けつえきがた;nhóm máu // 大型;おおがた;loại lớn, cỡ lớn // 髪型;かみがた;kiểu tóc|Tạo **HÌNH MẪU 型** cổng Torii 开 bằng cách dùng **DAO 刂** khắc lên **ĐẤT 土**
+
+## c9-bai-1|Chương 9 · Bài 1
+316|求|CẦU|キュウ|もと・める|求める;もとめる;yêu cầu, tìm kiếm // 要求;ようきゅう;yêu cầu, đòi hỏi // 請求書;せいきゅうしょ;hóa đơn, đơn yêu cầu thanh toán|**YÊU CẦU 求** đi kiếm **MỘT 一** ít **NƯỚC 氺** vậy mà 1 giọt 丶 cũng không kiếm nổi
+317|球|CẦU|キュウ|たま|地球;ちきゅう;trái đất // 電球;でんきゅう;bóng đèn tròn // 野球;やきゅう;bóng chày // 卓球;たっきゅう;bóng bàn|**VUA 王** **YÊU CẦU 求** đi tìm 1 **QUẢ CẦU 球** quý
+318|録|LỤC|ロク||録音;ろくおん;ghi âm // 録画;ろくが;ghi hình, quay video // 記録;きろく;kỷ lục, ghi chép // 新記録;しんきろく;kỷ lục mới|Bút **VÀNG 金** mực đen **CHÉP 録** sử son 3 ngang 三 1 dọc 丨 cùng **NƯỚC 氺** non
+319|順|THUẬN|ジュン||順番;じゅんばん;thứ tự, tuần tự|**THUẬN LỢI 順** đi xuôi theo dòng 川 **SÔNG** nhờ có **TRANG GIẤY 頁** hướng dẫn
+320|訓|HUẤN|クン||訓練;くんれん;huấn luyện, rèn luyện|**HUẤN 訓** luyện viên **NÓI 言** rằng tôi phải bơi qua **CON SÔNG 川** này
+321|流|LƯU|リュウ|なが・れる、なが・す|流す;ながす;làm chảy, xả, phát tán // 流れる;ながれる;chảy, trôi // 流れ;ながれ;dòng chảy, luồng // 流行;りゅうこう;thịnh hành, trào lưu; lây lan, lan rộng (dịch bệnh) // 交流;こうりゅう;giao lưu, trao đổi // 一流;いちりゅう;hàng đầu, đẳng cấp // 合流;ごうりゅう;hợp lưu, nhập vào cùng nhau|Thay đổi 流 **DÒNG CHẢY** của **NƯỚC 氵** chính là cách **ĐẦU 亠** **TƯ 厶** tốt nhất vào **CON SÔNG 川** này
+322|退|THOÁI|タイ|しりぞ・く、しりぞ・ける|早退;そうたい;về sớm, rời sớm // 退院;たいいん;xuất viện // 退学;たいがく;bỏ học, thôi học // 退職;たいしょく;nghỉ việc, về hưu // 退屈;たいくつ;chán nản, buồn tẻ|**ĐI 辶** nửa đường thấy lấn **CẤN 艮** nên tôi quyết định **RÚT LUI 退**
+323|根|CĂN|コン|ね|根;ね;rễ cây, căn nguyên // 屋根;やね;mái nhà|**RỄ 根** cùa **CÂY 木** này làm **CẤN 艮** mặt đường
+324|娘|NƯƠNG|ジョウ|むすめ|娘;むすめ;con gái // 一人娘;ひとりむすめ;con gái duy nhất|**CON GÁI TÔI 娘** là một **CÔ GÁI 女** **LƯƠNG THIỆN 良**
+325|価|GIÁ|カ|あたい|価格;かかく;giá cả, mức giá // 価値;かち;giá trị // 高価;こうか;đắt tiền, có giá trị cao // 物価;ぶっか;vật giá|**NGƯỜI 亻** phương **TÂY 覀** thường không trả **GIÁ 価**
+326|停|ĐÌNH|テイ||停車;ていしゃ;dừng xe, tàu // 停電;ていでん;mất điện, cúp điện // バス停;バスてい;điểm dừng xe buýt, trạm xe buýt|**NGƯỜI 亻** đứng trước cổng **ĐÌNH 亭** bắt mọi người **DỪNG 停** xe
+
+## c9-bai-2|Chương 9 · Bài 2
+327|丁|ĐINH|チョウ、テイ||包丁;ほうちょう;dao làm bếp // 丁寧;ていねい;lịch sự, cẩn thận|**NHẤT 一** **QUYẾT 亅** phải đóng **ĐINH 丁** cẩn thận
+328|打|ĐẢ|ダ||打つ;うつ;đánh, đập, gõ|Dùng **TAY 扌** **ĐẬP 打** mạnh cây **ĐINH 丁**
+329|無|VÔ, MÔ|ム、ブ|な・い|無くす;なくす;làm mất // 無くなる;なくなる;bị mất, hết // 無視;むし;phớt lờ, không quan tâm // 無駄遣い;むだづかい;lãng phí (tiền, thời gian, công sức,...) // 無料;むりょう;miễn phí // 無駄;むだ;vô ích, lãng phí // 無理;むり;quá sức, không thể // 無～;む～;không ~, vô ~|**NGƯỜI NẰM 𠂉** trên **LỬA 灬** **BỐN MƯƠI 卌** phút mà **MỘT 一** chút cảm giác nóng cũng **KHÔNG CÓ 無**
+330|舞|VŨ|ブ|ま・う、まい|見舞う;みまう;thăm bệnh, thăm hỏi // お見舞い;おみまい;việc thăm hỏi, quà thăm bệnh // 舞台;ぶたい;sân khấu|**NHẢY MÚA 舞** **VÔ 無** tư dưới ánh **CHIỀU TÀ 夕** cùng chú bò
+331|変|BIẾN|ヘン|か・わる、か・える|変える;かえる;thay đổi // 変わる;かわる;biến đổi, thay đổi // 相変わらず;あいかわらず;như mọi khi, không thay đổi // 変化;へんか;sự thay đổi, biến đổi // 変更;へんこう;biến đổi, thay đổi kế hoạch|**THAY ĐỔI 変** bản thân, cố gắng từ **SÁU 六** lên **TÁM 八** điểm để không phải **THEO SAU 夂** các bạn nữa
+332|面|DIỆN|メン|おも、おもて、つら|画面;がめん;màn hình // 正面;しょうめん;mặt trước, chính diện // 地面;じめん;mặt đất // 場面;ばめん;bối cảnh, tình huống // 表面;ひょうめん;bề mặt, mặt ngoài // 方面;ほうめん;hướng, khu vực // 面会;めんかい;gặp gỡ // 面接;めんせつ;phỏng vấn|**MỘT 一** mũi 丿, 2 **MẮT 目** với 1 **MỒM 囗**, chính là **MẶT 面**
+333|関|QUAN|カン|せき、かか・わる|関わる;かかわる;liên quan, ảnh hưởng // 関係;かんけい;mối quan hệ // 関心;かんしん;quan tâm // 無関心;むかんしん;không quan tâm // 玄関;げんかん;lối vào, cửa chính|2 viên ngọc 丷 trao ở **CỔNG 門** là minh chứng cho mối **QUAN HỆ 関** của **HAI 二** **NGƯỜI 人**
+334|飛|PHI|ヒ|と・ぶ、と・ばす|飛ぶ;とぶ;bay // 飛ばす;とばす;làm bay, phóng // 飛び出す;とびだす;nhảy ra, lao ra|Hai cánh chim **BAY 飛** lên trời cao
+335|曲|KHÚC|キョク|ま・がる、ま・げる|曲がる;まがる;rẽ, cong // 曲げる;まげる;bẻ cong, uốn // 曲;きょく;bài hát, bản nhạc // 作曲;さっきょく;sáng tác nhạc|Một **NGÀY 日** sáng tác **HAI** l l ca **KHÚC 曲**
+336|与|DỮ, DỰ|ヨ|あた・える|与える;あたえる;ban cho, cung cấp|**GIAO 与** 5 bài tập nhưng học sinh chỉ làm **MỘT 一**
+337|身|THÂN|シン|み|身につける;みにつける;học được, tiếp thu // 中身;なかみ;bên trong, nội dung // 身長;しんちょう;chiều cao // 単身;たんしん;một mình, một thân một mình // 独身;どくしん;độc thân|Về già phải **TỰ MÌNH 自** chống gậy ノ nuôi **THÂN 身**

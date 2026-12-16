@@ -12,6 +12,7 @@ const names: Record<string, string> = {
   V: 'Động từ',
   Nする: 'Danh từ + する',
   PT: 'Phó từ',
+  LT: 'Liên từ',
 };
 
 export function posLabel(pos: string): string {

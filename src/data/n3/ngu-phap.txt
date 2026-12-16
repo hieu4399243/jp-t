@@ -14,6 +14,15 @@
 #  - Bài 3: trang đáp án xếp mẫu theo thứ tự khác (に対して trước にとって); ghép lại theo nội dung câu.
 #  - Bài 3 mẫu 5, đáp án ②: "長いのに対して。向こうの店" → "長いのに対して、向こうの店"; mẫu 7: "Vế sau theo đổi" → "Vế sau thay đổi".
 #  - Bài 2 mẫu 1 (～って（１）) sách không ghi nghĩa; nghĩa ở đây tóm tắt từ phần giải thích.
+#  - Chương 2–9: chữ "な" gạch (A~~な~~である, A~~な~~だ...) ghi rõ chỗ bỏ な khi kết hợp; sách in "Aなである" với な nhỏ là ký hiệu tính từ đuôi な.
+#  - Mẫu có nhiều cách dùng (❶ ❷ trong sách) ghi thành ý in đậm "**❶ ...**"; ví dụ và bài dịch của các cách dùng đánh số liên tiếp.
+#  - Khung "Học mỗi ngày cùng Mori" (bảng so sánh) ghi thành bảng T ở cuối mẫu.
+#  - Sách không ghi nghĩa, nghĩa ở đây tóm tắt từ phần giải thích: ～がる (2·2), ～なんて (3·1), ～でしょうか (7·1), ～とは/～というのは (5·3),
+#    ～ていく / ～てくる (8·3); các mẫu chỉ có tiêu đề cách dùng ❶ ❷ thì ghép các tiêu đề làm nghĩa.
+#  - 2·3 mẫu 6 đáp án ②: "遅てはいけない" → "遅れてはいけない".   3·2 mẫu 2 ví dụ ③: "登場にしない" → "登場しない".
+#  - 8·2 mẫu 6 ví dụ ③: "嫌われいる" → "嫌われている".   8·3 mẫu 1 ví dụ ①: "寒いだが" → "寒いが".
+#  - 8·3 mẫu 1 (～ていく): sách in nhầm tiêu đề cách dùng ❶ "Đang V giữa chừng thì..." → "Về mặt thời gian" (như mẫu ～てくる).
+#  - 7·3 mẫu 2 (～向き) sách không có bài dịch; nghĩa tiếng Việt của 3 câu ví dụ là bản dịch thêm của trang này.
 
 === c1-bai-1 | Bài 1: ～ば～ほど, ～ように, ～ところだ, ～たばかりだ | 1·1 | c1
 P 1 | ～ば～ほど | Càng ～ càng ～ |
@@ -267,3 +276,1755 @@ E[③] 時代の流れに従って、刀を作れる人は減ってきている�
 Q[①] Mặt trời càng lên cao thì nhiệt độ càng nóng lên. | 太陽が昇るに従って、気温も高くなる。
 Q[②] Càng tích luỹ được nhiều kinh nghiệm thì chúng ta càng thấy tự tin hơn. | 経験が積み重なるに従って、自信がついてくる。
 Q[③] Càng lớn tuổi, ta càng nhận ra điều gì là thực sự quan trọng. | 歳を重ねるに従って、本当に大切なものが見えてくる。
+
+=== c2-bai-1 | Bài 1: ～によって, ～ことで, ～おかげ, ～せい, ～ことから | 2·1 | c2
+P 1 | ～によって（１） | Bằng…/ Thông qua... |
+S N ＋ **によって / より**
+S N₁ ＋ **による** ＋ N₂
+- Danh từ (N) chỉ công cụ, phương thức.
+- Không dùng với những công cụ thân quen.
+- により: cách nói cứng, lịch sự hơn, thường dùng trong văn viết.
+E[①] 毎日日本語を練習することによって、日本語が上達します。
+E[②] この薬を飲むことによって、かぜがなおるかもしれない。
+E[③] スマートフォンによって、多くの情報が簡単に手に入るようになった。
+Q[①] Thông qua mạng Internet, chúng ta có thể thu thập được rất nhiều thông tin. | インターネットによって、さまざまな情報を得ることができる。
+Q[②] Thông qua việc thường hay giao lưu với người Nhật, tiếng Nhật cũng giỏi lên. | 日本人とよく交流することによって/により、日本語も上達しました。
+Q[③] Cuộc điều tra bằng phiếu điều tra / Môi trường học tập thông qua Internet | アンケートによる調査 / インターネットによる学習環境
+
+P 2 | ～によって（２） | Vì…/ Do... |
+S N ＋ **によって / より**
+S N₁ ＋ **による** ＋ N₂
+- Nguyên nhân, lí do → dẫn đến sự việc nào đó.
+- Thường dùng trong văn viết, báo chí, văn bản, thông báo…
+E[①] 今日は台風によって、学校が休みになった。
+E[②] 今朝の大雨によって、会社に着くのが遅れた。
+E[③] 彼はたくさんタバコを吸ったことによって、病気になった。
+Q[①] Vì tuyết lớn nên tàu bị dừng lại. | 大雪によって、電車が止まりました。
+Q[②] Công ty nơi tôi làm việc bị phá sản nên là tôi mất việc. | 働いている会社が倒産されたことによって、仕事がなくなりました。
+Q[③] Người chết vì động đất | 地震による死者
+
+P 3 | ～によって（３） | Tùy vào N/ Tùy theo N |
+S N ＋ **によって**
+- Tùy vào N, mà (vế sau) sẽ khác/ thay đổi.
+- Vế sau hay đi với những từ thể hiện sự không nhất định như: いろいろある、違う、さまざまだ、異なる…
+E[①] この店は時間によってメニューが変わる。
+E[②] 行く場所によって、着て行く洋服を考えた方がいい。
+E[③] 言葉や文化は国によって違うので、とても面白い。
+Q[①] Tùy vào mỗi người mà cách suy nghĩ sẽ khác nhau. | 人によって考え方も違います。/考え方は人によって様々です。
+Q[②] Từ vị trí này, tùy vào thời tiết mà có thể nhìn thấy núi Phú Sĩ hoặc là không. | ここからは天候/天気によって、富士山は見えたり、見えなかったりします。
+Q[③] Tùy vào những cái đã nỗ lực mà kết quả cũng sẽ khác. | 努力した分によって、結果も異なります。
+
+P 4 | ～ことで | Bằng việc... / Thông qua việc... / Nhờ việc... |
+S Vる ＋ **ことで**
+- Diễn tả phương pháp, cách thức, hành động cụ thể dẫn đến kết quả nào đó.
+- Có thể hiểu là: “Thông qua A → đạt được B”
+E[①] 食事の量を減らすことで、1か月に3キロくらい痩せられるはずだ。
+E[②] 毎日お弁当を持って来ることで、生活費を少なくすることができる。
+E[③] 2か所でアルバイトをすることで、大学のお金を払っている。
+Q[①] Nghe nói rằng bằng cách làm ấm cơ thể thì sẽ khó bị cảm lạnh hơn. | 体を温めることで、風邪を引きにくくなるそうです。
+Q[②] Thông qua việc tham gia hoạt động tình nguyện mà có thể thu được nhiều kinh nghiệm khác nhau. | ボランティア活動に参加することで、さまざまな経験を得ることができます。
+Q[③] Bằng cách lắng nghe người khác, đôi khi suy nghĩ của bản thân sẽ trở nên sâu sắc hơn. | 人の話を聞くことで、自分の考えが深まることもある。
+
+P 5 | ～おかげ | Nhờ có... |
+S Thể thường ＋ **おかげ**
+S Aな / A~~な~~である ＋ **おかげ**
+S Nの / Nである ＋ **おかげ**
+- Nhờ có…. mà có được kết quả tốt.
+- Chứa cảm xúc cảm ơn, cảm kích.
+- Cụm từ: おかげさまで dùng nhiều trong giao tiếp.
+- ☆ おかげか: Không biết có phải nhờ ... mà có kết quả tốt xảy ra
+- ☆ おかげで: Nhờ … mà có kết quả tốt (Chắc chắn)
+E[①] 私が高校を卒業できたのは、先生達のおかげです。
+E[②] 会社が家から近いおかげで、休憩の時帰ることができる。
+E[③] いつもより早く寝たおかげか、今日はとても調子がいい。
+Q[①] Nhờ có cô Thanh giảng giải một cách cẩn thận cho tôi, mà tôi đã hiểu chi tiết ngữ pháp N3. | Thanh先生が丁寧に教えてくれたおかげで、N3の文法について詳しく理解できました。
+Q[②] Nhờ có anh ấy động viên tôi, mà tôi đã phấn chấn hơn. | 彼が励ましてくれたおかげで、元気が出た。
+Q[③] Không biết có phải là nhờ thuốc mà mình đã khỏi bệnh cảm hay không. | 薬のおかげか風邪が治りました。
+
+P 6 | ～せい | Chỉ tại…/ Tại vì... |
+S Thể thường ＋ **せい**
+S Aな / A~~な~~である ＋ **せい**
+S Nの / Nである ＋ **せい**
+- Đưa ra nguyên nhân…
+- Thường dẫn tới kết quả xấu, không tích cực.
+E[①] 暑くなってきたせいでよく喉が乾き、水ばかりを飲んでいる。
+E[②] 今日の試合で負けたのはみんなのせいじゃなくて、全部私のせいだ。
+E[③] この村は不便なせいか、最近は住む人が全然いなくなった。
+Q[①] Chỉ tại virus Corona mà mình không thể đi Nhật được. | 新型コロナウイルスのせいで、日本に行けなくなった。
+Q[②] Không biết có phải là vì uống trà sữa không mà bây giờ mình bị mất ngủ. | タピオカを飲んだせいか、夜眠れなかった。
+Q[③] Không biết có phải do cảm giác hay không mà bánh mỳ hôm nay nhỏ hơn mọi khi. | 気のせいか、今日のパンはいつもより小さい。
+
+P 7 | ～ことから | Xuất phát từ.../ Vì lý do... |
+S Thể thường ＋ **ことから**
+S Aな / A~~な~~である ＋ **ことから**
+S Nである ＋ **ことから**
+- Mẫu câu dùng để:
+- + Diễn đạt nguồn gốc tên gọi của một sự vật, sự việc nào đó.
+- + Đưa ra cơ sở của một phán đoán, hoặc đưa ra lý do cho một việc nào đó.
+E[①] 安全な人生を送ってほしいことから、子供に「AN」と名付けました。
+E[②] 道が濡れていることから、昨晩雨が降ったことが分かる。
+E[③] 彼女は時間があっても勉強しなかったことから、今回の試験の点数が悪くなったそうです。
+Q[①] Vì chú cún nhà tôi được sinh ra vào mùa xuân nên nó được đặt tên là "Haru (Mùa xuân)". | うちの犬は、春に生まれたことから「春」という名前になった。
+Q[②] Vì cô ấy rất thông minh và xinh đẹp nên thu hút được sự chú ý của mọi người. | 彼女はとても賢く美しいことから、皆の注目を集めている。
+Q[③] Vì cậu bé đó có khuôn mặt giống hệt cô ấy nên tôi biết được rằng đó là em trai của cô ấy. | その男の子は、彼女に顔がそっくりだったことから、彼女の弟だとわかった。
+
+=== c2-bai-2 | Bài 2: ～そうにない, ～がる, ～始める, ～終わる, ～続ける, ～直す, ～として | 2·2 | c2
+P 1 | ～そうにない/～そうもない/～そうにもない | Khó mà V/ Chẳng có vẻ gì sẽ V |
+S V~~ます~~ ＋ **そうにない / そうもない / そうにもない**
+- Dạng phủ định của「Vます＋そうです」(sắp V đến nơi).
+- Dùng để nói về 1 sự việc ít hoặc gần như không có khả năng sẽ xảy ra.
+- Thường đi với động từ chỉ khả năng, trạng thái hoàn thành, cử động, thay đổi...
+E[①] あんなに高価なかばんは、とても買えそうにない。
+E[②] またお金を使ってしまった。このままでは、年末までに100万円貯金できそうにない。
+E[③] 彼は学校の成績も悪かったし、真面目じゃないし、いい会社には就職できそうにないね。
+Q[①] Cuốn sách này có nhiều từ ngữ khó nên có vẻ tôi khó mà đọc được. | この本は出てくる言葉が難しくて読めそうもない。
+Q[②] Trong trận đấu ngày mai, tôi khó có thể thắng được. | 明日の試合で、勝てそうに（も）ありません。
+Q[③] Vì trời chẳng có vẻ gì là sẽ tạnh ngay, thế nên thong thả nghỉ ngơi ở nhà thôi. | しばらく雨が止みそうにないから、家でゆっくりしていよう。
+
+P 2 | ～がる | Tỏ ra, có vẻ (cảm giác, mong muốn của người khác) |
+S V た~~い~~ ＋ **がる**
+S A~~い~~ / A~~な~~ ＋ **がる**
+- Miêu tả trạng thái cơ thể, nguyện vọng, mong muốn, cảm xúc của người khác, không phải của mình.
+- Thường dùng ở dạng ～がっている.
+E[①] 彼女が寒がっていたので、僕のコートを貸してあげた。
+E[②] 彼女は仕事中に話しかけられるのをとても嫌がっている。
+E[③] 私がどこへ行くときも、息子は一緒に行きたがる。
+Q[①] Người bà sống ở quê đang muốn gặp cháu của mình. | 田舎に住む祖母が、久しぶりに孫に会いたがっている。
+Q[②] Con mèo đang muốn ngủ. | 猫は眠たがっている。
+Q[③] Sau khi xem phim kinh dị thì em gái tôi sợ rằng em ấy không thể ngủ một mình. | ホラー映画を観て、妹は一人で眠れないと怖がっている。
+
+P 3 | ～始める | Bắt đầu… |
+S V~~ます~~ ＋ **始める**
+- Bắt đầu làm.../ Bắt đầu diễn ra hiện tượng gì đó.
+- Thường dùng cho hành động, động tác, thói quen, hiện tượng tự nhiên → diễn ra liên tục.
+E[①] 私は20歳の時から、タバコを吸い始めました。
+E[②] 先週から、日本へ留学するために日本語センターに通い始めました。
+E[③] 息子は夕方になって、やっと勉強をし始めた。
+Q[①] Sang đến cuối tháng 3, hoa anh đào bắt đầu nở. | 3月末になって桜が咲き始める。
+Q[②] Trời bắt đầu mưa / Tuyết bắt đầu rơi | 雨が降り始める / 雪が降り始める
+Q[③] Tôi bắt đầu học tiếng Nhật từ 2 năm trước. | 日本語を勉強し始めたのは2年前です。
+
+P 4 | ～終わる | V xong/ kết thúc V |
+S V~~ます~~ ＋ **終わる**
+- Kết thúc/ Làm xong 1 hành động gì đó đã diễn ra liên tục trước đó.
+E[①] 今日はレポートを書き終わるまで寝ないつもりだ。
+E[②] まだ私が話し終わっていないのに、彼が話し始めた。
+E[③] 彼が歌い終わってから、次は私が歌わなければならない。
+Q[①] Viết xong | 書き終わる
+Q[②] Uống xong | 飲み終わる
+Q[③] Đọc xong sách | 本を読み終わる
+
+P 5 | ～続ける | Duy trì/ liên tục/ tiếp tục… |
+S V~~ます~~ ＋ **続ける**
+- Tiếp tục/duy trì thực hiện hành động gì đó/thói quen nào đó.
+E[①] この財布は10年前に母からもらい、その時からずっと使い続けている。
+E[②] N4のクラスが終わった後も、自分で日本語を勉強し続けるつもりです。
+E[③] 彼は休憩時間が終わった後も、ゲームをし続けている。
+Q[①] Dù có trở về nước sau khi đi du học thì tôi vẫn sẽ tiếp tục việc học tiếng Nhật. | 留学から帰っても、日本語の勉強をし続けたいと思います。
+Q[②] Chuyện gì thì chuyện, bằng việc chúng ta duy trì làm thì chắc hẳn sẽ nhìn thấy thành quả. | 何事も、やり続けることで成果が見えてくるだろう。
+Q[③] Trong lúc leo núi, tôi cứ liên tục đi bộ mà không nghỉ nên rất mệt. | 登山で休みなく歩き続けたので、とても疲れてしまった。
+
+P 6 | ～直す | Làm lại... (theo hướng sửa sai, cải thiện, làm cho đúng hơn) |
+S V~~ます~~ ＋ **直す**
+- Dùng để diễn tả hành động làm lại từ đầu sau khi đã thử – thất bại – sai – chưa tốt.
+- 持ち直す (chuyển biến tốt): Hồi phục khỏi trạng thái xấu → Biểu thị tình trạng kinh tế hoặc sức khỏe vốn xấu đi có chuyển biến tốt hơn: 病気が持ち直す (bệnh tình chuyển biến tốt), 景気が持ち直す (kinh tế hồi phục), 気持ちを持ち直す (lấy lại tinh thần).
+E[①] 家が古くなってきたので、建て直すことにしました。
+E[②] 本当に仕事を辞めるかどうか、もう一度考え直してみなさい？
+E[③] 今年に入って母の病気は進んでいたが、最近少し持ち直した。
+Q[①] Vì bản báo cáo này nhiều lỗi sai nên bạn hãy viết lại đi! | このレポートは間違いが多いので、書き直してください。
+Q[②] Quần áo phơi mà bị ẩm vì mưa thì hãy giặt lại nhé! | 雨に濡れてしまった洗濯物は、洗い直してください。
+Q[③] Dù thất bại, chỉ cần làm lại bao nhiêu lần cũng được. | 失敗しても、何度でもやり直せばいいのだ。
+
+P 7 | ～として | Với tư cách, vai trò/ Như là... |
+S N₁ ＋ **として**
+S N₁ ＋ **としての** ＋ N₂
+- N₁: tư cách, vai trò, chức danh, nghề nghiệp, danh nghĩa.
+- N₁ chỉ sở thích... ➡ nét nghĩa "như là...".
+- Mẫu câu có cả dạng:「としても」「としては」
+E[①] 私はベトナムが好きで、趣味としてベトナム語を勉強している。
+E[②] 私は今ベトナムで、日本語の教師として働いている。
+E[③] 私は子供に、勉強について親としての考えを言った。
+E[④] 彼は俳優だが、歌手としても有名だ。
+E[⑤] その男は一流の作家だが、映画監督としてはまだまだだ。
+Q[①] Tôi đang làm việc với tư cách là một giáo viên tiếng Nhật. | 日本語の先生として働いています。
+Q[②] Tôi đến Nhật với tư cách là một du học sinh. | 留学生として日本に来ました。
+Q[③] Vị trí với tư cách là một giám đốc / Suy nghĩ trong vai trò là bố mẹ | 社長としての立場 / 親としての考え
+Q[④] Tôi đang học piano như là sở thích của mình. | 趣味としてピアノ習っています。
+Q[⑤] Thầy Dũng đã bắt đầu làm clip bài giảng như là một sở thích. | ズン先生は趣味としてレッスンの動画を作り始めました。
+Q[⑥] Kyoto được biết đến như là một địa điểm tham quan du lịch. | 京都は観光地として知られています。
+
+=== c2-bai-3 | Bài 3: ～てもおかしくない, ～ことか, ～だろう, ～だろうか, ～には, ～といけないから | 2·3 | c2
+P 1 | ～てもおかしくない/～ても不思議じゃない | Dù có V thì cũng không lạ/ không có gì bất ngờ |
+S Vても ＋ **おかしくない / 不思議じゃない**
+S A~~い~~くても ＋ **おかしくない / 不思議じゃない**
+S A~~な~~ / Nでも ＋ **おかしくない / 不思議じゃない**
+- Mẫu câu được sử dụng khi nói về một điều "đương nhiên có thể nghĩ đến" hoặc "có khả năng cao xảy ra".
+- Khi vế trước có những từ để hỏi như「いつ / だれ / どこ」, cách nói này mang ý nghĩa "việc xảy ra hành động đó là dễ hiểu/ có khả năng cao xảy ra vào bất cứ lúc nào/ bất cứ ai/ bất cứ nơi nào".
+E[①] この映画はとても面白かったから、これからもっと人気が出ても不思議ではない。
+E[②] 日本は地震がたくさん起こる国なので、いつ、どこで大きな地震があっても不思議ではない。
+E[③] この交差点は周りが見えにくいのに車の量が多くて、いつ事故がおきてもおかしくない。
+Q[①] Bị nói như thế thì anh ấy nổi giận cũng chẳng có gì là lạ. | そう言われたら、彼が怒ってもおかしくない。
+Q[②] Bố cô ấy là người Philippines nên tên cô ấy viết bằng katakana cũng không có gì lạ. | 彼女のお父さんはフィリピン人だから、彼女の名前がカタカナでも不思議ではない。
+Q[③] Vì đã cố gắng đến thế, nên đỗ cũng là điều dễ hiểu. | あれだけ努力してきたから、合格してもおかしくない。
+
+P 2 | ～ことか | Vô cùng…/ Rất… |
+S Thể thường ＋ **ことか**
+S Aな ＋ **ことか**
+- Nhấn mạnh vào mức độ: Vô cùng… đến mức khó có thể diễn tả nổi.
+- Thường hay đi với từ để hỏi trong câu: どんなに～ことか、どれほど～ことか hoặc なんと～ことか
+E[①] 彼の行動によって、どれだけの命が救われたことか。
+E[②] 上司との飲み会は、気を使うだけだが、友人との飲み会はなんて楽しいことか。
+E[③] あの子とのおしゃべりで私の心はどれほど癒されたことか。
+Q[①] Mình đã lo lắng biết bao nhiêu! | どれだけ心配したことか。
+Q[②] Nếu mà đỗ được N1 thì vui sướng biết bao nhiêu. | N1に合格できたらどんなにうれしいことか。
+Q[③] Việc trượt kỳ thi chỉ vì thiếu 1 điểm là vô cùng đáng tiếc. | 1点足りなく試験に落ちたのは何と残念なことか。
+
+P 3 | ～だろう | Có lẽ.../ Chắc hẳn là... |
+S Thể thường ＋ **だろう**
+S A~~な~~ / N ＋ **だろう**
+- Mẫu câu được sử dụng khi người nói dự đoán, suy đoán một điều có thể xảy ra với xác suất cao.
+- Thường được dùng kèm với các phó từ như「たぶん」、「きっと」...
+- Trong văn nói, có thể đi kèm với「ね」「な」ở cuối câu nhưng trong văn viết thì không sử dụng những từ này.
+- ☆「だろう」là thể thường của「でしょう」, và nếu dùng nguyên dạng như vậy thì câu văn sẽ có cảm giác suồng sã và thô lỗ nên không được dùng phổ biến, và thường chỉ được nam giới sử dụng trong nhóm bạn bè.
+- ☆ Nếu thêm trợ từ cuối câu như「ね」hoặc「な」thì bất kỳ ai dùng cũng không mang ấn tượng thô lỗ.
+- ☆「だろう」không thích hợp khi nói về hành động có chủ ý của bản thân trong tương lai.
+E[①] ベトナム語を話しているから、あの人たちはきっとベトナム人だろう。
+E[②] プレゼントを渡したら、両親はきっと喜ぶだろうな。
+E[③] 彼女はあまり絵が上手いとは言えないから、美術大学に入るのは無理だろうな。
+Q[①] Ăn kiêng chắc là vất vả/ cực lắm nhỉ! | ダイエットは大変だろうな。
+Q[②] Ngày mai, khu vui chơi chắc là phải đông lắm nhỉ! | 明日、遊園地は混んでいるだろうね。
+Q[③] Kỳ thi JLPT N1 chắc là khó lắm nhỉ. | JLPTのN1はきっととても難しいだろう。
+
+P 4 | ～だろうか | Không biết/ Liệu có... không nhỉ? |
+S Thể thường ＋ **だろうか**
+S A~~な~~ / N ＋ **だろうか**
+- Mẫu câu dùng để diễn đạt cảm giác hoài nghi hoặc lo lắng, không biết sự việc có trở thành như vậy hay không, hoặc có đúng như vậy hay không.
+- Dạng kết hợp trong câu: Đứng cuối câu
+E[①] 山下さんは最近顔色が悪い。病気だろうか。
+E[②] どんな言葉を使えば、こちらの気持ちが伝わるだろうか。
+E[③] 彼、忙しそうにしているけど、何か手伝ったほうがいいだろうか。
+Q[①] Không biết anh ấy có làm được không nhỉ? | 彼にできるだろうか。
+Q[②] Không biết cô ấy có vui với món quà này không nhỉ? | 彼女はこのプレゼントを喜んでくれるだろうか。
+Q[③] Liệu lựa chọn này có thực sự đúng không nhỉ? | 本当にこの選択は正しいだろうか。
+
+P 5 | ～には | Để V |
+S Vる ＋ **には**、...
+- Để đáp ứng được điều gì đó thì cần…
+- Đưa ra đánh giá thế nào đó cho việc...
+E[①] 車を運転するには、免許を取らなければならない。
+E[②] 外国語を勉強するには辞書が不可欠です。
+E[③] この部屋は二人で住むには狭すぎると思う。
+Q[①] Để đi nước ngoài thì cần phải có hộ chiếu. | 海外に行くには、パスポートが必要です。
+Q[②] Căn phòng này quá là chật để cho 2 người sống. | この部屋は二人で住むには狭すぎます。
+Q[③] Quyển từ điển này rất là tốt cho việc học tiếng Nhật. | この辞書は日本語を学ぶにはとってもいいです。
+
+P 6 | ～といけないから/～てはいけないから・ので | Vì... thì không được, nên.../ Để không V thì... |
+S Vると / Vては ＋ **いけない** ＋ **から / ので**
+- Mẫu câu dùng để nêu ra 1 sự việc, tình huống xấu có khả năng xảy ra, từ đó đưa ra biện pháp, cách thức để tránh điều đó xảy ra ở vế sau.
+E[①] 寝坊するといけないから、いつも目覚まし時計を2個セットしている。
+E[②] データが間違っていてはいけないから、何度も調査結果を確認しました。
+Q[①] Để không lạc đường thì mang theo bản đồ đi nhé! | 道に迷ってはいけないので、地図を持って行きましょう。
+Q[②] Vì không được đến muộn nên tôi sẽ rời khỏi nhà sớm. | 遅れてはいけないので、早めに家を出ます。
+
+=== c3-bai-1 | Bài 1: ～など, ～なんて, ～たらどう, ～ことだ, ～ことにする | 3·1 | c3
+P 1 | ～など/～なんか/～なんて（１） | Như là N.../ kiểu như N |
+S N ＋ **など / なんか / なんて**
+- Mẫu câu dùng để đưa ra đề xuất hoặc ví dụ cho 1 vấn đề, sự việc nào đó.
+- Trong đó, 「など」là văn viết, còn「なんか」và「なんて」là văn nói.
+- ☆ Phía sau「N ＋ など / なんか / なんて」thường sẽ đi kèm với trợ từ.
+- ☆ Tuy nhiên, trong văn nói, đặc biệt là với cách nói「なんか / なんて」thì trợ từ thường có thể được lược bỏ.
+E[①] プレゼントはハンカチなんかどうかな。
+E[②] 土日はいつも暇だけど、年末なんかは土日でも忙しくなる。
+E[③] 皆さんのご感想、ご意見などをお待ちしています。
+Q[①] Tối nay (ăn) đồ Nhật thì thế nào? | 今晩、日本料理なんてどう？
+Q[②] Hôm nay tớ muốn ăn món gì như mỳ ra-men quá! | 今日、ラーメンなんかが食べたいなー。
+Q[③] A: Chủ nhật tới mình đi đâu nhỉ? B: Khu vui chơi (chẳng hạn) thì thế nào? | A：今度の日曜日、どこに行く？B：遊園地なんかどう？
+
+P 2 | ～など/～なんか/～なんて（２） | (Cái thứ như) N thì... (xem nhẹ/ khiêm tốn) |
+S N ＋ **など / なんか / なんて**
+- Mẫu câu được sử dụng khi nêu ra những sự vật, sự việc mà người nói có cảm giác xem nhẹ, coi thường, khó chịu...
+- Phía sau「～など / ～なんか / ～なんて」thường xuất hiện từ ngữ mang nghĩa phủ định.
+- Khi sử dụng「～など / ～なんか / ～なんて」để nói về bản thân, câu văn sẽ mang ý nghĩa khiêm tốn.
+E[①] 結婚なんかしなくても一人で生きていける。
+E[②] マッサージなんて、本当に効果があるんですか。
+E[③] 未来のことなど、だれも予想できない。
+Q[①] Thời sinh viên, tôi đã nghĩ rằng chẳng cần học hành gì đấy cũng được. | 学生時代は勉強なんかしなくてもいいと思っていた。
+Q[②] Lời của người đó ấy mà, chẳng thể nào tin nổi! | あの人の言葉など、信じられない。
+Q[③] Điện thoại rẻ tiền ấy mà, dù có mua thì kiểu gì cũng hỏng ngay thôi! | 安いスマホなんか買っても、どうせすぐに壊れるよ。
+
+P 3 | ～なんて | Không ngờ là.../ ...thật là bất ngờ (ngạc nhiên, cảm thán) |
+S Thể thường ＋ **なんて**
+S A~~な~~だ / A~~な~~だった ＋ **なんて**
+S Nだ / Nだった ＋ **なんて**
+- Mẫu câu dùng để bày tỏ cảm xúc ngạc nhiên, kinh ngạc trước một sự việc nào đó nằm ngoài dự đoán.
+- Trước「なんて」là nội dung sự việc. Vế sau là phần thể hiện cảm xúc ngạc nhiên, đặc biệt xúc động.... Cũng có trường hợp:
+- ☆ Vế thể hiện cảm xúc được đảo lên trước rồi mới đến vế「～なんて」:
+X[例] 本当に驚きました。私がN1に合格できたなんて。
+- ☆ Phần phía sau bị lược bỏ:
+X[例] 記念日を忘れるなんて...
+E[①] 安全な日本でこんな事件が起こるなんて...信じられません。
+E[②] ベトナム料理がこんなにおいしかったなんて！
+E[③] もう一度検査が必要だなんて...変な病気だったら嫌だな…。
+Q[①] Trễ giờ hẹn á, thật chẳng giống anh ấy gì cả! | 約束の時間に遅れるなんて、彼らしくない。
+Q[②] Vào tháng Tư mà lại có tuyết rơi ở Tokyo, quả là bất thường! | ４月に東京で雪が降るなんて異常だ。
+Q[③] Trúng xổ số thì ngay cả trong mơ tôi cũng không hề nghĩ tới! | 宝くじ当たるなんて、夢にも思わなかったよ。
+
+P 4 | ～たらどう | Nếu V thì thế nào?/ V xem sao? |
+S V**たらどう**
+- Mẫu câu dùng để đưa ra phương án, đề nghị cho một vấn đề, dự định nào đó của đối phương, có thể coi như 1 lời khuyên nhẹ nhàng dành cho đối phương được đưa ra dưới dạng gợi ý.
+- Cách nói lịch sự:「Vたらどうですか」; cách nói suồng sã, thân mật:「Vたら？」
+E[①] 給料を上げてほしいなら社長に相談したらどう？
+E[②] そんなに恋人が欲しいなら、ゲームをしていないでパーティーに行ったらどう？
+E[③] お母さんに感謝の気持ちを伝えたいなら、花と一緒に手紙を渡したらどうですか。
+T Bảng so sánh「Vたらどう？」「～ほうがいい」 (cả 2 mẫu câu đều có thể dùng để đưa ra lời khuyên)
+| 「Vたらどう？」| 「～ほうがいい」
+| Đưa ra lời khuyên một cách khiêm tốn dưới dạng lời gợi ý. | Có ý muốn người nghe làm theo lời khuyên mình đưa ra.
+Q[①] Nếu không hiểu thì cậu thử hỏi giáo viên xem sao? | わからないなら、先生に聞いてみたらどう？
+Q[②] Nếu muốn giảm cân thì cậu thử bỏ đồ ngọt đi thì thế nào? | 痩せたいなら、甘い物をやめたらどう？
+Q[③] Cậu thử suy nghĩ 1 lần về điều mình thật sự muốn làm xem sao? | 自分が本当にやりたいことを、一度考えてみたらどう？
+
+P 5 | ～ことだ | Nên/ Không nên V |
+S Vる / Vない ＋ **ことだ**
+- Đưa ra lời khuyên, ý kiến, cảnh báo của người nói về việc nên/không nên làm gì.
+- Thường người trên nói với người dưới.
+E[①] 身体の健康を気遣うのであれば、野菜を食べることだ。
+E[②] N2に合格したければ、毎日欠かさず勉強することだ。
+Q[①] Các bạn nếu muốn đỗ N2 thì từ bây giờ nên học hành thật cẩn thận. | 皆さん、N2に合格したいのなら、今からちゃんと勉強することだ。
+Q[②] Dù có chuyện gì đi chăng nữa thì cũng nên xử lý một cách bình tĩnh. | どんなことがあっても、冷静に対応することだ。
+Q[③] Khi bạn muốn khóc thì đừng chịu đựng mà hãy cứ khóc đi. | 泣きたいときに我慢せずに泣くことだよ。
+
+P 6 | ～ことにする/～ことにした | Quyết định V/ không V |
+S Vる / Vない ＋ **ことにする / ことにした**
+- Mẫu câu được dùng để diễn tả những việc người nói quyết định dựa trên ý chí của bản thân.
+-「ことにする」: biểu thị những việc mình quyết định tại thời điểm nói, ngay trong cuộc hội thoại - “Quyết định sẽ ～ ”
+-「ことにした」: biểu thị những việc mình đã quyết định từ trước cuộc hội thoại - “Đã quyết định là ～ ”.
+E[①] 旅行のためにお金を貯めることにします。
+E[②] もうすぐ子供が生まれるから、禁煙することにしました。
+E[③] 今日は天気が悪いから、出かけないで家にいることにする。
+Q[①] (Người A nói với bạn mình) Tớ quyết định rồi! Từ tháng 4, tớ sẽ học tiếng Nhật. | 決めた！4月から日本語を勉強することにします。
+Q[②] Gần đây thiếu vận động nên tớ đã quyết định sẽ đi bộ hàng tối. | 最近、運動不足だから、毎晩歩くことにしました。
+Q[③] Để khoẻ mạnh, tôi quyết định hàng ngày sẽ tập thể dục. | 健康のために、毎日運動することにした。
+
+=== c3-bai-2 | Bài 2: ～ということだ, ～という点で, ～としたら, ～としても, ～ようとする, ～ようとしない | 3·2 | c3
+P 1 | ～ということだ | Có nghĩa là... |
+S Thể thường ＋ **ということだ**
+- Mẫu câu dùng để giải thích, diễn giải ý nghĩa của một từ ngữ hoặc cách hiểu về một sự việc được nêu ra ở trước đó.
+- Khi nêu tình huống ở phía trước và trình bày cách hiểu ở phía sau, ta sẽ sử dụng cấu trúc:「AということはBということだ」
+- Thường dùng trong văn viết hoặc hoàn cảnh trang trọng, lịch sự.
+- Trong hội thoại suồng sã thì cấu trúc sẽ có dạng:「～って（いう）こと」
+E[①] A：部長、これ以上、頑張れません。B：それは、仕事を辞めたいということですか。
+E[②] A：私たち、もう会わないほうがいいかも。B：それって、別れるってこと？
+E[③] 食べるということは、命をいただくということだ。
+Q[①] Với tôi, hạnh phúc chính là làm cho mọi người hạnh phúc. | 私にとって幸せとは、人を幸せにするということだ。
+Q[②] Trưởng thành chính là việc bản thân chịu trách nhiệm của mình. | 大人になるということは、自分の責任は自分で取るということです。
+Q[③] Hạnh phúc có nghĩa là nhận ra những điều mình đang có. | 幸せになるということは「あるものに気づくこと」ということだ。
+
+P 2 | ～という点で | Ở điểm là.../ Ở khía cạnh là... |
+S Thể thường / N ＋ **という点で**
+- Mẫu câu dùng để lấy một trong nhiều yếu tố của một sự vật hoặc sự việc để đem ra so sánh, đánh giá hoặc nêu bật đặc điểm.
+- Trừ trường hợp trước「という点」là danh từ/ A, còn những trường hợp khác có thể lược「という」đi cũng không sao.
+-「～という点」được dùng như 1 cụm danh từ ở trong câu, thường thấy xuất hiện theo sau là các trợ từ như: で、が
+E[①] エアコンは、消し忘れても火事になる心配がない点で、お年寄りにも安心だ。
+E[②] 山登りは楽しいですが、自然を相手にするという点で、危険もあります。
+E[③] この映画は、悪い人が登場しないのに面白いという点が評価されている。
+Q[①] So với laptop công ty A thì laptop công ty B được đánh giá cao hơn về độ bền. | A社のパソコンより、B社のパソコンのほうが丈夫だという点で評価が高い。
+Q[②] Tôi đang phân vân về việc thuê căn phòng này bởi điểm cửa sổ hướng về phía Tây. | 窓が西向きという点で、この部屋を借りるのを迷っている。
+Q[③] Tôi thích thành phố này hơn bất kỳ đâu ở điểm là con người ở đây rất hiền lành. | この町は人が優しいという点で、他のどこよりも好きだ。
+
+P 3 | ～としたら | Giả sử nếu mà…/ Giả dụ như… |
+S Thể thường ＋ **としたら**
+- Là cách nói đưa ra 1 trường hợp giả định nào đó.
+- Thường là giả định cho những điều khó xảy ra trong thực tế.
+E[①] その本の内容が全て正しいとしたら、彼の説明が間違っているということになるわね。
+E[②] その事柄が事実だとしたら、事実確認を急ぐべきだ。
+E[③] 宝くじが当たったとしたら、家族に海外旅行をプレゼントしたい。
+Q[①] Giả sử cậu được sinh ra lại lần nữa, cậu muốn trở thành gì? | もしも生まれ変わるとしたら、何になりたいですか。
+Q[②] Giả sử tớ mà là cậu, thì tớ trượt luôn rồi. | もし私があなただったとしたら、試験に落ちたと思いますけどね。
+Q[③] Giả sử nếu như ngày mai thế giới kết thúc thì hôm nay các bạn muốn làm gì? | 明日地球が終わるとしたら、今日は何をしたいですか。
+
+P 4 | ～としても | Cho dù là…/ Thậm chí nếu là… |
+S Thể thường ＋ **としても**
+- Đưa ra trường hợp giả định để nêu ra ý kiến, quan điểm của người nói.
+- Thường hay đi cùng: たとえ、仮に、もし、もしも
+- Văn nói: としたって
+E[①] たとえ冗談だとしても、女性にそんなことは言ってはいけない。
+E[②] たとえきれいだとしても、性格が悪ければ付き合おうとは思わない。
+E[③] N1を持っていたとしても、会話が上手だとは限らない。
+Q[①] Chỉ còn 5 phút nữa thôi. Bây giờ cho dù có chạy thì cũng không thể kịp được. | 後5分しかない。今走るとしても間に合わないかもしれない。
+Q[②] Cho dù có bao nhiêu tiền đi chăng nữa thì có những thứ không thể nào mua được. | たとえどんなにお金があるとしても買えないものがある。
+Q[③] Cho dù là bố mẹ thì cũng không được đọc nhật kí của con khi chưa được sự cho phép. | 親だとしても許可なしに子どもの日記を読んではいけないです。
+
+P 5 | ～ようとする | Định V, cố gắng làm V/ Sắp sửa V |
+S V (thể ý chí) ＋ **とする**
+- Khi kết hợp cùng động từ có ý chí: Mẫu câu thể hiện 1 hành động, động tác sắp sửa xảy ra, hoặc 1 hành động mà chủ thể đang cố gắng, nỗ lực để thực hiện.
+- Khi kết hợp cùng động từ không ý chí: mẫu câu thể hiện một hành động, sự việc nào đó sắp sửa xảy ra.
+E[①] テレビを見ようとしたら、父が帰ってきて見れなかった。
+E[②] 寝ようとした時に、宿題をやっていない事に気づいた。
+E[③] もうすぐ授業が始まろうとしているとき、先生から今日の授業は休みだと連絡が来た。
+Q[①] Đúng lúc tôi định ra ngoài thì có điện thoại. | 出かけようとしたとき、電話がかかってきた。
+Q[②] Khi tôi xong việc và định về nhà thì lại được anh Murakami rủ đi ăn cơm. | 仕事が終わり、家に帰ろうとした時、村上さんにご飯に行こうと誘われた。
+Q[③] Chỉ tại bị bệnh mà dù tôi có cố hít thở mạnh, cũng không làm được. | 病気のせいで、大きく呼吸をしようとしても、うまくできない。
+Q[④] Khi tôi nhận ra thì kỳ nghỉ hè đã sắp sửa kết thúc. | 気が付くと夏休みが終わろうとしている。
+
+P 6 | ～ようとしない | Quyết không V/ không chịu V |
+S Vよう ＋ **としない**
+- Vよう là động từ thể ý chí.
+- Dùng để diễn tả việc một người (không phải người nói) kiên quyết từ chối hoặc hoàn toàn không có ý định thực hiện một hành động nào đó.
+- Ngoài ra, ta còn cách nói「～Vようともしない」và「～ようとさえしない」là cách nói có tính nhấn mạnh hơn.
+- ☆ Mẫu câu này không dùng cho bản thân.
+E[①] 山本さんはとても頑固で、自分のやり方を変えようとしない。
+E[②] あの人は、いくら言っても、自分のミスを認めようとしない。
+E[③] 父は家事を手伝うことが嫌いで、食べた後の食器を片付けようともしない。
+Q[①] Tôi đã khuyên bố đi bệnh viện, nhưng ông ấy nhất quyết không chịu đi. | 父に病院に行くことをすすめているが、父は行こうとしない。
+Q[②] Dù đã bị bệnh, anh ấy vẫn không chịu bỏ thuốc lá. | 彼は病気になっても、たばこを吸うのをやめようとしなかった。
+Q[③] Dù cơ hội đang ở ngay trước mắt, anh ấy vẫn không chịu bước tới. | チャンスが目の前にあるのに、彼は一歩踏み出そうとしない。
+
+=== c3-bai-3 | Bài 3: ～のほかに, ～一方で, ～だけでなく, ～ばかりでなく, ～はずだ, ～はずがない | 3·3 | c3
+P 1 | ～のほかに | Ngoài... ra thì.../ Ngoại trừ...thì... |
+S Thể thường ＋ **ほか / ほかに / ほかは**
+S Nの / Aな ＋ **ほか / ほかに / ほかは**
+- ほか / ほかに: Diễn tả ý nghĩa “ngoài điều đó ra (thì)...”, bổ sung thêm đặc điểm, lựa chọn, sự vật, sự việc... bên cạnh nội dung được đề cập đến ở trước đó.
+- ほかは: Mang ý nghĩa đối chiếu hai vấn đề được đề cập trước và sau ほかは.
+- Ngoài yếu tố, khía cạnh ở trước「ほかは」thì những yếu tố, khía cạnh khác sẽ có tính chất khác biệt hoặc ngược lại.
+E[①] この町は、交通が少し不便なほかは、自然も多くて静かないい町です。
+E[②] 会場では、日本料理や雑誌などの販売のほか、浴衣のレンタルも行っている。
+E[③] 今の仕事は、残業が多いほかは特に不満な点はない。
+Q[①] Ngoài quản lí sức khoẻ, việc loại bỏ căng thẳng cũng rất quan trọng. | 健康管理のほかに、ストレス解消も大切です。
+Q[②] Tớ muốn làm nem rán, ngoài thịt xay ra thì mua gì nữa thì được nhỉ? | 揚げ春巻きを作りたいんですが、挽肉のほかに何を買ったらいい？
+Q[③] Trong lớp học, ngoài tôi ra thì không có thêm ai cả. | 教室には私のほかに、だれもいません。
+Q[④] Thầy Yamamoto, ngoài việc nói hơi dài thì là một giáo viên rất tốt. | 山本先生は、話がちょっと長いほかは、とてもいい先生だ。
+Q[⑤] Anh ấy, ngoài việc không có tiền tiết kiệm thì là một người hoàn hảo. | 彼は、貯金がないほかは完璧な人間だ。
+
+P 2 | ～一方で | (Một mặt)..., mặt khác thì.../ Trong khi... thì..., đồng thời thì... |
+S Thể thường ＋ **一方で**
+S Aな / A~~な~~である ＋ **一方で**
+S Nの / Nである ＋ **一方で**
+- **❶ (Một mặt) ..., mặt khác thì...**
+- So sánh và đối chiếu hai khía cạnh của một hoặc 2 chủ đề hoặc sự vật nào đó.
+- Chủ ngữ của 2 vế có thể giống hoặc khác nhau.
+-「で」trong「一方で」có thể được lược bỏ.
+- **❷ Trong khi.... thì.../ đồng thời thì...**
+- Diễn tả việc khi một hành động nào đó được thực hiện thì đồng thời một hành động khác cũng diễn ra.
+- ☆ Khi 2 sự vật, sự việc diễn ra song song có tính tương phản thì sẽ được hiểu sang nét nghĩa đối chiếu.
+E[①] この病院は、待たされる時間がとても長い一方で、診察の時間はとても短い。
+E[②] 一人暮らしは、気楽な一方で、けがや病気をしたときに大変な面がある。
+E[③] 彼女は犬や猫などの動物を守る活動をする一方で、女優としても活躍している。
+E[④] ホテルで正社員として働いている一方で、夜はアルバイトもしています。
+E[⑤] この選手は、試合で負けが続く一方で、後輩の選手は最近試合で勝ち続けている。
+Q[①] Gia đình tôi hiện giờ chi thì nhiều mà thu nhập lại chẳng được bao nhiêu. | 私の家は、今、支出が多い一方で、収入があまり多くない。
+Q[②] Công việc này vào ngày thường rất rảnh, mặt khác, vào thứ 7, chủ nhật hoặc ngày lễ lại vô cùng bận rộn. | この仕事は、平日はとても暇な一方で、土日や祝日はとても忙しい。
+Q[③] Anh ấy ban ngày thì đi làm, tối đến thì đi học. | 彼は、日中働いている一方で、夜は学校に通っている。
+Q[④] Tôi là 1 giáo viên dạy tiếng Nhật, đồng thời còn là 1 người mẹ. | 私は日本語の教師である一方で、母親でもある。
+
+P 3 | ～だけでなく | Không chỉ... mà còn... |
+S Thể thường ＋ **だけでなく**
+S Aな / N (trợ từ) ＋ **だけでなく**
+- Mẫu câu diễn đạt ý nghĩa: Không chỉ riêng sự vật, sự việc đó mà cái khác cũng....
+- Sau đối tượng khác sẽ đi cùng trợ từ「も」.
+- Trong văn nói, cách nói này cũng có thể dùng dạng「だけじゃなく」.
+E[①] 子どもを甘やかすだけでなく時には厳しく接するのも親の役目というものだ。
+E[②] この動物園では、動物を見るだけでなく、触ることもできる。
+E[③] 山田さんが最近甘い物をよく食べているのは、禁煙したからだけでなく、ストレスもたまっているからだろう。
+Q[①] Cây này không chỉ có ở Nhật Bản mà còn có ở Trung Quốc và Hàn Quốc. | この木は、日本にだけでなく、中国や韓国にもある。
+Q[②] Anh ấy không chỉ làm việc nhanh mà còn rất tỉ mỉ. | 彼は仕事が早いだけでなく、丁寧だ。
+Q[③] Tôi không chỉ thua trận đấu mà còn bị chấn thương nữa. | 試合に負けただけでなく、けがもしてしまった。
+
+P 4 | ～ばかりでなく | Không chỉ... mà còn... |
+S Thể thường ＋ **ばかりで（は）なく**
+S Aな / A~~な~~である ＋ **ばかりで（は）なく**
+S N / Nである ＋ **ばかりで（は）なく**
+- Tương đương với だけで（は）なく
+- Vế sau thường dùng: も、まで、さえ
+E[①] グエンさんは日本語ばかりでなく、英語も話せる。
+E[②] 彼女の部屋はきれいなばかりでなく、いいにおいがする。
+E[③] このレストランは料理ばかりでなく、お酒もおいしい。
+Q[①] Cô ấy không những nói được tiếng Anh, mà còn cả tiếng Nhật nữa. | 彼女は英語ばかりでなく日本語も話せます。
+Q[②] Cô ấy không chỉ có ngoại hình xinh đẹp, mà tâm hồn cũng vô cùng nhân hậu. | 彼女は外見が綺麗なばかりでなく、心もとても優しいです。
+Q[③] Anh ấy không những đãi tôi bữa ăn, mà còn chở về tận nhà nữa. | 彼はおごってくれたばかりでなく、家まで送ってくれました。
+
+P 5 | ～はずだ | Chắc chắn là.../ Đương nhiên là... |
+S Thể thường ＋ **はずだ**
+S Aな / A~~な~~である ＋ **はずだ**
+S Nの / Nである ＋ **はずだ**
+- Đưa ra suy đoán mang tính chắc chắn.
+- Đưa ra kết luận, phỏng đoán mang tính đương nhiên từ dữ kiện nào đó.
+- Lưu ý khác biệt với「にちがいない」.
+E[①] 彼なら約束は絶対に守るはずだ。
+E[②] 彼はアメリカに10年住んでいたので、英語が上手なはずだ。
+E[③] キッチンからカレーのにおいがするから、今日の晩ご飯は絶対カレーのはずだ。
+Q[①] Sáng nay gọi bao nhiêu lần cũng không bắt máy, chắc là cô ấy đang đi vắng rồi. | 朝から何回電話しても出ないから、彼女は今出かけているはずだ。
+Q[②] Đã muộn thế này rồi, chắc cô ấy ngủ rồi. | こんな時間になったから、彼女はもう寝ているはずだ。
+Q[③] Vì cô ấy là người Hà Nội gốc, nên chắc chắn phải hiểu rõ về Hà Nội. | 彼女はハノイ出身だから、ハノイに詳しいはずだ。
+
+P 6 | ～はずがない/～わけがない | Làm sao có thể.../ Chắc chắn là không.../ Không lẽ nào mà... |
+S Thể thường ＋ **はずがない / わけがない**
+S Aな / A~~な~~である ＋ **はずがない / わけがない**
+S Nの / Nである ＋ **はずがない / わけがない**
+- Nhấn mạnh vào ý: không có lí gì mà lại…, không thể nào…
+- Đưa ra ý kiến chủ quan của người nói.
+E[①] 全然勉強していない彼が、N3に合格できるはずがない。
+E[②] 彼女は恋人と別れたばかりなので、元気なわけがない。
+E[③] あんなに日本語が上手な人が、外国人のはずがない。
+Q[①] Bé Thanh vốn hiền lành như thế, sao có thể nói lời độc ác như vậy được. | とても優しいタインちゃんだから、そんなひどいことを言ったわけがない／はずがない。
+Q[②] Một người chưa từng đụng tay vào việc nhà như anh ấy thì làm sao có thể nấu ăn được. | 家事に手を出したことがない彼は、料理ができるはずがない。
+Q[③] Anh Tanaka có năng lực xuất sắc như thế, làm sao có thể trượt kỳ thi được. | あんなに実力がある田中さんは、試験に落ちるはずがない。
+
+=== c4-bai-1 | Bài 1: ～に関して, ～にわたって, ～を通して, ～を込めて | 4·1 | c4
+P 1 | ～に関して | Về/ liên quan đến... |
+S N₁ ＋ **に関して（は）**～
+S N₁ ＋ **に関しての** ＋ N₂
+S N₁ ＋ **に関する** ＋ N₂
+- Cách dùng tương đối giống について, nhưng là cách nói cứng nhắc hơn.
+E[①] 12月に行われるJLPTに関しての情報を調べる。
+E[②] 全社員に睡眠時間に関してのアンケートを取った。
+E[③] 彼のこの問題に関しての考えは、私の考えに似ている。
+Q[①] Hiện tại chúng tôi đang điều tra về vụ án lần này. | 今回の事件に関しては現在調査しております。
+Q[②] Nếu bạn có ý kiến gì về bài học, xin hãy ghi vào phần bình luận. | 授業に関する意見がございましたら、コメント欄に書き込んでください。
+
+P 2 | ～にわたって | Trên toàn/ Trong suốt... |
+S N₁ ＋ **にわたって / にわたり**、～
+S N₁ ＋ **にわたる** ＋ N₂～
+- N₁ thường là danh từ chỉ thời gian/ không gian.
+- Trên toàn bộ 1 phạm vi (không gian/thời gian), 1 trạng thái nào đó được duy trì liên tục.
+E[①] 三日間にわたった試験が昨日終わった。
+E[②] 先週から一週間にわたり、晴れの日が続いている。
+E[③] この道の渋滞は10キロにわたって続いている。
+Q[①] Nhóm nhạc thần tượng này đã được yêu mến trong suốt 20 năm. | このアイドルグループは20年間にわたって愛されている。
+Q[②] Virus Corona đang lây lan trên toàn thế giới. | 新型コロナウイルスは全世界にわたって流行っている。
+Q[③] Buổi biểu diễn trong suốt 1 tuần đã kết thúc suôn sẻ. | 1週間にわたったコンサートは無事に終わりました。
+
+P 3 | ～を通して/～を通じて（１） | Thông qua... |
+S N₁ ＋ **を通して / を通じて**
+S N₁ ＋ **を通しての** ＋ N₂
+- N thường là 1 phương thức, trung gian nào đó.
+- Trong đa số trường hợp, を通して、を通じて có thể dùng thay thế cho nhau được.
+E[①] 私は学生生活を通して、色々なことを学んだ。
+E[②] このような交流会を通じて、国と国との理解が深まって行くことを願っています。
+E[③] 電話を通しての声は少し聞きづらい。
+Q[①] Thông qua câu chuyện của cô ấy, tôi đã biết người yêu mình ngoại tình. | 彼女の話を通して、彼氏が今浮気していることを知りました。
+Q[②] Thông qua cô ấy, tôi đã quen biết anh ấy. | 彼女を通して、私は彼と知り合いました。
+Q[③] Thông qua cái app này tôi đã có nhiều người bạn là người Nhật. | このアプリを通じて、日本人の友達がたくさんできました。
+
+P 4 | ～を通して/～を通じて（２） | Trong suốt N |
+S N ＋ **を通じて / を通して**
+- Dùng để diễn đạt 1 trạng thái, sự việc được kéo dài trong suốt khoảng thời gian, thời kỳ nào đó.
+- Danh từ trước 通じて / 通して là từ chỉ khoảng thời gian.
+E[①] 私の部屋はこの3カ月を通じてずっと暖房が付いている。
+E[②] 夏休みを通して息子に英語を教えてあげた。
+E[③] このホテルでは、年間を通じていつも結婚式が行われている。
+Q[①] Đất nước này lạnh suốt cả năm. | この国は、1年を通してずっと寒い。
+Q[②] Để đỗ N3, tôi đã học hành chăm chỉ suốt 3 tháng. | N3に合格するのに、3ヶ月を通して一生懸命勉強する。
+Q[③] Ở công viên này, suốt cả năm lúc nào cũng có thể thưởng thức hoa. | この公園は、1年を通していつでも花が楽しめる。
+
+P 5 | ～を込めて | Chất chứa…/ Dồn cả… |
+S N₁ ＋ **を込めて**
+S N₁ ＋ **を込めた** ＋ N₂
+- Bao gồm, chứa đựng cảm xúc, suy nghĩ, tâm tư, tình cảm.
+- N: 心、思い、力、願い、感謝、愛、気持ち、恨み、怒り…
+E[①] 愛を込めて作ったチョコレートを彼に渡した。
+E[②] 母に感謝の思いを込めて手紙を書いた。
+E[③] 当店のお菓子は、真心を込めて、一つ一つ手作りです。
+Q[①] Tôi đã tặng món quà bằng tất cả lòng biết ơn vào ngày của mẹ. | 母の日に感謝の気持ちを込めてプレゼントをした。
+Q[②] Tôi đã sáng tác bài hát với tất cả tấm lòng hướng đến người yêu. | 恋人への気持ちを込めた曲を制作した。
+Q[③] Tôi đang làm việc bằng tất cả tấm lòng. | 心を込めて仕事をしています。
+
+=== c4-bai-2 | Bài 2: ～こと, ～ことはない, ～（より）ほかない, ～ほうがいい, ～べきだ | 4·2 | c4
+P 1 | ～こと | Hãy, phải V/ Không được V |
+S Vる / Vない ＋ **こと**
+- Là văn viết của: Vなさい、Vてはいけない, thể hiện những quy tắc, chỉ thị…
+- Thường được thấy ở những thông báo quy định, chỉ thị ở công ty, trường học, tờ hướng dẫn…
+E[①] そのイベントに参加を希望する者は、はがきに必要事項を書いて本社あてに送ること。
+E[②] 目上の人には常に敬意を持って接すること。
+E[③] 怪しい勧誘には耳を貸さないこと。
+Q[①] Hãy nộp bài báo cáo trước thời hạn là cuối tháng này. | レポートは今月末までに提出すること。
+Q[②] Khi đi thi thì không được sử dụng từ điển. | 試験中に辞書を使わないこと。
+Q[③] Không được quên phiếu dự thi. | 受験票を忘れないこと。
+
+P 2 | ～ことはない | Không cần phải V |
+S Vる ＋ **ことはない**
+- Giống với 必要がない.
+- Thường dùng để khuyên, khích lệ đối phương.
+E[①] 失恋したって落ち込むことはない。
+E[②] 安全に運転するから、心配することはない。
+E[③] この問題については、あなた一人で責任を感じることはない。
+Q[①] Mới thất bại 1 lần thôi, cậu không cần phải suy sụp, buồn bã như vậy đâu. Làm lại là được mà. | 一回失敗したくらい、落ち込むことはない。やり直せばいい。
+Q[②] Vì có thể gọi đồ ở nhà nên không cần phải đi ra ngoài mua làm gì. | 家で注文できるから、わざわざ買いに行くことはない。
+Q[③] Cũng đâu phải chuyện gì to tát, cậu đâu cần phải cáu đến mức như vậy. | 大したことでもないから、そんなに怒ることはないじゃん。
+
+P 3 | ～（より）ほかない/～しかない | Chỉ còn cách V |
+S Vる ＋ **（より）ほかない / しかない**
+- Diễn đạt một hành động, sự việc nào đó không phải là điều người nói mong muốn, ưa thích nhưng không còn cách nào khác nên đành phải thực hiện.
+- しかない: vốn thường được sử dụng trong những câu có nét nghĩa tiêu cực. Tuy nhiên, gần đây cách nói này còn được sử dụng trong những câu không có ý tiêu cực.
+X[例] できることはやった。あとは実験が成功するのを祈るしかない。 | Tôi đã làm hết những gì có thể. Tiếp theo thì chỉ có cầu nguyện cho thí nghiệm thực tế đó thành công thôi.
+E[①] つまらなそうな映画だが、チケットを買ってしまったから見に行くほかない。
+E[②] 勉強を続けたかったが、子どもを育てるために、一度勉強をやめるほかなかった。
+E[③] コンサートに行きたかったが、仕事が入ってしまったので、あきらめるしかない。
+Q[①] Tôi muốn vào đại học, nhưng vì không có tiền nên đành phải từ bỏ. | 大学に行きたいが、お金がないのであきらめる（より）ほかない。
+Q[②] Nếu muốn nói tiếng Nhật giỏi, thì chỉ còn cách luyện tập mỗi ngày. | 日本語を上手に話せるようになりたいなら、毎日練習する（より）ほかない。
+Q[③] Nếu muốn đậu kỳ thi thì chỉ còn cách học như chết đi sống lại thôi. | 試験に合格したいなら死ぬ気で勉強するよりほかないよ。
+Q[④] Đã đến tận đây rồi thì không thể quay lại được nữa. Chỉ còn cách tiến lên trước thôi! | ここまで来たら、後戻りはできない。もう前に進むしかない。
+Q[⑤] Bạn đã nhiệt tình nhờ như thế thì tôi cũng chỉ còn cách chỉ cho bạn vậy. | あんなに熱心に頼まれたら、こちらも教えるしかない。
+
+P 4 | ～ほうがいい | Nên/ không nên V |
+S Vた / Vない ＋ **ほうがいい**
+- Dùng để đưa ra lời khuyên về một dự định hoặc kế hoạch nào đó của đối phương, sao cho không nảy sinh vấn đề, hoặc vấn đề không bị xấu đi.
+- Trong câu thường hàm chứa ý cảnh báo: Nếu không làm như thế thì tình hình sẽ tệ đi.
+- Ngoài ra, cách nói này cũng có thể dùng với mục đích đơn thuần đưa ra phương án lựa chọn cho đối phương, không có sắc thái tiêu cực.
+- Trừ trường hợp muốn nhấn mạnh, chủ ngữ chỉ người thường sẽ được lược đi.
+- Khi muốn đưa ra lời khuyên một cách chừng mực, người Nhật thường thêm「～と思う」hoặc「～かもしれません」ở cuối câu.
+X[例] 食べすぎないほうがいいと思うよ。
+E[①] 一生懸命なのはいいけど、無理しないほうがいいですよ。
+E[②] この辺は、夜、危ないですから、女性は1人で歩かないほうがいいですよ。
+E[③] 小さな問題でも放っておくと膨れてしまうので、早く解決したほうがいい。
+Q[①] Không nên gắng sức quá đâu nhé! | 無理しないほうがいいよ。
+Q[②] Điện tử chỉ nên chơi mỗi ngày tối đa 1 tiếng thôi. | ゲームは1日1時間までにしたほうがいい。
+Q[③] Thiếu vận động có hại cho sức khoẻ, do đó hàng ngày bạn nên tập thể dục sẽ tốt hơn đấy. | 運動不足は体に悪いから、毎日運動したほうがいいですよ。
+
+P 5 | ～べきだ | Nên… |
+S Vる ＋ **べきだ**
+S N / A~~な~~ ＋ である ＋ **べきだ**
+S A~~い~~くある ＋ **べきだ**
+- Đưa ra lời khuyên nên hoặc cần làm gì đó dựa trên lẽ thường tình, các vấn đề thường thức, với ý nghĩa “làm ∼ là điều đương nhiên” hoặc “làm ∼ là đúng đắn”.
+- Khi nói với đối phương ➡ sẽ mang nghĩa là lời khuyên, mệnh lệnh hoặc gợi ý.
+- Khi đi với động từ「する」➡ sẽ ở dạng「すべき」hoặc「～するべき」.
+- べき được sử dụng như 1 danh từ nên sẽ kết thúc là だ / です.
+- Kết hợp cùng với 1 số ngữ pháp khác như: べきだと思う
+- Phủ định:「～べきではない」/「～べきじゃない」
+E[①] 誰でも教育が受けられるように、高校や大学に払うお金は高くあるべきではない。
+E[②] 難しい文法を学ぶ前に、基礎的な文法をしっかり学ぶべきだ。
+E[③] ゲームに熱中するのはいいけど、勉強を忘れるべきじゃない。
+Q[①] Cậu nên biết ơn bố mẹ mình hơn. | 君はもっと両親に感謝するべきだ。
+Q[②] Bố mẹ không nên mắng con cái ở trước mặt người khác. | 親は人の前で子供を叱るべきではない。
+Q[③] Giáo viên thì nên nhiệt tình với việc giáo dục trẻ em. | 先生は、子どもの教育に熱心であるべきだ。
+
+=== c4-bai-3 | Bài 3: ～かける, ～きる, ～まま, ～っぱなし | 4·3 | c4
+P 1 | ～かける/～かけの（１） | Đang V dở/ Đang dần V |
+S V~~ます~~ ＋ **かける**
+S V~~ます~~ ＋ **かけの** ＋ N
+S V~~ます~~ ＋ **かけ（だ）**
+- Khi kết hợp với Động từ có ý chí: diễn tả 1 hành động nào đó đã bắt đầu nhưng vẫn chưa kết thúc, hãy còn dang dở.
+- Khi kết hợp với Động từ vô ý chí: diễn tả 1 sự vật, sự việc mới thay đổi được 1 phần nào đó trạng thái chứ chưa hoàn toàn bước sang trạng thái mới.
+- Có thể dùng như động từ ở dạng「～かける」và như danh từ ở dạng「～かけ」➞ khi phía sau là 1 danh từ thì cần thêm の:
+X[例] 食べかけのパン
+E[①] ケーキを食べかけて、ダイエット中なのを思い出してやめた。
+E[②] さっき買ったばかりのアイスがもう溶けかけている。
+E[③] 若い学生たちと話をして、忘れかけていた自分の夢を思い出した。
+Q[①] Tôi định hoàn thành bản báo cáo đang làm dở rồi đi chơi. | やりかけのレポートを終わらせてから、遊びに行くつもりだ。
+Q[②] Quả xoài này đang thối rồi! | このマンゴは腐りかけだ。
+Q[③] Hoa đang héo rồi, nên thay đi thôi. | 花が枯れかけているから、替えよう。
+
+P 2 | ～かける/～かけの（２） | Suýt V/ Sắp sửa V |
+S V~~ます~~ ＋ **かける**
+S V~~ます~~ ＋ **かけの** ＋ N
+S V~~ます~~ ＋ **かけ（だ）**
+- Dùng để diễn tả 1 hành động, trạng thái sắp sửa hoặc suýt nữa xảy ra, nhưng trong thực tế không hề xảy ra.
+- Cách nói này thường đi cùng những động từ tức thì như: 死ぬ、倒れる、落ちる…
+E[①] 日本に旅行に行ったとき、財布を落としてしまって、あきらめかけていたんですが、誰かが交番に届けてくれていました。
+E[②] A：この前、駅のホームで他の人とぶつかって、線路に落ちかけたんです。B：うわあ、危なかったですね。線路のそばは、歩かないほうがいいですね。
+Q[①] Tôi từng có 1 lần suýt chết vì bệnh tật. | 一度、病気で死にかけたことがあります。
+Q[②] Hồi bé, bố đã cứu tôi khỏi suýt chết đuối ở bể bơi. | 子供の頃、プールで溺れかけた私を父が助けてくれた。
+Q[③] Hôm qua, tôi suýt thì bị ô tô cán ở ngoài đường. | 昨日、道で車にひかれかけた。
+
+P 3 | ～きる（１） | V hết |
+S V~~ます~~ ＋ **きる**
+- Diễn tả một hành động nào đó được diễn ra, thực hiện một cách trọn vẹn.
+- Có thể dùng ở thể khả năng dưới dạng Vきれる / Vきれない.
+E[①] 一人暮らしなので、調味料を買ってもいつも使いきれないで捨ててしまう。
+E[②] A店のいちごケーキは大人気で、いつも開店してすぐに売りきれてしまう。
+E[③] 先生から面白い小説を借りたけど、長すぎて読みきれなかった。
+Q[①] Trong kỳ nghỉ hè, tôi đã nhớ hết từ vựng cho đến trình độ N2. | 夏休みの間に、N2までの単語を全て覚えきった。
+Q[②] Với lượng cơm như thế này thì tôi không thể ăn hết nổi 1 mình. | こんな量のご飯一人では食べきれない。
+Q[③] Dù là việc gì đi nữa, điều quan trọng là không bỏ cuộc giữa chừng mà phải cố gắng làm đến cùng. | どんなことでも、最後まであきらめないで、やりきることが大切だ。
+
+P 4 | ～きる（２） | Rất.../ hoàn toàn... |
+S V~~ます~~ ＋ **きる**
+- Mẫu câu này khi đi cùng những động từ diễn tả cảm xúc như: 信じる、頼る、困る... sẽ diễn tả sự cực hạn, cực điểm của trạng thái, cảm xúc đó.
+E[①] 彼女は仕事が終わり、疲れきっていたはずなのに、少しもそんな様子を見せなかった。
+E[②] 信頼しきっていた人に利用されていたことを知って、ショックで涙も出ない。
+E[③] A：漢字って難しい？B：難しいよ。どうしてそんなわかりきったことを聞くの？
+Q[①] Mẹ tôi mỗi ngày đều bận rộn với việc nhà và chăm con, đến mức hoàn toàn kiệt sức. | 母親は毎日、家事や子育てが忙しく、疲れきってる。
+Q[②] Tôi nghĩ mình nhất định sẽ đỗ và hoàn toàn yên tâm, nhưng không ngờ lại trượt. | きっと合格していると思って安心しきっていたら、不合格だった。
+
+P 5 | ～まま | Cứ để nguyên.../ Vẫn... như vậy/ Làm... theo đúng như～ |
+S ❶ Vた / Vない / Aい / Aな / Nの ＋ **まま（で / だ）**
+S ❷ Vる ＋ **まま（に）**～する
+- **❶ Cứ để nguyên.../ Vẫn... như vậy**
+- Diễn tả trạng thái cứ để nguyên như vậy mà làm việc gì đó, hoặc 1 trạng thái không hề thay đổi so với trước đây.
+- **❷ Làm... theo đúng như～**
+- Động từ thường chia ở thể bị động.
+E[①] 五年ぶりに、お母さんが作った料理を食べることができた。母の味は昔のままで美味しかった。
+E[②] コロナに感染する心配があるから、学校でマスクをかけたまま、授業に出ることになった。
+E[③] 彼女に誘われるまま、パーティーに来た。
+Q[①] Gặp lại cô gái tình đầu trong buổi họp lớp, cô ấy vẫn xinh đẹp như vậy. | 同窓会で久しぶりに初恋の彼女に会ったら、相変わらずきれいなままだった。
+Q[②] Đi ra ngoài mà không trang điểm thì không tự tin. | 化粧をしないまま外に出るのは、自信がありません。
+Q[③] Chồng tôi có cái tật ngủ há miệng. | うちの旦那は口を開けたまま寝る癖がある。
+Q[④] Tôi đã làm thêm đến tận đêm khuya theo đúng chỉ thị của giám đốc. | 社長に指示されるまま、夜遅くまで残業しました。
+Q[⑤] Chồng tôi cái gì cũng mua theo đúng như những gì con gái tôi đòi nên tôi khổ tâm vô cùng. | うちの旦那は娘に言われるままに、なんでも買ってあげてしまうので、本当に困っていますよ。
+
+P 6 | ～っぱなし | Cứ để nguyên…/ …suốt |
+S V~~ます~~ ＋ **っぱなし（だ / で）**
+S V~~ます~~ ＋ **っぱなしに** ＋ する / なる
+S V~~ます~~ ＋ **っぱなしの** ＋ N
+- **❶ Cứ để nguyên…** (để nguyên trạng thái – thường là do vô ý, mà làm gì khác).
+- **❷ …suốt** (miêu tả việc cứ làm gì đó suốt).
+- Là cách nói mang tính tiêu cực.
+E[①] 彼からお金を借りっぱなしだったことを今思い出した。
+E[②] 人手が足りなくて先週からずっと働きっぱなしだ。
+E[③] 夫は何度注意してもテレビをつけっぱなしで寝てしまう。
+Q[①] Tôi đi ra ngoài mà vẫn để điều hòa bật nên đã bị mẹ mắng. | エアコンを入れっぱなしで外出したら、母に怒られた。
+Q[②] Tôi bị mẹ nói suốt về vấn đề kết hôn. | 母に結婚のことを言われっぱなしです。
+Q[③] Cái tên đó lúc nào cũng thắng suốt thôi thế nên rất là ghét. | あいつは勝ちっぱなしで嫌だ。
+
+=== c5-bai-1 | Bài 1: ～てからでなければ, ～てはじめて, ～てもらってもいいですか, ～てよかった, ～てしかたがない | 5·1 | c5
+P 1 | ～てからでなければ/～てからでないと | Phải V1 rồi mới V2/ Nếu không V1 thì không V2 được |
+S V₁て ＋ **からでないと** ＋ V₂
+S V₁て ＋ **からでなければ** ＋ V₂ない
+- Dùng để diễn tả hành động, sự việc ở vế sau chỉ có thể xảy ra khi hành động, sự việc ở vế trước đã xảy ra/ kết thúc.
+- Ngoài ra, cách nói này còn diễn tả một sự việc, tình huống xấu ở vế sau có thể xảy ra nếu hành động, sự việc ở vế trước không xảy ra.
+E[①] 私は子供たちが学校に行ってからでないと、自由に過ごせない。
+E[②] 私の家では、お祈りをしてからでないと、食事を始めることができない。
+E[③] このことは課長に聞いてからでないと、決められない。
+E[④] 勉強してからでないと、試験に落ちるよ。
+Q[①] Chuyện của ngày mai thì phải đến mai mới biết được. | 明日のことは、明日になってからでなければわからない。
+Q[②] Tuy trông có vẻ không ngon nhưng phải ăn rồi thì mới biết được mùi vị. | 美味しくなさそうでも、食べてからでないと味はわからない。
+Q[③] Nếu không làm bài về nhà thì sẽ bị giáo viên mắng. | 宿題をしてからでないと、先生に怒られます。
+
+P 2 | ～てはじめて | Kể từ sau khi… thì mới/ Chỉ sau khi… mới |
+S Vて ＋ **はじめて**
+- Kể từ sau khi làm 1 việc (mà trước đó chưa bao giờ làm), thì mới hiểu ra/làm được 1 điều gì đó
+- Vế sau thường đi với những từ thể hiện nhận thức: わかる、知る、気が付く、理解する…
+E[①] この本を3回読んではじめて、内容を理解することができた。
+E[②] 失ってはじめて、彼女の大切さが身に染みて分かった。
+E[③] 会社員になってはじめてお金を稼ぐ大切さを学んだ。
+Q[①] Chỉ khi bắt đầu cuộc sống một mình thì tôi mới cảm nhận được công ơn của bố mẹ. | 一人暮らしをしてはじめて、親のありがたみを感じました。
+Q[②] Chỉ khi bị thương mới hiểu ra được tầm quan trọng của sức khỏe. | 怪我をしてはじめて、健康であることの大切さがわかりました。
+Q[③] Từ sau khi chia tay với người yêu đây là lần đầu tiên tao cảm xúc thế này đấy mày ạ, đau khổ kinh khủng. | 彼と別れてはじめてこんな気持ちになった、辛いよ。
+
+P 3 | ～てもらってもいいですか | V giúp tôi được không?/ Bạn có thể V giúp tôi không? |
+S Vて ＋ **もらってもいいですか**
+- Mẫu câu dùng để nhờ vả người khác làm điều gì đó cho mình.
+- Mức độ lịch sự tương đương với「Vてもらえますか」hoặc「Vてくれますか」.
+- Nếu dùng với cấp trên hay người bề trên thì có thể gây cảm giác thất lễ.
+- Có thể thay bằng cách nói lịch sự hơn là:「Vていただいてもよろしいですか / でしょうか」.
+- ☆ Trong 1 số trường hợp, cách nói này cũng có thể tạo cảm giác vòng vo, rườm rà. ➡ Khi thúc giục, yêu cầu đối phương làm 1 điều gì đó cần thiết thì sử dụng cấu trúc「～てください」hoặc「お～ください」sẽ phù hợp hơn.
+E[①] 母親：今日、私のかわりに、犬の散歩に行ってもらってもいい？腰が痛くて…　息子：わかった。行っておくよ。
+E[②] A：どうしたの？　B：コンタクトを落としちゃって…。悪いんだけど、一緒に探してもらってもいい？
+E[③] （スーパーで）客：すみません。このパン、交換してもらってもいいですか。賞味期限が切れていたんです。　店員：申し訳ありません。新しいものに交換いたします。
+Q[①] Xin lỗi. Bạn có thể nói lại 1 lần nữa cho mình được không? | すみません。もう一度言ってもらってもいいですか。
+Q[②] Tớ đã viết 1 bài văn bằng tiếng Nhật... Cậu có thể xem nó giúp tớ không? | 日本語で作文を書いたんですが、見てもらってもいいですか。
+Q[③] Bạn có thể biên dịch giúp mình cái này sang tiếng Việt không? | これをベトナム語に翻訳してもらってもいいですか。
+
+P 4 | ～てよかった | May mà đã... |
+S Vて ＋ **よかった**
+S A~~い~~くて ＋ **よかった**
+S Nで / A~~な~~で ＋ **よかった**
+- Mẫu câu được dùng khi mà người nói cảm thấy thật tốt hoặc may mắn khi đã thực hiện một điều nào đó, hoặc khi một trạng thái, điều nào đó đã xảy ra.
+- Thể lịch sự của cách nói này là:「～てよかったです」
+E[①] 今日は晴れてよかったね。これで安心してハイキングに行けるね。
+E[②] 映画館で安く映画を見られたときは、学生でよかったと思いました。
+E[③] 日本に来て、日本文化への理解が深まりました。日本に来てよかったです。
+Q[①] May mà thiệt hại ít. | 被害が少なくてよかった。
+Q[②] Thật may vì tìm thấy thứ đang tìm kiếm. | 探していたものが見つかってよかった。
+Q[③] Thật may là dự án của anh ấy đã thu hút được sự chú ý. | 彼の企画は目立ってよかった。
+
+P 5 | ～てしかたがない/～てしょうがない | Rất…/ Vô cùng… |
+S Vて / Vたくて ＋ **しかたがない / しょうがない**
+S A~~い~~くて ＋ **しかたがない / しょうがない**
+S A~~な~~で ＋ **しかたがない / しょうがない**
+- Diễn tả trạng thái cơ thể/ cảm xúc cực kì, rất, vô cùng… của người nói.
+-「Vてしょうがない」mang tính văn nói hơn「Vてしかたがない」.
+E[①] 友達の誕生日パーティーに来たが、つまらないので帰りたくてしょうがない。
+E[②] 彼女に会えると思うと、嬉しくてしかたがない。
+E[③] 最近はあまり寝れなくて、会社に行くのが嫌でしかたがない。
+Q[①] Mình rất muốn gặp gia đình. | 家族に会いたくてしょうがない/しかたがない。
+Q[②] Tôi rất là mong chờ việc đi Nhật. | 日本に行くことが楽しみでしかたがない/しょうがない。
+Q[③] Rất mệt. | 疲れてしょうがない/しかたがない。
+
+=== c5-bai-2 | Bài 2: ～こともある, ～たびに, ～ごとに, ～最中に, ～ところに | 5·2 | c5
+P 1 | ～こともある/～ことがある | Thỉnh thoảng… |
+S Vる / Vない ＋ **ことがある / こともある**
+- Thỉnh thoảng, đôi khi cũng làm/không làm gì đó.
+E[①] 海外での生活に不満はないが、時々国に帰りたいと思うことがある。
+E[②] 普段は妻がご飯を作るが、たまには私が作ることもある。
+E[③] 教師でも生徒の質問に答えられないことがある。
+Q[①] Dù là người làm tốt công việc đến như thế nào thì cũng có lúc mắc lỗi. | どんなに仕事ができる人でも、失敗してしまうこともある。
+Q[②] Thỉnh thoảng tôi thức dậy khi đang ngủ. | 寝ている時、起きてしまうことがある。
+Q[③] Thỉnh thoảng tôi cũng nhớ đến cái thời khổ cực. | あの時の辛い経験を思い出すことがある。
+
+P 2 | ～たびに | Cứ mỗi lần... |
+S Vる / Nの ＋ **たびに**
+- Cứ mỗi lần… thì lại lặp lại 1 hành động nào đó.
+E[①] あの学生は会うたびに日本語が上手になっている。
+E[②] 父は出張へ行くたびに、お土産を買ってきてくれる。
+E[③] 彼は授業のたびに寝ていて、先生の話を全然聞いていない。
+Q[①] Cứ mỗi lần nhìn bức ảnh người mẹ đã khuất là tôi lại bật khóc. | 亡くなったお母さんの写真を見るたびに、泣き出してくる。
+Q[②] Cứ mỗi lần về Kyoto thì tôi lại nhớ anh chàng mà tôi từng yêu đơn phương. | 京都に来るたびに、片思いの彼のことを思い出している。
+Q[③] Cứ mỗi lần gặp sempai mà tôi thích ở chỗ làm thêm là tôi lại cảm thấy hồi hộp. | バイト先で好きな先輩に会うたびに、いつもワクワクしている。
+
+P 3 | ～ごとに | Cứ mỗi N thì.../ Cứ mỗi... |
+S N / Vる ＋ **ごとに**
+- N ＋ ごとに: Cứ mỗi đơn vị N (không gian, thời gian…) thì lại xảy ra 1 hành động, sự việc nào đó.
+- Những danh từ thường thấy là: ～秒、～時間、～センチ、メートル、キロ ...
+- Vる ＋ ごとに: Cứ mỗi lần lặp lại hành động, sự việc nào đó thì lại thấy sự thay đổi.
+E[①] 借りているマンションは１年ごとに、契約を更新する。
+E[②] グループごとに、話し合った結果を発表してください。
+E[③] この店では、100円買い物するごとに、1ポイントもらえます。
+Q[①] Xe buýt thì cứ mỗi 10 phút lại có 1 chuyến. | 10分ごとにバスが来る。
+Q[②] Chuông điện thoại cứ 1 tiếng lại kêu lên 1 lần. | 1時間ごとに携帯のアラームが鳴る。
+Q[③] Cứ mỗi 1 nhóm sẽ tiến hành phát biểu sau khi thảo luận. | グループごとにディスカッションの発表をする。
+Q[④] Cứ mỗi lần gặp cô ấy lại thấy tiếng Nhật của cô ấy giỏi lên. | 彼女は会うごとに日本語が上手になっている。
+
+P 4 | ～最中に | Đang lúc... thì... |
+S Nの / Vている ＋ **最中（に）**
+- Mẫu này thường dùng để diễn tả việc trong khi một hành động hay hiện tượng nào đó đang diễn ra thì một việc khác đột ngột xảy ra.
+- Hành động xen vào thường là những hành động gây phiền toái, ảnh hưởng hoặc có thể làm cản trở đến hành động đang diễn ra.
+- Có thể dùng「最中に」như một trạng từ đứng giữa câu theo dạng「～の最中に...」hoặc đứng ở cuối câu dưới dạng:「～最中だ（った）」.
+E[①] 勉強している最中に、友達がゲームをしようと誘ってくる。
+E[②] 映画を見ている最中に、感動して泣いてしまった。
+Q[①] Tôi đang nói chuyện với mẹ thì bố tôi chen ngang vào câu chuyện. | 母と話している最中に、父が話に割り込んできた。
+Q[②] Tôi đã bị mẹ mắng rằng: đang trong bữa ăn thì không được xem điện thoại. | 食事の最中に、携帯を見てはいけないと、母に叱られた。
+Q[③] Khi xảy ra động đất thì vừa hay lúc tôi đang tắm. | 地震があったとき、ちょうどシャワーの最中だった。
+
+P 5 | ～ところに/～ところへ/～ところを/～ところで | Lúc/ khi… |
+S Vる / Vている / Vた ＋ **ところに（へ / を / で）**
+- ところに (Vào thời điểm…): Vào đúng thời điểm xảy ra hành động gì đó (vế trước), thì 1 hành động khác xảy ra, dừng lại đúng vào thời điểm đó. Động từ vế sau thường là động từ thể hiện kết quả hiện tại của hướng di chuyển, thay đổi/xuất hiện của 1 trạng thái.
+- ところへ (Tới…): Động từ vế sau thường là động từ thể hiện hướng di chuyển, hướng đến địa điểm/thời điểm (vế trước).
+- ところを (Vào lúc...): Động từ vế sau thường là động từ thể hiện hành động hướng tới chủ thể được đề cập ở vế trước.
+- ところで (Sau khi...): Sau khi đạt tới 1 mức độ/giới hạn nào đó (ở vế trước), thì hành động ở vế sau diễn ra.
+E[①] ぐっすり寝ているところに、友達から電話がかかってきた。
+E[②] 道が分からなくて困っているところを、知らない人に助けてもらった。
+E[③] 家に帰ったところで、卵を買い忘れたことに気づいた。
+Q[①] Vào thời điểm đang ngủ, con chó đánh thức tôi dậy. | 寝ているところに、犬が起こして来た。
+Q[②] Vào thời điểm tôi đang ngắm hoa thì trời đổ mưa. | お花見をしているところに、雨が降ってきた。
+Q[③] Điện thoại từ phía người bạn gọi đến chỗ tôi vào thời điểm tôi định ăn cơm. | ご飯を食べようとしているところへ、友達から電話がかかってきた。
+Q[④] Tôi bị mẹ bắt gặp vào lúc đang ở với anh người yêu. | 彼といるところを母に見られてしまった。
+Q[⑤] Cảnh sát đã bắt đúng lúc tên tội phạm đi ra khỏi nhà. | 犯人が家から出てきたところを警察が逮捕した。
+Q[⑥] Cô ấy sau khi uống hết một bình rượu Nhật thì đã gục. | 彼女は、日本酒を１合飲んだところで倒れてしまった。
+Q[⑦] Sau khi dạy xong ngữ pháp N3 thì chuông giờ học reo lên. | N3の文法を教え終わったところで、授業のチャイムが鳴りました。
+
+=== c5-bai-3 | Bài 3: ～というと, ～というより（も）, ～といっても, ～と言われている, ～ということだ, ～とは | 5·3 | c5
+P 1 | ～というと/といえば/といったら | Nếu nói tới… |
+S N ＋ **というと / といえば / といったら**
+- Nếu nói tới N đứng trước, thì sẽ nghĩ ngay đến 1 hình ảnh gì đó mang tính tiêu biểu, đại diện.
+- Trường hợp nghĩa này thì có thể dùng thay thế cho nhau.
+E[①] 夏といえば、すぐにかき氷が頭に浮かんでくる。
+E[②] 便利なものというと、やはりスマートフォンだろう。
+E[③] 日本語といったら、やはり漢字が一番難しい。
+Q[①] Nếu nói đến hoa của Nhật Bản thì hẳn là phải nói đến hoa anh đào. | 日本の花といえば、桜の花でしょう。
+Q[②] Nếu nói đến phim hoạt hình của Nhật Bản thì phải nói đến phim Doraemon. | 日本のアニメといったら、ドラえもんです。
+Q[③] Nếu nói đến đồ ăn của Việt Nam thì phải nói đến phở. | ベトナム料理といえば、フォーが有名です。
+
+P 2 | ～というより（も） | Đúng hơn là.../ ... thì đúng hơn |
+S Thể thường ＋ **というより（も）**
+S N / A~~な~~ / Aい ＋ **というより（も）**
+- Mẫu「～というより（も）」được dùng khi muốn nói rằng, đối với một việc nào đó, cách diễn đạt ở vế sau thì phù hợp hơn cách diễn đạt phía trước.
+- Cách nói này thường đi kèm「むしろ」.
+E[①] あれは、走っているというより、歩いているといったほうがいい速さだ。
+E[②] 刺身が好きじゃないというより食べられないんです。
+E[③] 日本に行く目的は日本の生活を経験することというよりも、お金を稼ぐことです。
+Q[①] Không hẳn là không muốn đi làm, mà là không muốn gặp cấp trên thì đúng hơn. | 会社に行きたくないというより、上司に会いたくない。
+Q[②] Không hẳn là muốn kết hôn, mà là tôi muốn có con thì đúng hơn. | 結婚したいというより、子供が欲しい。
+Q[③] Không hẳn là tôi thích anh A, mà là tôi kính trọng anh ấy thì đúng hơn. | 私はAさんが好きというより、尊敬しています。
+
+P 3 | ～といっても | Dù nói là… |
+S Thể thường ＋ **といっても**
+S N / A~~な~~（＋だ） ＋ **といっても**
+- Dù nói là… nhưng thực ra thì…
+- Trên thực tế khác với hình dung của điều đang được đề cập đến.
+E[①] ベトナム語が話せるといっても、少しだけです。
+E[②] iPhoneが高いといっても、買えない値段ではない。
+E[③] 先生といっても、生徒の質問に全部答えられるわけではない。
+Q[①] Dù nói là đã đỗ N1 nhưng mà tôi không tự tin trong hội thoại thường ngày đâu. | N1に合格したといっても、日常会話は自信がありません。
+Q[②] Mặc dù là giám đốc nhưng mà công ty cũng nhỏ nên là chẳng có gì to tát đâu. | 社長といっても、小さな会社なので、大したことはありません。
+Q[③] Dù nói là đã ở Nhật 3 năm rồi nhưng mà tôi cũng chỉ nói chuyện được một chút tiếng Nhật thôi. Vì lúc nào tôi cũng sử dụng tiếng Anh. | 日本に3年間いたといっても、日本語が少ししか喋れません。いつも英語を使っていたから。
+
+P 4 | ～と言われている | Người ta nói rằng.../ Được nói rằng... |
+S Thể thường ＋ **と言われている**
+S N / A~~な~~（＋だ） ＋ **と言われている**
+- Đưa ra những ý kiến, đánh giá, giả thuyết... mà nhiều người cùng đưa ra. ➡ Đây là một cách nói đưa ra một thông tin, đánh giá mang tính khách quan, thông tin được nhiều người khác tin và nói rằng như vậy.
+E[①] 日本語を勉強するベトナム人は、これからも増えると言われている。
+E[②] 現代はみんな運動不足だと言われている。
+E[③] この作業は、人間の手で細かい調整をする必要があり、それは機械ではできないと言われている。
+Q[①] Nói chung, người ta nói rằng Nhật Bản rất an toàn. | 一般的に、日本は安全だと言われています。
+Q[②] Người ta nói rằng phát âm tiếng Việt rất khó đối với người Nhật. | 日本人にとって、ベトナム語の発音は難しいと言われている。
+Q[③] Người Nhật thường được nói là khiêm tốn. | 日本人はよく謙遜すると言われている。
+
+P 5 | ～ということだ | Nghe nói là… |
+S Thể thường ＋ **ということだ**
+- Cách nói truyền đạt lại thông tin mình nghe được cho người khác, lịch sự hơn「そうだ」.
+E[①] 先生によると、次の試験は前回よりも難しいということだ。
+E[②] 今も寒いが、午後はもっと寒くなるということだ。
+E[③] 来月から、この店は全席禁煙になるということだ。
+Q[①] Theo như dự báo thời tiết thì tối nay trời mưa. | 天気予報によると、今日の夜は雨が降るということだ。
+Q[②] Theo như tin tức thì tên tội phạm đã bị bắt. | ニュースによると、犯人が捕まったということだ。
+Q[③] Nghe nói cô Thanh rất là hiền. | Thanh先生は優しいということだ。
+
+P 6 | ～とは/～というのは | Cái gọi là... là.../ ...nghĩa là... (định nghĩa, giải thích) |
+S N ＋ **とは / というのは**、...
+- Dùng khi muốn đưa ra định nghĩa, giải thích cho N đứng trước.
+- Đuôi câu thường là: ～ことだ、のことだ、という意味だ、の略だ.
+E[①] 私にとって幸せとは、人を幸せにすることだ。
+E[②] 言葉とは、相手に自分の気持ちを伝えるもののことだ。
+E[③] 氷とは、水が固体に変わった状態のことである。
+Q[①] ボールペン (bút bi) là cách viết tắt của ボールポイントペン. | ボールペンとは、ボールポイントペンの略だ。
+Q[②] Đối với tôi, sự quan tâm chu đáo là một thứ không thể thiếu trong cuộc sống. | 私にとって思いやりとは、生きていく上で欠かせないことだ。
+Q[③] Todai chính là trường Đại học Tokyo rất nổi tiếng. | 東大とは、あの有名な東京大学のことだ。
+
+=== c6-bai-1 | Bài 1: ～でしかない, ～はもちろん, ～くらい～はない, ～ほど～ない, ～代わりに | 6·1 | c6
+P 1 | ～でしかない | Chỉ là... |
+S N / A~~な~~ ＋ **でしかない**
+- **❶ Thể hiện sự khinh thường, xem nhẹ: **
+- Dùng để chỉ sự vật, sự việc nào đó không có giá trị hay ý nghĩa gì hơn mức độ người nói nêu ra.
+- Cách nói mang hàm ý khinh thường hoặc phủ định từ người nói.
+X[例] 彼はただの学生でしかない。
+- **❷ Nêu lên bản chất đơn thuần của 1 sự vật, sự việc nào đó: **
+- Dùng để chỉ sự vật, sự việc chỉ đơn giản có 1 ý nghĩa/bản chất nào đó, ngoài ra không có cách giải thích hay khả năng nào khác.
+- Thường dùng để chỉ 1 sự thật khách quan hoặc 1 tình huống rõ ràng.
+X[例] それは言い訳でしかない。
+E[①] あいつは全然勉強ができないから、今回試験に合格したのは偶然でしかないと思う。
+E[②] 自分は会社の中で特別な立場ではなく、たくさんいる社員の一人でしかない。
+E[③] あの先生はいつも難しいテストを出すから、次のテストも不安でしかない。
+Q[①] Vắng mặt vì mệt mỏi chỉ là cái cớ mà thôi. | 疲れていたから欠席したというのは、言い訳でしかない。
+Q[②] Tôi đã chia tay cô ấy từ tuần trước nên giờ cô ấy chỉ còn là người dưng mà thôi. | 彼女とは先週別れたから、今はもう他人でしかない。
+Q[③] Đối với tôi, anh ấy chỉ là bạn bè thôi. | 私にとって、彼は友達でしかない。
+
+P 2 | ～はもちろん | N là đương nhiên, nhưng... |
+S N ＋ **はもちろん**
+- (Danh từ) là đương nhiên rồi, nhưng ~ cũng.
+- Lưu ý: sắc thái nghĩa khác 1 chút so với だけではなく.
+- Vế sau thường có も
+E[①] 彼は日本語はもちろん、フランス語も話せる。
+E[②] 日本のアニメは、日本人にはもちろん世界中の人から人気だ。
+E[③] 彼女は平日はもちろん、休日も働いてる。
+Q[①] Phở thì người Việt Nam là đương nhiên rồi, nhưng nó cũng được yêu thích bởi người nước ngoài. | フォーはベトナム人はもちろん、外国人にも愛されている。
+Q[②] Vì là giáo viên tiếng Nhật nên tiếng Nhật là đương nhiên rồi, nhưng mà cách dạy cũng phải giỏi nữa. | 日本語の先生だから、日本語はもちろん、教え方も上手じゃなくてはいけません。
+Q[③] Chồng của tôi thì công việc là đương nhiên rồi, việc chăm sóc con anh cũng rất tích cực giúp đỡ tôi. | 私の旦那は仕事はもちろん、子供の面倒も積極的に手伝ってくれる。
+
+P 3 | ～くらい/ほど～はない | Chẳng có… bằng… |
+S Vる / N ＋ **くらい～はない**
+S Vる / N ＋ **ほど～はない**
+- Khẳng định (cái gì đó) là số 1, vì chẳng có gì bằng.
+- Chỉ dùng để nói về suy nghĩ, đánh giá chủ quan của bản thân.
+E[①] サッカーをするくらい楽しいことはないと思う。
+E[②] 彼はいつも「勉強するほどつまらないものはない」と言っている。
+E[③] 彼と一緒にいる時間くらい幸せな時間はない。
+Q[①] Trên đời này chẳng có gì quan trọng bằng gia đình. | 家族ぐらい/ほど大切なものはない。
+Q[②] Chẳng có điều gì hạnh phúc bằng việc ở bên người mình yêu thương. | 好きな人と一緒にいるくらい/ほど幸せなことはない。
+Q[③] Chẳng điều gì hối hận bằng việc mình đã không cố gắng hết sức mình. | 全力で頑張らなかったことぐらい/ほど後悔することはない。
+
+P 4 | ～ほど～ない | Không... bằng N |
+S N ＋ **ほど～ない**
+S N ＋ **ほどではない**
+- Dùng để so sánh 2 sự vật với nhau.
+E[①] 東京の冬も寒いが、北海道ほど寒くないです。
+E[②] このラーメンは美味しいが、あの店ほどではない。
+Q[①] Con bé đấy cũng xinh đấy, thế nhưng không bằng tôi. | あの子もきれいですが、私ほどではない。
+Q[②] Bố tôi thì cũng nghiêm khắc đấy, nhưng không nghiêm khắc bằng mẹ tôi đâu. | お父さんも厳しいですが、お母さんほど厳しくないです。
+Q[③] Nhật thì cũng thích đấy, thế nhưng không thích bằng Việt Nam. | 日本も好きですが、ベトナムほどではないです。
+
+P 5 | ～代わりに（１） | Thay vì, thay cho N/ V thì... |
+S Nの ＋ **代わりに**
+S V (thể từ điển) ＋ **代わりに**
+- Diễn tả việc sử dụng một thứ khác thay vì một thứ đã có sẵn, hoặc thực hiện một hành động khác thay vì hành động đã định.
+- ☆ Khi dùng với Danh từ: Chỉ sử dụng danh từ chỉ sự vật, không dùng với con người.
+E[①] ジュースを飲む代わりに、水を飲んだら1か月で4キロやせた。
+E[②] 土曜日の代わりに月曜日に休んでもいいですか。
+E[③] 今朝からずっと雨が降っていて、今日は外で運動するかわりに、家で本を読みました。
+Q[①] Tôi thanh toán bằng thẻ tín dụng thay cho tiền mặt. | 現金の代わりに、クレジットカードで支払います。
+Q[②] Thay vì thịt bò thì tôi đã cho thịt gà vào món phở này. | このフォーには、牛肉の代わりに鶏肉を入れました。
+Q[③] Thay vì mua nội thất mới thì tôi đã sửa lại các nội thất cũ. | 新しい家具を買う代わりに、古い家具を修理します。
+
+P 6 | ～代わりに（２） | Thay (ai đó) ... |
+S Nの ＋ **代わりに**
+- Diễn tả việc một người thay thế người khác để thực hiện một hành động, sự việc nào đó.
+- ☆ Chỉ kết hợp với N chỉ người.
+E[①] 田中先生の代わりに、今日は私がこのクラスの授業をすることになった。
+E[②] 体調が悪い同僚の代わりに、私が仕事をしました。
+E[③] 病気の祖母の代わりに、私が毎日買い物に行く。
+Q[①] Tôi sẽ thay trưởng ban đi họp. | 部長の代わりに、私が会議に出ます。
+Q[②] Tôi đã thay mẹ nấu cơm tối. | 母の代わりに、私が夕食を作りました。
+Q[③] Tôi đã nhận hành lý thay cho bạn mình. | 友達の代わりに、私が荷物を受け取った。
+
+=== c6-bai-2 | Bài 2: ～わりに（は）, ～わけだ, ～わけにはいかない, ～とは限らない, ～わけではない, ～に比べて | 6·2 | c6
+P 1 | ～わりに（は） | Mặc dù…/ So với… thì… |
+S V (thể thường) / Aい ＋ **わりに（は）**
+S Aな / Nの ＋ **わりに（は）**
+- So với (điều được đề cập đến ở vế trước), thì điều được nhắc đến ở vế sau thì thường ngược lại, không giống với những gì có thể tưởng tượng trước.
+- Lưu ý sự giống và khác đối với にしては.
+E[①] この仕事は大変なわりに給料が安いので、辞めようか悩んでいる。
+E[②] 祖父は年齢のわりには、若い人の流行に詳しい。
+E[③] 足を骨折したわりには、まともに歩けている。
+Q[①] Cửa hàng này mặc dù rất đắt nhưng đồ lại không được tốt cho lắm. | このお店は、高いわりに物が良くない。
+Q[②] Cái bánh này mặc dù rẻ nhưng bên trên lại có rất nhiều hoa quả, ăn rất ngon. | このケーキは安いわりにフルーツもたくさんのってて美味しいね！
+Q[③] Mặc dù đã rất cố gắng học hành nhưng điểm thi lại không được tốt lắm. | 頑張って勉強したわりには、試験の点数があまり良くなかった。
+
+P 2 | ～わけだ | Thế nên là... |
+S Thể thường ＋ **わけだ**
+S Aな / A~~な~~である ＋ **わけだ**
+S Nの / Nである / Nな ＋ **わけだ**
+- Đưa ra kết luận tất yếu từ 1 sự thật hay hoàn cảnh, tình huống nào đó.
+E[①] A：先生結婚したんだって。　B：あー、それで最近ずっと笑顔なわけだ。
+E[②] A：近くでお祭りがあるんだって。　B：あー、それでこんなに人が多いわけだ。
+E[③] A：高橋さん、具合が悪いらしいですよ。　B：あー、だから元気がないわけだ。
+Q[①] Nghe nói anh ấy đã sống ở Nhật mười năm rồi. Thế nên tiếng Nhật của anh ấy mới giỏi như vậy. | 彼は日本にもう10年間住んでいたらしいですよ。だから日本語がうまいわけだ。
+Q[②] Nghe nói hôm nay cô ấy có buổi hẹn hò đầu tiên. Thảo nào mà cô ấy cười suốt từ sáng. | 彼女は今日初デートに行くそうですよ。だから朝から嬉しそうな顔をしているわけだね。
+Q[③] A: Hình như ở con sông gần đây họ đang bắn pháo hoa đấy. B: Thảo nào mà từ nãy đến giờ cứ nghe thấy tiếng “đùng đùng”. | A：近くの川で花火をやっているみたい。　B：だからさっきからドンドンって音しているわけだ。
+
+P 3 | ～わけにはいかない | Không thể nào mà lại…/ Buộc phải… |
+S Vる / Vない ＋ **わけにはいかない**
+- Vì có 1 lí do/sự tình xuất phát từ quan niệm, suy nghĩ, tiêu chuẩn xã hội ➞ mà không thể/buộc phải làm gì đó.
+- Không dùng với lí do năng lực cá nhân.
+E[①] 祖父からの大事な形見なので、誰にも譲るわけにはいかない。
+E[②] 今日はバイクで出勤したので、帰りにお酒を飲むわけにはいかない。
+E[③] テストが控えているから、勉強をしないわけにはいかない。
+Q[①] Tôi không thể nào mà bỏ việc được vì còn có gia đình nữa. | 家族のために仕事を辞めるわけにはいかない。
+Q[②] Vì ông giám đốc nhờ nên tôi buộc phải làm. | 社長に頼まれたので、やらないわけにはいかない。
+Q[③] Vì mình đã được rất nhiều người ủng hộ, thế nên trận đấu ngày mai mình tuyệt đối không thể thua được. | 多くの人が励ましてくれたので、明日の試合、負けるわけにはいかない。
+
+P 4 | ～とは限らない | Không phải…/ Chưa chắc đã là… |
+S Thể thường ＋ **とは限らない**
+S N / A~~な~~（＋だ） ＋ **とは限らない**
+- Phủ định 1 phần điều gì đó: Dù là ~, nhưng chưa hẳn đã là thế (có thể có ngoại lệ khác nữa).
+- Vế trước thường có: ～からといって
+- Vế sau thường có: いつも、全部、だれでも、必ずしも...
+E[①] 日本人でも、漢字がたくさん書けるとは限らない。
+E[②] N1を持っていても、会話が上手だとは限らない。
+E[③] 結婚しても幸せだとは限らない。
+Q[①] Dù là người Việt Nam nhưng không phải ai cũng thích ăn rau mùi. | ベトナム人が誰でもパクチーが好きだとは限らない。
+Q[②] Dù giàu có đi chăng nữa thì cũng chưa chắc đã hạnh phúc đâu. | お金持ちだからと言って、必ずしも幸せだとは限らない。
+Q[③] Không phải cứ sống với mẹ chồng là hay cãi nhau. | 義理のお母さんと一緒に住むと、喧嘩するとは限りません。
+
+P 5 | ～わけではない | Không có nghĩa là... |
+S Thể thường ＋ **わけではない**
+S Aな / A~~な~~である ＋ **わけではない**
+S Nの / Nである / Nな ＋ **わけではない**
+- Phủ định 1 phần.
+- Văn viết: とは限らない
+E[①] 彼は病気であるわけではないが、いつも元気がない。
+E[②] 彼氏のことは好きだが、毎日会いたいわけではない。
+E[③] 結婚しても、全員が幸せになれるわけではない。
+Q[①] Dù nói là sống ở Nhật nhưng không có nghĩa là sẽ giỏi tiếng Nhật. | 日本に住むからと言って、日本語も上手になれるわけではない。
+Q[②] Dù nói là thích natto nhưng không phải là ngày nào tôi cũng ăn. | 納豆が好きだからといって、毎日食べるわけではない。
+Q[③] Dù nói là không có người yêu nhưng không phải tôi sẽ cô đơn. | 恋人がいないからと言って、必ず寂しいわけではない。
+
+P 6 | ～に比べて | So với N |
+S N ＋ **に比べて**、～
+S N ＋ **に比べ**、～
+- Dùng khi so sánh 2 sự vật, tính chất.
+- Có thể thay bằng より
+E[①] 日本の物価に比べて、ベトナムの物価は安い。
+E[②] 私に比べて、彼は日本語が上手だ。
+E[③] 前会った時に比べ、彼女はとてもきれいになった。
+Q[①] So với thời còn ở Việt Nam thì mình đã ít bạn đi. | ベトナムにいた時に比べて、友達が減った。
+Q[②] So với lớp học trực tiếp ở trên lớp thì lớp học online tiện lợi hơn. | 対面授業に比べてオンライン授業のほうが便利です。
+Q[③] Con phố này so với ngày xưa thì nó đã nhộn nhịp hơn. | この通りは以前に比べて賑やかになった。
+
+=== c6-bai-3 | Bài 3: ～といい, ～ばよかった, ～さえ, ～さえ～ば, ～だって, ～に決まっている | 6·3 | c6
+P 1 | ～といい/～ばいい/～たらいい | Ước gì.../ Giá mà... |
+S Vる ＋ **といい**
+S Vば ＋ **いい**
+S Vた ＋ **らいい**
+- Thể hiện mong muốn, nguyện vọng của bản thân về việc gì đó.
+- Đuôi câu thêm: な、なあ、ね (cảm thán); のに、けど、が (khi đó là điều khó thực hiện được).
+E[①] いとうさん、早く元気になるといいんだけどなあ。
+E[②] 一週間に休みが三日あればいいのになあ。
+E[③] 村上さんみたいなかわいい人と、結婚できたらいいなあ。
+Q[①] Cuối tuần mình dự định sẽ đi biển, ước gì thời tiết đẹp thì tốt nhỉ. | 週末海に行く予定だから、いい天気になったらいいね。
+Q[②] Ước gì mình có thể có nhiều bạn ở môi trường mới. | 新しい環境でたくさん友達ができるといいな。
+Q[③] Giá mà bây giờ có ai bóp vai cho mình thì tốt nhỉ. | 今誰か肩を揉んでくれたらいいな。
+
+P 2 | ～ばよかった | Biết thế (thì đã...) |
+S Vば ＋ **よかった**
+- Thể hiện sự tiếc nuối của bản thân vì đã làm gì/ hoặc không làm gì.
+- Lưu ý khi thêm のに ➞ Vばよかったのに
+E[①] 子供の頃に、もっと勉強しておけばよかった。
+E[②] 昨日のパーティー、あなたも来ればよかったのに。
+E[③] あんな男と結婚しなければよかった。
+Q[①] Biết thế trước khi đi Nhật mình đã học tiếng Nhật chăm chỉ hơn. | 日本に来る前に日本語をもっと勉強すればよかった。
+Q[②] Biết thế ngày ấy mình đã tỏ tình với cô ấy rồi. | あの時に彼女に告白すればよかった。
+Q[③] Biết thế hồi trẻ mình đã cố gắng hơn rồi. | 若い時にもっと頑張ればよかった。
+
+P 3 | ～さえ | Ngay cả/Đến cả... |
+S N (trợ từ) ＋ **さえ**
+- Sau danh từ, có trường hợp giữ lại trợ từ đi kèm.
+- Thường dùng nói đến những thứ không tích cực.
+- Khi N chỉ người, động vật và là chủ thể hành động →「Nでさえ」
+E[①] この問題は先生でさえ分からないのだから、学生の私が分かるはずがない。
+E[②] 私は料理を全然したことがなく、簡単な料理さえ作ることができない。
+Q[①] Ngay cả 100 yên còn chẳng có thì ô tô làm sao mà mua được. | 百円さえないのに車なんか買えないよ。
+Q[②] Chữ Hán này đến người Nhật còn không đọc được nên không sao đâu. | この漢字は日本人でさえ読めないから、大丈夫だよ。
+
+P 4 | ～さえ～ば | Chỉ cần… |
+S V~~ます~~ ＋ **さえすれば / さえしなければ**
+S Vて ＋ **さえいれば**
+S A~~い~~く / A~~な~~で ＋ **さえあれば / さえなければ**
+S N**さえ** ＋ V**ば** / A~~い~~**ければ** / A~~な~~**なら** / N**なら**
+- Nhấn mạnh vào một điều kiện tối thiểu nào đó… ➞ Chỉ cần như vậy là được
+E[①] 仕事さえなければ、1日ずっと好きなことができるのにな。
+E[②] 日本は家賃や物の値段などが高くさえなければ、暮らしやすい。
+E[③] ちゃんと勉強してさえいれば、テストでこんな低い点は取らなかった。
+Q[①] Chỉ cần có tiền tôi nghĩ cái gì cũng có thể làm được. | お金さえあれば何でもできると思います。
+Q[②] Chỉ cần tính cách tốt thôi là có thể hẹn hò được. | 性格さえよければ、全然付き合ってもいいです。
+Q[③] Chỉ cần có anh bên cạnh thì ở đâu cũng được. | あなたさえそばにいれば、どこにいてもかまわない。
+
+P 5 | ～だって/～たって | Dù có/Cho dù... |
+S N / Từ để hỏi ＋ **だって**
+S Vた ＋ **って**
+S N ＋ **だって**～ N ＋ **だって**
+- Là cách nói suồng sã của でも、ても
+E[①] もう誰だっていいから彼女が欲しい。
+E[②] 彼はいつだって笑顔で明るく、みんなを笑わせている。
+E[③] いくら頑張ったって、上手くできないので、あきらめる。
+Q[①] Dù có chuyện gì xảy ra đi chăng nữa thì cũng sẽ cố gắng đến cuối cùng. | どんなことが起きたって、最後まで頑張ります。
+Q[②] Dù có là giáo viên đi chăng nữa thì cũng có rất nhiều điều không biết. | 先生だって分からないことがたくさんあります。
+
+P 6 | ～に決まっている | Chắc chắn là... |
+S Thể thường ＋ **に決まっている**
+S A~~な~~ / N ＋ **に決まっている**
+- Đưa ra phán đoán, suy luận mà người nói cảm thấy rất chắc chắn. Mức độ chắc chắn rất cao.
+- Trong hội thoại suồng sã, cách nói này thường ở dạng「～に決まってる」.
+E[①] 毎日頑張って勉強したんだから、N3に合格するに決まっている。
+E[②] こんなに天気が良いんだから、洗濯物はすぐに乾くに決まってる。
+E[③] 毎日外食するより、自炊したほうが安いに決まっている。
+Q[①] Điều mà tên kia nói chắc chắn là nói dối. | あいつが言うことなんか、うそに決まってる。
+Q[②] Đỗ vào Đại học Tokyo chắc chắn là điều viển vông. | 東大に合格するなんて、無理に決まっているよ。
+Q[③] Vì là quán mỳ nổi tiếng nên chắc chắn là ngon rồi. | 人気店のラーメンだから、美味しいに決まっている。
+
+=== c7-bai-1 | Bài 1: ～がち, ～っけ, ～かと思った, ～じゃない, ～でしょうか, ～のでしょうか | 7·1 | c7
+P 1 | ～がち | Thường/Hay... |
+S V~~ます~~ / N ＋ **がち**
+- Có xu hướng rơi vào trạng thái gì, số lần như vậy nhiều.
+- Thường dùng cho những xu hướng mang tính tiêu cực.
+- Hay gặp: 忘れがち、遅れがち、病気がち、曇りがち、遠慮がち...
+E[①] 彼女は疲れると周りの人に文句を言いがちだ。
+E[②] 私は子供の頃から体が弱く病気がちで、あまり友達と遊んだことがない。
+E[③] 私は最近寝る前にお菓子を食べがちで、少し太ってきた。
+Q[①] Thường hay quên bài tập. | 宿題を忘れがちです。
+Q[②] Những ngày đến tháng thường hay nóng giận. | 生理中のときは怒りがちです。
+Q[③] Dạo này trời thường hay mây. | 最近曇りがちです。
+
+P 2 | ～っけ | …ấy nhỉ?/ …à? |
+S Vた / A~~い~~かった ＋ **っけ**
+S A~~な~~だ / A~~な~~だった ＋ **っけ**
+S Nだ / Nだった ＋ **っけ**
+- Xác nhận với đối phương hoặc tự hỏi chính mình về điều mình không nhớ rõ lắm.
+- Lịch sự hơn: ました / でした… ＋ っけ
+E[①] さとうさん、トマトが食べれなかったっけ。
+E[②] さっき課長は、何時に会議があるって言ってましたっけ。
+E[③] このレポートはいつまでに出せばいいんでしたっけ。
+Q[①] Cái người đó tên là gì ấy nhở. | あの人の名前はなんだったっけ。
+Q[②] Buổi thi là ngày mai đúng không nhở. | 試験は明日だったっけ。
+Q[③] Anh ấy về nước rồi đúng không nhỉ. | 彼はもう帰国しましたっけ。
+
+P 3 | ～かと思った | Cứ tưởng là... |
+S Thể thường ＋ **かと思った**
+S A~~なだ~~ / N~~だ~~ ＋ **かと思った**
+- 1 kết quả, điều khác với những dự đoán, suy nghĩ của mình lúc đầu.
+E[①] 息子はやっと起きたかと思ったが、またすぐに寝てしまった。
+E[②] このオレンジは甘いかと思ったが、食べたらとても苦かった。
+E[③] 彼はとても日本語が上手なので、最初日本人かと思った。
+Q[①] Thấy anh mãi không trả lời, em cứ tưởng có chuyện gì. | なかなか返事が来なかったから何かあったかと思った。
+Q[②] Nhìn từ đằng sau cứ tưởng là mỹ nhân cơ. | 後ろから見ると美人かと思った。
+Q[③] Cứ tưởng là đỗ N3 rồi nhưng hóa ra lại thiếu một điểm. | N3に合格したかと思ったが、1点足りなかった。
+
+P 4 | ～じゃない/～じゃん | Chẳng phải... hay sao? |
+S Thể thường ＋ **じゃない / じゃん**
+S A~~なだ~~ / N~~だ~~ ＋ **じゃない / じゃん**
+- **❶** Mẫu câu được sử dụng khi người nói cho rằng người nghe đã biết nội dung mình đang đề cập đến và mong đợi sự đồng tình từ người nghe. → Với cách dùng này, ta lên giọng ở cuối câu.
+- **❷** Được sử dụng khi người nói muốn truyền đạt cảm xúc như ngạc nhiên, chán nản hoặc trách móc đến người nghe. → Với cách dùng này, ta xuống giọng ở cuối câu.
+- ☆ Có thể dùng cả trong trường hợp tích cực lẫn tiêu cực.
+- ☆ Cách nói này giống với dạng phủ định của tính từ đuôi な và danh từ, nên cần dựa vào bối cảnh, trọng âm, ngữ điệu để xác định ngữ nghĩa của câu.
+- ☆ Nếu trọng âm rơi vào chữ「な」trong「じゃない」cách nói mang nghĩa phủ định.
+X[例] 今日は休みじゃ【な】い（↓）。 | Trọng âm vào「な」→ nét nghĩa phủ định đơn thuần
+X[例] 今日は休【み】じゃない（↓）。 | Trọng âm vào「み」→ nét nghĩa ❷: thể hiện cảm xúc chán nản/ thất vọng
+X[例] 今日は休【み】じゃない（↑）？ | → nét nghĩa ❶: kêu gọi sự đồng tình của người nghe
+- ☆ Thường dùng trong mối quan hệ thân thiết, cách nói lịch sự hơn là「～じゃないですか」
+- ☆ Cũng có cách nói「～じゃないか / ～じゃんか」nhưng thường được nam giới sử dụng.
+E[①] 傘を持ってこなかったの？午後から雨が降るって言ったじゃない？
+E[②] 嫌いな仕事を続けていても苦しいじゃない？
+E[③] あのお店、いつも混んでるじゃない？
+Q[①] Đã 10 giờ rồi còn gì! Mau ngủ sớm đi! | もう10時じゃん。早く寝ようよ。
+Q[②] Đi một mình qua con đường tối vào buổi đêm không phải đáng sợ hay sao? | 夜に一人で暗い道を歩くのって、怖いじゃない？
+Q[③] Thầy cô đã nói là nếu kỳ thi tới không đậu thì sẽ bị lưu ban còn gì? | 次の試験で受からなかったら留年だって先生が言っていたじゃない？
+
+P 5 | ～でしょうか | ...không ạ?/ ...được không ạ? (hỏi lịch sự) |
+S お ＋ V~~ます~~ ＋ **でしょうか**
+S Vます (*) ＋ **でしょうか**
+S Aい / A~~なだ~~ / N~~だ~~ ＋ **でしょうか**
+S (*) Vます: dạng「ます」của cách nói lịch sự, kính ngữ
+- Cách nói lịch sự của「～ですか / ～ますか」.
+- Dùng để đưa ra câu hỏi một cách lịch sự.
+E[①] こちらは見積書です。アィンさんに渡していただけますでしょうか？
+E[②] 部長、お忙しいところすみません、ちょっとよろしいでしょうか。
+E[③] パスポートをお見せいただけますでしょうか。
+Q[①] Bạn có mang theo thẻ bảo hiểm không ạ? | 保険証はお持ちでしょうか。
+Q[②] Anh Suzuki, ngày mai anh có rảnh không ạ? | 鈴木さん、明日はお暇でしょうか。
+Q[③] Khoảng mấy giờ thì thầy/cô về nhà ạ? | 先生は何時ごろご帰宅でしょうか。
+
+P 6 | ～のでしょうか/～んでしょうか | Vì sao/ tại sao...?/ Có phải là...?/ Liệu... có đúng không? |
+S Thể thường ＋ **のでしょうか**
+S Aな / Nな ＋ **のでしょうか**
+- **❶ Vì sao/ tại sao...?**
+- Dùng để hỏi nguyên nhân, lý do.
+X[例] 鈴木さんはどうして来ないのでしょうか。
+- **❷ Có phải là...?/ Liệu... có đúng không?**
+- Dùng để đưa ra một suy đoán, hoặc nghi vấn nào đó của người nói.
+X[例] あの人の言っていることは正しいのでしょうか。
+E[①] この言葉の使い方は正しいのでしょうか。
+E[②] 「ガン」とはどのような病気なのでしょうか。
+E[③] 学校でのいじめはなぜ起こるのでしょうか。
+T So sánh「～でしょうか」và「～（な）のでしょうか」
+| ～でしょうか | ～（な）のでしょうか
+| Cách hỏi lịch sự; đưa ra câu hỏi một cách đơn thuần. | Muốn hỏi kỹ về nguyên nhân, lý do; hoặc đưa ra phán đoán, nghi vấn của bản thân.
+Q[①] Thuốc này có tác dụng gì vậy ạ? | この薬は、どのような効果があるのでしょうか。
+Q[②] Rốt cuộc chuyện gì đã xảy ra vậy? | 一体何が起こったのでしょうか。
+Q[③] Tại sao giáo dục giới tính lại cần thiết vậy ạ? | なぜ性教育は必要なのでしょうか。
+
+=== c7-bai-2 | Bài 2: ～たとたん, ～ついでに, ～途中で, ～から～にかけて, ちっとも～ない, ～ずにいる | 7·2 | c7
+P 1 | ～たとたん | Ngay khi vừa mới V |
+S Vた ＋ **とたん（に）**
+- Ngay khi vừa mới ～, thì 1 chuyện mình không mong muốn xảy ra, điều bất ngờ.
+- Vế sau: không dùng thể よう、つもり、mệnh lệnh, ý chí…
+E[①] さっきまで晴れていたのに、私が外に出たとたん雨が降ってきた。
+E[②] 私は長い間離れていた彼女に会ったとたん、嬉しくて泣いた。
+E[③] 夫は疲れていたせいか帰ってきたとたん、ベッドですぐに寝てしまった。
+Q[①] Vừa mới đứng lên đã bị hoa mắt chóng mặt. | 立ち上がったとたん、めまいがした。
+Q[②] Vừa cho vào miệng một cái là đã nôn ra rồi. | 口に入れたとたん、吐き出した。
+Q[③] Hai người đó vừa mới kết hôn thì mối quan hệ đã trở nên mâu thuẫn. | あの二人は結婚したとたんに、すぐ仲が悪くなってきました。
+
+P 2 | ～ついでに | Nhân tiện... |
+S Nの / Vる / Vた ＋ **ついでに**
+- Nhân cơ hội..., tiện thể... nên làm...
+- N là danh từ tính động (chỉ sự di chuyển, chỉ hành động, ...)
+E[①] 買い物のついでに、図書館に本を返しに行った。
+E[②] 自分の晩ごはんを作るついでに、妹の分も作ってあげた。
+E[③] 友達の家へ遊びに行ったついでに、旅行のお土産を渡した。
+Q[①] Chị xin lỗi nhưng nhà hết bột giặt rồi nên nhân tiện ra ngoài thì mua hộ chị nhé? | 洗剤がなくなったけど、悪いけど、ちょっと外に出かけるついでに、買ってくれる？
+Q[②] Nhân tiện đi công tác ở Nhật Bản thì tôi định sẽ đến thăm bạn thân. | 出張で日本に行くついでに、親友を訪ねに行くつもりです。
+Q[③] Vì có nhiều điểm tương đồng, nhân tiện học tiếng Nhật thì tôi cũng bắt đầu học tiếng Trung. | 似ているところがたくさんあるから、日本語を学ぶついでに、中国語も勉強し始めた。
+
+P 3 | ～途中で/途中に | Đang V giữa chừng thì.../ Trên đường... |
+S V (thể thường) / Nの ＋ **途中で / 途中に**
+- **❶ Đang V giữa chừng thì...**
+- Diễn tả 1 hành động, sự việc đang xảy ra dở thì 1 hành động, sự việc khác phát sinh, xen vào.
+- N: danh từ diễn tả không gian, thời gian hoặc mang tính quá trình.（道、坂、食事、仕事、旅、大学...）
+X[例] 食事の途中で、友達から電話がかかってきた。
+- **❷ Trên đường...**
+- Diễn tả hành động nào đó xảy ra hoặc nhắc đến sự tồn tại của một chủ thể nào đó trên quãng đường di chuyển từ điểm xuất phát đến điểm đích.
+- Nếu vế sau miêu tả hành động →「途中で」; miêu tả sự tồn tại →「途中に」
+X[例] 駅に行く途中で（×に）、喫茶店に寄った。
+X[例] 駅に行く途中に（×で）、コンビニがある。
+- ☆ Khi muốn nói: đang (làm) dở cái gì thì từ bỏ, dừng lại →「途中で～やめる / 諦める...」
+X[例] 日本語学校を途中でやめてしまった。
+E[①] 旅行の途中で足が痛くなって、思うように楽しめませんでした。
+E[②] 本を読んでいる途中で、眠ってしまいました。
+E[③] そのレストランは河原へ行く途中にある。
+Q[①] Trên đường về nhà, tôi nhận ra mình đã quên đồ. | 家に帰る途中で、忘れ物に気づいた。
+Q[②] Trên đường đến công ty, tôi đã tìm thấy một cửa hàng rất đẹp. | 会社に行く途中ですごく素敵なお店を見つけた。
+Q[③] Đang làm việc dở thì tôi thấy đói bụng. | 仕事の途中で、おなかがすいた。
+
+P 4 | ～から～にかけて | Từ… đến… |
+S N₁ **から** N₂ **にかけて** (N: danh từ chỉ thời gian, địa điểm)
+- 1 sự việc liên tục diễn ra.
+- Thường hay nghe ở dự báo thời tiết.
+- 2 thời điểm nối không rõ ràng bằng から～まで
+E[①] 今晩から明日の朝にかけて、激しい雨が降るらしい。
+E[②] 今日は6時から9時にかけてお客さんが多く来店し、とても忙しかった。
+E[③] 関東から東北にかけて、桜が咲き始めました。
+Q[①] Từ 12 giờ đến 15 giờ | 12時から15時にかけて...
+Q[②] Từ Hokkaidou đến Tokyo | 北海道から東京にかけて...
+
+P 5 | ちっとも～ない | Một chút... cũng không.../ Không hề... |
+S **ちっとも** ＋ V / A (thể phủ định)
+- Có ý nghĩa tương tự như「全然～ない」và「少しも～ない」
+- Dùng để phủ nhận sự việc nào đó một cách mạnh mẽ.
+- Vế sau ちっとも sẽ là thể phủ định.
+- Dùng trong hội thoại thông thường.
+- Trong các tình huống trang trọng, thường sử dụng「少しも～ない」.
+X[例] このカレーは少しも（×ちっとも）辛くありませんよ。
+E[①] 弟はゲームで遊んでばかりでちっとも勉強を始める気配がない。
+E[②] 彼が社長になったのは、ちっとも不思議じゃない。
+E[③] 部長が結婚しているなんて、ちっとも知らなかった。
+Q[①] Tôi không thích bóng đá chút nào. | サッカーはちっとも好きではない。
+Q[②] Vợ tôi không hề nghe tôi nói. | 妻は私の話をちっとも聞いていない。
+Q[③] Tôi không hiểu chút gì những gì người đó đang nói. | あの人の言っていることは、ちっとも理解できない。
+
+P 6 | ～ずにいる | Mãi không V/ vẫn chưa V |
+S V~~ない~~ ＋ **ずにいる**
+S (*) する → せずに; しないでいる → せずにいる
+-「V~~ない~~ ＋ ずに」: cách nói khác của「～ないで」. Đây là hình thức cổ, thường được sử dụng trong văn viết như luận văn hay báo cáo.
+-「V~~ない~~ ＋ ずにいる」: Dùng để diễn đạt trạng thái “không làm điều gì đó” vẫn được kéo dài, tiếp diễn.
+E[①] 二人は付き合っているのだが、親同士の仲が悪いばかりに、いまだに結婚出来ずにいる。
+E[②] 1週間友達のメッセージに気が付かずにいて、友達に怒られた。
+E[③] 飼っている犬が死んでしまって、彼は落ち込んでいるが、なぐさめる言葉が見つからず、声をかけられずにいる。
+Q[①] Tôi vẫn chưa thể nói với anh tôi về việc đã làm hỏng cuốn sách quý của anh ấy. | 兄の大事な本を破ってしまったことを、まだ兄に言えずにいる。
+Q[②] Tôi vẫn chưa thể quyết định có nên đến thăm nhà cô ấy hay không. | 彼女の家を訪ねるかどうか、決められずにいる。
+Q[③] Tôi đã lo lắng biết bao về người bạn mà tôi đã không thể liên lạc trong nhiều năm. | 何年も連絡が取れずにいた友人をどれだけ心配したことか。
+
+=== c7-bai-3 | Bài 3: ～だらけ, ～向き, ～向け, ～をする, ～か何か, ～させておく | 7·3 | c7
+P 1 | ～だらけ | Chỉ toàn là N |
+S N ＋ **だらけ**
+- Toàn là, đầy những～
+- Dùng cho nhiều cái không tốt, dính nhiều…
+E[①] 彼は掃除が嫌いで、部屋はごみだらけだ。
+E[②] 私のクラスは男だらけで、話をしてもつまらない。
+E[③] この文は漢字だらけで、全然読むことができない。
+Q[①] Căn phòng toàn là rác. | 部屋はいつもゴミだらけです。
+Q[②] Mặt đầy những nếp nhăn. | しわだらけの顔。
+Q[③] Tôi đang sống những ngày đầy stress. | ストレスだらけの毎日を送っています。
+
+P 2 | ～向き | Phù hợp với N |
+S N ＋ **向き**
+- Là thứ phù hợp với danh từ đứng ở trước → ちょうど合うように
+E[①] 彼女の声はアニメの女優向きです。 | Giọng của cô ấy hợp với nghề lồng tiếng phim hoạt hình.
+E[②] この小説はあなた向きだと思いますよ。読んでみてください。 | Tôi nghĩ cuốn tiểu thuyết này hợp với bạn đấy. Hãy đọc thử xem.
+E[③] この問題は、N5学習者向きの問題だ。 | Câu hỏi này là câu hỏi phù hợp với người học N5.
+
+P 3 | ～向け | Dành cho, hướng tới/ Phục vụ cho N₁ |
+S N₁ ＋ **向けの** ＋ N₂
+S N₁ ＋ **向けに**
+- Dành cho, hướng tới, phục vụ cho đối tượng nào đó.
+- Thường là danh từ chỉ người.
+- Ý nghĩa chỉ khác 1 chút so với 向き.
+E[①] このお店には、子供向けの本が多く販売されている。
+E[②] この店では、男性向けの化粧品が多数取り扱いされている。
+E[③] 学校近くに学生向けに建てられたアパートがいくつかある。
+Q[①] Cuốn sách này được tạo ra hướng tới đối tượng là trẻ con. | この本は、子ども向けに作られています。
+Q[②] Những địa điểm du lịch có rất nhiều những hướng dẫn được viết bằng tiếng Anh phục vụ người nước ngoài. | 多くの観光地では、外国人向けに英語で案内が書かれている。
+Q[③] Bộ xếp hình này được tạo ra hướng tới đối tượng là những người trình độ cao nên rất khó. | このパズルは、上級者向けに作られていてとても難しいです。
+
+P 4 | ～をする | Có (đặc điểm/hình dáng/ biểu cảm/trạng thái...) |
+S （～は）N₁ ＋ **をしている**
+S N₁ ＋ **をしている / をした** ＋ N₂
+- Dùng để chỉ những điều có thể nhận ra ngay qua bề ngoài như: hình dáng, biểu cảm, trạng thái, đặc điểm ngoại hình...
+-「～をしている」、「～をした」có thể dùng thay cho nhau, nét nghĩa không thay đổi.
+E[①] このクッキーは星の形をしています。
+E[②] どうしてそんなに悲しそうな顔をしているの？
+E[③] あそこにいる、赤い髪をした女の人はだれですか？
+Q[①] Tom có đôi mắt màu xanh. | トムさんは青い目をしている。
+Q[②] Người có đôi mắt xanh kia là Tom. | あの青い目をしている人は、トムさんです。
+Q[③] Quả quýt có hình tròn và có màu cam. | みかんは丸い形をしていて、オレンジ色をしている。
+
+P 5 | ～か何か | ...hay gì đó |
+S Thể thường / N ＋ **か何か**
+- Mẫu câu này được sử dụng khi người nói không muốn hoặc không thể chỉ ra, miêu tả về một sự vật, sự việc cụ thể nào đó, nên đưa ra ví dụ, gợi ý... về sự vật, sự việc tương tự.
+- Dùng trong những tình huống thông thường, không trang trọng.
+- Ngoài 何, cách nói này còn có thể áp dụng với những nghi vấn từ khác như:「～かどこか」(ở đâu đó) hoặc「～かだれか」(ai đó)
+E[①] 喉がかわいたので、ジュースか何かが飲みたい。
+E[②] 週末は、アニメを見るか何かして過ごしたいです。
+E[③] 佐藤さんは旅行の準備か何かで忙しいって。
+Q[①] Cái này là bánh quy hay gì thế? | これはクッキーか何か？
+Q[②] Vì đã cất công đến đây du lịch nên sao bạn không ăn uống hay làm gì đó? | せっかく旅行に来たんだから、食べるか何かしたら？
+Q[③] Ngày hôm đó, tôi đã vắng mặt vì bị đau đầu hay gì đó. | その日は、頭痛か何かで欠席した。
+
+P 6 | ～させておく | Cứ để cho.../Cứ để mặc... |
+S Vさせ~~る~~ ＋ **ておく**
+- Diễn tả việc không can thiệp vào hành động của người khác mà để mặc cho hành động hay trạng thái đó được xảy ra.
+- Cách nói này còn được dùng để chỉ thị cho người khác tiếp tục làm một việc/ hành động nào đó.
+X[例] 買い物している間、息子を車の中で待たせておいた。
+E[①] 足を怪我した彼を、少し座らせておいた。
+E[②] あの二人の邪魔をしたくないから、二人きりにさせておこう。
+E[③] 文句がある人には言わせておけばいいのです。
+Q[①] Tôi đã để vợ làm theo sở thích của cô ấy. | 妻の好きなようにさせておいた。
+Q[②] Giáo viên đã để học sinh có vẻ mệt mỏi nghỉ ngơi một chút. | 先生は具合の悪そうな生徒を、少し休ませておいた。
+Q[③] Những thứ cần thiết cho chuyến du lịch gia đình thì tôi sẽ để vợ mua. | 家族旅行に必要なものを、妻に買わせておく。
+
+=== c8-bai-1 | Bài 1: ～につき, ～もの, ～ものだから, ～をきっかけに, ～ことになっている | 8·1 | c8
+P 1 | ～につき（１） | Cứ mỗi N thì... |
+S N ＋ **につき**
+- Mẫu câu dùng để biểu thị chi phí, thời gian, ... mất bao nhiêu đối với một đơn vị số lượng nào đó.
+- Những đơn vị số lượng thường gặp: １人、１つ、１時間...
+E[①] 1日につき日本語の単語を２０個勉強することにする。
+E[②] 1ヶ月につき2万円（の）税金を納めないといけない。
+E[③] 作文の問題は字の間違い１つにつき、3点減点される。
+Q[①] Phí vào cổng là 1.000 yên cho mỗi người. | 入場料は一人につき千円です。
+Q[②] Số lượng người tham gia sự kiện này tối đa 100 người mỗi ngày. | このイベントの定員は、一日につき100名までです。
+Q[③] Bãi đỗ xe này có phí 500 yên 1 giờ. | この駐車場は、一時間につき500円です。
+
+P 2 | ～につき（２） | Vì/ Do N nên... |
+S N ＋ **につき**
+- Dùng để diễn tả nguyên nhân, lý do cho 1 sự việc nào đó.
+- Tuy nhiên cách nói này không thường dùng trong hội thoại hàng ngày, mà chủ yếu được dùng trong bảng hiệu, bảng thông báo, hoặc các thông báo công cộng.
+E[①] 点検中につき、エレベーターを一時使用禁止する。
+E[②] 試合は大雨につき、中止となりました。
+E[③] 現在工事につき通行止めですが、明日からは通行可能になります。
+Q[①] Do đang thi công nên (con đường này) không thể lưu thông. | 工事中につき、通行できません。
+Q[②] Do bão đang đến gần, buổi học ngày mai sẽ học online. | 台風の接近につき、明日の授業はオンラインになります。
+Q[③] Do đang trong giờ họp nên xin hãy giữ yên lặng. | 会議中につき、静かにしてください。
+
+P 3 | ～もの/～もん | Thì là bởi vì... |
+S Thể thường ＋ **もの / もん**
+S A~~な~~だ / Nだ ＋ **もの / もん**
+- Trợ từ cuối câu biểu thị lý do. Được sử dụng trong các cuộc trò chuyện thân mật, suồng sã.
+- Cách nói này cũng thường được trẻ em sử dụng.
+-「～もの」thường được phụ nữ sử dụng; 「～もん」được cả nam và nữ sử dụng.
+- Cách nói này thường được kết hợp cùng「～んだ」→「～んだもの / んだもん」.
+- Đầu câu thường đi cùng「だって」
+X[例] A：もう寝るの？　B：だって、眠いもん。
+E[①] A：もう食べないの？　B：うん。だってもうお腹がいっぱいなんだもの。
+E[②] 彼とよく話し合った方がいいよ。だって君、彼のことを誤解しているもの。
+E[③] A：足が痛そうだね。　B：気にしないで、こんなケガは大したことないもの。
+Q[①] Xin lỗi cậu, tại vì tớ không biết ấy. | ごめん、知らなかったんだもん。
+Q[②] Tớ có bất mãn gì đâu, vì bây giờ tớ đang hạnh phúc nhất đấy. | 不満なんてないよ、今が一番幸せだもの。
+Q[③] Cho tớ nghỉ một chút, tại chân tớ đau lắm ấy! | ちょっと休ませて、足がすごく痛いんだもの。
+
+P 4 | ～ものだから/～もので | Vì lí do là… |
+S Thể thường ＋ **ものだから / もので**
+S Aな / Nな ＋ **ものだから / もので**
+- Dùng khi muốn đưa ra lí do mang tính cá nhân, vì không có cách nào khác hoặc không thể nào làm khác được nên….
+- Văn nói: もんで、もんだから
+E[①] 日本語が下手なものだから、店員さんの言っている事が分からなかった。
+E[②] まだ子供なもので、社会のことはよく分かりません。
+E[③] 宿題を忘れたもので、先生に怒られてしまった。
+Q[①] Gần đây vì bận quá nên không gặp nhau được nhỉ. | 最近は忙しいもので、あまり会えませんでしたね。
+Q[②] Vì bị cảm nên không thể gặp bạn bè. | 風邪をひいてしまったもんで、友達に会うことができなかった。
+Q[③] Vì có việc đột xuất nên chiều nay tôi sẽ về sớm. | 急に予定が入ってしまったものですから、午後は早退します。
+
+P 5 | ～をきっかけに/～がきっかけで | Nhân dịp N.../ N là cơ duyên để... |
+S N ＋ **をきっかけに / がきっかけで**
+- Diễn đạt tình huống, sự việc mà người nói coi đó là cơ hội/ bước ngoặt để bắt đầu làm một điều nào đó.
+- Vế sau là nội dung thể hiện hành động mới được khởi đầu.
+E[①] あの俳優は有名な映画に出たことがきっかけで、スターになった。
+E[②] 隣にベトナム人が引っ越してきたことをきっかけにして、ベトナム語の勉強を始めた。
+E[③] 同窓会で再会したことがきっかけで、彼と付き合うことになった。
+Q[①] Nhân dịp kết hôn, tôi đã bỏ thuốc lá. | 結婚したのをきっかけにたばこをやめました。
+Q[②] Anime chính là cơ duyên khiến tôi bắt đầu quan tâm đến Nhật Bản. | アニメがきっかけで日本に興味を持つようになりました。
+Q[③] Nhân dịp tổ chức Thế vận hội, thị trấn đã phát triển nhanh chóng. | オリンピック開催をきっかけに、町は急速に発展した。
+
+P 6 | ～ことになっている | Được quyết định/ quy định V/ không V |
+S Vる / Vない ＋ **ことになっている**
+- Diễn tả hành động nào đó làm/không làm do các quy tắc, thói quen, hoặc kế hoạch.
+- Mở rộng: Khi quyết định điều gì đó dựa trên ý chí của chính mình → sử dụng mẫu câu「～ことにしている」. Ví dụ: Gần đây tôi tăng cân, nên tôi đã quyết định đi bộ mỗi sáng.
+X[〇] 最近太ったので、毎朝散歩することにしている。
+X[×] 最近太ったので、毎朝散歩することになっている。
+E[①] 面接を受けるとき、履歴書を持っていかないといけないことになっている。
+E[②] 学校の規則で、授業中は携帯電話を使ってはいけないことになっている。
+E[③] ベトナムでは、車は道の右側を走ることになっている。
+Q[①] Thư viện này vào ngày nghỉ sẽ đóng cửa lúc 20 giờ/ 8 giờ tối. | この図書館は休日は20時で閉館することになっている。
+Q[②] Nếu không nộp bài tập thì sẽ không được tính điểm danh đâu đấy! | 宿題を提出しないと、出席していないことになってしまうよ。
+Q[③] Tuần sau tôi được quyết định sẽ đi công tác. | 来週出張することになっている。
+
+=== c8-bai-2 | Bài 2: ～かねる, ～がたい, ～っこない, ～っぽい | 8·2 | c8
+P 1 | ～かねる/～かねない | Khó có thể V/ Có thể V |
+S V~~ます~~ ＋ **かねる / かねない**
+- Vかねる: thường dùng trong công việc, khi trình bày lí do khó có thể thực hiện được điều gì đó.
+- Vかねない: khả năng, nguy cơ xảy ra điều gì đó không tốt
+E[①] 不況が続くと、会社が倒産しかねません。
+E[②] 運転しながら電話をすると、事故を起こしかねません。
+E[③] 申し訳ございません。お客様のご質問にお答えしかねます。
+Q[①] Khó có thể đồng ý với ý kiến lần này của sếp. | 上司の今回の意見には同意しかねる。
+Q[②] Việc thay đổi lịch hẹn vào ngày hôm đó thì khó có thể thực hiện được. | 当日の予約変更はしかねます。
+Q[③] Việc hoàn trả những sản phẩm đã qua sử dụng thì chúng tôi rất khó thực hiện được. | 使用後の商品の返品はいたしかねます。
+Q[④] Người đó vì không biết giữ mồm giữ miệng nên có khả năng là sẽ nói ra bí mật. | あの人は、口が軽いから秘密を漏らしかねない。
+Q[⑤] Lái xe trong tình trạng thiếu ngủ có thể dẫn đến tai nạn. | 寝不足の状態で運転するなんて、事故に繋がりかねないよ。
+Q[⑥] Nếu chỉ toàn ăn đồ ăn nhanh mà không chịu vận động thì sẽ có thể mắc nhiều bệnh. | 運動しないでファーストフードばかり食べていると、様々な病気になりかねない。
+
+P 2 | ～がたい | Khó V/ Không thể V |
+S V~~ます~~ ＋ **がたい**
+- Không thể nào mà.../Khó mà...
+- Là cách nói cứng, thường đi với những động từ thể hiện nhận thức như: 信じる、許す、理解する、想像する、耐える、表す、言う…
+E[①] 友人が難病に侵されてしまうなんて、受け入れがたい事で、動揺を隠せない。
+E[②] この番組は、間違った情報を発信しているので信じがたい。
+E[③] 大勢の前で彼に馬鹿にされ、耐えがたい屈辱を受けた。
+Q[①] Tôi không thể chịu được tiếng ồn của phòng bên cạnh khi hát karaoke. | カラオケで隣の部屋の騒音に耐えがたい。
+Q[②] Anh ấy trông có vẻ không có hứng thú với tình yêu nên thật khó mà tin là anh ấy có người yêu. | 恋愛に興味がなさそうな彼に恋人ができるなんて信じがたいです。
+Q[③] Niềm hạnh phúc khi có con thì khó có thể diễn tả bằng lời. | 子供ができた嬉しさは言葉で表しがたいです。
+
+P 3 | ～っこない | Không thể nào mà V |
+S V~~ます~~ ＋ **っこない**
+- Phủ định mạnh mẽ, tuyệt đối không thể.
+- Thường dùng với động từ thể khả năng/ thể hiện năng lực.
+- Văn nói, dùng với người thân thiết.
+E[①] こんな大雨の日に、外で遊べっこない。
+E[②] 力が弱い私が、こんな重い荷物運べっこない。
+E[③] 彼女は私に料理を作ってくれたが、こんなにたくさん食べられっこない。
+Q[①] Không thể nào đỗ được N1. | N1に合格できっこない。
+Q[②] Tao nghĩ một đứa ngốc như mày thì sao có thể đỗ N1 được. | バカなあなたなんかN1に合格できっこないと思うけどね。
+Q[③] Với câu hỏi khó như thế này thì làm sao mà tôi hiểu được. | こんな難しい問題、分かりっこないよ。
+
+P 4 | ～っぽい（１） | Có vẻ.../ cảm giác... |
+S A~~い~~ / N ＋ **っぽい**
+- Diễn đạt ấn tượng chủ quan của người nói về một sự vật nào đó, với nghĩa: “Tuy không thực sự là sự vật đó, nhưng có cảm giác như vậy, giống như vậy”.
+- Câu nói thường mang sắc thái tiêu cực:
+X[例] このかばんは安っぽい。 | Chiếc cặp này có vẻ rẻ tiền.
+- Số tính từ đứng trước「～っぽい」rất giới hạn. Chủ yếu dùng với 安い và những tính từ chỉ màu sắc như: 白い、黒い...
+E[①] 彼氏はもう30歳なのに、性格が子供っぽい。
+E[②] あの黒っぽい服を着た人が、私の弟です。
+E[③] とり肉が白っぽくなるまで煮てください。
+Q[①] Cô ấy có vẻ ngoài trông người lớn vậy thôi, chứ tính cách thì trẻ con lắm. | 彼女は見た目は大人っぽいが、性格は子供っぽい。
+Q[②] Anh ta nói hôm nay sức khỏe không tốt nên nghỉ, nhưng có vẻ như là nói dối. | 彼は今日は体調が悪く休むと言っていたが、どうも嘘っぽい。
+Q[③] Tôi vui vì được anh ấy tặng ví, nhưng nó trông hơi rẻ tiền. | 彼に財布をもらって嬉しいが、少し安っぽい。
+
+P 5 | ～っぽい（２） | Nhiều/ Thiên về N |
+S N ＋ **っぽい**
+- Diễn tả một vật mà trong thành phần chứa nhiều một chất/ thứ gì đó.
+- Thường mang sắc thái tiêu cực:
+X[例] この料理は油っぽい。
+- Vì số từ có thể kết hợp với「～っぽい」trong nét nghĩa này rất ít và gần như cố định, nên chúng ta chỉ cần nhớ những từ như:「水、油、粉」là đủ.
+E[①] このカレーは水っぽいね。あんまりおいしくない。
+E[②] 油っぽいものを食べると、気持ち悪くなる。
+E[③] このおかしは粉っぽいし、粉がこぼれて食べにくい。
+Q[①] Cái bánh quy này cứ bột bột. | このクッキーは粉っぽいです。
+Q[②] Hình như món súp này bột mỳ chưa tan hết hay sao ấy mà nó cứ bột bột. | このスープは小麦粉がうまく溶けていないのか、少し粉っぽい。
+Q[③] Nếu cứ ăn toàn những món dầu mỡ thì sẽ béo đấy! | 油っぽい食べ物ばかり食べていると太るよ。
+
+P 6 | ～っぽい（３） | Hay V/ Dễ V |
+S V~~ます~~ ＋ **っぽい**
+- Dùng khi nói về đặc điểm tính cách của một người, với nghĩa: “thường hay…”, “dễ…”.
+- Câu nói thường mang sắc thái tiêu cực:
+X[例] あの人は怒りっぽい。
+- Đối với những điều tích cực, không dùng「～っぽい」mà dùng「よく～する」
+X[×] あの人は笑いっぽい。
+X[〇] あの人はよく笑う。
+- Các từ đi trước「～っぽい」gần như cố định: 飽きる、怒る、忘れる...
+E[①] ５０代になってから忘れっぽくなり、特に人の名前が全然出てこない。
+E[②] 私は飽きっぽい性格で、何をやっても長く続かない。
+E[③] 課長は怒りっぽいので、社員から嫌われている。
+Q[①] Bố tôi nóng tính từ hồi xưa rồi. | 父は昔から怒りっぽい。
+Q[②] Trẻ con thường có xu hướng chóng chán. | 子供は一般的に飽きっぽい傾向がある。
+
+=== c8-bai-3 | Bài 3: ～ていく, ～てくる, ～とともに, ～につれて, ～も～ば、～も | 8·3 | c8
+P 1 | ～ていく | V dần (từ nay về sau)/ V rồi đi (rời xa người nói) |
+S Vて ＋ **いく**
+- **❶ Về mặt thời gian**
+- Diễn tả trạng thái thay đổi từ bây giờ → về sau.
+- Diễn tả 1 hành động xảy ra liên tục, duy trì, kéo dài từ bây giờ → về sau, sau này → về sau.
+- **➋ Về không gian**
+- Hành động có hướng di chuyển ra xa khỏi người nói hoặc rời xa khỏi vị trí hiện tại mà người nói đang đứng.
+E[①] 今日も寒いが、明日からももっと寒くなっていくだろう。
+E[②] 具合が悪い息子を、病院へ連れていく。
+E[③] 私は運動のために、毎日会社まで歩いていく。
+Q[①] Từ giờ trở đi trời sẽ ngày càng nóng lên. | これからますます暑くなっていく。
+Q[②] Tôi nghĩ rằng từ giờ trở đi công ty sẽ ngày càng phát triển. | これから会社はどんどん大きくなっていくと思います。
+Q[③] Tôi nghĩ rằng ngay cả khi trở về Việt Nam, tôi cũng sẽ tiếp tục học tiếng Nhật. | ベトナムに戻っても、日本語の勉強を続けていくと思います。
+Q[④] Bây giờ tôi sẽ đi bộ đến nhà ga. | これから駅まで歩いていく。
+Q[⑤] Alo, bây giờ tôi sẽ đến chỗ bạn đây. | もしもし、今からそちらへ向かっていきますよ。
+Q[⑥] Nghe nói hôm nay trời mưa nên mình mang ô đi nhỉ? | 今日は雨が降るそうだから、傘を持って行こうか？
+
+P 2 | ～てくる | V dần (từ trước đến nay)/ V rồi quay lại (hướng về người nói) |
+S Vて ＋ **くる**
+- **❶ Về mặt thời gian**
+- Diễn tả 1 trạng thái thay đổi từ quá khứ đến hiện tại.
+- Diễn tả 1 hành động xảy ra liên tục, duy trì, kéo dài từ quá khứ đến hiện tại.
+- **➋ Về không gian**
+- Đi làm gì đó rồi quay trở về vị trí người nói đang đứng.
+- Hành động có hướng di chuyển hướng đến người nói hoặc hướng đến vị trí hiện tại mà người nói đang đứng.
+E[①] ベトナムへ来て1か月が経ち、だんだん生活に慣れてきた。
+E[②] 私は小学生の時からずっと、サッカーをしてきた。
+E[③] いきなり、どこから野良猫が飛び出してきて、びっくりしました。
+Q[①] Gần đây trời trở nên rất nóng. | 最近はとても暑くなってきた。
+Q[②] Tiếng Nhật của cô ấy đã giỏi hơn rất nhiều so với năm ngoái. | 彼女の日本語は去年よりとても上手になってきました。
+Q[③] Tính đến bây giờ thì tôi đã học tiếng Nhật được 3 năm. | 今まで3年間日本語を勉強してきました。
+Q[④] Tôi đi mua bia một chút rồi về nhé. | ちょっとビールを買ってくるね。
+Q[⑤] Em lên ngó con gái đang ngủ trên tầng 2 một chút rồi quay lại. | 2階で寝ている娘の様子を見てきます。
+Q[⑥] A: Alo! Mai cậu có đến bữa tiệc không? B: Có, có đi. Tớ nên mang gì đi nhỉ? A: Thôi, không sao đâu. Cậu không cần mang gì đến đâu. | A：もしもし？明日のパーティー来る？　B：うん、行くよ。何を持って行こうかな。　A：うん。大丈夫。何も持ってこなくてもいいよ。
+
+P 3 | ～とともに（１） | Cùng.../ Cùng với... |
+S N ＋ **とともに**
+- Diễn tả ý 2 sự vật, sự việc gì cùng với nhau; hoặc sự hợp tác, đồng hành với nhau giữa người với người.
+- Cách nói này ít dùng trong giao tiếp hàng ngày, mà thường được dùng trong các bài phát biểu, báo chí, luận văn, ...
+E[①] 妹とともに遊園地へ出かけた。
+E[②] 手紙とともに故郷への切符が送られてきた。
+E[③] 薬局で薬をもらうと、薬とともに薬の説明書がついてくる。
+Q[①] Tôi đã quyết định cùng vợ trở về quê hương. | 私は妻とともに国に帰ることにした。
+Q[②] Tôi muốn cùng cô ấy xây dựng một gia đình ấm áp. | 彼女とともに、暖かい家庭を築きたい。
+Q[③] Ở ngôi trường này, bên cạnh tiếng Nhật, còn dạy cả văn hóa Nhật Bản. | この学校では、日本語とともに日本の文化も教えている。
+
+P 4 | ～とともに（２） | Đồng thời.../ Vừa... vừa... |
+S Vる / Aい ＋ **とともに**
+S A~~な~~である ＋ **とともに**
+S N / Nである ＋ **とともに**
+- Diễn tả 2 hành động xảy ra đồng thời, cùng lúc với nhau. Nếu 2 vế trước và sau「～とともに」là chỉ trạng thái thì câu nói diễn tả sự vật, sự việc vừa là trạng thái thứ 1, vừa là trạng thái thứ 2.
+E[①] 新しい仕事を始めるときは、いつもわくわくするとともに、不安でもある。
+E[②] グループのリーダーとして皆をまとめるとともに、どんな苦労も乗り越えていきたいと思う。
+E[③] 子育てが終わって、安心するとともに寂しさも感じる。
+Q[①] Bầu trời sáng lên, đồng thời/cùng lúc đó có tiếng một thứ gì đó lớn rơi xuống. | 空が光るとともに、何か大きなものが落ちる音がした。
+Q[②] Người lớn vừa có tự do, vừa có trách nhiệm. | 大人は、自由であるとともに責任もある。
+Q[③] Lời giải thích của anh ấy vừa ngắn gọn, vừa dễ hiểu. | 彼の説明は簡潔であるとともに、わかりやすい。
+
+P 5 | ～とともに（３） | Càng... càng.../ Cùng với... thì... |
+S Vる / N ＋ **とともに**
+- Diễn tả một điều gì đó thay đổi thì một điều khác cũng thay đổi cùng theo.
+- Cả vế trước và sau của「とともに」là những danh từ có tính thay đổi（時代、年齢、時間、深まり、高まり）hoặc những từ ngữ thể hiện sự thay đổi （深まる、高まる、変化（する）、拡大（する））.
+E[①] 季節の変化とともに木の葉の色も変わる。
+E[②] 国際化とともに、この国でも英語を話せる人が増えてきた。
+E[③] AIの発達とともに、人間の働き方も変わっていくだろう。
+Q[①] Cảm giác đau buồn rồi cũng sẽ tan biến dần cùng thời gian. | 悲しい気持ちは、時間とともに無くなっていくものだ。
+Q[②] (Cùng với) thời gian trôi đi, cơn đau ở lưng cũng dần dịu đi. | 時間が経つとともに、腰の痛みがひいてきた。
+Q[③] Cùng với tuổi tác, sở thích về hương vị món ăn cũng thay đổi. | 年齢とともに、食べ物の味の好みも変わるものだ。
+
+P 6 | ～につれて | Cùng với... thì... |
+S Vる / N ＋ **につれて**
+- Diễn tả khi một điều gì đó thay đổi thì một điều khác cũng thay đổi theo.
+- Dùng kèm với những từ chỉ sự thay đổi: 増える、進む、広がる...
+- ☆ Tuy nhiên, không dùng với các từ chỉ sự thay đổi không theo một chiều nhất định. Ví dụ như「増減」:
+X[×] 売り上げの増減につれて、給料も増減する。
+X[〇] 売り上げの増減とともに、給料も増減する。
+- ☆ Có thể lược「て」chỉ còn「～につれ」nhưng「～につれ」là cách nói trang trọng hơn, thường dùng trong văn viết.
+- ☆ Không dùng với những biểu hiện mang ý chí của con người ở vế sau.
+X[×] 会社の規模の拡大につれて、社員も増やすつもりだ。
+X[〇] 会社の規模の拡大とともに、社員も増やすつもりだ。
+E[①] 年を重ねていくにつれて、身体の衰えは早いものだと実感した。
+E[②] 甘いものを食べ続けるにつれて体重が増え続けてきた。
+E[③] 時代の変化につれて、人々の価値観も多様化してきた。
+Q[①] Cô bé đó càng lớn lên thì càng trở nên xinh đẹp. | その少女は成長するにつれて美しさを増しつつある。
+Q[②] Cùng với sự phát triển của kinh tế, mức sống của người dân cũng được nâng cao. | 経済の発展につれて、人々の生活水準も向上した。
+Q[③] Càng đến gần ngày thi thì cảm giác bất an càng gia tăng. | 試験日が近づくにつれて、不安が増してきた。
+
+P 7 | ～も～ば、～も | Cả N₁, N₂ đều… |
+S N₁**も** ＋ Vば / A~~い~~ければ / A~~な~~・Nなら ＋ N₂**も**
+- Liệt kê những tính chất song song, có xu hướng giống nhau (tốt cùng tốt, xấu cùng xấu) hoặc nhiều mặt/khía cạnh của 1 hiện tượng.
+- Văn nói còn có thể dùng ～も～し、～も
+E[①] 外で運動するのが好きな子もいれば、室内で静かに遊ぶのが好きな子もいる。
+E[②] 私は勉強も苦手なら、運動も苦手で自分のことが嫌になる。
+E[③] この町には、コンビニもなければ、スーパーもない。
+Q[①] Cô ấy vừa có thể chơi được cả piano, vừa có thể chơi được đàn vĩ cầm. | 彼女は、ピアノもできればバイオリンもできる。
+Q[②] Có người thích chó thì cũng có người không thích. | 犬を好きな人もいれば、嫌いな人もいる。
+Q[③] Ngay cả người Nhật cũng có người ăn được natto, cũng có người không ăn được. | 日本人でも、納豆を食べれる人もいれば、食べれない人もいる。
+
+=== c9-bai-1 | Bài 1: ～た上で, ～うえ（に）, ～ないことは（も）ない, ～に違いない, ～に相違ない, ～ぬき | 9·1 | c9
+P 1 | ～た上で | Sau khi V/ N thì mới... |
+S Vた / Nの ＋ **上で**
+- Đưa ra hành động, sự việc được tiến hành trên cơ sở sau khi hoàn thành/ thực hiện xong hành động ở vế trước.
+E[①] 父は失敗を覚悟の上で、新たに会社を立ち上げることにした。
+E[②] 写真ではわからないので、実際に商品を見た上で買うか考える。
+E[③] 18歳以下の人は、保護者の許可を取った上でこのイベントに参加してください。
+Q[①] Sau khi được giáo viên kiểm tra tiếng Nhật, tôi đã nộp hồ sơ xin việc. | 先生に日本語をチェックしてもらった上で、履歴書を出した。
+Q[②] Sau khi trao đổi nhiều lần qua mạng xã hội, tôi quyết định sẽ gặp anh ấy trực tiếp. | SNSで何度もやり取りをした上で、彼と実際に会うことに決めた。
+Q[③] Sau khi kiểm tra hạn sử dụng rồi thì mới giao bánh kẹo cho khách. | 賞味期限を確認した上で、お客さんにお菓子を出した。
+
+P 2 | ～うえ（に） | Hơn nữa.../ Thêm vào đó... |
+S Vる / Vた / Aい ＋ **うえ（に）**
+S Aな / A~~な~~である ＋ **うえ（に）**
+S Nの / Nである ＋ **うえ（に）**
+- Liệt kê 2 tính chất giống nhau（プラス・プラス、マイナス・マイナス）
+- Vế sau: không dùng những mẫu câu ra lệnh, cấm chỉ, nhờ vả, rủ rê…
+E[①] 今回のテストは簡単であるうえに、量も少なかった。
+E[②] あの人は嘘をつくうえに約束を守らない人だ。
+E[③] この服は安いうえにデザインもいいので、とても売れている。
+Q[①] Công việc này vất vả, hơn nữa lương lại thấp, nên tôi muốn nghỉ đến nơi rồi. | この仕事は大変なうえに、給料も安いし、もうそろそろやめたいです。
+Q[②] Con nhà tôi vừa bướng bỉnh, thêm vào đó lại hay nói dối nữa, nên tôi rất khổ. | うちの子はわがままなうえに、よく嘘をつくから、困っています。
+Q[③] Ngày hôm qua rất đen, đã làm mất ví lại còn bị chó cắn nữa. | 昨日はさ、財布を落としたうえに、犬に噛まれて、ついていなかったよ。
+
+P 3 | ～ないことは（も）ない | Không phải là không…/ Có lẽ/có thể là… |
+S V~~ない~~ / A~~い~~く / A~~な~~で / Nで ＋ **ないことは（も）ない**
+- Dùng 2 lần phủ định để tránh cách nói khẳng định rõ ràng, như 1 cách nói khéo.
+E[①] それは私のせいでないことはないけど、上司に言われてやっただけだ。
+E[②] A：このお菓子賞味期限切れてるけど、食べれるかな？　B：過ぎてからまだそんなに経ってなければ、食べれないことはないんじゃない？
+E[③] ここの牛丼は、美味しくないこともないけど、家の近くにあるお店の方が安くて美味しい。
+Q[①] Nếu như cố gắng thì không phải là không thể làm được. | 頑張ればできないことはないんだけど。
+Q[②] Không phải là không thể đi bộ đến trường, nhưng đi xe đạp thì sẽ nhanh và dễ dàng hơn. | 学校まで歩いて通えないこともないんだけど、自転車の方がもっと速く楽でいいですね。
+Q[③] Dù là bao nhiêu tuổi đi chăng nữa, chỉ cần có sự đam mê và lòng kiên trì, tôi nghĩ sẽ có thể làm được thôi (không gì là không làm được). | いくつになってもやる気や根性さえあれば、やれないことはないと思いますよ。
+
+P 4 | ～に違いない | Chắc chắn là/ Nhất định là |
+S Thể thường ＋ **に違いない**
+S A~~な~~（である） ＋ **に違いない**
+S N（である） ＋ **に違いない**
+- Đưa ra suy đoán mang tính chắc chắn của người nói.
+- Chỉ dùng khi đặc biệt muốn nhấn mạnh vào sự chắc chắn trong suy đoán đó.
+E[①] 彼女は今日も、遅刻してくるに違いない。
+E[②] 田中さんは朝からずっとせきをしているので、かぜに違いない。
+E[③] もし彼と一緒に暮らしたら、毎日楽しいに違いない。
+Q[①] Cái cặp của cô ấy chắc chắn rất đắt. | 彼女のバッグはかなり高いに違いない。
+Q[②] Anh ấy vì tối hôm qua đã thức trắng đêm để làm việc nên chắc chắn đang rất mệt. | 彼は昨日徹夜して仕事をしていたから、疲れているに違いない。
+Q[③] Cô ấy thành công như vậy chắc chắn là từ trước đến giờ đã nỗ lực rất nhiều. | こんなに成功できた彼女は今までとっても努力したに違いない。
+
+P 5 | ～に相違ない | Chắc chắn là... |
+S Thể thường ＋ **に相違ない**
+S A~~な~~ / A~~な~~である ＋ **に相違ない**
+S N / Nである ＋ **に相違ない**
+- Diễn tả hành động, sự việc mà người nói cho rằng chắc chắn sẽ xảy ra.
+- Cách diễn đạt cứng hơn so với「～に違いない」, chủ yếu được dùng trong văn viết.
+E[①] この会社は辞める人が多いので、何か問題があるに相違ない。
+E[②] 返事がまだ来ないということは、何か問題が発生しているに相違ない。
+E[③] あの男が犯人に相違ないが、まだ証拠が見つかっていない。
+Q[①] Anh ấy chắc chắn là sẽ đỗ kỳ thi. | 彼は試験に合格するに相違ない。
+Q[②] Chiếc cặp này chắc chắn là của bạn đúng không? | このかばんはあなたのものに相違ないですか。
+Q[③] Chắc chắn anh ấy đã không báo cáo lỗi của mình cho trưởng ban. | 彼は自分のミスを部長に報告しなかったに相違ない。
+
+P 6 | ～ぬき | Mà không/bỏ... |
+S N ＋ **ぬき**
+- Danh từ N là cái bình thường lẽ ra sẽ có, nhưng giờ không/ bỏ qua…
+- Thường dùng thành ぬきで
+E[①] 今日はとても忙しかったので、休憩ぬきで働いた。
+E[②] 今日の会議は、私ぬきで先に始めてください。
+E[③] 一日中働いて給料ぬきなんて許せない。
+Q[①] Chị bỏ đá giúp em. | アイスぬきで、お願いします。
+Q[②] Mình đã đi học mà không ăn sáng. | 朝ごはんぬきで、学校に来ました。
+Q[③] Tớ không nói đùa đâu, thực sự là tớ muốn ở bên cạnh cậu mãi về sau đấy. | 冗談ぬきでほんまに君とずっと一緒にいたいよ。
+
+=== c9-bai-2 | Bài 2: ～をもとに（して）, ～からといって, ～以来, ～に限る, ～かのようだ, ～くせに | 9·2 | c9
+P 1 | ～をもとに（して） | Căn cứ, dựa vào... |
+S N ＋ **をもとに（して）**
+- Đưa ra một điều làm nguồn tham khảo/ nền tảng/ tư liệu hoặc gợi ý để tạo ra một thứ gì mới.
+- Vế sau thường đi với những động từ mang ý nghĩa: viết ra, nói ra, tạo ra...
+- Khi kết hợp trực tiếp với 1 danh từ ngay phía sau thì cấu trúc kết hợp sẽ là: N₁をもとにしたN₂
+E[①] この新しいダイエットの方法について、実験の結果をもとに説明します。
+E[②] 2年間ホテルで働いた経験を基に、自分のホテルを開く予定だ。
+E[③] 今日の研修は実際の事例をもとにした研修で、大変勉強になりました。
+Q[①] Anh ấy đã viết sách dựa trên kinh nghiệm của mình. | 彼は自分の経験をもとに、本を書いた。
+Q[②] Nghe nói bộ phim truyền hình này được làm dựa trên một câu chuyện có thật. | このドラマは本当の話をもとにして作られたそうだ。
+Q[③] Dựa trên kết quả thí nghiệm mới, tôi đã viết lại bản báo cáo. | 新しい実験の結果をもとにして、レポートを書き直した。
+
+P 2 | ～からといって | Dẫu nói là… |
+S Thể thường ＋ **からといって**
+S A~~な~~だ / A~~な~~である ＋ **からといって**
+S Nだ / Nである ＋ **からといって**
+- Thường đi với とはかぎりません、わけではない...
+- Vế đằng sau trái ngược với vế đằng trước.
+- Văn nói:「からって」.
+E[①] ほしいからといって、何でも買ったらお金が無くなってしまう。
+E[②] 大学生だからといって、頭がいいとは限らない。
+E[③] アメリカに留学したからといって、英語が上手だとは限らない。
+Q[①] Dù có tiền chưa chắc đã hạnh phúc. | お金がたくさんあるからと言って、幸せとは限りません。
+Q[②] Dẫu có là người Việt Nam nhưng đâu phải có thể dễ dàng dạy tiếng Việt đâu. | ベトナム人だからと言って、ベトナム語を簡単に教えられるわけではない。
+Q[③] Dù có là giáo viên nhưng đâu phải cái gì cũng biết được đâu. | 先生だからと言って、なんでも知っているわけではない。
+
+P 3 | ～以来 | Kể từ khi... |
+S Vて / N ＋ **以来**
+- Sau đó là 1 trạng thái diễn ra liên tục.
+- N là những danh từ mang tính động.
+E[①] 彼女に会って以来、ずっと彼女のことを考えている。
+E[②] 妻と結婚して以来、毎日とても幸せだ。
+E[③] 日本に来て以来、全然ベトナム料理を食べていない。
+T Bảng so sánh「～てから」・「～以来」
+| 「～てから」| 「～以来」
+| (1) Thứ tự hành động: 仕事が終わってから、飲みに行こう。 | (1) Thời điểm bắt đầu: 子供が生まれてから（は）、毎日忙しいです。 / 子供が生まれて以来、毎日忙しいです。
+| (2) Vế sau thể hiện 1 kết quả: 来日してから、もう2年たちました。 | (2) Vế sau là 1 trạng thái liên tục diễn ra: 来日以来、ベトナム料理を食べていない。
+Q[①] Kể từ khi tốt nghiệp thì tôi không gặp anh ấy nữa. | 卒業して以来/卒業以来、初恋の彼に一度も会っていません。
+Q[②] Kể từ khi về nước tôi làm việc ở Hà Nội. | 帰国して以来、ハノイで働いています。
+
+P 4 | ～に限る | ...là tốt nhất |
+S Vる / Vない / N ＋ **に限る**
+- Đưa ra đánh giá, ý kiến, ấn tượng của người nói cho rằng cái gì/làm điều gì là tốt nhất.
+- Cách nói lịch sự hơn của: ～のが一番いい
+E[①] 冬はこたつで温まるに限る。
+E[②] 暑い夏の仕事終わりには、キンキンに冷えたビールに限る。
+E[③] ダイエットは食事制限をするより、運動に限る。
+Q[①] Mùa hè thì bia là tuyệt nhất rồi. | 夏はビールに限るなぁ。
+Q[②] Nếu mà nói đến đồ ăn cay, thì chắc chắn đồ ăn Hàn Quốc là ngon nhất. | 辛い食べ物といえば、やはり韓国料理に限る。
+Q[③] Sau khi kết thúc giờ làm, thì đi uống bia với nhau là tuyệt nhất. | 仕事の終わりはビールで乾杯するに限る。
+
+P 5 | ～かのようだ/～かのように/～かのような | Cứ như thể là... |
+S Thể thường ＋ **かのようだ / かのように / かのような**
+S A~~な~~である ＋ **かのようだ / かのように / かのような**
+S N / Nである ＋ **かのようだ / かのように / かのような**
+- Trên thực tế thì không phải vậy nhưng người nói cảm thấy cứ như là... → là cách nói ví von so sánh.
+E[①] 今日はとても寒く、風も強いので冬であるかのようだ。
+E[②] 彼女は私が解けなかった問題をまるで簡単であるかのように解いた。
+E[③] まだ５月なのに、今日は夏になったかのように暑い。
+Q[①] Da của cô ấy trắng như tuyết. | 彼女の肌は、まるで/あたかも雪のように白い。
+Q[②] Hôm nay nóng như là đang ở lò xông hơi. | 今日はサウナの中にいるかのような暑さだ。
+Q[③] Anh ấy nói tiếng Nhật giỏi đến mức như người Nhật vậy. | 彼は日本語があまりにも上手で、日本人かのようだ。
+
+P 6 | ～くせに | Vậy mà/ Thế mà... |
+S V (thể thường) / Nの / Aな / Aい ＋ **くせに**
+- Thể hiện cảm xúc phê phán, bất mãn, không ngờ tới trước những điểm không tốt của người khác.
+- 2 vế cùng chủ ngữ.
+- Văn nói: くせして
+E[①] 山田さんは彼女がいるくせに、よく他の女の人と遊んでいる。
+E[②] 彼は年下のくせに、私と話すときに敬語を使わない。
+E[③] 彼女は英語が上手なくせに、何回頼んでも私に教えてくれない。
+Q[①] Mặc dù là người mới nhưng lúc nào cũng tinh vi. | あいつは新人のくせに、いつも威張っている。
+Q[②] Nó chẳng được việc gì đâu, nhưng lúc nào cũng lắm mồm nên ghét thật đấy! | 自分は何もしないくせに、そばでうるさくていやだな。
+Q[③] Trời, có một ngụm bia thôi mà đã say rồi á? Đàn ông con trai thế mà. | ビール、一口で酔っ払っちゃったの？男のくせに。

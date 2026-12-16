@@ -7,8 +7,19 @@ export default defineConfig({
   plugins: [react()],
   // Firebase (đăng nhập, lưu tiến độ theo tài khoản) là file riêng, chỉ tải khi người dùng đăng nhập.
   // Dữ liệu học (các file .txt của từng cấp) tách thành file riêng: sửa giao diện không làm trình duyệt tải lại dữ liệu và ngược lại.
+  // Dữ liệu N3 (giáo trình 9 chương) lớn nên tách riêng từ vựng và phần còn lại, để mỗi file dưới ngưỡng cảnh báo.
   build: {
     chunkSizeWarningLimit: 700,
-    rolldownOptions: { output: { codeSplitting: { groups: [{ name: 'du-lieu', test: /\/src\/data\/.+\.txt/ }] } } },
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: 'du-lieu-n3-tu-vung', test: /\/src\/data\/n3\/tu-vung\.txt/, priority: 2 },
+            { name: 'du-lieu-n3', test: /\/src\/data\/n3\/.+\.txt/, priority: 1 },
+            { name: 'du-lieu', test: /\/src\/data\/.+\.txt/ },
+          ],
+        },
+      },
+    },
   },
 });

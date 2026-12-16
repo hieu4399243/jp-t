@@ -222,20 +222,34 @@ describe('N4 theo tài liệu', () => {
 });
 
 describe('N3 theo giáo trình Gungun Joutatsu', () => {
-  const lessons = ['c1-bai-1', 'c1-bai-2', 'c1-bai-3'];
+  // 9 chương, chương 1–8 có 3 bài, chương 9 có 2 bài.
+  const lessons = Array.from({ length: 9 }, (_, i) => i + 1).flatMap((c) =>
+    Array.from({ length: c < 9 ? 3 : 2 }, (_, j) => `c${c}-bai-${j + 1}`),
+  );
 
-  it('ba mục, mỗi bài của chương 1 một bộ từ, một bộ chữ Hán, một bài ngữ pháp', () => {
+  it('ba mục, mỗi bài một bộ từ, một bộ chữ Hán, một bài ngữ pháp', () => {
     expect(levelTabs(n3)).toEqual(['chu-han', 'tu-vung', 'ngu-phap']);
     expect(n3.vocabSets.map((s) => s.slug)).toEqual(lessons);
     expect(n3.kanjiSets.map((s) => s.slug)).toEqual(lessons);
     expect(n3.grammarSections.map((s) => s.id)).toEqual(lessons);
-    expect(n3.vocabSets.map((s) => s.words.length)).toEqual([87, 75, 84]);
-    expect(n3.kanjiSets.map((s) => s.kanji.length)).toEqual([12, 13, 12]);
-    expect(n3.grammarSections.map((s) => s.patterns.length)).toEqual([7, 6, 7]);
+    expect(n3.vocabSets.map((s) => s.words.length)).toEqual([
+      87, 75, 84, 78, 73, 76, 74, 77, 73, 73, 68, 71, 73, 76, 79, 83, 71, 80, 79, 77, 87, 88, 82, 87, 79, 73,
+    ]);
+    expect(n3.words).toHaveLength(2023);
+    expect(n3.kanjiSets.map((s) => s.kanji.length)).toEqual([
+      12, 13, 12, 13, 14, 13, 14, 13, 14, 14, 14, 14, 13, 13, 14, 14, 14, 14, 12, 13, 12, 12, 12, 12, 11, 11,
+    ]);
+    expect(n3.kanji).toHaveLength(337);
+    expect(n3.kanji.at(-1)!.id).toBe('n3:kj-337');
+    expect(n3.grammarSections.map((s) => s.patterns.length)).toEqual([
+      7, 6, 7, 7, 7, 6, 6, 6, 6, 5, 5, 6, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 6, 6,
+    ]);
+    expect(n3.grammarParts.map((p) => p.id)).toEqual(['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9']);
+    for (const p of n3.grammarParts) expect(n3.grammarSections.some((s) => s.part === p.id), p.id).toBe(true);
   });
 
   it('từ vựng: loại từ theo sách, âm Hán Việt ghi trong sách, nhiều câu ví dụ', () => {
-    const code = '(N|V|Aい|Aな|Nする|PT|Hậu tố)';
+    const code = '(N|V|Aい|Aな|Nする|PT|LT|Tiền tố|Hậu tố|Định ngữ)';
     const known = new RegExp(`^${code}(/${code})*$`);
     for (const w of n3.words) expect(w.pos, w.word).toMatch(known);
     const word = (w: string) => n3.words.find((x) => x.word === w)!;
@@ -250,15 +264,27 @@ describe('N3 theo giáo trình Gungun Joutatsu', () => {
     ]);
     // Từ chỉ có kana: sách không ghi âm Hán Việt.
     expect(word('ぎりぎり').hanviet).toBeUndefined();
+    // Chương 2–9: từ có hai cách đọc, từ bị ngắt dòng trong sách, âm Hán Việt in nhầm đã sửa.
+    expect(word('描く')).toMatchObject({ kana: 'かく/えがく', hanviet: 'Miêu', pos: 'V' });
+    expect(word('コミュニケーション')).toMatchObject({ kana: 'コミュニケーション', pos: 'N' });
+    expect(word('失礼')).toMatchObject({ hanviet: 'Thất Lễ', pos: 'N/Nする/Aな' });
+    expect(word('再～')).toMatchObject({ kana: 'さい～', hanviet: 'Tái', pos: 'Tiền tố' });
+    expect(word('入門').moreExamples).toHaveLength(1);
   });
 
   it('chữ Hán có câu chuyện gợi nhớ và âm đọc như sách', () => {
     expect(n3.kanji[0]).toMatchObject({ id: 'n3:kj-001', char: '回', hanviet: 'HỒI', on: ['カイ', 'エ'], kun: ['まわ・る', 'まわ・す'] });
     expect(n3.kanji[0].story).toContain('**XOAY 回**');
     for (const k of n3.kanji) {
-      expect(k.story, k.char).toMatch(/\*\*.+\*\*/);
-      expect(k.hanviet, k.char).toMatch(/^[A-ZÀ-ỸĐ ]+$/);
+      // 舌 trong sách không có câu chuyện; 込 là chữ Nhật tự tạo, không có âm Hán Việt.
+      if (k.char !== '舌') expect(k.story, k.char).toMatch(/\S/);
+      if (k.char !== '込') expect(k.hanviet, k.char).toMatch(/^[A-ZÀ-ỸĐ]+( [A-ZÀ-ỸĐ]+)*(, [A-ZÀ-ỸĐ]+)*$/);
     }
+    const kj = (c: string) => n3.kanji.find((k) => k.char === c)!;
+    expect(kj('伝').hanviet).toBe('TRUYỀN, TRUYỆN');
+    expect(kj('吸').on).toEqual(['キュウ']);
+    expect(kj('由').story).toContain('**LÝ DO 由**');
+    expect(kj('刊').words[0]).toEqual({ word: '週刊誌', kana: 'しゅうかんし', meaning: 'tạp chí tuần, tạp chí xuất bản hàng tuần' });
     const ware = n3.kanji.find((k) => k.char === '割')!.words[0];
     expect(ware).toEqual({ word: '（が）割れる', kana: 'われる', meaning: 'vỡ, bể, nứt ra, chia tách' });
   });
@@ -269,9 +295,22 @@ describe('N3 theo giáo trình Gungun Joutatsu', () => {
         expect((p.forms?.length ?? 0) + (p.tables?.length ?? 0), `${s.id} ${p.pattern}`).toBeGreaterThan(0);
         expect(p.pointsFirst, `${s.id} ${p.pattern}`).toBe(true);
         expect(p.examples.length, `${s.id} ${p.pattern}`).toBeGreaterThan(0);
-        expect(p.practice?.length, `${s.id} ${p.pattern}`).toBeGreaterThan(0);
+        // Chỉ mẫu ～向き (7·3) sách không có bài dịch.
+        if (p.pattern !== '～向き') expect(p.practice?.length, `${s.id} ${p.pattern}`).toBeGreaterThan(0);
+        // Bản chép từ PDF không còn sót chữ đánh số của sách hay dấu ruby lẫn vào câu.
+        for (const e of [...p.examples, ...(p.practice ?? [])]) expect(e.jp, `${s.id} ${p.pattern}`).not.toMatch(/[⓵-⓾❶-❿]/);
       }
     }
+    const section = (id: string) => n3.grammarSections.find((s) => s.id === id)!;
+    // Mẫu có hai cách dùng ❶ ❷: tiêu đề cách dùng là ý in đậm, ví dụ và bài dịch đánh số liên tiếp.
+    const toshite = section('c2-bai-2').patterns[6];
+    expect(toshite).toMatchObject({ pattern: '～として', meaning: 'Với tư cách, vai trò/ Như là...' });
+    expect(toshite.forms).toEqual(['N₁ ＋ **として**', 'N₁ ＋ **としての** ＋ N₂']);
+    expect(toshite.practice!.map((q) => q.label)).toEqual(['①', '②', '③', '④', '⑤', '⑥']);
+    // Bảng so sánh "Học mỗi ngày cùng Mori" ở cuối mẫu.
+    expect(section('c9-bai-2').patterns[2].endTables![0].rows[0]).toEqual(['「～てから」', '「～以来」']);
+    // Lỗi in của sách đã sửa.
+    expect(section('c2-bai-3').patterns[5].practice![1].jp).toBe('遅れてはいけないので、早めに家を出ます。');
     const tokoro = n3.grammarSections[0].patterns[5];
     expect(tokoro.pattern).toBe('～ところだ');
     expect(tokoro.practice).toHaveLength(6);

@@ -1,6 +1,6 @@
 /**
- * Cấp N3: nội dung chép từ giáo trình "Gungun Joutatsu N3" (Dũng Mori). Sách chia 9 chương, mỗi chương 3 bài,
- * mỗi bài gồm chữ Hán, từ vựng và ngữ pháp thường gặp trong đề thi. Mỗi phần một file văn bản trong thư mục này.
+ * Cấp N3: nội dung chép từ giáo trình "Gungun Joutatsu N3" (Dũng Mori). Sách chia 9 chương, chương 1–8 có 3 bài,
+ * chương 9 có 2 bài; mỗi bài gồm chữ Hán, từ vựng và ngữ pháp thường gặp trong đề thi. Mỗi phần một file văn bản trong thư mục này.
  */
 import { n4 } from '../n4';
 import { n5 } from '../n5';
@@ -12,14 +12,16 @@ import vocabText from './tu-vung.txt?raw';
 
 const LEVEL = 'n3';
 
-/** Mỗi chương của sách là một phần ngữ pháp. */
-const grammarParts: GrammarPartInfo[] = [
-  {
-    id: 'c1',
-    title: 'Chương 1',
-    description: '～ば～ほど, ～ようなら, ～ように, ～ところだ, ～って, ～らしい, ～について, ～にとって, ～に対して, ～に従って...',
-  },
-];
+const grammarSections = parseGrammar(grammarText);
+
+/** Mỗi chương của sách là một phần ngữ pháp; mô tả liệt kê các mẫu lấy từ tên các bài trong chương. */
+const grammarParts: GrammarPartInfo[] = Array.from({ length: 9 }, (_, i) => {
+  const id = `c${i + 1}`;
+  const names = grammarSections
+    .filter((s) => s.part === id)
+    .flatMap((s) => s.title.replace(/^Bài \d+: /, '').split(', '));
+  return { id, title: `Chương ${i + 1}`, description: names.slice(0, 10).join(', ') + (names.length > 10 ? '...' : '') };
+});
 
 const { kanji, sets: kanjiSets } = parseKanjiLessons(kanjiText, { level: LEVEL });
 
@@ -42,6 +44,6 @@ export const n3: Level = {
   kanji,
   kanjiSets,
   grammarParts,
-  grammarSections: parseGrammar(grammarText),
+  grammarSections,
   analyses: [],
 };

@@ -1,6 +1,6 @@
 # JP-T · Góc học tiếng Nhật
 
-Trang web ôn tiếng Nhật cho người Việt, tổ chức theo kiểu "góc học tập" và chia theo cấp độ JLPT. Trang chủ để chọn cấp; mỗi cấp là một trang riêng (`?cap=n5`). Hiện có **N5**, nội dung chép từ sách **"Tổng ôn sơ cấp N5"** và xếp theo đúng cấu trúc của sách: Kiến thức cơ bản, Chữ Hán, Từ vựng, Ngữ pháp, Phân tích chuyên sâu. **N4** chép từ ba tài liệu khóa sơ cấp N4 của Dũng Mori (Từ vựng N4, Kanji N4 theo bài 15–33; Tổng hợp ngữ pháp N4, 137 mẫu). **N3** chép từ giáo trình **"Gungun Joutatsu N3"** (Dũng Mori), hiện có chương 1 (bài 1–3). N2, N1 hiện "Sắp có". Có flashcard, trắc nghiệm, phát âm và lưu tiến độ.
+Trang web ôn tiếng Nhật cho người Việt, tổ chức theo kiểu "góc học tập" và chia theo cấp độ JLPT. Trang chủ để chọn cấp; mỗi cấp là một trang riêng (`?cap=n5`). Hiện có **N5**, nội dung chép từ sách **"Tổng ôn sơ cấp N5"** và xếp theo đúng cấu trúc của sách: Kiến thức cơ bản, Chữ Hán, Từ vựng, Ngữ pháp, Phân tích chuyên sâu. **N4** chép từ ba tài liệu khóa sơ cấp N4 của Dũng Mori (Từ vựng N4, Kanji N4 theo bài 15–33; Tổng hợp ngữ pháp N4, 137 mẫu). **N3** chép từ giáo trình **"Gungun Joutatsu N3"** (Dũng Mori), đủ 9 chương (26 bài). N2, N1 hiện "Sắp có". Có flashcard, trắc nghiệm, phát âm và lưu tiến độ.
 
 > **Bản quyền:** nội dung trong `src/data/n5/`, `src/data/n4/` và `src/data/n3/` được chép từ sách, tài liệu thương mại. Chỉ nên dùng cá nhân (chạy trên máy, hoặc deploy ở chế độ riêng tư). Cần xin phép tác giả/nhà xuất bản trước khi đưa lên mạng công khai.
 
@@ -19,7 +19,7 @@ Trang web ôn tiếng Nhật cho người Việt, tổ chức theo kiểu "góc 
 | Học một bộ từ (`?cap=n5&tv=<slug>`) | **Danh sách**: đánh dấu từng từ Chưa thuộc / Đã thuộc (bấm lại để bỏ dấu), lọc theo dấu, ẩn nghĩa để tự gõ nghĩa (chấm không cần dấu, gõ đúng thì tự đánh dấu Đã thuộc). **Flashcard**: lật thẻ, đánh dấu đã nhớ, xáo thẻ. **Trắc nghiệm**: Nhật → Việt, Việt → Nhật, Chọn cách đọc, Nghe, Gõ cách đọc. Bảng số đếm chỉ luyện Gõ và Nghe. |
 | **Ngữ pháp** (`?cap=n5&np=<id>`) | 3 phần: động từ (8 thể), tính từ – danh từ, trợ từ. Mỗi bài có bảng chia, các mẫu câu kèm ví dụ có phát âm, và luyện tập: Câu → Mẫu, Dịch câu, Mẫu → Nghĩa. |
 | **N4** (`?cap=n4`) | Chữ Hán: 202 chữ chia theo bài 15–33. Từ vựng: 19 bộ theo bài, mỗi từ có loại từ (danh từ, động từ nhóm 1/2/3, tính từ い/な, phó từ, cụm từ). Ngữ pháp: 137 mẫu chia 16 bài theo chủ đề trong 3 phần, mỗi mẫu có ví dụ (hội thoại hiện từng lượt lời), phần giải thích cách dùng, lưu ý ☆, câu sai/đúng và bảng chia/bảng so sánh. |
-| **N3** (`?cap=n3`) | Theo giáo trình Gungun Joutatsu N3, mỗi bài một bộ chữ Hán, một bộ từ, một bài ngữ pháp (hiện có chương 1: bài 1–3). Chữ Hán: 37 chữ, mỗi chữ có câu chuyện gợi nhớ cách viết. Từ vựng: 246 từ, có loại từ, âm Hán Việt theo sách và 1–5 câu ví dụ. Ngữ pháp: 20 mẫu, mỗi mẫu có khung cách kết hợp, giải thích, ví dụ và bài dịch sang tiếng Nhật (bấm để xem đáp án); trắc nghiệm lấy cả câu trong bài dịch. |
+| **N3** (`?cap=n3`) | Theo giáo trình Gungun Joutatsu N3, 9 chương (chương 1–8 có 3 bài, chương 9 có 2 bài), mỗi bài một bộ chữ Hán, một bộ từ, một bài ngữ pháp. Chữ Hán: 337 chữ, mỗi chữ có câu chuyện gợi nhớ cách viết. Từ vựng: 2023 từ, có loại từ, âm Hán Việt theo sách và 1–5 câu ví dụ. Ngữ pháp: 157 mẫu chia theo chương, mỗi mẫu có khung cách kết hợp, giải thích, ví dụ, bảng so sánh (nếu sách có) và bài dịch sang tiếng Nhật (bấm để xem đáp án); trắc nghiệm lấy cả câu trong bài dịch. Phần đọc hiểu, nghe hiểu cuối chương chưa đưa vào. |
 | **Phân tích chuyên sâu** (`?cap=n5&pt=<id>`) | 10 bài so sánh các mẫu dễ nhầm (見られる/見える, 得意/上手, たら/た後で, て/てから, は/が, に/へ, と/に, で作る/から作る, だけ/しか, あげる/くれる), trình bày hai cột như trong sách. |
 
 - Romaji được sinh tự động từ kana, âm Hán Việt của từ được ghép từ danh sách chữ Hán.
@@ -68,6 +68,7 @@ Dùng Firebase (gói miễn phí Spark): Authentication để đăng nhập Goog
 
 Cách đồng bộ:
 
+- Phiên đăng nhập lưu theo máy: mở lại web trên máy (cùng trình duyệt, cùng địa chỉ web) là vẫn đăng nhập, đến khi bấm Đăng xuất. Mỗi địa chỉ web có bộ nhớ riêng, nên link xem trước của từng lần deploy trên Vercel (`jp-t-xxxx.vercel.app`) không dùng chung phiên với `jp-t.vercel.app`. Tab ẩn danh thì mất phiên khi đóng.
 - Đăng nhập lần đầu trên một máy: tiến độ đang có trên máy được gộp vào tài khoản (đã thuộc ở một bên là đã thuộc, điểm lấy cao nhất, sổ tay hợp lại).
 - Đang đăng nhập: thay đổi được gom và lưu lên vài giây một lần (và khi đóng tab). Thay đổi ở máy khác được tải về ngay.
 - Đăng xuất: xoá tiến độ trên máy đó (dữ liệu vẫn nằm trong tài khoản).
@@ -157,7 +158,7 @@ Lưu ý:
 - Trong ngữ pháp và phân tích, `**chữ**` hiển thị in đậm, `~~ます~~` hiển thị gạch bỏ (phần bỏ đi khi chia).
 - Ngữ pháp N4 có thêm: `- ý giải thích` (bắt đầu bằng `☆` là lưu ý), `X[×] câu sai |` hoặc `X câu | nghĩa` (ví dụ riêng của ý ngay trên, không dùng làm trắc nghiệm), bảng `T` đặt sau một mẫu thì thuộc riêng mẫu đó. Câu hội thoại viết liền `A: …　B: …` (cách bằng dấu cách toàn góc) để hiện mỗi lượt lời một dòng.
 - Từ vựng N4 có cột thứ 7 là loại từ theo ký hiệu của sách (`N`, `V I`, `N/V III`, `Aな`, `Exp`...).
-- N3: từ vựng có cột thứ 8 là âm Hán Việt ghi trong sách (dùng thay âm tự ghép) và dòng `+ câu | nghĩa` ngay dưới một từ để thêm câu ví dụ. Chữ Hán có cột thứ 7 là câu chuyện gợi nhớ (`**XOAY 回**` in đậm). Ngữ pháp có `S công thức` (khung cách kết hợp, mỗi dòng một công thức), `Q[①] câu tiếng Việt | đáp án tiếng Nhật` (bài dịch); câu ví dụ `E` không cần nghĩa khi mẫu có bài dịch. Viết `- ý giải thích` trước các dòng `E` thì phần giải thích hiện trước câu ví dụ, như trong sách.
+- N3: từ vựng có cột thứ 8 là âm Hán Việt ghi trong sách (dùng thay âm tự ghép) và dòng `+ câu | nghĩa` ngay dưới một từ để thêm câu ví dụ. Chữ Hán có cột thứ 7 là câu chuyện gợi nhớ (`**XOAY 回**` in đậm). Ngữ pháp có `S công thức` (khung cách kết hợp, mỗi dòng một công thức), `Q[①] câu tiếng Việt | đáp án tiếng Nhật` (bài dịch); câu ví dụ `E` không cần nghĩa khi mẫu có bài dịch. Trong công thức, `~~な~~` (gạch) là phần bỏ đi khi kết hợp, như khung trong sách. Viết `- ý giải thích` trước các dòng `E` thì phần giải thích hiện trước câu ví dụ, như trong sách.
 - Mã từ (`danh-tu-12`...) sinh theo thứ tự dòng trong bộ. Nên **thêm vào cuối bộ** để không làm lệch tiến độ đã lưu của người học.
 - Thêm bộ từ mới: thêm một dòng tiêu đề `## slug|tên|tên tiếng Nhật|biểu tượng|phần|kiểu`. `slug` sẽ thành URL `?tv=<slug>`.
 

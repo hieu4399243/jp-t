@@ -110,11 +110,14 @@ export function AccountMenu() {
   if (account.status === 'off') return null;
 
   const status =
-    account.status === 'syncing'
-      ? 'Đang tải dữ liệu từ tài khoản…'
-      : account.saving
-        ? 'Đang lưu lên tài khoản…'
-        : 'Tiến độ và sổ tay được lưu vào tài khoản này.';
+    account.status === 'loading'
+      ? 'Đang khôi phục phiên đăng nhập…'
+      : account.status === 'syncing'
+        ? 'Đang tải dữ liệu từ tài khoản…'
+        : account.saving
+          ? 'Đang lưu lên tài khoản…'
+          : 'Tiến độ và sổ tay được lưu vào tài khoản này.';
+  const busy = account.saving || account.status === 'syncing' || account.status === 'loading';
 
   return (
     <div className="account" ref={box}>
@@ -132,7 +135,7 @@ export function AccountMenu() {
         {user ? (
           <>
             <Avatar user={user} />
-            {(account.saving || account.status === 'syncing') && <span className="account-dot" aria-hidden="true" />}
+            {busy && <span className="account-dot" aria-hidden="true" />}
           </>
         ) : account.status === 'loading' ? (
           <span className="account-label">…</span>
@@ -155,10 +158,15 @@ export function AccountMenu() {
                   {user.email && <div className="small muted">{user.email}</div>}
                 </div>
               </div>
-              <p className={`small ${account.saving || account.status === 'syncing' ? 'muted' : 'account-ok'}`}>
-                {account.saving || account.status === 'syncing' ? '⏳' : '✓'} {status}
+              <p className={`small ${busy ? 'muted' : 'account-ok'}`}>
+                {busy ? '⏳' : '✓'} {status}
               </p>
-              <button type="button" className="btn btn-sm" onClick={() => void signOut().then(() => setOpen(false))}>
+              <button
+                type="button"
+                className="btn btn-sm"
+                onClick={() => void signOut().then(() => setOpen(false))}
+                disabled={account.status === 'loading'}
+              >
                 Đăng xuất
               </button>
             </>
