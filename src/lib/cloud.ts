@@ -31,6 +31,8 @@ export interface Account {
   user?: AccountUser;
   /** Còn thay đổi chưa lưu xong lên tài khoản */
   saving: boolean;
+  /** Firebase đã tải và khôi phục phiên xong: bấm đăng nhập là cửa sổ Google mở ngay, trình duyệt không chặn. */
+  canSignIn?: boolean;
   error?: string;
 }
 
@@ -105,9 +107,11 @@ function loadFirebase(): Promise<Fb> {
     const auth = authMod.getAuth(app);
     // Ghi chú trống (undefined) trong sổ tay: Firestore bỏ qua thay vì báo lỗi.
     const db = fsMod.initializeFirestore(app, { ignoreUndefinedProperties: true });
-    fb = { auth, db, authMod, fsMod };
+    const f: Fb = { auth, db, authMod, fsMod };
+    fb = f;
     authMod.onAuthStateChanged(auth, (user) => void onUser(user));
-    return fb;
+    await auth.authStateReady();
+    return f;
   })().catch((err: unknown) => {
     fbPromise = null;
     throw err;
@@ -115,9 +119,38 @@ function loadFirebase(): Promise<Fb> {
   return fbPromise;
 }
 
-/** Tải trước Firebase (khi mở menu đăng nhập), để lúc bấm nút thì cửa sổ Google mở ngay. */
+/**
+ * Tải sẵn khung đăng nhập Google (khung ẩn của Firebase để nhận kết quả từ cửa sổ Google). Firebase chỉ tự tải sẵn trên điện thoại
+ * và Safari; ở Chrome máy tính, lúc bấm nút Firebase mới tải khung này rồi mới mở cửa sổ. Trễ quá vài giây sau cú bấm thì trình duyệt
+ * coi là cửa sổ tự bật và chặn (auth/popup-blocked). Dùng hàm nội bộ của Firebase: bản sau đổi tên thì bỏ qua (chỉ chậm hơn lúc bấm).
+ */
+async function warmPopup(auth: Auth) {
+  const resolver = (auth as unknown as { _popupRedirectResolver?: { _initialize?: (a: Auth) => Promise<unknown> } })._popupRedirectResolver;
+  if (typeof resolver?._initialize !== 'function') return;
+  // Tải lỗi (mạng chặn Google) thì vẫn cho bấm, để Firebase tự báo lỗi cụ thể.
+  await Promise.race([resolver._initialize(auth).catch(() => undefined), new Promise((r) => setTimeout(r, 8000))]);
+}
+
+let preparing: Promise<Fb> | null = null;
+
+/** Tải Firebase và khung đăng nhập Google; xong thì bật nút đăng nhập. Chỉ gọi khi người dùng sắp đăng nhập (người đã đăng nhập không cần khung này). */
+function prepareSignIn(): Promise<Fb> {
+  preparing ??= loadFirebase()
+    .then(async (f) => {
+      await warmPopup(f.auth);
+      setAccount({ canSignIn: true });
+      return f;
+    })
+    .catch((err: unknown) => {
+      preparing = null;
+      throw err;
+    });
+  return preparing;
+}
+
+/** Chuẩn bị đăng nhập (khi trỏ vào hoặc mở menu đăng nhập), để lúc bấm nút thì cửa sổ Google mở ngay. */
 export function preloadCloud() {
-  if (cloudEnabled) loadFirebase().catch(() => setAccount({ error: messageOf(null) }));
+  if (cloudEnabled) prepareSignIn().catch(() => setAccount({ error: messageOf(null) }));
 }
 
 // ─── Đồng bộ ────────────────────────────────────────────────────────────────
@@ -270,7 +303,8 @@ export function inAppBrowser(): boolean {
 }
 
 const messages: Record<string, string> = {
-  'auth/popup-blocked': 'Trình duyệt đã chặn cửa sổ đăng nhập. Bấm "Tiếp tục với Google" lần nữa.',
+  'auth/popup-blocked':
+    'Trình duyệt đã chặn cửa sổ đăng nhập Google. Bấm "Tiếp tục với Google" lần nữa. Vẫn bị thì cho phép cửa sổ bật lên (pop-up) với trang này trong cài đặt trình duyệt.',
   'auth/unauthorized-domain': 'Tên miền này chưa được phép đăng nhập. Thêm tên miền vào Firebase → Authentication → Settings → Authorized domains.',
   'auth/network-request-failed': 'Không kết nối được. Kiểm tra mạng rồi thử lại.',
   'auth/configuration-not-found': 'Chưa bật Authentication trong Firebase (Build → Authentication → Get started, rồi bật Google).',
@@ -302,8 +336,8 @@ export async function signIn() {
   }
   setAccount({ error: undefined });
   try {
-    // Firebase đã tải sẵn thì mở cửa sổ ngay trong lúc bấm (Safari chặn cửa sổ mở sau khi chờ).
-    await popup(fb ?? (await loadFirebase()));
+    // Đã sẵn sàng thì mở cửa sổ ngay trong lúc bấm (Safari, điện thoại chặn cửa sổ mở sau khi chờ tải).
+    await popup(account.canSignIn && fb ? fb : await prepareSignIn());
   } catch (err) {
     const code = (err as { code?: string }).code;
     if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request' || code === 'auth/user-cancelled') return;

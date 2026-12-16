@@ -179,8 +179,15 @@ export function AccountMenu() {
                 Từ đã thuộc, chưa thuộc, điểm trắc nghiệm và sổ tay được lưu vào tài khoản, mở máy khác vẫn học tiếp được. Tiến độ đang có trên máy
                 này sẽ được gộp vào.
               </p>
-              <button type="button" className="btn account-google" onClick={() => void signIn()} disabled={account.status === 'loading'}>
-                <GoogleIcon /> Tiếp tục với Google
+              {/* Chỉ cho bấm khi Firebase đã sẵn sàng, để cửa sổ Google mở ngay theo cú bấm và không bị trình duyệt chặn.
+                  Tải lỗi thì vẫn cho bấm để thử lại. */}
+              <button
+                type="button"
+                className="btn account-google"
+                onClick={() => void signIn()}
+                disabled={account.status === 'loading' || (!account.canSignIn && !account.error)}
+              >
+                <GoogleIcon /> {account.canSignIn || account.error ? 'Tiếp tục với Google' : 'Đang chuẩn bị đăng nhập…'}
               </button>
             </>
           )}
