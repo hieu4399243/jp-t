@@ -685,6 +685,19 @@ describe('tự điền nghĩa (danh sách từ, chế độ ẩn nghĩa)', () =>
     expect(checkMeaning('viet nam', 'nước Việt Nam')).toBe('correct');
   });
 
+  it('bỏ loại từ đứng đầu (cơn, cái, con…) vẫn đúng, trừ chữ mà bỏ đi thì đổi nghĩa', () => {
+    expect(checkMeaning('bão', 'cơn bão')).toBe('correct');
+    expect(checkMeaning('bao', 'cơn bão')).toBe('correct');
+    expect(checkMeaning('mèo', 'con mèo')).toBe('correct');
+    expect(checkMeaning('sách', 'quyển sách')).toBe('correct');
+    expect(checkMeaning('báo', 'tờ báo')).toBe('correct');
+    expect(checkMeaning('bát', 'cái bát, chén')).toBe('correct');
+    expect(checkMeaning('cơn bão', 'cơn bão')).toBe('correct');
+    // "đôi khi" bỏ "đôi" thành "khi" (lúc), "căn hộ" bỏ "căn" thành "hộ": chỉ gần đúng.
+    expect(checkMeaning('khi', 'đôi khi')).toBe('close');
+    expect(checkMeaning('hộ', 'căn hộ')).toBe('close');
+  });
+
   it('chung một chữ là gần đúng, khác hẳn là chưa đúng, để trống là chưa đúng', () => {
     expect(checkMeaning('tuần sau', 'tuần trước')).toBe('close');
     expect(checkMeaning('xe đạp', 'bác sĩ')).toBe('wrong');

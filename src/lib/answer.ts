@@ -56,14 +56,31 @@ function cleanVi(text: string): string {
     .trim();
 }
 
-/** Các nghĩa được chấp nhận: cả câu nghĩa, từng nghĩa ngăn bởi , ; / và từng nghĩa có hoặc bỏ phần trong ngoặc. */
+/**
+ * Loại từ đứng đầu nghĩa mà người học hay bỏ khi gõ: "cơn bão" gõ "bão", "con mèo" gõ "mèo".
+ * Không gồm những chữ mà bỏ đi thì đổi nghĩa: "đôi khi" (→ khi), "căn hộ" (→ hộ), "lá cây" (→ cây), "trận đấu" (→ đấu).
+ */
+const classifiers = new Set(['cái', 'con', 'cơn', 'chiếc', 'quyển', 'cuốn', 'tờ', 'bức', 'ngôi', 'tấm', 'các', 'những']);
+
+/** Nghĩa bỏ loại từ đứng đầu ("cơn bão" → "bão"), hoặc null nếu không bắt đầu bằng loại từ. */
+function withoutClassifier(text: string): string | null {
+  const words = text.normalize('NFC').toLowerCase().trim().split(/\s+/);
+  return words.length > 1 && classifiers.has(words[0]) ? words.slice(1).join(' ') : null;
+}
+
+/**
+ * Các nghĩa được chấp nhận: cả câu nghĩa, từng nghĩa ngăn bởi , ; /, từng nghĩa có hoặc bỏ phần trong ngoặc,
+ * và từng nghĩa bỏ loại từ đứng đầu.
+ */
 function meaningParts(meaning: string): string[] {
   const out = new Set<string>();
   for (const raw of [meaning, ...meaning.split(/[,;/]/)]) {
-    const withParen = cleanVi(raw.replace(/[()]/g, ' '));
-    const noParen = cleanVi(raw.replace(/\([^)]*\)/g, ' '));
-    if (withParen) out.add(withParen);
-    if (noParen) out.add(noParen);
+    for (const text of [raw.replace(/[()]/g, ' '), raw.replace(/\([^)]*\)/g, ' ')]) {
+      const full = cleanVi(text);
+      if (full) out.add(full);
+      const bare = withoutClassifier(text);
+      if (bare && cleanVi(bare)) out.add(cleanVi(bare));
+    }
   }
   return [...out];
 }
