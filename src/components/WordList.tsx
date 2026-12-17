@@ -10,18 +10,22 @@ import { SpeakButton } from './SpeakButton';
 
 type Filter = 'all' | 'unknown' | 'known';
 
+const markNotes = { correct: '→ Đã thuộc', wrong: '→ Chưa thuộc' };
+
 interface Props {
   words: Word[];
   /** Ẩn thanh công cụ (dùng cho kết quả tìm kiếm) */
   compact?: boolean;
   /** Nhãn phụ cho mỗi từ, ví dụ tên bộ từ vựng */
   extra?: (w: Word) => ReactNode;
+  /** Tên phiên tự điền nghĩa, để giữ kết quả đang làm khi đổi tab hoặc tải lại trang. */
+  sessionKey?: string;
 }
 
-export function WordList({ words, compact, extra }: Props) {
+export function WordList({ words, compact, extra, sessionKey }: Props) {
   const progress = useProgress();
   const [filter, setFilter] = useState<Filter>('all');
-  const sc = useSelfCheck();
+  const sc = useSelfCheck(sessionKey);
 
   const shown = words.filter((w) => filter === 'all' || markOf(progress, w.id) === filter);
   const knownCount = words.filter((w) => progress.known[w.id]).length;
@@ -75,14 +79,16 @@ export function WordList({ words, compact, extra }: Props) {
                   <CheckForm
                     label={`Nghĩa của “${w.word}”`}
                     onSubmit={(e) => {
-                      // Gõ đúng thì đánh dấu Đã thuộc.
-                      if (sc.check(e, w.id, w.meaning) === 'correct') setMark(w.id, 'known');
+                      // Gõ đúng thì đánh dấu Đã thuộc, gõ sai thì Chưa thuộc; gần đúng giữ nguyên.
+                      const result = sc.check(e, w.id, w.meaning);
+                      if (result === 'correct') setMark(w.id, 'known');
+                      else if (result === 'wrong') setMark(w.id, 'unknown');
                     }}
                     onReveal={() => sc.reveal(w.id)}
                   />
                 ) : (
                   <>
-                    {sc.on && <RevealBar answer={sc.answer(w.id)} onHide={() => sc.hide(w.id)} correctNote="→ Đã thuộc" />}
+                    {sc.on && <RevealBar answer={sc.answer(w.id)} onHide={() => sc.hide(w.id)} notes={markNotes} />}
                     <div className="word-meaning">
                       {w.meaning}
                       {w.hanviet && <span className="hanviet">{w.hanviet}</span>}

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import type { ChoiceQuestion } from '../lib/quiz';
 import { speak } from '../lib/speech';
 import { ProgressBar } from './ProgressBar';
@@ -14,11 +14,13 @@ interface Props {
   onRestart: (wrongKeys: string[] | null) => void;
   /** Gọi sau mỗi câu trả lời */
   onAnswer?: (key: string, correct: boolean) => void;
+  /** Nút chính thêm vào màn kết quả. */
+  resultAction?: ReactNode;
 }
 
 const optionKeys = ['1', '2', '3', '4'];
 
-export function ChoiceQuiz({ questions, onComplete, onRestart, onAnswer }: Props) {
+export function ChoiceQuiz({ questions, onComplete, onRestart, onAnswer, resultAction }: Props) {
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [wrongKeys, setWrongKeys] = useState<string[]>([]);
@@ -89,6 +91,7 @@ export function ChoiceQuiz({ questions, onComplete, onRestart, onAnswer }: Props
         }))}
         onRestart={() => onRestart(null)}
         onRetryWrong={wrong.length ? () => onRestart(wrong.map((x) => x.key)) : undefined}
+        action={resultAction}
       />
     );
   }

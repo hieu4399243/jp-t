@@ -1,10 +1,14 @@
 import { useSyncExternalStore } from 'react';
 import type { Analysis, GrammarSection, Kanji, Level, Word } from '../data/types';
+import { scoreKey, type Progress } from './progress';
+import { buildGrammarQuestions, buildKanjiQuestions, buildVocabQuestions, grammarSentences, type ChoiceQuestion } from './quiz';
+import { sample, shuffle } from './random';
 
 /**
  * Lộ trình học: chia toàn bộ nội dung một cấp (từ vựng, chữ Hán, ngữ pháp, bài phân tích) ra số ngày người học chọn.
  * Cứ 7 ngày có một ngày ôn, ngày cuối là ngày tổng ôn.
- * Chỉ lưu số ngày, ngày bắt đầu và các ngày đã xong; nội dung từng ngày tính lại từ dữ liệu của cấp.
+ * Chỉ lưu số ngày, ngày bắt đầu, các ngày đã xong và điểm bài kiểm tra đầu ngày; nội dung từng ngày tính lại từ dữ liệu của cấp.
+ * Học lần lượt: ngày sau chỉ mở khi các ngày trước đã xong; vào ngày mới thì làm bài kiểm tra ôn ngày hôm trước.
  */
 
 export const PLAN_MIN_DAYS = 7;
@@ -297,6 +301,8 @@ export interface Plan {
   updatedAt: number;
   /** Các ngày đã đánh dấu hoàn thành, tăng dần */
   done: number[];
+  /** Ngày → điểm cao nhất (%) của bài kiểm tra đầu ngày (ôn ngày hôm trước). Có điểm là đã làm. */
+  tests: Record<number, number>;
 }
 
 export type Plans = Record<string, Plan>;
@@ -314,6 +320,13 @@ export function normalizePlans(data: unknown): Plans {
     const days = clampDays(p.days);
     const done = Array.isArray(p.done) ? p.done.filter((d): d is number => Number.isInteger(d) && d >= 1 && d <= days) : [];
     const createdAt = typeof p.createdAt === 'number' ? p.createdAt : 0;
+    const tests: Record<number, number> = {};
+    if (p.tests && typeof p.tests === 'object' && !Array.isArray(p.tests)) {
+      for (const [k, v] of Object.entries(p.tests)) {
+        const d = Number(k);
+        if (Number.isInteger(d) && d >= 2 && d <= days && typeof v === 'number' && v >= 0 && v <= 100) tests[d] = Math.round(v);
+      }
+    }
     out[id] = {
       level: id,
       days,
@@ -321,6 +334,7 @@ export function normalizePlans(data: unknown): Plans {
       createdAt,
       updatedAt: typeof p.updatedAt === 'number' ? p.updatedAt : createdAt,
       done: [...new Set(done)].sort((a, b) => a - b),
+      tests,
     };
   }
   return out;
@@ -388,7 +402,7 @@ export function createPlan(level: string, days: number, start = todayISO()) {
   const now = Date.now();
   commit({
     ...state,
-    [level]: { level, days: clampDays(days), start: ISO.test(start) ? start : todayISO(), createdAt: now, updatedAt: now, done: [] },
+    [level]: { level, days: clampDays(days), start: ISO.test(start) ? start : todayISO(), createdAt: now, updatedAt: now, done: [], tests: {} },
   });
 }
 
@@ -404,6 +418,12 @@ function update(level: string, change: (p: Plan) => Partial<Plan>) {
 
 export function setDayDone(level: string, day: number, done: boolean) {
   update(level, (p) => ({ done: done ? [...new Set([...p.done, day])].sort((a, b) => a - b) : p.done.filter((d) => d !== day) }));
+}
+
+/** Lưu điểm bài kiểm tra đầu ngày `day`, giữ điểm cao nhất. */
+export function recordDayTest(level: string, day: number, percent: number) {
+  const pct = Math.round(Math.min(100, Math.max(0, percent)));
+  update(level, (p) => ({ tests: { ...p.tests, [day]: Math.max(p.tests[day] ?? -1, pct) } }));
 }
 
 /** Dời lịch để `day` rơi vào hôm nay (khi học chậm hơn lịch). */
@@ -424,4 +444,109 @@ export function nextDay(plan: Plan): number | undefined {
 
 export function dateOf(plan: Plan, day: number): string {
   return addDays(plan.start, day - 1);
+}
+
+/** Ngày đã mở: đã xong, hoặc không đứng sau ngày đang học (ngày đầu tiên chưa xong). */
+export function dayUnlocked(plan: Plan, day: number): boolean {
+  return plan.done.includes(day) || day <= (nextDay(plan) ?? plan.days);
+}
+
+// ─── Bài kiểm tra đầu ngày: ôn lại ngày hôm trước ──────────────────────────
+
+const TEST_SIZE = 20;
+const TEST_KANJI = 5;
+const TEST_GRAMMAR = 4;
+
+/** Ngày hôm trước có gì để hỏi không. */
+function testable(prev: DayPlan): boolean {
+  return prev.words.length > 0 || prev.kanji.length > 0 || prev.grammar.some((s) => s.patterns.length > 0);
+}
+
+/** Vào ngày `day` có phải làm bài kiểm tra ôn ngày hôm trước không: chưa làm, ngày chưa xong, không phải ngày 1. */
+export function needsEntryTest(plan: Plan, days: DayPlan[], day: number): boolean {
+  const prev = days[day - 2];
+  return day > 1 && !!prev && !plan.done.includes(day) && plan.tests[day] === undefined && testable(prev);
+}
+
+export interface EntryTest {
+  questions: ChoiceQuestion[];
+  /** Khoá câu hỏi → id từ hoặc chữ Hán, để đánh dấu chưa thuộc khi trả lời sai. */
+  marks: Record<string, string>;
+}
+
+/**
+ * Đề ôn ngày hôm trước, khoảng 20 câu: tối đa 5 câu chữ Hán, 4 câu ngữ pháp, còn lại là từ vựng
+ * (nửa Nhật → Việt, nửa Việt → Nhật). Ngày hôm trước là ngày ôn thì lấy ngẫu nhiên trong cả tuần.
+ */
+export function buildEntryTest(level: Level, prev: DayPlan, rand: () => number = Math.random): EntryTest {
+  const marks: Record<string, string> = {};
+  const tag = (prefix: string, qs: ChoiceQuestion[], id?: (q: ChoiceQuestion) => string) =>
+    qs.map((q) => {
+      const key = `${prefix}:${q.key}`;
+      if (id) marks[key] = id(q);
+      return { ...q, key };
+    });
+
+  const grammarQs = sample(
+    prev.grammar
+      .filter((s) => s.patterns.length > 0)
+      .flatMap((s) =>
+        buildGrammarQuestions(
+          s,
+          level.grammarSections.filter((x) => x.part === s.part),
+          'cach-dung',
+          2,
+          rand,
+        ),
+      ),
+    TEST_GRAMMAR,
+    rand,
+  );
+
+  let kanjiQs = buildKanjiQuestions(prev.kanji, level.kanji, 'han-viet', TEST_KANJI, rand);
+  const kanjiId = new Map(kanjiQs.map((q) => [q.key, q.key]));
+  if (kanjiQs.length === 0) {
+    kanjiQs = buildKanjiQuestions(prev.kanji, level.kanji, 'nghia-tu', TEST_KANJI, rand);
+    // Kiểu "nghĩa của từ" có khoá dạng "<id chữ>-<số>".
+    kanjiQs.forEach((q) => kanjiId.set(q.key, q.key.replace(/-\d+$/, '')));
+  }
+
+  const words = sample(prev.words, Math.max(TEST_SIZE - kanjiQs.length - grammarQs.length, TEST_SIZE / 2), rand);
+  const half = Math.ceil(words.length / 2);
+  const pool = [...prev.words, ...level.words];
+  const wordQs = shuffle(
+    [
+      ...buildVocabQuestions(words.slice(0, half), pool, 'jp-vi', half, rand),
+      ...buildVocabQuestions(words.slice(half), pool, 'vi-jp', words.length - half, rand),
+    ],
+    rand,
+  );
+
+  return { questions: [...tag('w', wordQs, (q) => q.key), ...tag('k', kanjiQs, (q) => kanjiId.get(q.key) ?? q.key), ...tag('g', grammarQs)], marks };
+}
+
+// ─── Điều kiện hoàn thành một ngày ─────────────────────────────────────────
+
+export interface DayChecklist {
+  /** Số từ, chữ Hán chưa học qua (chưa đánh dấu Đã thuộc hay Chưa thuộc) */
+  wordsLeft: number;
+  kanjiLeft: number;
+  /** Bài ngữ pháp có trắc nghiệm của ngày và đã làm chưa */
+  grammar: { section: GrammarSection; done: boolean }[];
+  /** Đủ điều kiện bấm hoàn thành */
+  ready: boolean;
+}
+
+/**
+ * Một ngày tính là học xong khi mọi từ và chữ Hán đã được học qua, tức là người học đã tự đánh giá
+ * (Đã thuộc hoặc Chưa thuộc; mục chưa thuộc sẽ vào ngày ôn), và mọi bài ngữ pháp có trắc nghiệm đã làm ít nhất một lần.
+ */
+export function dayChecklist(level: string, words: Word[], kanji: Kanji[], grammar: GrammarSection[], progress: Progress): DayChecklist {
+  const unmarked = (id: string) => !progress.known[id] && !progress.unknown[id];
+  const wordsLeft = words.filter((w) => unmarked(w.id)).length;
+  const kanjiLeft = kanji.filter((k) => unmarked(k.id)).length;
+  const quizzes = grammar
+    .filter((s) => s.patterns.some((p) => grammarSentences(p).length > 0))
+    .map((section) => ({ section, done: progress.best[scoreKey(level, 'np', section.id)] !== undefined }));
+  return { wordsLeft, kanjiLeft, grammar: quizzes, ready: wordsLeft === 0 && kanjiLeft === 0 && quizzes.every((g) => g.done) };
 }

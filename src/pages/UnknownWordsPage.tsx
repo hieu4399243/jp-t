@@ -149,6 +149,7 @@ export function UnknownWordsPage({ level, mode }: { level: Level; mode: VocabMod
           {mode === 'danh-sach' && (
             <WordList
               words={set.words}
+              sessionKey={`${level.id}-chua-thuoc-${groupId}`}
               extra={(w) => {
                 const s = setOfWord.get(w.id);
                 return s ? (

@@ -79,7 +79,7 @@ export function VocabSetPage({ level, slug, mode }: { level: Level; slug: string
 
       <VoiceNotice />
 
-      {mode === 'danh-sach' && <WordList words={set.words} />}
+      {mode === 'danh-sach' && <WordList words={set.words} sessionKey={`${level.id}-tv-${set.slug}`} />}
       {mode === 'flashcard' && <SetFlashcards key={set.slug} set={set} />}
       {mode === 'trac-nghiem' && <VocabQuiz key={set.slug} level={level} set={set} />}
 

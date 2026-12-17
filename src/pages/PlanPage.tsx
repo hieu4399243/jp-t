@@ -1,4 +1,5 @@
 import { useMemo, useState, type FormEvent, type ReactNode } from 'react';
+import { ChoiceQuiz } from '../components/ChoiceQuiz';
 import { Link } from '../components/Link';
 import { ProgressBar } from '../components/ProgressBar';
 import { RichText } from '../components/RichText';
@@ -9,23 +10,29 @@ import { defaultTab } from '../data/level';
 import { findLevel } from '../data/levels';
 import type { KanjiSet, Level, VocabSet } from '../data/types';
 import { BASIC_LEVEL } from '../lib/migrate';
+import { noteIfAuto } from '../lib/notebook';
 import {
   addDays,
+  buildEntryTest,
   buildPlan,
   calendarDay,
   clampDays,
   createPlan,
   dateOf,
+  dayChecklist,
   dayItems,
+  dayUnlocked,
   deletePlan,
   formatDate,
   intensityOf,
+  needsEntryTest,
   nextDay,
   PLAN_MAX_DAYS,
   PLAN_MIN_DAYS,
   planAvailable,
   planPresets,
   rangeLabel,
+  recordDayTest,
   reschedule,
   setDayDone,
   summarize,
@@ -34,7 +41,7 @@ import {
   type DayPlan,
   type Plan,
 } from '../lib/plan';
-import { countKnown, scoreKey, useProgress } from '../lib/progress';
+import { countKnown, countUnknown, scoreKey, setMark, useProgress } from '../lib/progress';
 import { hubRoute, UNKNOWN_SLUG, type PlanPart, type VocabMode } from '../lib/router';
 import { KanjiFlashcards, KanjiList, KanjiQuiz } from './KanjiSetPage';
 import { NotFound } from './NotFound';
@@ -48,6 +55,7 @@ export function PlanPage({ level, day, part, mode }: { level: Level; day?: numbe
   if (!plan || editing) return <PlanSetup level={level} current={plan} onDone={() => setEditing(false)} />;
   if (day !== undefined) {
     if (day > plan.days) return <NotFound what="ngày học" message={`Lộ trình của bạn chỉ có ${plan.days} ngày.`} />;
+    if (!dayUnlocked(plan, day)) return <PlanLocked level={level} plan={plan} day={day} />;
     return <PlanDay key={day} level={level} plan={plan} day={day} part={part} mode={mode ?? 'danh-sach'} />;
   }
   return <PlanOverview level={level} plan={plan} onEdit={() => setEditing(true)} />;
@@ -116,7 +124,7 @@ function PlanSetup({ level, current, onDone }: { level: Level; current?: Plan; o
           <p className="muted">
             Chọn thời gian muốn học xong, JP-T chia đều {level.words.length} từ vựng
             {level.kanji.length > 0 && `, ${level.kanji.length} chữ Hán`}, {level.grammarSections.length} bài ngữ pháp ra từng ngày. Cứ 7 ngày có 1
-            ngày ôn.
+            ngày ôn. Học lần lượt từng ngày, đầu mỗi ngày có bài kiểm tra ngắn ôn lại ngày hôm trước.
           </p>
         </div>
       </header>
@@ -270,14 +278,22 @@ function PlanOverview({ level, plan, onEdit }: { level: Level; plan: Plan; onEdi
           <h2 id="plan-days-title" className="group-title">
             Các ngày
           </h2>
-          <span className="plan-legend small muted">✓ đã xong · 🔁 ôn tập · 🏁 tổng ôn</span>
+          <span className="plan-legend small muted">✓ đã xong · 🔁 ôn tập · 🏁 tổng ôn · 🔒 chưa mở</span>
         </div>
         {weeks.map((week, i) => (
           <div key={i} className="plan-week">
             <span className="plan-week-label">Tuần {i + 1}</span>
             <ol className="plan-days">
               {week.map((d) => (
-                <DayTile key={d.day} level={level} plan={plan} d={d} today={d.day === today} next={d.day === next} />
+                <DayTile
+                  key={d.day}
+                  level={level}
+                  plan={plan}
+                  d={d}
+                  today={d.day === today}
+                  next={d.day === next}
+                  locked={!dayUnlocked(plan, d.day)}
+                />
               ))}
             </ol>
           </div>
@@ -343,6 +359,7 @@ function TodayCard({ level, plan, days, today, next }: { level: Level; plan: Pla
           {d.kind !== 'study' && <span className="tag">{d.kind === 'final' ? 'Tổng ôn' : 'Ôn tập'}</span>}
         </h2>
         <ul className="plan-items">
+          {needsEntryTest(plan, days, next) && <li>Kiểm tra ôn ngày {next - 1}</li>}
           {dayItems(d).map((x, i) => (
             <li key={i}>{x}</li>
           ))}
@@ -357,23 +374,68 @@ function TodayCard({ level, plan, days, today, next }: { level: Level; plan: Pla
   );
 }
 
-function DayTile({ level, plan, d, today, next }: { level: Level; plan: Plan; d: DayPlan; today: boolean; next: boolean }) {
+function DayTile({ level, plan, d, today, next, locked }: { level: Level; plan: Plan; d: DayPlan; today: boolean; next: boolean; locked: boolean }) {
   const done = plan.done.includes(d.day);
   const date = dateOf(plan, d.day);
-  const cls = ['plan-day', d.kind === 'study' ? '' : `is-${d.kind}`, done ? 'is-done' : '', today ? 'is-today' : '', next ? 'is-next' : '']
+  const cls = [
+    'plan-day',
+    d.kind === 'study' ? '' : `is-${d.kind}`,
+    done ? 'is-done' : '',
+    today ? 'is-today' : '',
+    next ? 'is-next' : '',
+    locked ? 'is-locked' : '',
+  ]
     .filter(Boolean)
     .join(' ');
-  const info = `Ngày ${d.day}, ${formatDate(date)}: ${dayItems(d).join(', ')}${done ? ' (đã xong)' : ''}${today ? ' (hôm nay)' : ''}`;
+  const info = `Ngày ${d.day}, ${formatDate(date)}: ${dayItems(d).join(', ')}${done ? ' (đã xong)' : ''}${today ? ' (hôm nay)' : ''}${
+    locked ? ' (chưa mở: học xong các ngày trước)' : ''
+  }`;
+  const content = (
+    <>
+      <span className="plan-day-no">{d.day}</span>
+      <span className="plan-day-date">{formatDate(date, false)}</span>
+      <span className="plan-day-mark" aria-hidden="true">
+        {done ? '✓' : locked ? '🔒' : d.kind === 'final' ? '🏁' : d.kind === 'review' ? '🔁' : ''}
+      </span>
+    </>
+  );
   return (
     <li>
-      <Link to={{ page: 'plan', level: level.id, day: d.day }} className={cls} title={info} aria-label={info}>
-        <span className="plan-day-no">{d.day}</span>
-        <span className="plan-day-date">{formatDate(date, false)}</span>
-        <span className="plan-day-mark" aria-hidden="true">
-          {done ? '✓' : d.kind === 'final' ? '🏁' : d.kind === 'review' ? '🔁' : ''}
+      {locked ? (
+        <span className={cls} title={info} aria-label={info} aria-disabled="true">
+          {content}
         </span>
-      </Link>
+      ) : (
+        <Link to={{ page: 'plan', level: level.id, day: d.day }} className={cls} title={info} aria-label={info}>
+          {content}
+        </Link>
+      )}
     </li>
+  );
+}
+
+/** Ngày chưa mở (mở thẳng bằng đường dẫn): chỉ đường về ngày đang học. */
+function PlanLocked({ level, plan, day }: { level: Level; plan: Plan; day: number }) {
+  const next = nextDay(plan) ?? 1;
+  return (
+    <>
+      <PlanCrumb level={level} plan={plan}>
+        Ngày {day}
+      </PlanCrumb>
+      <section className="empty plan-locked">
+        <p className="big-symbol" aria-hidden="true">
+          🔒
+        </p>
+        <h1>Ngày {day} chưa mở</h1>
+        <p>
+          Lộ trình học lần lượt từng ngày: hoàn thành ngày {next} trước, các ngày sau sẽ lần lượt mở. Đầu mỗi ngày có bài kiểm tra ngắn ôn lại ngày
+          hôm trước.
+        </p>
+        <Link to={{ page: 'plan', level: level.id, day: next }} className="btn btn-primary btn-3d">
+          Học ngày {next} →
+        </Link>
+      </section>
+    </>
   );
 }
 
@@ -383,8 +445,14 @@ const partLabels: Record<PlanPart, string> = { 'tu-vung': 'Từ vựng', 'chu-ha
 
 function PlanDay({ level, plan, day, part, mode }: { level: Level; plan: Plan; day: number; part?: PlanPart; mode: VocabMode }) {
   const progress = useProgress();
-  const d = useMemo(() => buildPlan(level, plan.days)[day - 1], [level, plan.days, day]);
+  const all = useMemo(() => buildPlan(level, plan.days), [level, plan.days]);
+  const d = all[day - 1];
   const review = d.kind !== 'study';
+  // Vào ngày mới: làm bài kiểm tra ôn ngày hôm trước rồi mới mở nội dung. Làm xong vẫn xem kết quả tới khi bấm vào học.
+  const needTest = needsEntryTest(plan, all, day);
+  const [viewingResult, setViewingResult] = useState(false);
+  const testing = needTest || viewingResult;
+  const next = nextDay(plan);
   // Ngày ôn chỉ gồm những gì chưa thuộc, chốt lúc mở trang để từ vừa thuộc không biến mất giữa lúc học.
   const [words] = useState(() => (review ? d.words.filter((w) => !progress.known[w.id]) : d.words));
   const [kanji] = useState(() => (review ? d.kanji.filter((k) => !progress.known[k.id]) : d.kanji));
@@ -418,6 +486,10 @@ function PlanDay({ level, plan, day, part, mode }: { level: Level; plan: Plan; d
     kanji.map((k) => k.id),
   );
   const title = d.kind === 'final' ? 'Tổng ôn' : review ? `Ôn tập ${rangeLabel(d.covers)}` : `Ngày ${day}`;
+  const ids = [...words.map((w) => w.id), ...kanji.map((k) => k.id)];
+  const stillUnknown = countUnknown(progress, ids);
+  // Chỉ hoàn thành được khi đã học qua hết: mọi từ, chữ Hán đã đánh dấu, mọi bài ngữ pháp đã làm trắc nghiệm.
+  const check = dayChecklist(level.id, words, kanji, d.grammar, progress);
 
   return (
     <>
@@ -441,7 +513,8 @@ function PlanDay({ level, plan, day, part, mode }: { level: Level; plan: Plan; d
           {words.length + kanji.length > 0 && (
             <div className="page-head-stats">
               <span>
-                Đã thuộc {knownWords}/{words.length} từ{kanji.length > 0 && ` · ${knownKanji}/${kanji.length} chữ Hán`}
+                Đã thuộc {knownWords}/{words.length} từ
+                {kanji.length > 0 && ` · ${knownKanji}/${kanji.length} chữ Hán`}
               </span>
               <ProgressBar value={knownWords + knownKanji} max={words.length + kanji.length} label="Đã thuộc" />
             </div>
@@ -449,7 +522,17 @@ function PlanDay({ level, plan, day, part, mode }: { level: Level; plan: Plan; d
         </div>
       </header>
 
-      {parts.length > 0 && (
+      {testing && (
+        <EntryTestCard
+          level={level}
+          prev={all[day - 2]}
+          day={day}
+          onComplete={() => setViewingResult(true)}
+          onContinue={() => setViewingResult(false)}
+        />
+      )}
+
+      {!testing && parts.length > 0 && (
         <TabBar active={active ?? ''} label="Phần học">
           {parts.map((p, i) => (
             <Link
@@ -466,14 +549,14 @@ function PlanDay({ level, plan, day, part, mode }: { level: Level; plan: Plan; d
         </TabBar>
       )}
 
-      {active === undefined && (
+      {!testing && active === undefined && (
         <div className="empty">
           <p className="big-symbol">🎉</p>
           <p>Bạn đã thuộc hết từ và chữ Hán của {d.kind === 'final' ? 'lộ trình' : rangeLabel(d.covers)}. Đánh dấu xong ngày này để đi tiếp.</p>
         </div>
       )}
 
-      {(active === 'tu-vung' || active === 'chu-han') && (
+      {!testing && (active === 'tu-vung' || active === 'chu-han') && (
         <>
           <div className="segmented plan-modes" role="group" aria-label="Cách học">
             {vocabModes.map((m) => (
@@ -493,9 +576,10 @@ function PlanDay({ level, plan, day, part, mode }: { level: Level; plan: Plan; d
         </>
       )}
 
-      {active === 'tu-vung' && mode === 'danh-sach' && (
+      {!testing && active === 'tu-vung' && mode === 'danh-sach' && (
         <WordList
           words={words}
+          sessionKey={`${level.id}-lo-trinh-${plan.days}-${day}`}
           extra={(w) => {
             const s = setOfWord.get(w.id);
             return s ? (
@@ -506,46 +590,85 @@ function PlanDay({ level, plan, day, part, mode }: { level: Level; plan: Plan; d
           }}
         />
       )}
-      {active === 'tu-vung' && mode === 'flashcard' && <SetFlashcards set={vocabSet} />}
-      {active === 'tu-vung' && mode === 'trac-nghiem' && <VocabQuiz level={level} set={vocabSet} saveScore={false} />}
+      {!testing && active === 'tu-vung' && mode === 'flashcard' && <SetFlashcards set={vocabSet} />}
+      {!testing && active === 'tu-vung' && mode === 'trac-nghiem' && <VocabQuiz level={level} set={vocabSet} saveScore={false} />}
 
-      {active === 'chu-han' && mode === 'danh-sach' && <KanjiList kanji={kanji} />}
-      {active === 'chu-han' && mode === 'flashcard' && <KanjiFlashcards set={kanjiSet} />}
-      {active === 'chu-han' && mode === 'trac-nghiem' && <KanjiQuiz level={level} set={kanjiSet} saveScore={false} />}
+      {!testing && active === 'chu-han' && mode === 'danh-sach' && (
+        <KanjiList kanji={kanji} sessionKey={`${level.id}-lo-trinh-${plan.days}-${day}-kj`} />
+      )}
+      {!testing && active === 'chu-han' && mode === 'flashcard' && <KanjiFlashcards set={kanjiSet} />}
+      {!testing && active === 'chu-han' && mode === 'trac-nghiem' && <KanjiQuiz level={level} set={kanjiSet} saveScore={false} />}
 
-      {active === 'ngu-phap' && <DayLessons level={level} d={d} />}
+      {!testing && active === 'ngu-phap' && <DayLessons level={level} d={d} />}
 
-      <section className={`card plan-done ${done ? 'is-done' : ''}`} aria-live="polite">
-        {done ? (
-          <>
-            <div>
-              <strong>✓ Đã xong ngày {day}</strong>{' '}
-              <button type="button" className="link-btn" onClick={() => setDayDone(level.id, day, false)}>
-                Bỏ đánh dấu
+      {!testing && (
+        <section className={`card plan-done ${done ? 'is-done' : ''}`} aria-live="polite">
+          {done ? (
+            <>
+              <div>
+                <strong>✓ Đã xong ngày {day}</strong>{' '}
+                <button type="button" className="link-btn" onClick={() => setDayDone(level.id, day, false)}>
+                  Bỏ đánh dấu
+                </button>
+                {stillUnknown > 0 && <p className="small muted">Còn {stillUnknown} mục chưa thuộc, sẽ có trong ngày ôn.</p>}
+              </div>
+              {day < plan.days && dayUnlocked(plan, day + 1) ? (
+                <Link to={{ page: 'plan', level: level.id, day: day + 1 }} className="btn btn-primary">
+                  Sang ngày {day + 1} →
+                </Link>
+              ) : next !== undefined ? (
+                // Còn ngày trước chưa xong: phải học ngày đó trước.
+                <Link to={{ page: 'plan', level: level.id, day: next }} className="btn btn-primary">
+                  Học ngày {next} còn dở →
+                </Link>
+              ) : (
+                <Link to={{ page: 'plan', level: level.id }} className="btn btn-primary">
+                  🎉 Xem lộ trình
+                </Link>
+              )}
+            </>
+          ) : (
+            <>
+              <div className="plan-done-main">
+                <strong>{check.ready ? `Đã học qua hết ngày ${day}` : `Học xong ngày ${day} mới chuyển được sang ngày sau`}</strong>
+                <ul className="plan-checklist">
+                  {words.length > 0 && (
+                    <ChecklistItem ok={check.wordsLeft === 0}>
+                      <Link to={{ page: 'plan', level: level.id, day, part: 'tu-vung' }} replace>
+                        Từ vựng
+                      </Link>
+                      : đã học {words.length - check.wordsLeft}/{words.length} từ
+                    </ChecklistItem>
+                  )}
+                  {kanji.length > 0 && (
+                    <ChecklistItem ok={check.kanjiLeft === 0}>
+                      <Link to={{ page: 'plan', level: level.id, day, part: 'chu-han' }} replace>
+                        Chữ Hán
+                      </Link>
+                      : đã học {kanji.length - check.kanjiLeft}/{kanji.length} chữ
+                    </ChecklistItem>
+                  )}
+                  {check.grammar.map(({ section, done: quizDone }) => (
+                    <ChecklistItem key={section.id} ok={quizDone}>
+                      Trắc nghiệm ngữ pháp <Link to={{ page: 'grammar', level: level.id, id: section.id }}>{section.title}</Link>
+                    </ChecklistItem>
+                  ))}
+                </ul>
+                <p className="small muted">
+                  {check.wordsLeft + check.kanjiLeft > 0
+                    ? 'Một từ, chữ Hán tính là đã học khi bạn tự đánh giá nó: bấm Đã thuộc / Chưa thuộc ở Danh sách, chọn Đã nhớ / Chưa nhớ ở Flashcard, hoặc tự điền. Mục chưa thuộc sẽ được ôn lại ở ngày ôn.'
+                    : stillUnknown > 0
+                      ? `Còn ${stillUnknown} mục chưa thuộc, sẽ được ôn lại ở ngày ôn.`
+                      : 'Đánh dấu để lộ trình chuyển sang ngày tiếp theo.'}
+                </p>
+              </div>
+              <button type="button" className="btn btn-primary" onClick={() => setDayDone(level.id, day, true)} disabled={!check.ready}>
+                ✓ Hoàn thành ngày {day}
               </button>
-            </div>
-            {day < plan.days ? (
-              <Link to={{ page: 'plan', level: level.id, day: day + 1 }} className="btn btn-primary">
-                Sang ngày {day + 1} →
-              </Link>
-            ) : (
-              <Link to={{ page: 'plan', level: level.id }} className="btn btn-primary">
-                🎉 Xem lộ trình
-              </Link>
-            )}
-          </>
-        ) : (
-          <>
-            <div>
-              <strong>Học xong ngày {day}?</strong>
-              <p className="small muted">Đánh dấu để lộ trình chuyển sang ngày tiếp theo.</p>
-            </div>
-            <button type="button" className="btn btn-primary" onClick={() => setDayDone(level.id, day, true)}>
-              ✓ Hoàn thành ngày {day}
-            </button>
-          </>
-        )}
-      </section>
+            </>
+          )}
+        </section>
+      )}
 
       <nav className="pager" aria-label="Chuyển ngày">
         {day > 1 ? (
@@ -556,16 +679,100 @@ function PlanDay({ level, plan, day, part, mode }: { level: Level; plan: Plan; d
         ) : (
           <span />
         )}
-        {day < plan.days ? (
+        {day < plan.days && dayUnlocked(plan, day + 1) ? (
           <Link to={{ page: 'plan', level: level.id, day: day + 1 }} className="card pager-link right">
             <span className="muted small">Ngày sau →</span>
             <strong>Ngày {day + 1}</strong>
           </Link>
+        ) : day < plan.days ? (
+          <span className="card pager-link right is-locked" aria-disabled="true">
+            <span className="muted small">🔒 Ngày sau</span>
+            <strong>Ngày {day + 1}</strong>
+            <span className="small muted">Hoàn thành ngày {next ?? day} để mở</span>
+          </span>
         ) : (
           <span />
         )}
       </nav>
     </>
+  );
+}
+
+function ChecklistItem({ ok, children }: { ok: boolean; children: ReactNode }) {
+  return (
+    <li className={ok ? 'is-ok' : ''}>
+      <span className="plan-check-mark" aria-label={ok ? 'Đã xong' : 'Chưa xong'}>
+        {ok ? '✓' : '○'}
+      </span>
+      <span>{children}</span>
+    </li>
+  );
+}
+
+/** Bài kiểm tra đầu ngày `day`: ôn ngày hôm trước; câu sai thì từ, chữ Hán đó thành Chưa thuộc. */
+function EntryTestCard({
+  level,
+  prev,
+  day,
+  onComplete,
+  onContinue,
+}: {
+  level: Level;
+  prev: DayPlan;
+  day: number;
+  onComplete: () => void;
+  onContinue: () => void;
+}) {
+  const [run, setRun] = useState(() => ({ id: 1, full: true, ...buildEntryTest(level, prev) }));
+  const parts = [prev.words.length > 0 && 'từ vựng', prev.kanji.length > 0 && 'chữ Hán', prev.grammar.length > 0 && 'ngữ pháp'].filter(Boolean);
+  const prevLabel = prev.kind === 'study' ? `ngày ${prev.day}` : `ngày ôn ${prev.day} (${rangeLabel(prev.covers)})`;
+
+  function answered(key: string, correct: boolean) {
+    const id = run.marks[key];
+    if (correct || !id) return;
+    setMark(id, 'unknown');
+    const w = prev.words.find((x) => x.id === id);
+    if (w) noteIfAuto(w);
+  }
+
+  function complete(correct: number, total: number) {
+    if (!run.full) return;
+    recordDayTest(level.id, day, total ? (correct / total) * 100 : 100);
+    onComplete();
+  }
+
+  function restart(keys: string[] | null) {
+    setRun((r) =>
+      keys
+        ? { ...r, id: r.id + 1, full: false, questions: r.questions.filter((q) => keys.includes(q.key)) }
+        : { id: r.id + 1, full: true, ...buildEntryTest(level, prev) },
+    );
+  }
+
+  return (
+    <section className="card plan-test" aria-labelledby="plan-test-title">
+      <div className="quiz-head">
+        <strong id="plan-test-title">📝 Kiểm tra đầu ngày: ôn lại {prevLabel}</strong>
+      </div>
+      {run.id === 1 && (
+        <p className="small muted plan-test-intro">
+          Trước khi học ngày {day}, làm {run.questions.length} câu ôn lại {parts.join(', ')} của {prevLabel}. Làm xong là mở bài ngày {day}; từ nào
+          trả lời sai sẽ được đánh dấu <strong>Chưa thuộc</strong> để ôn lại sau.
+        </p>
+      )}
+      <ChoiceQuiz
+        key={run.id}
+        questions={run.questions}
+        onAnswer={answered}
+        onComplete={complete}
+        onRestart={restart}
+        resultAction={
+          <button type="button" className="btn btn-primary" onClick={onContinue}>
+            Vào học ngày {day} →
+          </button>
+        }
+      />
+    </section>
   );
 }
 

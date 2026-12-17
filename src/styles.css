@@ -1132,6 +1132,58 @@ a.card:hover {
   font-weight: 500;
 }
 
+/* Kết quả từng ô (chữ Hán: Hán Việt, On, Kun) */
+.answer-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.answer-result.skipped {
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+/* Tự điền âm chữ Hán */
+.kanji-check-hint {
+  margin: -6px 0 12px;
+}
+
+.kanji-check {
+  max-width: none;
+}
+
+.kanji-check-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  flex: 1 1 100%;
+}
+
+.kanji-field {
+  align-items: center;
+  flex: none;
+}
+
+.kanji-field-label {
+  flex: none;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  border-right: 1px solid var(--border);
+  background: var(--indigo-soft);
+  color: var(--indigo);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.kanji-check-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
 .known-toggle {
   display: flex;
   flex-direction: column;
@@ -4002,6 +4054,78 @@ button.tab:disabled {
 
 .plan-done.is-done strong {
   color: var(--ok);
+}
+
+/* Điều kiện hoàn thành ngày */
+.plan-done-main {
+  flex: 1 1 320px;
+}
+
+.plan-checklist {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plan-checklist li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.plan-check-mark {
+  flex: none;
+  width: 1.1em;
+  color: var(--muted);
+  font-weight: 700;
+  text-align: center;
+}
+
+.plan-checklist li.is-ok {
+  color: var(--muted);
+}
+
+.plan-checklist li.is-ok .plan-check-mark {
+  color: var(--ok);
+}
+
+/* Học lần lượt: ngày chưa mở và bài kiểm tra đầu ngày */
+.plan-day.is-locked {
+  background: var(--surface-2);
+  color: var(--muted);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.plan-day.is-locked:hover {
+  transform: none;
+  border-color: var(--border);
+}
+
+.pager-link.is-locked {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.plan-locked h1 {
+  margin: 8px 0;
+  color: var(--ink);
+  font-size: 1.4rem;
+}
+
+.plan-locked p {
+  max-width: 520px;
+  margin: 0 auto 16px;
+}
+
+.plan-test {
+  border-top: 4px solid var(--primary);
+}
+
+.plan-test-intro {
+  margin: 0 0 14px;
 }
 
 @media (max-width: 560px) {

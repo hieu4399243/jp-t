@@ -1,4 +1,5 @@
 import { toKatakana } from '../data/kana';
+import { toRomaji } from './romaji';
 import { fold } from './text';
 
 const macrons: Record<string, string> = { ā: 'aa', ī: 'ii', ū: 'uu', ē: 'ei', ō: 'ou', â: 'aa', î: 'ii', û: 'uu', ê: 'ei', ô: 'ou' };
@@ -87,4 +88,76 @@ export function checkMeaning(input: string, meaning: string): TypedResult {
   }
   const all = new Set(parts.flatMap((p) => p.split(' ')).filter((x) => x.length >= 2));
   return typed.some((x) => x.length >= 2 && all.has(x)) ? 'close' : 'wrong';
+}
+
+// ─── Tự điền âm Hán Việt, On, Kun (danh sách chữ Hán) ───────────────────────
+
+/** Chữ Hán Việt viết thường, dấu dựng sẵn (gõ kiểu tổ hợp hay dựng sẵn đều như nhau). */
+function cleanHanviet(text: string): string {
+  return text.normalize('NFC').toLowerCase().replace(/\s+/g, ' ').trim();
+}
+
+/**
+ * Chấm âm Hán Việt: gõ đúng cả dấu là đúng, chỉ sai dấu là gần đúng (NHẤT 一 và NHẬT 日 khác nhau ở dấu).
+ * Chữ có hai âm ("TRUYỀN, TRUYỆN") gõ một âm là đủ.
+ */
+export function checkHanviet(input: string, hanviet: string): TypedResult {
+  const given = cleanHanviet(input);
+  if (!given) return 'wrong';
+  const options = hanviet.split(/[,/]/).map(cleanHanviet).filter(Boolean);
+  if (options.includes(given)) return 'correct';
+  return options.some((o) => fold(o) === fold(given)) ? 'close' : 'wrong';
+}
+
+/** Các âm người học gõ, ngăn bởi dấu phẩy, 、, /, ; hoặc khoảng trắng. */
+function readingTokens(input: string): string[] {
+  return input
+    .split(/[,，、/;；\s　]+/)
+    .map((t) => t.replace(/[・･.\-－]/g, ''))
+    .filter(Boolean);
+}
+
+/** Dạng chấp nhận của một âm: "うご・く" gõ うごく (cả đuôi okurigana) hoặc phần gốc うご. */
+function readingForms(reading: string): string[] {
+  const clean = reading.replace(/[-－（）()]/g, '');
+  return [...new Set([clean.replace(/・/g, ''), clean.split('・')[0]])].filter(Boolean);
+}
+
+export interface ReadingResult {
+  result: TypedResult;
+  /** Số âm đã gõ đúng (kể cả gần đúng) trên tổng số âm */
+  matched: number;
+  total: number;
+  /** Các âm chưa gõ, theo cách viết trong sách */
+  missing: string[];
+  /** Số âm gõ vào không khớp âm nào */
+  stray: number;
+}
+
+/**
+ * Chấm âm On hoặc Kun: gõ kana (hiragana hay katakana đều được) hoặc romaji, nhiều âm ngăn bởi dấu phẩy, thứ tự tuỳ ý.
+ * Đúng: gõ đủ mọi âm, không gõ âm sai. Gần đúng: gõ được một phần, hoặc thiếu trường âm (kyu ≈ kyuu). Sai: không âm nào khớp.
+ */
+export function checkReadings(input: string, readings: string[]): ReadingResult {
+  const typed = readingTokens(input);
+  const best = readings.map((): TypedResult | null => null);
+  let stray = 0;
+  for (const t of typed) {
+    let hit = false;
+    readings.forEach((r, i) => {
+      for (const f of readingForms(r)) {
+        const res = checkReading(t, f, toRomaji(f));
+        if (res === 'wrong') continue;
+        hit = true;
+        if (res === 'correct' || best[i] === null) best[i] = res;
+      }
+    });
+    if (!hit) stray++;
+  }
+  const matched = best.filter((b) => b !== null).length;
+  const missing = readings.filter((_, i) => best[i] === null);
+  let result: TypedResult = 'wrong';
+  if (matched === readings.length && stray === 0 && best.every((b) => b === 'correct')) result = 'correct';
+  else if (matched > 0) result = 'close';
+  return { result, matched, total: readings.length, missing, stray };
 }

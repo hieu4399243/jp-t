@@ -34,8 +34,8 @@ export function mergeNotes(a: NoteEntry[], b: NoteEntry[]): NoteEntry[] {
 }
 
 /**
- * Lộ trình lập sau thắng (lập lại là bỏ lộ trình cũ). Cùng một lộ trình thì gộp các ngày đã xong,
- * ngày bắt đầu lấy theo bản sửa sau (dời lịch).
+ * Lộ trình lập sau thắng (lập lại là bỏ lộ trình cũ). Cùng một lộ trình thì gộp các ngày đã xong
+ * và điểm bài kiểm tra (lấy cao nhất), ngày bắt đầu lấy theo bản sửa sau (dời lịch).
  */
 export function mergePlans(a: Plans, b: Plans): Plans {
   const out: Plans = { ...a };
@@ -44,7 +44,9 @@ export function mergePlans(a: Plans, b: Plans): Plans {
     if (!q || p.createdAt > q.createdAt) out[id] = p;
     else if (p.createdAt === q.createdAt) {
       const newer = p.updatedAt > q.updatedAt ? p : q;
-      out[id] = { ...newer, done: [...new Set([...q.done, ...p.done])].sort((x, y) => x - y) };
+      const tests = { ...q.tests };
+      for (const [d, v] of Object.entries(p.tests)) tests[Number(d)] = Math.max(tests[Number(d)] ?? -1, v);
+      out[id] = { ...newer, done: [...new Set([...q.done, ...p.done])].sort((x, y) => x - y), tests };
     }
   }
   return out;

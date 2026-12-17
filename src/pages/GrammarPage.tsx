@@ -28,7 +28,7 @@ function Section({ level, section }: { level: Level; section: GrammarSection }) 
   const prev = level.grammarSections[idx - 1];
   const next = level.grammarSections[idx + 1];
   const hasExamples = section.patterns.some((p) => grammarSentences(p).length > 0);
-  const sc = useSelfCheck();
+  const sc = useSelfCheck(`${level.id}-np-${section.id}`);
 
   return (
     <>

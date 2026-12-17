@@ -8,7 +8,8 @@ import { n5 } from '../data/n5';
 import { makeHanviet, parseAnalysis, parseCounters, parseGrammar, parseKanji, parseKanjiLessons, parseVocab } from '../data/parse';
 import { posLabel } from '../data/pos';
 import type { Level } from '../data/types';
-import { checkMeaning, checkReading, normalizeRomaji } from '../lib/answer';
+import { checkHanviet, checkMeaning, checkReading, checkReadings, normalizeRomaji } from '../lib/answer';
+import { gradeKanji } from '../pages/KanjiSetPage';
 import {
   buildGrammarQuestions,
   buildKanaQuestions,
@@ -32,12 +33,16 @@ import { speechText } from '../lib/speech';
 import { mergeNotes, mergePlans, mergeProgress } from '../lib/sync';
 import {
   addDays,
+  buildEntryTest,
   buildPlan,
   calendarDay,
   curated,
+  dayChecklist,
+  dayUnlocked,
   daysBetween,
   formatDate,
   isReviewDay,
+  needsEntryTest,
   nextDay,
   normalizePlans,
   planAvailable,
@@ -617,6 +622,53 @@ describe('gợi ý khi thêm từ vào sổ tay', () => {
   });
 });
 
+describe('tự điền âm chữ Hán (Hán Việt, On, Kun)', () => {
+  it('Hán Việt: đúng dấu là đúng, sai dấu là gần đúng, chữ hai âm gõ một âm là đủ', () => {
+    expect(checkHanviet('nhất', 'NHẤT')).toBe('correct');
+    expect(checkHanviet(' NHẤT ', 'NHẤT')).toBe('correct');
+    expect(checkHanviet('nhất'.normalize('NFD'), 'NHẤT')).toBe('correct');
+    expect(checkHanviet('nhật', 'NHẤT')).toBe('close');
+    expect(checkHanviet('nhat', 'NHẤT')).toBe('close');
+    expect(checkHanviet('nhị', 'NHẤT')).toBe('wrong');
+    expect(checkHanviet('truyện', 'TRUYỀN, TRUYỆN')).toBe('correct');
+    expect(checkHanviet('', 'NHẤT')).toBe('wrong');
+  });
+
+  it('On, Kun: kana hoặc romaji, đủ mọi âm mới đúng, thứ tự tuỳ ý', () => {
+    expect(checkReadings('イチ、イツ', ['イチ', 'イツ']).result).toBe('correct');
+    expect(checkReadings('itsu, ichi', ['イチ', 'イツ']).result).toBe('correct');
+    expect(checkReadings('いち いつ', ['イチ', 'イツ']).result).toBe('correct');
+    const part = checkReadings('ichi', ['イチ', 'イツ']);
+    expect(part).toMatchObject({ result: 'close', matched: 1, total: 2, missing: ['イツ'] });
+    expect(checkReadings('ichi, abc', ['イチ']).result).toBe('close');
+    expect(checkReadings('kyu', ['キュウ']).result).toBe('close');
+    expect(checkReadings('kyuu', ['キュウ']).result).toBe('correct');
+    expect(checkReadings('san', ['イチ', 'イツ']).result).toBe('wrong');
+    // Okurigana: gõ cả đuôi hoặc phần gốc đều được, gõ dấu ・ cũng được.
+    expect(checkReadings('ひとつ', ['ひと・つ']).result).toBe('correct');
+    expect(checkReadings('ひと・つ', ['ひと・つ']).result).toBe('correct');
+    expect(checkReadings('ugoku, ugokasu', ['うご・く', 'うご・かす']).result).toBe('correct');
+  });
+
+  it('chấm cả chữ: sai một ô là sai, đúng mọi ô mới đúng, bỏ trống hết thì chỉ mở đáp án', () => {
+    const ichi = n5.kanji.find((k) => k.char === '一')!;
+    const form = (hv: string, on: string, kun: string) => {
+      const f = new FormData();
+      f.set('hv', hv);
+      f.set('on', on);
+      f.set('kun', kun);
+      return f;
+    };
+    expect(gradeKanji(ichi, form('', '', ''))).toBeNull();
+    expect(gradeKanji(ichi, form('nhất', 'ichi, itsu', 'hito, hitotsu'))?.result).toBe('correct');
+    expect(gradeKanji(ichi, form('nhất', 'ichi', 'hito'))?.result).toBe('close');
+    expect(gradeKanji(ichi, form('nhất', '', ''))?.result).toBe('close');
+    const wrong = gradeKanji(ichi, form('nhị', 'ichi, itsu', 'hitotsu'));
+    expect(wrong?.result).toBe('wrong');
+    expect(wrong?.parts?.map((p) => p.label)).toEqual(['Hán Việt', 'On', 'Kun']);
+  });
+});
+
 describe('tự điền nghĩa (danh sách từ, chế độ ẩn nghĩa)', () => {
   it('gõ một trong các nghĩa, có dấu hay không dấu, đều đúng', () => {
     expect(checkMeaning('học sinh', 'học sinh, sinh viên')).toBe('correct');
@@ -726,7 +778,7 @@ describe('lộ trình học', () => {
     expect(daysBetween('2026-12-10', '2027-01-09')).toBe(30);
     expect(formatDate('2026-12-10')).toBe('T5, 10/12');
     expect(formatDate('2026-12-13', false)).toBe('13/12');
-    const plan: Plan = { level: 'n5', days: 30, start: '2026-12-10', createdAt: 1, updatedAt: 1, done: [1, 2, 4] };
+    const plan: Plan = { level: 'n5', days: 30, start: '2026-12-10', createdAt: 1, updatedAt: 1, done: [1, 2, 4], tests: {} };
     expect(calendarDay(plan, '2026-12-10')).toBe(1);
     expect(calendarDay(plan, '2026-12-14')).toBe(5);
     expect(calendarDay(plan, '2026-12-01')).toBeLessThan(1);
@@ -736,25 +788,93 @@ describe('lộ trình học', () => {
 
   it('đọc dữ liệu lộ trình: bỏ mục hỏng, ngày đã xong ngoài khoảng', () => {
     const plans = normalizePlans({
-      n5: { days: 30, start: '2026-12-10', createdAt: 5, done: [3, 1, 1, 31, 0, 'x'] },
+      n5: { days: 30, start: '2026-12-10', createdAt: 5, done: [3, 1, 1, 31, 0, 'x'], tests: { 2: 80, 1: 90, 31: 50, 3: 150, 4: 'x', 5: 66.6 } },
       n4: { days: 30, start: 'hôm nay' },
       n3: null,
     });
     expect(Object.keys(plans)).toEqual(['n5']);
-    expect(plans.n5).toEqual({ level: 'n5', days: 30, start: '2026-12-10', createdAt: 5, updatedAt: 5, done: [1, 3] });
+    expect(plans.n5).toEqual({ level: 'n5', days: 30, start: '2026-12-10', createdAt: 5, updatedAt: 5, done: [1, 3], tests: { 2: 80, 5: 67 } });
+    expect(normalizePlans({ n5: { days: 30, start: '2026-12-10' } }).n5.tests).toEqual({});
     expect(normalizePlans([1, 2])).toEqual({});
     expect(normalizePlans(undefined)).toEqual({});
   });
 
   it('gộp lộ trình hai máy: lập sau thắng, cùng lộ trình thì gộp ngày đã xong', () => {
-    const base: Plan = { level: 'n5', days: 30, start: '2026-12-10', createdAt: 10, updatedAt: 10, done: [1, 2] };
+    const base: Plan = { level: 'n5', days: 30, start: '2026-12-10', createdAt: 10, updatedAt: 10, done: [1, 2], tests: { 2: 60 } };
     expect(mergePlans({ n5: base }, {})).toEqual({ n5: base });
     expect(mergePlans({}, { n5: base })).toEqual({ n5: base });
-    const newer: Plan = { ...base, days: 60, createdAt: 20, updatedAt: 20, done: [] };
+    const newer: Plan = { ...base, days: 60, createdAt: 20, updatedAt: 20, done: [], tests: {} };
     expect(mergePlans({ n5: base }, { n5: newer }).n5).toEqual(newer);
     expect(mergePlans({ n5: newer }, { n5: base }).n5).toEqual(newer);
-    const moved: Plan = { ...base, start: '2026-12-12', updatedAt: 30, done: [3] };
-    expect(mergePlans({ n5: base }, { n5: moved }).n5).toEqual({ ...moved, done: [1, 2, 3] });
-    expect(mergePlans({ n5: moved }, { n5: base }).n5).toEqual({ ...moved, done: [1, 2, 3] });
+    const moved: Plan = { ...base, start: '2026-12-12', updatedAt: 30, done: [3], tests: { 2: 40, 3: 90 } };
+    expect(mergePlans({ n5: base }, { n5: moved }).n5).toEqual({ ...moved, done: [1, 2, 3], tests: { 2: 60, 3: 90 } });
+    expect(mergePlans({ n5: moved }, { n5: base }).n5).toEqual({ ...moved, done: [1, 2, 3], tests: { 2: 60, 3: 90 } });
+  });
+
+  it('học lần lượt: ngày sau chỉ mở khi các ngày trước đã xong', () => {
+    const plan: Plan = { level: 'n5', days: 30, start: '2026-12-10', createdAt: 1, updatedAt: 1, done: [], tests: {} };
+    expect(dayUnlocked(plan, 1)).toBe(true);
+    expect(dayUnlocked(plan, 2)).toBe(false);
+    const p2 = { ...plan, done: [1, 2] };
+    expect(dayUnlocked(p2, 3)).toBe(true);
+    expect(dayUnlocked(p2, 4)).toBe(false);
+    // Bỏ đánh dấu ngày 2: ngày 3 khoá lại, ngày 1 vẫn mở.
+    const p3 = { ...plan, done: [1, 3] };
+    expect([1, 2, 3, 4].map((d) => dayUnlocked(p3, d))).toEqual([true, true, true, false]);
+    // Xong hết thì mở hết.
+    expect(dayUnlocked({ ...plan, done: Array.from({ length: 30 }, (_, i) => i + 1) }, 30)).toBe(true);
+  });
+
+  it('bài kiểm tra đầu ngày: ôn ngày hôm trước, làm một lần', () => {
+    const days = buildPlan(n5, 30);
+    const plan: Plan = { level: 'n5', days: 30, start: '2026-12-10', createdAt: 1, updatedAt: 1, done: [1], tests: {} };
+    expect(needsEntryTest(plan, days, 1)).toBe(false);
+    expect(needsEntryTest(plan, days, 2)).toBe(true);
+    expect(needsEntryTest({ ...plan, tests: { 2: 40 } }, days, 2)).toBe(false);
+    expect(needsEntryTest({ ...plan, done: [1, 2] }, days, 2)).toBe(false);
+
+    let seed = 7;
+    const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    for (const prev of [days[0], days[6]]) {
+      const { questions, marks } = buildEntryTest(n5, prev, rand);
+      expect(questions.length).toBeGreaterThanOrEqual(10);
+      expect(questions.length).toBeLessThanOrEqual(20);
+      expect(new Set(questions.map((q) => q.key)).size).toBe(questions.length);
+      const ids = new Set([...prev.words.map((w) => w.id), ...prev.kanji.map((k) => k.id)]);
+      for (const q of questions) {
+        expect(q.options.length).toBeGreaterThanOrEqual(2);
+        expect(q.answer).toBeGreaterThanOrEqual(0);
+        if (!q.key.startsWith('g:')) expect(ids.has(marks[q.key])).toBe(true);
+      }
+      expect(questions.some((q) => q.key.startsWith('k:'))).toBe(prev.kanji.some((k) => k.hanviet || k.words.length));
+    }
+  });
+
+  it('hoàn thành ngày: mọi từ, chữ Hán đã đánh dấu và đã làm trắc nghiệm ngữ pháp', () => {
+    const d = buildPlan(n5, 30)[0];
+    const empty = { known: {}, unknown: {}, best: {} };
+    const start = dayChecklist('n5', d.words, d.kanji, d.grammar, empty);
+    expect(start).toMatchObject({ wordsLeft: d.words.length, kanjiLeft: d.kanji.length, ready: false });
+    expect(start.grammar.length).toBeGreaterThan(0);
+    // Đánh dấu hết (thuộc hay chưa thuộc đều tính là đã học qua), làm hết trắc nghiệm ngữ pháp.
+    const ids = [...d.words, ...d.kanji].map((x) => x.id);
+    const known = Object.fromEntries(ids.slice(0, 5).map((id) => [id, true as const]));
+    const unknown = Object.fromEntries(ids.slice(5).map((id) => [id, true as const]));
+    const marked = { known, unknown, best: {} };
+    expect(dayChecklist('n5', d.words, d.kanji, d.grammar, marked)).toMatchObject({ wordsLeft: 0, kanjiLeft: 0, ready: false });
+    const best = Object.fromEntries(start.grammar.map((g) => [`n5:np:${g.section.id}`, 40]));
+    expect(dayChecklist('n5', d.words, d.kanji, d.grammar, { ...marked, best }).ready).toBe(true);
+  });
+
+  it('bài kiểm tra đầu ngày có đủ câu ở mọi cấp, mọi ngày', () => {
+    for (const level of levels.filter(planAvailable)) {
+      const days = buildPlan(level, 60);
+      for (const prev of days.slice(0, -1)) {
+        const { questions } = buildEntryTest(level, prev);
+        expect(questions.length, `${level.id} ngày ${prev.day}`).toBeGreaterThan(0);
+        expect(new Set(questions.map((q) => q.key)).size).toBe(questions.length);
+        for (const q of questions) expect(new Set(q.options).size, `${level.id} ${q.key}`).toBe(q.options.length);
+      }
+    }
   });
 });

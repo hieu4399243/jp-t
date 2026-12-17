@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { RichText } from './RichText';
 
 interface Mistake {
@@ -14,6 +15,8 @@ interface Props {
   mistakes: Mistake[];
   onRestart: () => void;
   onRetryWrong?: () => void;
+  /** Nút chính thêm vào đầu hàng nút (ví dụ "Vào học ngày 5"); có nút này thì các nút khác thành nút phụ. */
+  action?: ReactNode;
 }
 
 function verdict(pct: number): string {
@@ -23,7 +26,7 @@ function verdict(pct: number): string {
   return 'Cần luyện thêm. Hãy xem lại phần lý thuyết hoặc flashcard trước.';
 }
 
-export function QuizResult({ correct, total, mistakes, onRestart, onRetryWrong }: Props) {
+export function QuizResult({ correct, total, mistakes, onRestart, onRetryWrong, action }: Props) {
   const pct = total === 0 ? 0 : Math.round((correct / total) * 100);
   return (
     <div className="result">
@@ -36,12 +39,13 @@ export function QuizResult({ correct, total, mistakes, onRestart, onRetryWrong }
       <p className="muted">{verdict(pct)}</p>
 
       <div className="result-actions">
+        {action}
         {onRetryWrong && (
-          <button type="button" className="btn btn-primary" onClick={onRetryWrong}>
+          <button type="button" className={action ? 'btn' : 'btn btn-primary'} onClick={onRetryWrong}>
             Ôn lại {mistakes.length} câu sai
           </button>
         )}
-        <button type="button" className={onRetryWrong ? 'btn' : 'btn btn-primary'} onClick={onRestart}>
+        <button type="button" className={onRetryWrong || action ? 'btn' : 'btn btn-primary'} onClick={onRestart}>
           Làm bài mới
         </button>
       </div>
