@@ -15,7 +15,16 @@ export function setOfWord(level: Level, id: string): VocabSet | undefined {
 }
 
 export function findKanjiSet(level: Level, slug: string): KanjiSet | undefined {
-  return level.kanjiSets.find((s) => s.slug === slug);
+  const set = level.kanjiSets.find((s) => s.slug === slug);
+  if (set) return set;
+  // Đường dẫn cũ của bộ chia theo số thứ tự (N5 trước đây 20 chữ một bộ, "001-020"): mở bộ chứa chữ đầu tiên.
+  const from = slug.match(/^(\d{3})-\d{3}$/)?.[1];
+  return from ? level.kanjiSets.find((s) => s.kanji.some((k) => k.no === Number(from))) : undefined;
+}
+
+/** Bộ chứa một chữ Hán (để mở trang chi tiết chữ từ lộ trình, kết quả tìm kiếm). */
+export function kanjiSetOf(level: Level, id: string): KanjiSet | undefined {
+  return level.kanjiSets.find((s) => s.kanji.some((k) => k.id === id));
 }
 
 export function findSection(level: Level, id: string): GrammarSection | undefined {
@@ -56,8 +65,8 @@ function pad(n: number) {
   return String(n).padStart(3, '0');
 }
 
-/** Chia chữ Hán thành các bộ học theo số thứ tự trong sách (001–020, 021–040, ...). */
-export function makeKanjiSets(list: Kanji[], size = 20): KanjiSet[] {
+/** Chia chữ Hán thành các nhóm học theo số thứ tự trong sách (001–010, 011–020, ...). */
+export function makeKanjiSets(list: Kanji[], size = 10): KanjiSet[] {
   if (list.length === 0) return [];
   const last = Math.max(...list.map((k) => k.no));
   const sets: KanjiSet[] = [];

@@ -3,6 +3,7 @@
  * Tổng hợp ngữ pháp N4 (137 mẫu, chia thành các bài theo chủ đề). Mỗi phần một file văn bản trong thư mục này.
  */
 import { n5 } from '../n5';
+import { kanjiMeanings } from '../kanji-meanings';
 import { makeHanviet, parseGrammar, parseKanjiLessons, parseVocab } from '../parse';
 import type { GrammarPartInfo, Level } from '../types';
 import kanjiText from './kanji.txt?raw';
@@ -29,7 +30,7 @@ const grammarParts: GrammarPartInfo[] = [
   },
 ];
 
-const { kanji, sets: kanjiSets } = parseKanjiLessons(kanjiText, { level: LEVEL });
+const { kanji, sets: kanjiSets } = parseKanjiLessons(kanjiText, { level: LEVEL, meanings: kanjiMeanings });
 
 /** Âm Hán Việt của một từ, ghép từ chữ Hán N5 và N4. */
 export const hanvietOf = makeHanviet(new Map([...n5.kanji, ...kanji].filter((k) => k.hanviet).map((k) => [k.char, k.hanviet])));

@@ -594,7 +594,7 @@ function PlanDay({ level, plan, day, part, mode }: { level: Level; plan: Plan; d
       {!testing && active === 'tu-vung' && mode === 'trac-nghiem' && <VocabQuiz level={level} set={vocabSet} saveScore={false} />}
 
       {!testing && active === 'chu-han' && mode === 'danh-sach' && (
-        <KanjiList kanji={kanji} sessionKey={`${level.id}-lo-trinh-${plan.days}-${day}-kj`} />
+        <KanjiList level={level} kanji={kanji} sessionKey={`${level.id}-lo-trinh-${plan.days}-${day}-kj`} />
       )}
       {!testing && active === 'chu-han' && mode === 'flashcard' && <KanjiFlashcards set={kanjiSet} />}
       {!testing && active === 'chu-han' && mode === 'trac-nghiem' && <KanjiQuiz level={level} set={kanjiSet} saveScore={false} />}

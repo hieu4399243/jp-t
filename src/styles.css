@@ -4399,3 +4399,612 @@ button.tab:disabled {
     gap: 12px;
   }
 }
+
+/* ===== Nét chữ Hán (KanjiVG) ===== */
+.kv-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.kv-svg path {
+  fill: none;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.kv-ink {
+  stroke: var(--ink);
+}
+
+.kv-ghost {
+  stroke: #e4ddd0;
+}
+
+.kv-ink .kv-current {
+  stroke: var(--primary);
+  stroke-width: 4;
+}
+
+.kv-ink .kv-part-0 {
+  stroke: var(--primary);
+}
+
+.kv-ink .kv-part-1 {
+  stroke: var(--indigo);
+}
+
+.kv-ink .kv-part-2 {
+  stroke: var(--ok);
+}
+
+.kv-ink .kv-part-3 {
+  stroke: var(--warn);
+}
+
+.kv-text-0 {
+  color: var(--primary);
+}
+
+.kv-text-1 {
+  color: var(--indigo);
+}
+
+.kv-text-2 {
+  color: var(--ok);
+}
+
+.kv-text-3 {
+  color: var(--warn);
+}
+
+.kv-numbers text {
+  fill: var(--muted);
+  font-size: 7px;
+  font-family: var(--font);
+}
+
+/* Ô vuông kẻ chữ thập mờ, như giấy tập viết */
+.kv-box {
+  position: relative;
+  aspect-ratio: 1;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background:
+    linear-gradient(to right, transparent calc(50% - 0.5px), #efe9de calc(50% - 0.5px), #efe9de calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+    linear-gradient(to bottom, transparent calc(50% - 0.5px), #efe9de calc(50% - 0.5px), #efe9de calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+    var(--surface);
+  overflow: hidden;
+}
+
+.kv-box-lg {
+  width: min(260px, 100%);
+}
+
+.kv-box-sm {
+  width: 64px;
+  border-radius: 8px;
+}
+
+.kv-box-piece {
+  flex: none;
+  width: 56px;
+}
+
+.kv-loading {
+  background-color: var(--surface-2);
+}
+
+.kv-animator {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 20px;
+}
+
+.kv-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.kv-step-btns {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.kv-count {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.kv-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kv-steps li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.kv-step-no {
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.kv-pads {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 12px;
+}
+
+.kv-pad {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.kv-pad-box {
+  width: 100%;
+}
+
+.kv-pad-box svg,
+.kv-pad-box canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.kv-pad-box canvas {
+  color: var(--ink);
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.kv-piece-text {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font-size: 2rem;
+}
+
+.kv-credit {
+  margin-top: 24px;
+  text-align: center;
+}
+
+/* ===== Học chữ Hán theo nhóm ===== */
+.kanji-group {
+  margin: 18px 0 8px;
+}
+
+.kanji-group-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.kanji-group-head h3 {
+  margin: 2px 0 0;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--primary-ink);
+}
+
+.kanji-group-nav {
+  display: flex;
+  gap: 6px;
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.icon-btn:hover:not(:disabled) {
+  border-color: var(--indigo);
+  background: var(--indigo-soft);
+}
+
+.icon-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.kanji-group-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0 14px;
+}
+
+.kanji-group-progress .progress {
+  flex: 1;
+}
+
+.kanji-group-progress > span {
+  white-space: nowrap;
+}
+
+.kanji-group-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kanji-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  height: 100%;
+  padding: 10px 6px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--ink);
+  text-align: center;
+  text-decoration: none;
+}
+
+.kanji-tile:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.kanji-tile.is-known {
+  border-color: color-mix(in srgb, var(--ok) 45%, transparent);
+  background: var(--ok-soft);
+}
+
+.kanji-tile-char {
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.kanji-tile-hv {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--primary-ink);
+}
+
+.kanji-tile-meaning {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+.kanji-group-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.kanji-char-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.kanji-char-link:hover {
+  color: var(--primary);
+}
+
+.kanji-meaning {
+  max-width: 110px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.3;
+}
+
+.mode-option.is-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ===== Trang một chữ Hán ===== */
+.kanji-detail-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0 12px;
+}
+
+.known-toggle.inline {
+  flex-direction: row;
+  gap: 8px;
+  min-width: 0;
+  font-size: 0.9rem;
+}
+
+.kanji-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.kanji-detail-main,
+.kanji-detail-side {
+  display: grid;
+  gap: 16px;
+}
+
+.kanji-detail .card {
+  margin: 0;
+}
+
+.card-title {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+}
+
+.kanji-hero {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.kanji-hero-char {
+  flex: none;
+  font-size: clamp(5rem, 4rem + 4vw, 7.5rem);
+  line-height: 1;
+}
+
+.kanji-hero-hv {
+  margin: 0;
+  font-size: 1.8rem;
+  color: var(--primary-ink);
+  letter-spacing: 0.5px;
+}
+
+.kanji-hero-meaning {
+  margin: 2px 0 10px;
+  font-size: 1.1rem;
+}
+
+.kanji-hero .readings {
+  margin-bottom: 6px;
+}
+
+.kanji-formula {
+  margin: 0 0 12px;
+  font-size: 1.8rem;
+}
+
+.kanji-part-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kanji-part-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.kanji-part-list .tag {
+  margin-left: 6px;
+}
+
+.kanji-part-note {
+  display: block;
+}
+
+.kanji-tip .kanji-story {
+  margin: 0;
+}
+
+/* ===== Ghép thành phần ===== */
+.parts-instruction {
+  margin: 0 0 4px;
+  text-align: center;
+}
+
+.parts-prompt {
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.parts-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.parts-composer {
+  width: 150px;
+}
+
+.parts-composer.is-lr,
+.parts-composer.is-tb {
+  display: grid;
+  gap: 4px;
+  padding: 4px;
+  background: var(--surface-2);
+}
+
+.parts-composer.is-lr {
+  grid-template-columns: 1fr 1fr;
+}
+
+.parts-composer.is-tb {
+  grid-template-rows: 1fr 1fr;
+}
+
+.parts-cell {
+  min-width: 0;
+  min-height: 0;
+  border: 1.5px dashed var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.parts-answer-char {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: 5rem;
+}
+
+.parts-slots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.parts-slot {
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.parts-slot.is-filled {
+  border-color: var(--indigo);
+  background: var(--indigo-soft);
+  color: var(--indigo);
+  font-weight: 600;
+}
+
+.parts-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.parts-option {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 14px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.parts-option:hover:not(:disabled) {
+  border-color: var(--indigo);
+  background: var(--indigo-soft);
+}
+
+.parts-option:disabled {
+  cursor: default;
+}
+
+.parts-option.is-picked {
+  border-color: var(--indigo);
+  background: var(--indigo-soft);
+}
+
+.parts-option.is-correct {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+}
+
+.parts-option.is-wrong {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+}
+
+.parts-option.is-dim {
+  opacity: 0.5;
+}
+
+.parts-letter {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.parts-badge {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--indigo);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.parts-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+@media (max-width: 860px) {
+  .kanji-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .kanji-hero {
+    gap: 16px;
+  }
+
+  .parts-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .parts-option {
+    aspect-ratio: auto;
+    height: 110px;
+  }
+
+  .kanji-group-progress {
+    flex-wrap: wrap;
+  }
+}

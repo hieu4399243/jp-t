@@ -5,7 +5,7 @@ import { defaultTab, findSet as findSetIn, levelTabs, makeKanjiSets, sectionsOf 
 import { coBan } from '../data/co-ban';
 import { n3 } from '../data/n3';
 import { n5 } from '../data/n5';
-import { makeHanviet, parseAnalysis, parseCounters, parseGrammar, parseKanji, parseKanjiLessons, parseVocab } from '../data/parse';
+import { makeHanviet, parseAnalysis, parseCounters, parseGrammar, parseKanji, parseKanjiLessons, parseKanjiMeanings, parseVocab, storyMeaning } from '../data/parse';
 import { posLabel } from '../data/pos';
 import type { Level } from '../data/types';
 import { checkHanviet, checkMeaning, checkReading, checkReadings, normalizeRomaji } from '../lib/answer';
@@ -30,6 +30,7 @@ import type { NoteEntry } from '../lib/notebook';
 import { migrateMoved, migrateV1, normalizeProgress } from '../lib/progress';
 import { parseRoute, routeToSearch, type Route } from '../lib/router';
 import { speechText } from '../lib/speech';
+import { buildPartsQuestions, isPartsCorrect, pairOf } from '../lib/strokes';
 import { mergeNotes, mergePlans, mergeProgress } from '../lib/sync';
 import {
   addDays,
@@ -171,6 +172,48 @@ describe('trắc nghiệm chữ Hán, bộ thủ, ngữ pháp, kana', () => {
     }
     const hv = buildKanjiQuestions(set.kanji, kanjiList, 'han-viet', 5, seeded(9));
     for (const q of hv) expect(q.options[q.answer]).toBe(kanjiList.find((k) => k.char === q.prompt)!.hanviet);
+  });
+
+  it('trắc nghiệm nghĩa chữ: đáp án là nghĩa của chữ, không có hai lựa chọn trùng', () => {
+    const withMeaning = kanjiList.filter((k) => k.meaning);
+    const qs = buildKanjiQuestions(withMeaning.slice(0, 30), kanjiList, 'nghia', 30, seeded(4));
+    expect(qs).toHaveLength(30);
+    for (const q of qs) {
+      expectValid(q);
+      expect(q.options[q.answer]).toBe(kanjiList.find((k) => k.char === q.prompt)!.meaning);
+    }
+    // Chữ chưa có nghĩa thì bỏ qua.
+    expect(buildKanjiQuestions([{ ...withMeaning[0], meaning: undefined }], kanjiList, 'nghia', 1, seeded(4))).toEqual([]);
+  });
+
+  it('ghép thành phần: hai mảnh đúng, hai mảnh nhiễu cùng vị trí', () => {
+    expect(pairOf('休')).toBe('lr');
+    expect(pairOf('男')).toBe('tb');
+    expect(pairOf('一')).toBeNull();
+    expect(pairOf('国')).toBeNull();
+    const all = levels.flatMap((l) => l.kanji);
+    const pairs = all.filter((k) => pairOf(k.char));
+    expect(pairs.length).toBeGreaterThan(300);
+    const qs = buildPartsQuestions(pairs, all, pairs.length, seeded(11));
+    expect(qs).toHaveLength(pairs.length);
+    for (const q of qs) {
+      expect(q.options).toHaveLength(4);
+      expect(new Set(q.options.map((o) => `${o.char}:${o.part}`)).size).toBe(4);
+      expect(q.options.filter((o) => o.char === q.kanji.char)).toHaveLength(2);
+      const elements = q.options.map((o) => o.element);
+      // Mảnh nhiễu không trùng mảnh đúng (nếu trùng thì chọn mảnh nhiễu cũng thành đúng).
+      for (const o of q.options.filter((x) => x.char !== q.kanji.char)) {
+        expect(pairOf(o.char)).toBe(q.layout);
+        expect(q.answer.map((a) => a.element)).not.toContain(o.element);
+      }
+      expect(elements.filter((e) => e === q.answer[0].element).length).toBeGreaterThanOrEqual(1);
+      expect(isPartsCorrect(q, q.answer)).toBe(true);
+      expect(isPartsCorrect(q, [q.answer[1], q.answer[0]])).toBe(q.answer[0].element === q.answer[1].element);
+      expect(isPartsCorrect(q, [q.answer[0]])).toBe(false);
+    }
+    const lin = buildPartsQuestions([all.find((k) => k.char === '林')!], all, 1, seeded(2))[0];
+    expect(isPartsCorrect(lin, [lin.answer[1], lin.answer[0]])).toBe(true);
+    expect(buildPartsQuestions(all.filter((k) => k.char === '一'), all, 1)).toEqual([]);
   });
 
   it('bộ thủ', () => {
@@ -367,6 +410,25 @@ describe('đọc dữ liệu', () => {
     expect(parseKanji('001|力|LỰC|リョク|ちから|力;ちから;sức mạnh')[0].story).toBeUndefined();
   });
 
+  it('nghĩa chữ Hán: lấy từ bảng nghĩa, không có thì từ câu chuyện', () => {
+    const meanings = parseKanjiMeanings('# ghi chú\n力|sức mạnh\n回|quay, vòng');
+    expect([...meanings]).toEqual([
+      ['力', 'sức mạnh'],
+      ['回', 'quay, vòng'],
+    ]);
+    expect(() => parseKanjiMeanings('力')).toThrow(/sai định dạng/);
+    expect(parseKanji('001|力|LỰC|リョク|ちから|力;ちから;sức mạnh', { meanings })[0].meaning).toBe('sức mạnh');
+    expect(parseKanji('001|回|HỒI|カイ||回す;まわす;xoay|**XOAY 回** chuyển', { meanings })[0].meaning).toBe('quay, vòng');
+    expect(parseKanji('001|回|HỒI|カイ||回す;まわす;xoay|**XOAY 回** chuyển')[0].meaning).toBe('xoay');
+    expect(parseKanji('001|力|LỰC|リョク|ちから|力;ちから;sức mạnh')[0].meaning).toBeUndefined();
+    expect(storyMeaning('**XOAY 回** chuyển', '回', 'HỒI')).toBe('xoay');
+    // Câu chuyện chỉ nhắc lại âm Hán Việt thì không coi là nghĩa.
+    expect(storyMeaning('**HỒI 回** chuyển', '回', 'HỒI')).toBeUndefined();
+    expect(storyMeaning('**Hoi 回**', '回', 'HỒI')).toBeUndefined();
+    expect(storyMeaning('**XOAY 力**', '回', 'HỒI')).toBeUndefined();
+    expect(storyMeaning(undefined, '回', 'HỒI')).toBeUndefined();
+  });
+
   it('N3: công thức kết hợp, giải thích trước ví dụ, bài dịch', () => {
     const [s] = parseGrammar(
       [
@@ -416,6 +478,10 @@ describe('định tuyến', () => {
     { page: 'vocab', level: 'co-ban', slug: 'chao-hoi', mode: 'flashcard' },
     { page: 'vocab', level: 'n5', slug: 'chua-thuoc', mode: 'trac-nghiem' },
     { page: 'kanji', level: 'n5', slug: '001-020', mode: 'trac-nghiem' },
+    { page: 'kanji', level: 'n5', slug: '001-010', mode: 'go-de-nho' },
+    { page: 'kanji', level: 'n5', slug: '001-010', mode: 'trac-nghiem', test: 'tong-hop' },
+    { page: 'kanji', level: 'n4', slug: 'bai-15', mode: 'trac-nghiem', test: 'ghep' },
+    { page: 'kanji', level: 'n5', slug: '001-010', mode: 'danh-sach', char: '日' },
     { page: 'radicals', level: 'n5', filter: 'thuong-gap' },
     { page: 'grammar', level: 'n5', id: 'the-te' },
     { page: 'analysis', level: 'n5', id: 'phan-biet-wa-ga' },
@@ -481,6 +547,12 @@ describe('cấp độ', () => {
     });
     expect(list[0].id).toBe('n4:kj-001');
     expect(makeKanjiSets(list).map((s) => [s.slug, s.kanji.length])).toEqual([
+      ['001-010', 10],
+      ['011-020', 10],
+      ['021-030', 10],
+      ['031-045', 15],
+    ]);
+    expect(makeKanjiSets(list, 20).map((s) => [s.slug, s.kanji.length])).toEqual([
       ['001-020', 20],
       ['021-045', 25],
     ]);

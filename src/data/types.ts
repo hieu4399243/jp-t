@@ -81,6 +81,8 @@ export interface Kanji {
   words: KanjiWord[];
   /** Câu chuyện gợi nhớ cách viết (N3), chữ in hoa kèm bộ thủ tô đậm bằng **...** */
   story?: string;
+  /** Nghĩa tiếng Việt ngắn của chữ, ví dụ "làm việc" (file nghia-chu-han.txt, hoặc trích từ câu chuyện gợi nhớ) */
+  meaning?: string;
 }
 
 export interface KanjiSet {

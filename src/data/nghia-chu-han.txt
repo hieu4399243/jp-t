@@ -1,0 +1,382 @@
+# Nghĩa tiếng Việt ngắn của từng chữ Hán, dùng chung mọi cấp (thẻ nhóm, trang chi tiết chữ, trắc nghiệm "Chữ → Nghĩa").
+# N5, N4: JP-T tự soạn (sách chỉ có âm Hán Việt và từ ví dụ). N3: lấy từ câu chuyện gợi nhớ trong sách;
+# dòng ở đây ghi đè hoặc bổ sung cho chữ mà câu chuyện không có nghĩa, hoặc nghĩa trích ra bị sai.
+# Dòng: chữ|nghĩa
+
+# ─── N5 ───
+一|một
+二|hai
+三|ba
+四|bốn
+五|năm (số 5)
+六|sáu
+七|bảy
+八|tám
+九|chín
+十|mười
+百|trăm
+千|nghìn
+万|vạn, mười nghìn
+円|yên (tiền), tròn
+月|mặt trăng, tháng
+明|sáng, rõ ràng
+朝|buổi sáng
+火|lửa
+畑|ruộng, cánh đồng
+秋|mùa thu
+水|nước
+氷|băng, đá
+泳|bơi
+木|cây, gỗ
+林|rừng
+森|rừng rậm
+本|sách, gốc
+体|cơ thể
+休|nghỉ ngơi
+金|vàng, tiền
+銀|bạc
+鉄|sắt
+子|con, trẻ con
+字|chữ
+学|học
+女|phụ nữ
+好|thích
+安|rẻ, yên ổn
+半|một nửa
+米|gạo, nước Mỹ
+来|đến
+寺|chùa
+時|thời gian, giờ
+待|chờ, đợi
+目|mắt
+自|tự, bản thân
+見|nhìn, xem
+貝|con sò
+買|mua
+具|dụng cụ
+右|bên phải
+左|bên trái
+友|bạn
+大|to, lớn
+犬|con chó
+太|to, béo
+立|đứng
+音|âm thanh
+暗|tối
+言|nói
+話|nói chuyện, câu chuyện
+語|ngôn ngữ, từ
+土|đất
+上|trên
+下|dưới
+不|không
+耳|tai
+門|cổng
+聞|nghe, hỏi
+間|khoảng giữa
+山|núi
+出|ra, đi ra
+岩|tảng đá
+方|phía, cách thức
+旅|chuyến đi
+族|gia tộc
+何|cái gì
+荷|hành lý
+歌|bài hát, hát
+父|bố
+交|giao nhau, qua lại
+校|trường học
+口|miệng
+中|giữa, bên trong
+古|cũ
+足|chân, đủ
+良|tốt
+食|ăn
+飲|uống
+飯|cơm
+鳥|con chim
+馬|con ngựa
+駅|nhà ga
+人|người
+入|vào
+久|lâu
+士|kẻ sĩ, người có học
+売|bán
+読|đọc
+界|thế giới, ranh giới
+東|phía đông
+画|bức tranh, nét vẽ
+田|ruộng lúa
+男|đàn ông
+町|thị trấn
+魚|con cá
+車|xe
+重|nặng
+運|vận chuyển, vận may
+軽|nhẹ
+母|mẹ
+毎|mỗi
+海|biển
+花|hoa
+茶|trà
+草|cỏ
+小|nhỏ
+少|ít
+西|phía tây
+酒|rượu
+内|bên trong
+肉|thịt
+病|bệnh
+同|giống nhau
+雨|mưa
+電|điện
+雪|tuyết
+雲|mây
+長|dài, người đứng đầu
+髪|tóc
+前|trước
+帰|trở về
+手|tay
+毛|lông
+新|mới
+親|bố mẹ, thân thiết
+牛|con bò
+物|đồ vật
+妹|em gái
+姉|chị gái
+午|giờ Ngọ, buổi trưa
+年|năm (thời gian)
+生|sống, sinh ra
+夕|chiều tối
+多|nhiều
+名|tên
+春|mùa xuân
+者|người
+夫|chồng
+医|y, chữa bệnh
+起|thức dậy, xảy ra
+赤|màu đỏ
+会|gặp, hội
+絵|bức tranh
+後|sau
+行|đi
+夏|mùa hè
+道|con đường
+元|gốc, ban đầu
+兄|anh trai
+先|trước, đầu tiên
+光|ánh sáng
+今|bây giờ
+合|hợp, khớp
+取|lấy
+夜|ban đêm
+高|cao, đắt
+忙|bận rộn
+書|viết, sách
+川|con sông
+南|phía nam
+所|nơi, chỗ
+北|phía bắc
+白|màu trắng
+黒|màu đen
+弟|em trai
+空|bầu trời, trống rỗng
+声|giọng, tiếng
+店|cửa hàng
+住|sống, cư trú
+国|đất nước
+
+# ─── N4 (chữ đã có ở N5 dùng chung nghĩa trên) ───
+力|sức mạnh
+動|chuyển động
+働|làm việc
+知|biết
+短|ngắn
+皿|cái đĩa
+血|máu
+工|công, chế tạo
+試|thử, thi
+計|đo, tính toán
+説|giải thích
+心|tim, tấm lòng
+思|nghĩ
+性|tính chất, giới tính
+地|đất, mặt đất
+池|cái ao
+公|công cộng
+広|rộng
+去|đã qua, rời đi
+転|lăn, chuyển
+遠|xa
+園|vườn
+台|cái bệ, đài
+始|bắt đầu
+治|chữa trị, cai trị
+正|đúng, chính
+政|chính trị
+王|vua
+玉|viên ngọc, hòn bi
+主|chủ, chính
+近|gần
+辺|vùng, quanh
+切|cắt
+勉|cố gắng
+晩|buổi tối
+色|màu sắc
+発|phát ra, xuất phát
+黄|màu vàng
+虫|côn trùng
+風|gió
+強|mạnh
+油|dầu
+決|quyết định
+漢|Hán (Trung Quốc)
+止|dừng
+歩|đi bộ
+歴|trải qua
+史|lịch sử
+使|sử dụng
+品|hàng hóa, phẩm chất
+号|số hiệu
+味|vị
+研|mài, nghiên cứu
+丸|tròn
+究|nghiên cứu, tìm tòi
+谷|thung lũng
+船|thuyền
+里|làng, quê
+理|lý lẽ
+野|cánh đồng
+若|trẻ
+菜|rau
+番|lượt, số thứ tự
+料|nguyên liệu, phí
+奥|phía trong cùng
+鳴|kêu, hót
+島|hòn đảo
+化|biến đổi
+便|tiện lợi, thư tín
+係|liên quan, phụ trách
+宿|chỗ trọ
+私|tôi, riêng tư
+利|lợi ích
+科|khoa, môn học
+顔|khuôn mặt
+題|đề, chủ đề
+速|nhanh
+通|đi qua, thông suốt
+週|tuần
+妻|vợ
+天|trời
+送|gửi, tiễn
+引|kéo
+弱|yếu
+考|suy nghĩ
+都|thủ đô, đô thị
+暑|nóng (thời tiết)
+開|mở
+閉|đóng
+問|hỏi
+質|chất lượng, hỏi
+貸|cho mượn
+員|nhân viên
+度|độ, lần
+点|điểm
+然|như thế
+仕|phục vụ, làm
+才|tài năng, tuổi
+事|việc
+予|trước, dự
+服|quần áo
+報|báo tin
+指|ngón tay, chỉ
+押|ấn, đẩy
+洋|đại dương, phương Tây
+遅|muộn, chậm
+様|dáng vẻ, ngài
+着|mặc, đến nơi
+有|có
+育|nuôi dưỡng
+教|dạy
+数|số, đếm
+楽|vui, dễ dàng
+薬|thuốc
+記|ghi chép
+港|cảng
+走|chạy
+場|nơi chốn
+室|căn phòng
+屋|nhà, cửa hàng
+堂|gian nhà lớn
+院|viện
+降|xuống, rơi
+部|bộ phận
+原|cánh đồng, nguồn gốc
+反|ngược lại
+文|câu văn
+済|xong, hoàn tất
+対|đối, ngược lại
+糸|sợi chỉ
+緑|màu xanh lá
+経|trải qua
+紙|giấy
+細|mảnh, nhỏ
+練|luyện tập
+羽|lông vũ, cánh
+習|học, tập
+験|thử nghiệm
+作|làm, tạo ra
+低|thấp
+家|nhà
+宅|nhà ở
+客|khách
+館|tòa nhà lớn
+特|đặc biệt
+持|cầm, có
+当|trúng, đúng
+急|gấp, vội
+竹|cây tre
+答|trả lời
+映|chiếu, phản chiếu
+英|nước Anh, tài giỏi
+青|màu xanh
+晴|trời nắng
+静|yên tĩnh
+市|thành phố, chợ
+世|thế gian, đời
+写|chép, chụp ảnh
+県|tỉnh
+真|thật
+置|đặt, để
+眠|ngủ
+冬|mùa đông
+終|kết thúc
+寒|lạnh
+昼|buổi trưa
+星|ngôi sao
+村|làng
+府|phủ (đơn vị hành chính)
+区|quận
+図|bản vẽ, hình
+進|tiến lên
+集|tập trung, tụ họp
+曜|ngày trong tuần
+営|kinh doanh
+業|nghề, công việc
+麦|lúa mì
+乗|lên (xe), cưỡi
+以|kể từ, lấy
+
+# ─── N3: chữ mà câu chuyện gợi nhớ không có nghĩa, hoặc nghĩa trích ra bị sai ───
+舌|lưỡi
+意|ý, ý nghĩ
+登|leo lên, đăng ký
+復|trở lại, phục hồi
+涙|nước mắt
+組|nhóm, tổ
+逆|ngược
+陽|mặt trời, dương
+非|không phải
+流|dòng chảy, chảy
+直|thẳng, sửa
+否|phủ định, không

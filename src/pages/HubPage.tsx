@@ -7,6 +7,7 @@ import { TabBar } from '../components/TabBar';
 import { VoiceNotice } from '../components/VoiceNotice';
 import { WordList } from '../components/WordList';
 import type { Script } from '../data/kana';
+import { titleHanviet } from '../data/kanji-info';
 import { defaultTab, levelTabs, patternCount, sectionsOf, setOfWord, setsOf } from '../data/level';
 import type { KanjiSet, Level, VocabPart, VocabSet } from '../data/types';
 import { normalizeRomaji } from '../lib/answer';
@@ -155,7 +156,7 @@ function KanjiHub({ level }: { level: Level }) {
           <p className="muted">
             {results.length ? `Tìm thấy ${results.length} chữ cho “${query.trim()}”` : `Không tìm thấy chữ nào cho “${query.trim()}”.`}
           </p>
-          <KanjiList kanji={results.slice(0, 30)} />
+          <KanjiList level={level} kanji={results.slice(0, 30)} />
         </div>
       ) : (
         <>
@@ -187,8 +188,10 @@ function KanjiHub({ level }: { level: Level }) {
             </>
           )}
 
+          {kanjiSets.length > 0 && <KanjiGroupCard level={level} progress={progress} />}
+
           <h3 className="group-title">
-            {kanji.length} chữ Hán {level.label}
+            Tất cả {kanjiSets.length} nhóm · {kanji.length} chữ Hán {level.label}
           </h3>
           <div className="grid">
             {kanjiSets.map((s) => (
@@ -197,6 +200,74 @@ function KanjiHub({ level }: { level: Level }) {
           </div>
         </>
       )}
+    </section>
+  );
+}
+
+/** Thẻ học theo nhóm: mở sẵn nhóm đầu tiên còn chữ chưa nhớ; học từng chữ, gõ để nhớ, kiểm tra, ghép thành phần. */
+function KanjiGroupCard({ level, progress }: { level: Level; progress: Progress }) {
+  const sets = level.kanjiSets;
+  const [index, setIndex] = useState(() => {
+    const i = sets.findIndex((s) => s.kanji.some((k) => !progress.known[k.id]));
+    return i < 0 ? 0 : i;
+  });
+  const set = sets[Math.min(index, sets.length - 1)];
+  const known = set.kanji.filter((k) => progress.known[k.id]).length;
+  const first = set.kanji.find((k) => !progress.known[k.id]) ?? set.kanji[0];
+  const best = progress.best[scoreKey(level.id, 'kj', set.slug)];
+  const base = { page: 'kanji', level: level.id, slug: set.slug } as const;
+
+  return (
+    <section className="card kanji-group" aria-labelledby="kanji-group-title">
+      <div className="kanji-group-head">
+        <div>
+          <span className="eyebrow">Học theo nhóm</span>
+          <h3 id="kanji-group-title">
+            Nhóm {index + 1}/{sets.length}
+            <span className="muted small"> · {set.title}</span>
+          </h3>
+        </div>
+        <div className="kanji-group-nav">
+          <button type="button" className="icon-btn" onClick={() => setIndex(index - 1)} disabled={index === 0} aria-label="Nhóm trước">
+            ‹
+          </button>
+          <button type="button" className="icon-btn" onClick={() => setIndex(index + 1)} disabled={index >= sets.length - 1} aria-label="Nhóm sau">
+            ›
+          </button>
+        </div>
+      </div>
+      <div className="kanji-group-progress">
+        <ProgressBar value={known} max={set.kanji.length} label={`Đã nhớ ${known}/${set.kanji.length} chữ trong nhóm`} />
+        <span className="small">
+          <strong>{known}</strong>/{set.kanji.length} chữ đã nhớ
+          {best !== undefined && <span className="tag">Kiểm tra cao nhất {best}%</span>}
+        </span>
+      </div>
+      <ul className="kanji-group-grid">
+        {set.kanji.map((k) => (
+          <li key={k.id}>
+            <Link to={{ ...base, mode: 'danh-sach', char: k.char }} className={`kanji-tile ${progress.known[k.id] ? 'is-known' : ''}`}>
+              <span className="jp kanji-tile-char">{k.char}</span>
+              <span className="kanji-tile-hv">{titleHanviet(k.hanviet) || '—'}</span>
+              {k.meaning && <span className="kanji-tile-meaning">{k.meaning}</span>}
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <div className="kanji-group-actions">
+        <Link to={{ ...base, mode: 'danh-sach', char: first.char }} className="btn btn-primary">
+          Học nhóm này
+        </Link>
+        <Link to={{ ...base, mode: 'go-de-nho' }} className="btn">
+          ✍️ Gõ để nhớ
+        </Link>
+        <Link to={{ ...base, mode: 'trac-nghiem', test: 'tong-hop' }} className="btn">
+          Kiểm tra · {Math.min(20, set.kanji.length * 5)} câu
+        </Link>
+        <Link to={{ ...base, mode: 'trac-nghiem', test: 'ghep' }} className="btn">
+          🧩 Ghép thành phần
+        </Link>
+      </div>
     </section>
   );
 }

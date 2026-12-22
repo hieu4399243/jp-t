@@ -16,7 +16,7 @@ export default defineConfig({
           groups: [
             { name: 'du-lieu-n3-tu-vung', test: /\/src\/data\/n3\/tu-vung\.txt/, priority: 2 },
             { name: 'du-lieu-n3', test: /\/src\/data\/n3\/.+\.txt/, priority: 1 },
-            { name: 'du-lieu', test: /\/src\/data\/.+\.txt/ },
+            { name: 'du-lieu', test: /\/src\/data\/.+\.(txt|json)/ },
           ],
         },
       },

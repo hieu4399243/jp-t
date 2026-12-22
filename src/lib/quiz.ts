@@ -113,10 +113,11 @@ export function buildVocabQuestions(
 
 // ─── Chữ Hán ────────────────────────────────────────────────────────────────
 
-export type KanjiQuizMode = 'han-viet' | 'chu' | 'doc-tu' | 'nghia-tu';
+export type KanjiQuizMode = 'han-viet' | 'nghia' | 'chu' | 'doc-tu' | 'nghia-tu';
 
 export const kanjiQuizModes: { id: KanjiQuizMode; label: string; desc: string }[] = [
   { id: 'han-viet', label: 'Chữ → Hán Việt', desc: 'Nhìn chữ Hán, chọn âm Hán Việt' },
+  { id: 'nghia', label: 'Chữ → Nghĩa', desc: 'Nhìn chữ Hán, chọn nghĩa của chữ' },
   { id: 'chu', label: 'Hán Việt → Chữ', desc: 'Nhìn âm Hán Việt, chọn chữ Hán' },
   { id: 'doc-tu', label: 'Đọc từ', desc: 'Nhìn từ ví dụ, chọn cách đọc' },
   { id: 'nghia-tu', label: 'Nghĩa của từ', desc: 'Nhìn từ ví dụ, chọn nghĩa' },
@@ -124,7 +125,7 @@ export const kanjiQuizModes: { id: KanjiQuizMode; label: string; desc: string }[
 
 function kanjiSummary(k: Kanji): string {
   const readings = [k.on.join('、'), k.kun.join('、')].filter(Boolean).join(' · ');
-  return `${k.char}${k.hanviet ? ` (${k.hanviet})` : ''} · ${readings}`;
+  return `${k.char}${k.hanviet ? ` (${k.hanviet})` : ''}${k.meaning ? `: ${k.meaning}` : ''} · ${readings}`;
 }
 
 export function buildKanjiQuestions(
@@ -134,6 +135,17 @@ export function buildKanjiQuestions(
   count: number,
   rand: () => number = Math.random,
 ): ChoiceQuestion[] {
+  if (mode === 'nghia') {
+    const withMeaning = setKanji.filter((k) => k.meaning);
+    const poolMeaning = pool.filter((k) => k.meaning);
+    return sample(withMeaning, count, rand).map((k) => ({
+      key: k.id,
+      prompt: k.char,
+      promptJp: true,
+      explain: kanjiSummary(k),
+      ...choice(k.meaning!, distractors(k, [withMeaning, poolMeaning], (x) => x.meaning!, rand), rand),
+    }));
+  }
   if (mode === 'han-viet' || mode === 'chu') {
     // Chữ quốc tự không có âm Hán Việt.
     const withHv = setKanji.filter((k) => k.hanviet);

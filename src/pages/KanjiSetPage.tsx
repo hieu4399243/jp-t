@@ -4,30 +4,43 @@ import { kanjiCard } from '../components/cards';
 import { ChoiceQuiz } from '../components/ChoiceQuiz';
 import { Flashcards } from '../components/Flashcards';
 import { Link } from '../components/Link';
+import { PartsQuiz } from '../components/PartsQuiz';
 import { ProgressBar } from '../components/ProgressBar';
 import { RichText } from '../components/RichText';
 import { RevealBar, SelfCheckToggle, useSelfCheck, type Answer, type AnswerPart } from '../components/SelfCheck';
 import { SpeakButton } from '../components/SpeakButton';
 import { TabBar } from '../components/TabBar';
 import { VoiceNotice } from '../components/VoiceNotice';
-import { findKanjiSet } from '../data/level';
+import { findKanjiSet, kanjiSetOf } from '../data/level';
 import type { Kanji, KanjiSet, Level } from '../data/types';
 import { checkHanviet, checkReadings, type TypedResult } from '../lib/answer';
 import { countKnown, recordScore, scoreKey, setKnown, useProgress } from '../lib/progress';
 import { buildKanjiQuestions, kanjiQuizModes, type ChoiceQuestion, type KanjiQuizMode } from '../lib/quiz';
-import type { VocabMode } from '../lib/router';
+import { shuffle } from '../lib/random';
+import type { KanjiMode, KanjiTest } from '../lib/router';
+import { buildPartsQuestions, pairOf, type PartsQuestion } from '../lib/strokes';
+import { KanjiDetail } from './KanjiDetailPage';
 import { NotFound } from './NotFound';
 
-const modes: { id: VocabMode; label: string }[] = [
+const modes: { id: KanjiMode; label: string }[] = [
   { id: 'danh-sach', label: '📋 Danh sách' },
+  { id: 'go-de-nho', label: '✍️ Gõ để nhớ' },
   { id: 'flashcard', label: '🃏 Flashcard' },
   { id: 'trac-nghiem', label: '✅ Trắc nghiệm' },
 ];
 
-export function KanjiSetPage({ level, slug, mode }: { level: Level; slug: string; mode: VocabMode }) {
+export function KanjiSetPage({ level, slug, mode, char, test }: { level: Level; slug: string; mode: KanjiMode; char?: string; test?: KanjiTest }) {
   const set = findKanjiSet(level, slug);
   const progress = useProgress();
   if (!set) return <NotFound what="bộ chữ Hán" />;
+  if (char) {
+    const k = set.kanji.find((x) => x.char === char);
+    return k ? (
+      <KanjiDetail key={k.id} level={level} set={set} k={k} />
+    ) : (
+      <NotFound what="chữ Hán" message={`Nhóm ${set.title} không có chữ ${char}.`} />
+    );
+  }
 
   const ids = set.kanji.map((k) => k.id);
   const known = countKnown(progress, ids);
@@ -77,9 +90,10 @@ export function KanjiSetPage({ level, slug, mode }: { level: Level; slug: string
 
       <VoiceNotice />
 
-      {mode === 'danh-sach' && <KanjiList kanji={set.kanji} sessionKey={`${level.id}-kj-${set.slug}`} />}
+      {mode === 'danh-sach' && <KanjiList level={level} kanji={set.kanji} sessionKey={`${level.id}-kj-${set.slug}`} />}
+      {mode === 'go-de-nho' && <KanjiList key={set.slug} level={level} kanji={set.kanji} sessionKey={`${level.id}-kj-${set.slug}-go`} practice />}
       {mode === 'flashcard' && <KanjiFlashcards key={set.slug} set={set} />}
-      {mode === 'trac-nghiem' && <KanjiQuiz key={set.slug} level={level} set={set} />}
+      {mode === 'trac-nghiem' && <KanjiQuiz key={`${set.slug}-${test ?? ''}`} level={level} set={set} initial={test} />}
 
       <nav className="pager" aria-label="Chuyển bộ">
         {idx > 0 ? (
@@ -137,14 +151,17 @@ export function gradeKanji(k: Kanji, data: FormData): Answer | null {
 
 const kanjiNotes = { correct: '→ Đã nhớ', wrong: '→ Chưa nhớ' };
 
-/** sessionKey: tên phiên tự điền, để giữ kết quả đang làm khi đổi tab hoặc tải lại trang. */
-export function KanjiList({ kanji, sessionKey }: { kanji: Kanji[]; sessionKey?: string }) {
+/**
+ * sessionKey: tên phiên tự điền, để giữ kết quả đang làm khi đổi tab hoặc tải lại trang.
+ * practice: chế độ "Gõ để nhớ", luôn ẩn âm đọc để tự điền (không có ô bật tắt).
+ */
+export function KanjiList({ level, kanji, sessionKey, practice }: { level: Level; kanji: Kanji[]; sessionKey?: string; practice?: boolean }) {
   const progress = useProgress();
-  const sc = useSelfCheck(sessionKey);
+  const sc = useSelfCheck(sessionKey, practice);
   return (
     <>
       <div className="toolbar">
-        <SelfCheckToggle sc={sc} label="Ẩn âm đọc, tự điền Hán Việt, On, Kun để kiểm tra" />
+        <SelfCheckToggle sc={sc} label="Ẩn âm đọc, tự điền Hán Việt, On, Kun để kiểm tra" hideSwitch={practice} />
       </div>
       {sc.on && (
         <p className="small muted kanji-check-hint">
@@ -155,17 +172,31 @@ export function KanjiList({ kanji, sessionKey }: { kanji: Kanji[]; sessionKey?: 
         {kanji.map((k) => {
           const known = Boolean(progress.known[k.id]);
           const masked = sc.hidden(k.id);
+          const set = kanjiSetOf(level, k.id);
           return (
             <li key={k.id} className={`card kanji-item ${known ? 'is-known' : ''}`}>
               <div className="kanji-left">
                 <span className="kanji-no">{String(k.no).padStart(3, '0')}</span>
-                <span className="jp kanji-char">{k.char}</span>
+                {set ? (
+                  <Link
+                    to={{ page: 'kanji', level: level.id, slug: set.slug, mode: 'danh-sach', char: k.char }}
+                    className="jp kanji-char kanji-char-link"
+                    title={`Xem chi tiết chữ ${k.char}: nét viết, thành phần, luyện viết`}
+                  >
+                    {k.char}
+                  </Link>
+                ) : (
+                  <span className="jp kanji-char">{k.char}</span>
+                )}
                 {masked ? (
                   <span className="kanji-hv muted" aria-label="Âm Hán Việt đang ẩn">
                     ？
                   </span>
                 ) : (
-                  <span className="kanji-hv">{k.hanviet || <span className="muted small">quốc tự</span>}</span>
+                  <>
+                    <span className="kanji-hv">{k.hanviet || <span className="muted small">quốc tự</span>}</span>
+                    {k.meaning && <span className="kanji-meaning small">{k.meaning}</span>}
+                  </>
                 )}
               </div>
               <div className="kanji-body">
@@ -271,33 +302,88 @@ export function KanjiFlashcards({ set }: { set: KanjiSet }) {
   return <Flashcards cards={cards} unit="chữ" />;
 }
 
-/** saveScore: false với bộ ghép tạm (một ngày của lộ trình), vì điểm không gắn với bộ nào cố định. */
-export function KanjiQuiz({ level, set, saveScore = true }: { level: Level; set: KanjiSet; saveScore?: boolean }) {
-  const [mode, setMode] = useState<KanjiQuizMode>('han-viet');
-  const [run, setRun] = useState<{ id: number; mode: KanjiQuizMode; full: boolean; questions: ChoiceQuestion[] } | null>(null);
+type KanjiTestMode = KanjiQuizMode | KanjiTest;
 
-  function start(m: KanjiQuizMode, onlyKeys: string[] | null) {
-    // Câu sai có khoá dạng "n5:kj-012" hoặc "n5:kj-012-3": lấy lại đúng các chữ đó.
-    const source = onlyKeys ? set.kanji.filter((k) => onlyKeys.some((key) => key === k.id || key.startsWith(`${k.id}-`))) : set.kanji;
-    const questions = buildKanjiQuestions(source, [...set.kanji, ...level.kanji], m, source.length);
-    setRun({ id: (run?.id ?? 0) + 1, mode: m, full: !onlyKeys, questions });
+const TEST_SIZE = 20;
+
+/** Kiểm tra tổng hợp: trộn các kiểu bài chọn đáp án, lần lượt từng kiểu, tối đa 20 câu. */
+function mixedQuestions(set: KanjiSet, pool: Kanji[]): ChoiceQuestion[] {
+  const byMode = kanjiQuizModes.map((m) =>
+    shuffle(buildKanjiQuestions(set.kanji, pool, m.id, set.kanji.length).map((q) => ({ ...q, key: `${m.id}:${q.key}` }))),
+  );
+  const out: ChoiceQuestion[] = [];
+  for (let i = 0; out.length < TEST_SIZE && byMode.some((qs) => i < qs.length); i++)
+    for (const qs of byMode) if (qs[i] && out.length < TEST_SIZE) out.push(qs[i]);
+  return shuffle(out);
+}
+
+const extraModes: { id: KanjiTest; label: string; desc: string }[] = [
+  { id: 'tong-hop', label: 'Kiểm tra tổng hợp', desc: `Trộn mọi kiểu bài, tối đa ${TEST_SIZE} câu` },
+  { id: 'ghep', label: 'Ghép thành phần', desc: 'Đọc âm Hán Việt và nghĩa, chọn hai mảnh ghép thành chữ' },
+];
+
+interface Run {
+  id: number;
+  mode: KanjiTestMode;
+  /** Lượt làm đầy đủ thì mới lưu điểm; lượt "ôn câu sai" thì không. */
+  full: boolean;
+  questions: ChoiceQuestion[];
+  parts: PartsQuestion[];
+}
+
+/**
+ * saveScore: false với bộ ghép tạm (một ngày của lộ trình), vì điểm không gắn với bộ nào cố định.
+ * initial: mở thẳng một bài (từ nút "Kiểm tra · 20 câu", "Ghép thành phần" của thẻ nhóm).
+ */
+export function KanjiQuiz({ level, set, saveScore = true, initial }: { level: Level; set: KanjiSet; saveScore?: boolean; initial?: KanjiTest }) {
+  // pool phải có trước useState: mở thẳng một bài thì câu hỏi được tạo ngay lúc khởi tạo.
+  const pool = [...set.kanji, ...level.kanji];
+  const pairCount = set.kanji.filter((k) => pairOf(k.char)).length;
+  const [mode, setMode] = useState<KanjiTestMode>(initial ?? 'han-viet');
+  const [run, setRun] = useState<Run | null>(() => (initial ? build(initial, 1) : null));
+
+  function build(m: KanjiTestMode, id: number): Run {
+    if (m === 'ghep') return { id, mode: m, full: true, questions: [], parts: buildPartsQuestions(set.kanji, level.kanji, set.kanji.length) };
+    const questions = m === 'tong-hop' ? mixedQuestions(set, pool) : buildKanjiQuestions(set.kanji, pool, m, set.kanji.length);
+    return { id, mode: m, full: true, questions, parts: [] };
+  }
+
+  function start(m: KanjiTestMode, onlyKeys: string[] | null) {
+    const id = (run?.id ?? 0) + 1;
+    // Làm lại câu sai: giữ nguyên các câu đó.
+    if (onlyKeys && run)
+      setRun({
+        id,
+        mode: m,
+        full: false,
+        questions: run.questions.filter((q) => onlyKeys.includes(q.key)),
+        parts: run.parts.filter((q) => onlyKeys.includes(q.key)),
+      });
+    else setRun(build(m, id));
+  }
+
+  function complete(c: number, n: number) {
+    if (run?.full && saveScore) recordScore(scoreKey(level.id, 'kj', set.slug), (c / n) * 100);
   }
 
   if (run) {
+    const label = [...kanjiQuizModes, ...extraModes].find((m) => m.id === run.mode)?.label;
     return (
       <div className="card">
         <div className="quiz-head">
-          <strong>Trắc nghiệm: {kanjiQuizModes.find((m) => m.id === run.mode)?.label}</strong>
+          <strong>
+            {run.mode === 'tong-hop' || run.mode === 'ghep' ? label : `Trắc nghiệm: ${label}`}
+            {run.mode === 'tong-hop' && ` · ${run.questions.length} câu`}
+          </strong>
           <button type="button" className="link-btn" onClick={() => setRun(null)}>
             ← Đổi kiểu bài
           </button>
         </div>
-        <ChoiceQuiz
-          key={run.id}
-          questions={run.questions}
-          onComplete={(c, n) => run.full && saveScore && recordScore(scoreKey(level.id, 'kj', set.slug), (c / n) * 100)}
-          onRestart={(keys) => start(run.mode, keys)}
-        />
+        {run.mode === 'ghep' ? (
+          <PartsQuiz key={run.id} questions={run.parts} onComplete={complete} onRestart={(keys) => start(run.mode, keys)} />
+        ) : (
+          <ChoiceQuiz key={run.id} questions={run.questions} onComplete={complete} onRestart={(keys) => start(run.mode, keys)} />
+        )}
       </div>
     );
   }
@@ -307,13 +393,18 @@ export function KanjiQuiz({ level, set, saveScore = true }: { level: Level; set:
       <fieldset>
         <legend>Kiểu bài</legend>
         <div className="mode-grid">
-          {kanjiQuizModes.map((m) => (
-            <label key={m.id} className={`mode-option ${mode === m.id ? 'active' : ''}`}>
-              <input type="radio" name="kanji-quiz-mode" checked={mode === m.id} onChange={() => setMode(m.id)} />
-              <strong>{m.label}</strong>
-              <span className="small muted">{m.desc}</span>
-            </label>
-          ))}
+          {[...extraModes, ...kanjiQuizModes].map((m) => {
+            const disabled = m.id === 'ghep' && pairCount === 0;
+            return (
+              <label key={m.id} className={`mode-option ${mode === m.id ? 'active' : ''} ${disabled ? 'is-disabled' : ''}`}>
+                <input type="radio" name="kanji-quiz-mode" checked={mode === m.id} onChange={() => setMode(m.id)} disabled={disabled} />
+                <strong>{m.label}</strong>
+                <span className="small muted">
+                  {m.id === 'ghep' ? (pairCount ? `${m.desc} · ${pairCount} chữ` : 'Nhóm này không có chữ ghép từ hai mảnh') : m.desc}
+                </span>
+              </label>
+            );
+          })}
         </div>
       </fieldset>
       <button type="button" className="btn btn-primary btn-lg" onClick={() => start(mode, null)}>

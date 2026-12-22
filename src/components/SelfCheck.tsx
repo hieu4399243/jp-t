@@ -66,8 +66,11 @@ function focusNext(form: HTMLFormElement) {
   inputs.find((i) => !form.contains(i) && form.compareDocumentPosition(i) & Node.DOCUMENT_POSITION_FOLLOWING)?.focus();
 }
 
-/** storageKey: tên phiên (ví dụ "n5-tv-danh-tu"); bỏ trống thì không lưu lại. */
-export function useSelfCheck(storageKey?: string) {
+/**
+ * storageKey: tên phiên (ví dụ "n5-tv-danh-tu"); bỏ trống thì không lưu lại.
+ * always: luôn bật chế độ (trang chỉ để tự điền, không có ô bật tắt).
+ */
+export function useSelfCheck(storageKey?: string, always = false) {
   const [stored, setStored] = useState(() => ({ key: storageKey, state: load(storageKey) }));
   // Cùng một danh sách nhưng đổi sang bộ khác: đọc phiên của bộ mới.
   let current = stored;
@@ -75,7 +78,8 @@ export function useSelfCheck(storageKey?: string) {
     current = { key: storageKey, state: load(storageKey) };
     setStored(current);
   }
-  const { on, revealed, answers } = current.state;
+  const { revealed, answers } = current.state;
+  const on = always || current.state.on;
 
   useEffect(() => save(stored.key, stored.state), [stored]);
 
@@ -134,15 +138,26 @@ export function useSelfCheck(storageKey?: string) {
 export type SelfCheck = ReturnType<typeof useSelfCheck>;
 
 /** Ô bật chế độ trên thanh công cụ, kèm điểm và nút làm lại. */
-export function SelfCheckToggle({ sc, label = 'Ẩn nghĩa, tự điền để kiểm tra' }: { sc: SelfCheck; label?: string }) {
+/** hideSwitch: chế độ luôn bật, chỉ hiện điểm và nút làm lại. */
+export function SelfCheckToggle({
+  sc,
+  label = 'Ẩn nghĩa, tự điền để kiểm tra',
+  hideSwitch,
+}: {
+  sc: SelfCheck;
+  label?: string;
+  hideSwitch?: boolean;
+}) {
   function restart() {
     if (sc.total === 0 || window.confirm(`Xoá kết quả tự điền (đúng ${sc.correct}/${sc.total}) và làm lại từ đầu?`)) sc.reset();
   }
   return (
     <>
-      <label className="check">
-        <input type="checkbox" checked={sc.on} onChange={(e) => sc.toggle(e.target.checked)} /> {label}
-      </label>
+      {!hideSwitch && (
+        <label className="check">
+          <input type="checkbox" checked={sc.on} onChange={(e) => sc.toggle(e.target.checked)} /> {label}
+        </label>
+      )}
       {sc.on && sc.total > 0 && (
         <span className="tag" role="status">
           Đúng {sc.correct}/{sc.total}

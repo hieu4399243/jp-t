@@ -4,6 +4,7 @@
  */
 import { n4 } from '../n4';
 import { n5 } from '../n5';
+import { kanjiMeanings } from '../kanji-meanings';
 import { makeHanviet, parseGrammar, parseKanjiLessons, parseVocab } from '../parse';
 import type { GrammarPartInfo, Level } from '../types';
 import kanjiText from './kanji.txt?raw';
@@ -23,7 +24,7 @@ const grammarParts: GrammarPartInfo[] = Array.from({ length: 9 }, (_, i) => {
   return { id, title: `Chương ${i + 1}`, description: names.slice(0, 10).join(', ') + (names.length > 10 ? '...' : '') };
 });
 
-const { kanji, sets: kanjiSets } = parseKanjiLessons(kanjiText, { level: LEVEL });
+const { kanji, sets: kanjiSets } = parseKanjiLessons(kanjiText, { level: LEVEL, meanings: kanjiMeanings });
 
 /** Âm Hán Việt tự ghép cho từ sách không ghi âm, từ chữ Hán N5, N4 và N3. */
 const hanvietOf = makeHanviet(

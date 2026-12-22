@@ -13,7 +13,8 @@ Trang web ôn tiếng Nhật cho người Việt, tổ chức theo kiểu "góc 
 | **Sổ tay từ khó** (`?so-tay`) | Bấm **Lưu** cạnh từ (danh sách hoặc flashcard) để gom từ chưa nhớ, hoặc tự nhập từ (gõ từ có sẵn trong dữ liệu thì được gợi ý điền sẵn cách đọc, nghĩa). Ôn bằng danh sách hoặc flashcard. Lưu trong `localStorage`. |
 | **Tài liệu PDF** (`?tai-lieu`) | Lối vào ở header (📚) và cuối trang chủ. Mỗi tài liệu là một thẻ có ảnh bìa, cấp độ, số trang, dung lượng, tác giả. Bấm vào (`?tai-lieu=<slug>`) để đọc mô tả, "Bên trong có gì" và **xem thử vài trang** dạng ảnh nhẹ (~100 KB/trang) dù file gốc nặng hàng chục MB. Nút **Tải PDF** và **Mở trên Google Drive** trỏ về file gốc trên Drive của tác giả, web không chứa file PDF. Cách thêm tài liệu: xem mục "Thêm tài liệu PDF". |
 | **Chặng Cơ bản** (`?cap=co-ban`) | 24 câu chào hỏi kèm hoàn cảnh dùng, cách đọc chữ cái Latinh, bảng Hiragana/Katakana (bấm để nghe, có bài nhận mặt chữ). |
-| **Chữ Hán** (`?cap=n5&muc=chu-han`) | 185 bộ thủ (lọc bộ thường gặp ★, tìm kiếm, trắc nghiệm). Chữ Hán N5 chia bộ 20 chữ: âm Hán Việt, On, Kun, từ ví dụ. Có flashcard và 4 kiểu trắc nghiệm. |
+| **Chữ Hán** (`?cap=n5&muc=chu-han`) | 185 bộ thủ (lọc bộ thường gặp ★, tìm kiếm, trắc nghiệm). Chữ Hán N5 chia nhóm 10 chữ: âm Hán Việt, nghĩa, On, Kun, từ ví dụ. Thẻ **Học theo nhóm** ở đầu mục mở sẵn nhóm còn chữ chưa nhớ. Mỗi nhóm học bằng danh sách, **Gõ để nhớ** (tự điền Hán Việt, On, Kun), flashcard, trắc nghiệm (5 kiểu, **Kiểm tra tổng hợp** 20 câu, **Ghép thành phần**: chọn hai mảnh trái – phải hoặc trên – dưới). |
+| Một chữ Hán (`?cap=n5&kj=001-010&chu=日`) | Bấm vào chữ ở danh sách hoặc thẻ nhóm. Âm, nghĩa, số nét, bộ thủ, các thành phần tô màu, hoạt hình thứ tự nét (dừng, tua từng nét), bảng từng nét, 4 ô tập viết bằng chuột hoặc ngón tay, mẹo nhớ, từ ví dụ và từ vựng cùng cấp có chữ đó. Nút chữ trước/sau, hết nhóm thì sang kiểm tra. |
 | **Từ vựng** (`?cap=n5&muc=tu-vung`) | Phần 1 theo chủ đề: số đếm và lượng từ, thứ/ngày/tháng/giờ/phút, từ để hỏi, こそあど, cơ thể, màu sắc, quốc gia, nghề nghiệp. Phần 2 theo từ loại: danh từ, tính từ い/な, katakana (kèm từ gốc), động từ nhóm 1/2/3 (kèm thể ます), phó từ. |
 | **Từ chưa thuộc** (`?cap=n5&tv=chua-thuoc`) | Nút "Ôn … từ chưa thuộc" ở mục Từ vựng (chỉ hiện khi có từ đã đánh dấu). Gom các từ bạn đã đánh dấu **Chưa thuộc** (nút cạnh từ trong danh sách) hoặc **Chưa nhớ** (flashcard) của cả cấp, lọc theo bộ (bảng số đếm, bảng thời gian gom thành một nhóm), học bằng danh sách, flashcard, trắc nghiệm. Danh sách chốt lúc mở trang: từ vừa thuộc vẫn nằm lại tới lần mở sau. Điểm trắc nghiệm ở đây không được lưu. |
 | Học một bộ từ (`?cap=n5&tv=<slug>`) | **Danh sách**: đánh dấu từng từ Chưa thuộc / Đã thuộc (bấm lại để bỏ dấu), lọc theo dấu, ẩn nghĩa để tự gõ nghĩa (chấm không cần dấu, gõ đúng thì tự đánh dấu Đã thuộc). **Flashcard**: lật thẻ, đánh dấu đã nhớ, xáo thẻ. **Trắc nghiệm**: Nhật → Việt, Việt → Nhật, Chọn cách đọc, Nghe, Gõ cách đọc. Bảng số đếm chỉ luyện Gõ và Nghe. |
@@ -97,7 +98,14 @@ src/
 scripts/
   tai-lieu.mjs        npm run tai-lieu: tìm PDF, gọi pdf-preview.swift, ghi số trang và dung lượng vào tai-lieu.json
   pdf-preview.swift   Cắt trang PDF thành ảnh AVIF + JPEG bằng PDFKit của macOS
+  kanjivg.mjs         npm run kanjivg: tải nét chữ KanjiVG cho mọi chữ trong các file kanji.txt, ghi public/kanjivg/ và src/data/kanji-parts.json
 ```
+
+### Nét chữ và thành phần (KanjiVG)
+
+Thứ tự nét, số nét, thành phần và bộ thủ của chữ Hán lấy từ [KanjiVG](http://kanjivg.tagaini.net) (© Ulrich Apel, giấy phép [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)). Trang mỗi chữ có ghi nguồn kèm đường dẫn; `public/kanjivg/LICENSE.txt` ghi giấy phép. Dữ liệu đã chuyển đổi (`public/kanjivg/*.json`, `src/data/kanji-parts.json`) dùng cùng giấy phép CC BY-SA 3.0.
+
+Thêm chữ Hán mới vào `kanji.txt` thì chạy lại `npm run kanjivg` (cần mạng lần đầu, các file SVG tải về được giữ trong `node_modules/.cache/kanjivg`). Test báo lỗi nếu có chữ chưa có dữ liệu nét.
 
 ## Thêm tài liệu PDF
 
@@ -149,6 +157,7 @@ Toàn bộ nội dung N5 nằm trong các file văn bản ở `src/data/n5/`, N4
 | `so-dem.txt` | Bảng số đếm, thứ ngày tháng | `3\|3本\|さんぼん` |
 | `bo-thu.txt` | Bộ thủ | `人 亻 𠆢\|NHÂN\|ひと・にんべん・ひとがしら・ひとやね\|người (nhân đứng)\|*` |
 | `kanji.txt` | Chữ Hán | `163\|先\|TIÊN\|セン\|さき\|先生;せんせい;thầy, cô giáo // …` |
+| `../nghia-chu-han.txt` | Nghĩa tiếng Việt của chữ Hán, dùng chung cho mọi cấp | `先\|trước, phía trước` |
 | `ngu-phap.txt` | Ngữ pháp | `P 5 \| V~~ます~~たいです \| Muốn V \| ghi chú` rồi `E アニメが見たいです。\| Tôi muốn xem anime.` |
 | `phan-tich.txt` | Phân tích chuyên sâu | `LE ○ \| 数学が得意です。\| Giỏi môn toán. \|` |
 
@@ -159,6 +168,7 @@ Lưu ý:
 - Ngữ pháp N4 có thêm: `- ý giải thích` (bắt đầu bằng `☆` là lưu ý), `X[×] câu sai |` hoặc `X câu | nghĩa` (ví dụ riêng của ý ngay trên, không dùng làm trắc nghiệm), bảng `T` đặt sau một mẫu thì thuộc riêng mẫu đó. Câu hội thoại viết liền `A: …　B: …` (cách bằng dấu cách toàn góc) để hiện mỗi lượt lời một dòng.
 - Từ vựng N4 có cột thứ 7 là loại từ theo ký hiệu của sách (`N`, `V I`, `N/V III`, `Aな`, `Exp`...).
 - N3: từ vựng có cột thứ 8 là âm Hán Việt ghi trong sách (dùng thay âm tự ghép) và dòng `+ câu | nghĩa` ngay dưới một từ để thêm câu ví dụ. Chữ Hán có cột thứ 7 là câu chuyện gợi nhớ (`**XOAY 回**` in đậm). Ngữ pháp có `S công thức` (khung cách kết hợp, mỗi dòng một công thức), `Q[①] câu tiếng Việt | đáp án tiếng Nhật` (bài dịch); câu ví dụ `E` không cần nghĩa khi mẫu có bài dịch. Trong công thức, `~~な~~` (gạch) là phần bỏ đi khi kết hợp, như khung trong sách. Viết `- ý giải thích` trước các dòng `E` thì phần giải thích hiện trước câu ví dụ, như trong sách.
+- Nghĩa chữ Hán N5, N4 do Claude soạn, cần người biết tiếng Nhật rà lại. Chữ N3 không có trong `nghia-chu-han.txt` thì lấy nghĩa từ câu chuyện gợi nhớ (`**XOAY 回**` → "xoay"); thêm dòng vào file để ghi đè.
 - Mã từ (`danh-tu-12`...) sinh theo thứ tự dòng trong bộ. Nên **thêm vào cuối bộ** để không làm lệch tiến độ đã lưu của người học.
 - Thêm bộ từ mới: thêm một dòng tiêu đề `## slug|tên|tên tiếng Nhật|biểu tượng|phần|kiểu`. `slug` sẽ thành URL `?tv=<slug>`.
 

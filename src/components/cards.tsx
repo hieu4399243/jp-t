@@ -96,6 +96,7 @@ export function kanjiCard(k: Kanji): FlashCard {
     back: (
       <div className="side">
         <div className="card-meaning big">{hv}</div>
+        {k.meaning && <p className="card-sub">{k.meaning}</p>}
         {k.story && (
           <p className="kanji-story small">
             <RichText text={k.story} />

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { allKana, kanaTables, toKatakana } from '../data/kana';
-import { findSet, levelTabs } from '../data/level';
+import { findKanjiSet, findSet, kanjiSetOf, levelTabs } from '../data/level';
+import { partsOf, strokeCount } from '../lib/strokes';
 import { levels, roadmap } from '../data/levels';
 import { UNKNOWN_SLUG } from '../lib/router';
 import { coBan } from '../data/co-ban';
@@ -183,11 +184,19 @@ describe('N5 theo sách', () => {
     expect(n5.words.find((w) => w.word === '学生')?.hanviet).toBe('Học Sinh');
   });
 
-  it('bộ thủ có đánh dấu bộ thường gặp, chữ Hán chia bộ 20 chữ', () => {
+  it('bộ thủ có đánh dấu bộ thường gặp, chữ Hán chia nhóm 10 chữ', () => {
     expect(n5.radicals.length).toBeGreaterThanOrEqual(180);
     expect(n5.radicals.filter((r) => r.common).length).toBeGreaterThan(30);
     expect(n5.kanji[0].id).toBe('n5:kj-001');
-    expect(n5.kanjiSets[0].slug).toBe('001-020');
+    expect(n5.kanjiSets[0].slug).toBe('001-010');
+    // Chia theo số thứ tự trong sách; sách thiếu vài số nên có nhóm ít hơn 10 chữ.
+    expect(n5.kanjiSets.slice(0, -1).every((s) => s.kanji.length >= 8 && s.kanji.length <= 10)).toBe(true);
+    expect(n5.kanjiSets.flatMap((s) => s.kanji)).toEqual(n5.kanji);
+    // Đường dẫn cũ (bộ 20 chữ) mở nhóm chứa chữ đầu của bộ cũ.
+    expect(findKanjiSet(n5, '001-020')?.slug).toBe('001-010');
+    expect(findKanjiSet(n5, '021-040')?.slug).toBe('021-030');
+    expect(findKanjiSet(n5, '999-999')).toBeUndefined();
+    expect(kanjiSetOf(n5, 'n5:kj-015')?.slug).toBe('011-020');
   });
 });
 
@@ -338,3 +347,29 @@ describe('bảng chữ cái', () => {
     for (const k of allKana('hiragana')) expect(k.romaji).toMatch(/^[a-z]+$/);
   });
 });
+
+describe('nghĩa và nét chữ Hán', () => {
+  it.each([
+    ['N5', n5],
+    ['N4', n4],
+  ] as const)('mọi chữ Hán %s đều có nghĩa', (_label, level) => {
+    expect(level.kanji.filter((k) => !k.meaning).map((k) => k.char)).toEqual([]);
+    for (const k of level.kanji) expect(k.meaning).toBe(k.meaning?.trim());
+  });
+
+  it('N3 lấy nghĩa từ câu chuyện, không trùng âm Hán Việt', () => {
+    const withMeaning = n3.kanji.filter((k) => k.meaning);
+    expect(withMeaning.length).toBeGreaterThan(n3.kanji.length / 2);
+    for (const k of withMeaning) expect(k.meaning!.toLowerCase()).not.toBe(k.hanviet.toLowerCase());
+  });
+
+  it('mọi chữ Hán đều có dữ liệu nét KanjiVG', () => {
+    for (const level of [n5, n4, n3]) {
+      expect(level.kanji.filter((k) => strokeCount(k.char) === undefined).map((k) => k.char)).toEqual([]);
+    }
+    expect(strokeCount('一')).toBe(1);
+    expect(strokeCount('休')).toBe(6);
+    expect(partsOf('休').map((p) => p.e)).toEqual(['亻', '木']);
+  });
+});
+

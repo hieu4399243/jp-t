@@ -12,7 +12,9 @@ import { BASIC_LEVEL, movedSets } from './migrate';
  *   ?cap=n5&muc=co-ban | chu-han | tu-vung | ngu-phap | phan-tich   (&bang=katakana ở mục cơ bản)
  *   ?cap=n5&tv=<bộ từ vựng>&che-do=danh-sach|flashcard|trac-nghiem
  *   ?cap=n5&tv=chua-thuoc&che-do=...     các từ chưa thuộc của cả cấp, gom từ mọi bộ
- *   ?cap=n5&kj=<bộ chữ Hán>&che-do=...
+ *   ?cap=n5&kj=<bộ chữ Hán>&che-do=danh-sach|go-de-nho|flashcard|trac-nghiem
+ *   ?cap=n5&kj=<bộ chữ Hán>&chu=<chữ>    trang chi tiết một chữ (nét viết, thành phần, luyện viết)
+ *   ?cap=n5&kj=<bộ chữ Hán>&che-do=trac-nghiem&bai=tong-hop|ghep   mở thẳng một bài kiểm tra
  *   ?cap=n5&bt=tat-ca|thuong-gap          bảng bộ thủ
  *   ?cap=n5&np=<phần ngữ pháp>            ví dụ ?cap=n5&np=the-te
  *   ?cap=n5&pt=<bài phân tích>            ví dụ ?cap=n5&pt=phan-biet-wa-ga
@@ -24,6 +26,10 @@ import { BASIC_LEVEL, movedSets } from './migrate';
 
 export type HubTab = 'co-ban' | 'chu-han' | 'tu-vung' | 'ngu-phap' | 'phan-tich';
 export type VocabMode = 'danh-sach' | 'flashcard' | 'trac-nghiem';
+/** Bộ chữ Hán có thêm chế độ "Gõ để nhớ" (tự điền Hán Việt, On, Kun) */
+export type KanjiMode = VocabMode | 'go-de-nho';
+/** Bài kiểm tra mở thẳng từ thẻ nhóm: tổng hợp 20 câu, hoặc ghép thành phần */
+export type KanjiTest = 'tong-hop' | 'ghep';
 export type RadicalFilter = 'tat-ca' | 'thuong-gap';
 /** Phần học trong một ngày của lộ trình */
 export type PlanPart = 'tu-vung' | 'chu-han' | 'ngu-phap';
@@ -31,7 +37,7 @@ export type PlanPart = 'tu-vung' | 'chu-han' | 'ngu-phap';
 export type LevelRoute =
   | { page: 'hub'; level: string; tab: HubTab; script: Script }
   | { page: 'vocab'; level: string; slug: string; mode: VocabMode }
-  | { page: 'kanji'; level: string; slug: string; mode: VocabMode }
+  | { page: 'kanji'; level: string; slug: string; mode: KanjiMode; char?: string; test?: KanjiTest }
   | { page: 'radicals'; level: string; filter: RadicalFilter }
   | { page: 'grammar'; level: string; id: string }
   | { page: 'analysis'; level: string; id: string }
@@ -58,6 +64,7 @@ export const tabInfo: Record<HubTab, { label: string; short: string; jp: string 
 export const UNKNOWN_SLUG = 'chua-thuoc';
 
 const vocabModes: VocabMode[] = ['danh-sach', 'flashcard', 'trac-nghiem'];
+const kanjiTests: KanjiTest[] = ['tong-hop', 'ghep'];
 
 /** Cấp độ cho đường dẫn cũ, khi trang chỉ có N5. */
 const LEGACY_LEVEL = 'n5';
@@ -90,7 +97,14 @@ export function parseRoute(search: string): Route {
   // Bộ chào hỏi, chữ cái Latinh nay thuộc chặng Cơ bản: đường dẫn cũ vẫn mở đúng chỗ.
   if (tv) return { page: 'vocab', level: movedSets.includes(tv) ? BASIC_LEVEL : level, slug: tv, mode: modeOf(q) };
   const kj = q.get('kj');
-  if (kj) return { page: 'kanji', level, slug: kj, mode: modeOf(q) };
+  if (kj) {
+    const route: LevelRoute = { page: 'kanji', level, slug: kj, mode: q.get('che-do') === 'go-de-nho' ? 'go-de-nho' : modeOf(q) };
+    const chu = q.get('chu')?.trim();
+    const bai = q.get('bai') as KanjiTest | null;
+    if (chu) route.char = [...chu][0];
+    else if (route.mode === 'trac-nghiem' && bai && kanjiTests.includes(bai)) route.test = bai;
+    return route;
+  }
   const bt = q.get('bt');
   if (bt !== null) return { page: 'radicals', level, filter: bt === 'thuong-gap' ? 'thuong-gap' : 'tat-ca' };
   const np = q.get('np');
@@ -129,9 +143,16 @@ export function routeToSearch(route: Route): string {
       if (route.tab === 'co-ban' && route.script === 'katakana') q.set('bang', 'katakana');
       break;
     case 'vocab':
-    case 'kanji':
-      q.set(route.page === 'vocab' ? 'tv' : 'kj', route.slug);
+      q.set('tv', route.slug);
       if (route.mode !== 'danh-sach') q.set('che-do', route.mode);
+      break;
+    case 'kanji':
+      q.set('kj', route.slug);
+      if (route.char) q.set('chu', route.char);
+      else {
+        if (route.mode !== 'danh-sach') q.set('che-do', route.mode);
+        if (route.mode === 'trac-nghiem' && route.test) q.set('bai', route.test);
+      }
       break;
     case 'radicals':
       q.set('bt', route.filter);

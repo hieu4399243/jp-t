@@ -3,6 +3,7 @@
  * các dòng "#" đầu file. Giữ dữ liệu ở dạng văn bản để dễ chép thêm từ sách mà không phải viết code.
  */
 import { toRomaji } from '../lib/romaji';
+import { fold } from '../lib/text';
 import type {
   Analysis,
   AnalysisBlock,
@@ -41,6 +42,11 @@ type RowKind = 'word' | 'katakana' | 'verb' | 'letter';
 /** Mã cấp độ ("n5") đặt trước mã từ, mã chữ Hán để tiến độ các cấp không lẫn vào nhau. */
 export interface IdOptions {
   level?: string;
+}
+
+export interface KanjiOptions extends IdOptions {
+  /** Chữ → nghĩa tiếng Việt ngắn (xem parseKanjiMeanings) */
+  meanings?: Map<string, string>;
 }
 
 function idOf(opts: IdOptions, id: string): string {
@@ -176,24 +182,49 @@ function splitList(s: string): string[] {
     : [];
 }
 
+/** Nghĩa ngắn của từng chữ Hán. Dòng: `chữ|nghĩa`. */
+export function parseKanjiMeanings(text: string): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const line of contentLines(text)) {
+    const [char, meaning] = cells(line);
+    if (!char || !meaning) fail('nghĩa chữ Hán', line);
+    out.set(char, meaning);
+  }
+  return out;
+}
+
+/**
+ * Nghĩa trong câu chuyện gợi nhớ: chữ được tô đậm kèm nghĩa viết hoa, "**XOAY 回** chuyển..." → "xoay".
+ * Bỏ qua khi phần viết hoa chỉ là âm Hán Việt ("**KHOÁN 券**"), vì như vậy không phải là nghĩa.
+ */
+export function storyMeaning(story: string | undefined, char: string, hanviet: string): string | undefined {
+  const m = story?.match(new RegExp(`\\*\\*([^*]*?)\\s*${char}\\*\\*`));
+  const meaning = m?.[1].trim().toLowerCase();
+  if (!meaning) return undefined;
+  const hv = hanviet.split(',').map((h) => fold(h.trim()));
+  return hv.includes(fold(meaning)) ? undefined : meaning;
+}
+
 /**
  * Dòng: `số|chữ|Hán Việt|On|Kun|từ;kana;nghĩa // ...|câu chuyện gợi nhớ`. Dòng tiêu đề bài `## slug|tên` được bỏ qua
- * (xem parseKanjiLessons).
+ * (xem parseKanjiLessons). Nghĩa lấy từ `opts.meanings`, không có thì trích từ câu chuyện gợi nhớ.
  */
-export function parseKanji(text: string, opts: IdOptions = {}): Kanji[] {
+export function parseKanji(text: string, opts: KanjiOptions = {}): Kanji[] {
   return contentLines(text)
     .filter((line) => !line.startsWith('## '))
     .map((line) => {
       const [no, char, hv, on, kun, words, story] = cells(line);
       if (!/^\d+$/.test(no) || !char) fail('chữ Hán', line);
+      const hanviet = hv === '—' ? '' : hv;
       return {
         id: idOf(opts, `kj-${no}`),
         no: Number(no),
         char,
-        hanviet: hv === '—' ? '' : hv,
+        hanviet,
         on: splitList(on),
         kun: splitList(kun),
         story: story || undefined,
+        meaning: opts.meanings?.get(char) ?? storyMeaning(story, char, hanviet),
         words: (words ?? '')
           .split('//')
           .map((w) => w.trim())
@@ -208,7 +239,7 @@ export function parseKanji(text: string, opts: IdOptions = {}): Kanji[] {
 }
 
 /** Chữ Hán chia theo bài: mỗi dòng `## slug|tên` mở một bộ, các chữ bên dưới thuộc bộ đó. */
-export function parseKanjiLessons(text: string, opts: IdOptions = {}): { kanji: Kanji[]; sets: KanjiSet[] } {
+export function parseKanjiLessons(text: string, opts: KanjiOptions = {}): { kanji: Kanji[]; sets: KanjiSet[] } {
   const kanji = parseKanji(text, opts);
   const byNo = new Map(kanji.map((k) => [k.no, k]));
   const sets: KanjiSet[] = [];

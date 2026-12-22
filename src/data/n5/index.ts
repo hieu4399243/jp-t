@@ -1,5 +1,6 @@
 /** Cấp N5: nội dung chép từ sách "Tổng ôn sơ cấp N5", mỗi phần một file văn bản trong thư mục này.
  * Phần Kiến thức cơ bản của sách là chặng riêng, xem src/data/co-ban/. */
+import { kanjiMeanings } from '../kanji-meanings';
 import { makeKanjiSets } from '../level';
 import { makeHanviet, parseAnalysis, parseCounters, parseGrammar, parseKanji, parseRadicals, parseVocab } from '../parse';
 import type { GrammarPartInfo, Level } from '../types';
@@ -39,7 +40,7 @@ const grammarParts: GrammarPartInfo[] = [
   { id: 'tro-tu', title: 'Phần 3: Trợ từ', description: 'Các cách dùng của trợ từ は、が、を、で、に、へ、も、と、の、から、まで.' },
 ];
 
-const kanji = parseKanji(kanjiText, { level: LEVEL });
+const kanji = parseKanji(kanjiText, { level: LEVEL, meanings: kanjiMeanings });
 
 /** Âm Hán Việt của một từ, ghép từ danh sách chữ Hán N5. */
 export const hanvietOf = makeHanviet(new Map(kanji.filter((k) => k.hanviet).map((k) => [k.char, k.hanviet])));

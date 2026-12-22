@@ -28,8 +28,11 @@ function pageTitle(route: LevelRoute, level: Level): string {
     case 'vocab':
       if (route.slug === UNKNOWN_SLUG) return 'Từ chưa thuộc';
       return findSet(level, route.slug)?.title ?? 'Không tìm thấy';
-    case 'kanji':
-      return findKanjiSet(level, route.slug)?.title ?? 'Không tìm thấy';
+    case 'kanji': {
+      const set = findKanjiSet(level, route.slug);
+      if (!set) return 'Không tìm thấy';
+      return route.char ? `${route.char} · ${set.title}` : set.title;
+    }
     case 'radicals':
       return 'Bộ thủ';
     case 'grammar': {
@@ -66,7 +69,7 @@ function LevelPage({ route, level }: { route: LevelRoute; level: Level }) {
       if (route.slug === UNKNOWN_SLUG) return <UnknownWordsPage key={level.id} level={level} mode={route.mode} />;
       return <VocabSetPage level={level} slug={route.slug} mode={route.mode} />;
     case 'kanji':
-      return <KanjiSetPage level={level} slug={route.slug} mode={route.mode} />;
+      return <KanjiSetPage level={level} slug={route.slug} mode={route.mode} char={route.char} test={route.test} />;
     case 'radicals':
       return <RadicalsPage level={level} filter={route.filter} />;
     case 'grammar':

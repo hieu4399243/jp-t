@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc",
-    "tai-lieu": "node scripts/tai-lieu.mjs"
+    "tai-lieu": "node scripts/tai-lieu.mjs",
+    "kanjivg": "node scripts/kanjivg.mjs"
   },
   "dependencies": {
     "firebase": "^13.4.0",
