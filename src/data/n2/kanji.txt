@@ -1,0 +1,547 @@
+# Chữ Hán N2: chép từ giáo trình "Gungun Joutatsu N2" (Dũng Mori), file "GG N2 chữ Hán"; xếp theo chương và bài, đánh số liên tục 001, 002...
+# Tiêu đề bài: ## slug|tên bài
+# Dòng: số|chữ|âm Hán Việt|âm On (、)|âm Kun (、, ・ tách đuôi okurigana)|từ ví dụ: từ;kana;nghĩa // ...
+# Sách N2 xếp chữ theo nhóm có chung bộ phận (井 丼 囲...), không có câu chuyện gợi nhớ. Chữ có hai âm Hán Việt ghi "TƯ, TI".
+
+## c1-bai-1|Chương 1 · Bài 1
+001|井|TỈNH|ショウ、セイ|い|天井;てんじょう;trần nhà, (giá) trần // 井戸;いど;giếng nước
+002|丼|ĐẢM||どんぶり、どん|丼;どんぶり;bát tô // 親子丼;おやこどん;món cơm gà và trứng trong bát tô
+003|囲|VI|イ|かこ・む、かこ・う|囲む;かこむ;bao quanh, vây quanh // 周囲;しゅうい;chu vi; xung quanh // 範囲;はんい;phạm vi // 雰囲気;ふんいき;bầu không khí
+004|冗|NHŨNG|ジョウ||冗談;じょうだん;chuyện đùa, lời nói đùa
+005|処|XỬ|ショ||処置;しょち;xử lý, biện pháp xử lý // 処分;しょぶん;xử phạt, vứt bỏ // 対処;たいしょ;đối phó, xử trí
+006|机|KỶ|キ|つくえ|机;つくえ;cái bàn
+007|司|TƯ, TI|シ||司会;しかい;dẫn chương trình, MC // 上司;じょうし;cấp trên, sếp
+008|伺|TỨ|シ|うかが・う|伺う;うかがう;đến thăm, hỏi thăm
+009|詞|TỪ|シ||台詞;せりふ;lời thoại // 歌詞;かし;lời bài hát // 名詞;めいし;danh từ // 動詞;どうし;động từ
+010|詰|CẬT|キツ|つ・める、つ・まる、つ・む|詰める;つめる;nhét vào, lấp, dồn // 見詰める;みつめる;nhìn chằm chằm // 詰め込む;つめこむ;nhồi nhét, nhét đầy // 缶詰;かんづめ;đồ hộp; bị "nhốt" trong không gian kín
+011|評|BÌNH|ヒョウ||評論;ひょうろん;bình luận, phê bình mang tính phân tích // 批評;ひひょう;phê bình, nhận xét, đánh giá
+012|誤|NGỘ|ゴ|あやま・る|誤り;あやまり;lỗi sai, nhầm lẫn // 誤解;ごかい;hiểu lầm, hiểu sai
+013|団|ĐOÀN|ダン、トン||布団;ふとん;nệm, chăn đệm kiểu Nhật // 座布団;ざぶとん;đệm ngồi kiểu Nhật // 集団;しゅうだん;tập thể, nhóm // 団体;だんたい;đoàn thể, tổ chức // 応援団;おうえんだん;đội cổ vũ
+014|討|THẢO|トウ|う・つ|検討;けんとう;cân nhắc, xem xét
+015|詩|THI|シ||詩人;しじん;nhà thơ, thi nhân
+016|訪|PHỎNG|ホウ|おとず・れる、たず・ねる|訪ねる;たずねる;ghé thăm, đến thăm // 訪れる;おとずれる;đến thăm; (1 mùa/ trạng thái) đến // 訪問;ほうもん;việc thăm hỏi, chuyến thăm
+017|肪|PHƯƠNG|ボウ||脂肪;しぼう;mỡ, chất béo
+018|坊|PHƯỜNG|ボウ、ボッ||寝坊;ねぼう;ngủ quên // 坊っちゃん;ぼっちゃん;con trai (người khác), cậu ấm
+019|双|SONG|ソウ|ふた|双子;ふたご;cặp song sinh, sinh đôi
+020|収|THU|シュウ|おさ・める、おさ・まる|収める;おさめる;giành được, cất gọn // 収入;しゅうにゅう;thu nhập // 年収;ねんしゅう;thu nhập hằng năm // 吸収;きゅうしゅう;hấp thụ, tiếp thu // 収集;しゅうしゅう;thu thập, gom lại // 収穫;しゅうかく;thu hoạch, gặt hái
+
+## c1-bai-2|Chương 1 · Bài 2
+021|伴|BẠN|ハン、バン|ともな・う|伴う;ともなう;đồng hành, kéo theo, đi kèm
+022|俳|BÀI|ハイ||俳優;はいゆう;diễn viên
+023|保|BẢO|ホ|たも・つ|保険;ほけん;bảo hiểm // 保険料;ほけんりょう;phí bảo hiểm // 保護者;ほごしゃ;người bảo hộ, người giám hộ // 保守的;ほしゅてき;mang tính bảo thủ // 保証;ほしょう;bảo hành, bảo đảm
+024|仏|PHẬT|ブツ|ほとけ|仏;ほとけ;Phật, Đức Phật // 仏教;ぶっきょう;Phật giáo
+025|偉|VĨ|イ|えら・い|偉い;えらい;vĩ đại, giỏi
+026|偶|NGẪU|グウ||偶然;ぐうぜん;ngẫu nhiên, tình cờ
+027|貨|HÓA|カ||貨物;かもつ;hàng hóa, hàng chuyên chở // 通貨;つうか;tiền tệ // 硬貨;こうか;tiền xu
+028|賃|NHẪM|チン||賃貸;ちんたい;cho thuê // 家賃;やちん;tiền thuê nhà // 運賃;うんちん;cước phí vận chuyển // 乗車賃;じょうしゃちん;tiền vé xe, phí đi xe
+029|貿|MẬU|ボウ||貿易;ぼうえき;giao dịch, trao đổi, thương mại
+030|貧|BẦN|ヒン、ビン|まず・しい|貧しい;まずしい;nghèo, túng thiếu // 貧乏;びんぼう;sự nghèo khổ // 貧困;ひんこん;nghèo khó, túng thiếu
+031|貴|QUÝ|キ|たっと・い、とうと・い、たっと・ぶ、とうと・ぶ|貴重;きちょう;quý giá, quý báu // 貴重品;きちょうひん;đồ quý, vật có giá trị // 貴社;きしゃ;quý công ty
+032|賞|THƯỞNG|ショウ||賞金;しょうきん;tiền thưởng // 金賞;きんしょう;giải vàng // 受賞;じゅしょう;nhận thưởng, được trao giải // 文学賞;ぶんがくしょう;giải thưởng văn học // 鑑賞;かんしょう;thưởng thức, cảm thụ nghệ thuật // 賞味期限;しょうみきげん;hạn sử dụng
+033|損|TỔN|ソン|そこ・なう、そこ・ねる|損;そん;lỗ, tổn thất, thiệt // 損得;そんとく;lỗ lãi, thiệt hơn // 損失;そんしつ;tổn thất // 損害;そんがい;thiệt hại, hư hại
+034|捨|XẢ|シャ|す・てる|捨てる;すてる;vứt, bỏ // 使い捨て;つかいすて;dùng xong bỏ // 切り捨てる;きりすてる;cắt bỏ, bỏ qua, (số) làm tròn xuống // 投げ捨てる;なげすてる;ném bỏ, quăng bỏ
+035|拾|THẬP|シュウ、ジュウ|ひろ・う|拾う;ひろう;nhặt, lượm
+036|拍|PHÁCH|ハク、ヒョウ||拍手;はくしゅ;vỗ tay, tràng pháo tay
+037|担|ĐẢM|タン|かつ・ぐ、にな・う|担う;になう;gánh vác, đảm nhận // 担ぐ;かつぐ;vác, khiêng // 担任;たんにん;giáo viên chủ nhiệm // 負担;ふたん;gánh nặng, chịu trách nhiệm
+038|撮|TOÁT|サツ|と・る|撮る;とる;chụp ảnh, quay phim // 撮影;さつえい;việc chụp ảnh, quay phim
+
+## c1-bai-3|Chương 1 · Bài 3
+039|技|KỸ|ギ|わざ|技;わざ;kỹ thuật, kỹ năng // 特技;とくぎ;kỹ năng đặc biệt // 演技;えんぎ;diễn xuất, biểu diễn // 競技;きょうぎ;cuộc thi đấu, trận đấu
+040|抜|BẠT|バツ|ぬ・く、ぬ・ける、ぬ・かす、ぬか・る|抜く;ぬく;nhổ, rút, vượt qua // 抜ける;ぬける;(tóc, răng) rụng; xì (hơi); thiếu sót // 追い抜く;おいぬく;vượt qua, vượt mặt
+041|扱|TRÁP||あつか・う|扱う;あつかう;xử lý, đối xử, sử dụng // 取り扱う;とりあつかう;thao tác, xử lý, đối đãi
+042|抵|ĐỂ|テイ||抵抗;ていこう;kháng cự, đề kháng
+043|抗|KHÁNG|コウ||抗体;こうたい;kháng thể // 反抗;はんこう;phản kháng, chống đối // 対抗;たいこう;đối kháng, ganh đua
+044|拝|BÁI|ハイ|おが・む|拝見する;はいけんする;xem, nhìn
+045|拡|KHUẾCH|カク||拡充;かくじゅう;mở rộng, tăng cường về nội dung hoặc quy mô // 拡大;かくだい;phóng to, bành trướng // 拡張;かくちょう;mở rộng, bành trướng
+046|拒|CỰ|キョ|こば・む|拒む;こばむ;từ chối, khước từ // 拒否;きょひ;sự từ chối, bác bỏ
+047|捕|BỔ|ホ|と・らえる、と・る、と・らわれる、つか・まる、つか・まえる|捕る;とる;bắt, bắt giữ // 捕まる;つかまる;bị bắt, bị tóm // 捕まえる;つかまえる;bắt, tóm // 逮捕;たいほ;bắt giữ, bắt giam
+048|換|HOÁN|カン|か・える、か・わる|換える;かえる;thay, đổi // 言い換える;いいかえる;nói cách khác, diễn đạt lại // 換気;かんき;thông gió, lưu thông không khí // 交換;こうかん;trao đổi, đổi chác // 転換;てんかん;chuyển đổi // 変換;へんかん;biến đổi, đổi
+049|援|VIỆN|エン||声援;せいえん;lời cổ vũ, tiếng hò reo động viên // 応援;おうえん;cổ vũ, ủng hộ, hỗ trợ // 支援;しえん;chi viện, hỗ trợ // 援助;えんじょ;viện trợ, giúp đỡ
+050|採|THẢI|サイ|と・る|採る;とる;thu thập, hái, tuyển chọn // 採集;さいしゅう;thu thập, sưu tầm // 採用;さいよう;tuyển dụng, tiếp nhận
+051|彩|THÁI|サイ|いろど・る|色彩;しきさい;màu sắc, sắc thái // 多彩;たさい;đa dạng, nhiều màu sắc, phong phú
+052|将|TƯƠNG, TƯỚNG|ショウ||将来;しょうらい;tương lai // 将棋;しょうぎ;cờ Shougi
+053|乳|NHŨ|ニュウ|ちち、ち|牛乳;ぎゅうにゅう;sữa bò // 乳製品;にゅうせいひん;sản phẩm từ sữa
+054|礼|LỄ|レイ、ライ||礼;れい;lễ nghi, sự cảm ơn, chào hỏi // 礼儀正しい;れいぎただしい;lễ phép, lịch sự, đúng mực
+055|乱|LOẠN|ラン|みだ・れる、みだ・す|乱す;みだす;làm rối loạn, phá vỡ trật tự // 乱れる;みだれる;bị rối loạn, bị xáo trộn // 混乱;こんらん;hỗn loạn, rối rắm // 乱暴;らんぼう;thô bạo, bạo lực, thiếu lễ độ
+056|撃|KÍCH|ゲキ|う・つ|撃つ;うつ;bắn, đánh // 攻撃;こうげき;tấn công, công kích
+057|挙|CỬ|キョ|あ・げる、あ・がる|挙げる;あげる;nêu ra, giơ lên, tổ chức // 選挙;せんきょ;cuộc bầu cử
+
+## c2-bai-1|Chương 2 · Bài 1
+058|丘|KHÂU|キュウ|おか|丘;おか;đồi, gò đất
+059|兵|BINH|ヘイ、ヒョウ||兵士;へいし;binh sĩ, người lính // 兵器;へいき;vũ khí
+060|浜|BANH|ヒン|はま|浜;はま;bãi biển, bờ biển // 横浜;よこはま;Yokohama (tên địa danh)
+061|沖|XUNG|チュウ|おき|沖;おき;khơi, ngoài khơi // 沖縄;おきなわ;Okinawa (tên địa danh)
+062|河|HÀ|カ|かわ|河川;かせん;sông ngòi
+063|沼|CHIỂU|ショウ|ぬま|沼;ぬま;đầm lầy // 沼地;ぬまち;vùng đầm lầy
+064|況|HUỐNG|キョウ||状況;じょうきょう;tình hình, hoàn cảnh
+065|浴|DỤC|ヨク|あ・びる、あ・びせる|浴びる;あびる;tắm // 浴衣;ゆかた;yukata (tên 1 trang phục truyền thống Nhật Bản)
+066|溶|DUNG|ヨウ|と・ける、と・かす、と・く|溶ける;とける;tan ra // 溶け込む;とけこむ;hòa nhập, hòa tan vào // 溶岩;ようがん;dung nham
+067|汁|TRẤP|ジュウ|しる|汁;しる;nước súp, nước cốt // みそ汁;みそしる;canh miso
+068|沈|TRẦM|チン|しず・む、しず・める|沈む;しずむ;chìm, lặn
+069|浮|PHÙ|フ|う・かぶ、う・かべる、う・く、う・かれる|浮かべる;うかべる;thả trôi, làm nổi, biểu lộ // 浮かぶ;うかぶ;nổi, hiện lên // 思い浮かぶ;おもいうかぶ;nhớ ra, nghĩ đến
+070|泥|NÊ|デイ|どろ|泥;どろ;bùn
+071|津|TÂN|シン|つ|津波;つなみ;sóng thần // 興味津々;きょうみしんしん;vô cùng quan tâm, hứng thú
+072|漁|NGƯ|ギョ、リョウ||漁業;ぎょぎょう;ngành ngư nghiệp // 漁師;りょうし;ngư dân, người đánh cá
+073|湾|LOAN|ワン||ハロン湾;ハロンわん;vịnh Hạ Long
+074|渡|ĐỘ|ト|わた・る、わた・す|渡る;わたる;băng qua, đi qua // 渡す;わたす;trao, đưa // 見渡す;みわたす;nhìn bao quát, nhìn quanh // 渡り鳥;わたりどり;chim di trú
+075|湿|THẤP|シツ|しめ・る、しめ・す|湿る;しめる;ẩm, bị ướt // 湿気;しっけ;hơi ẩm, độ ẩm // 湿度;しつど;độ ẩm không khí
+076|渇|KHÁT|カツ|かわ・く|渇く;かわく;khát nước
+077|清|THANH|セイ、ショウ|きよ・い、きよ・まる、きよ・める|清い;きよい;trong sạch, thuần khiết // 清掃;せいそう;dọn dẹp/ vệ sinh sạch sẽ // 清算;せいさん;thanh toán, thanh lý // 清潔;せいけつ;sạch sẽ, thanh khiết
+
+## c2-bai-2|Chương 2 · Bài 2
+078|床|SÀNG|ショウ|ゆか、とこ|床;ゆか;sàn nhà // 起床;きしょう;thức dậy
+079|栄|VINH|エイ|さか・える、は・える、は・え|栄養;えいよう;dinh dưỡng // 栄える;さかえる;hưng thịnh, phồn vinh
+080|条|ĐIỀU|ジョウ||条件;じょうけん;điều kiện // 条件付き;じょうけんつき;có điều kiện, kèm điều kiện // 悪条件;あくじょうけん;điều kiện xấu, bất lợi
+081|杉|SAM||すぎ|杉;すぎ;cây liễu sam
+082|桜|ANH|オウ|さくら|桜;さくら;cây/ hoa anh đào
+083|梅|MAI|バイ|うめ|梅;うめ;cây mơ, quả mơ // 梅雨;つゆ;mùa mưa // 梅雨明け;つゆあけ;kết thúc mùa mưa
+084|枕|CHẨM||まくら|枕;まくら;cái gối
+085|柄|BÍNH|ヘイ|がら、え|柄;がら;① hoa văn, hoạ tiết ② tính cách ③ vóc dáng // 人柄;ひとがら;tính cách, phẩm chất con người
+086|棒|BỔNG|ボウ||棒;ぼう;cái gậy, thanh dài
+087|材|TÀI|ザイ||人材;じんざい;nhân lực, nhân tài // 材質;ざいしつ;chất liệu, tính chất vật liệu // 素材;そざい;nguyên liệu, vật liệu thô // 食材;しょくざい;nguyên liệu nấu ăn
+088|析|TÍCH|セキ||分析;ぶんせき;phân tích
+089|枯|KHÔ|コ|か・れる、か・らす|枯れる;かれる;héo, khô héo // 枯らす;からす;làm cho héo, làm khô
+090|柱|TRỤ|チュウ|はしら|柱;はしら;cột, trụ
+091|枝|CHI|シ|えだ|枝;えだ;cành cây
+092|枚|MAI|マイ||枚;まい;tấm, miếng
+093|核|HẠCH|カク||核心;かくしん;trọng tâm, cốt lõi
+094|植|THỰC|ショク|う・える、う・わる|植える;うえる;trồng (cây) // 植わる;うわる;được trồng // 植物;しょくぶつ;thực vật, cây cối
+095|模|MÔ|モ、ボ||模様;もよう;mô hình, hoa văn
+096|橋|KIỀU|キョウ|はし|橋;はし;cây cầu // 歩道橋;ほどうきょう;cầu vượt cho người đi bộ
+097|極|CỰC|キョク、ゴク|きわ・める、きわ・まる、きわ・み|南極;なんきょく;Nam Cực // 消極的;しょうきょくてき;có tính tiêu cực, một cách tiêu cực // 積極的;せっきょくてき;có tính tích cực, một cách tích cực
+
+## c2-bai-3|Chương 2 · Bài 3
+098|幼|ẤU|ヨウ|おさな・い|幼い;おさない;non nớt, trẻ con // 幼稚;ようち;ấu trĩ, chưa trưởng thành
+099|幻|ẢO|ゲン|まぼろし|幻想;げんそう;ảo tưởng // 幻覚;げんかく;ảo giác
+100|玄|HUYỀN|ゲン||玄関;げんかん;sảnh, lối đi vào
+101|率|SUẤT|ソツ、リツ|ひき・いる|率直;そっちょく;thẳng thắn, bộc trực // 確率;かくりつ;xác suất // 能率;のうりつ;Hiệu quả, năng suất // 合格率;ごうかくりつ;tỷ lệ đỗ
+102|系|HỆ|ケイ||系統;けいとう;hệ thống; họ (bên nhà nội/ ngoại)
+103|孫|TÔN|ソン|まご|子孫;しそん;con cháu, hậu duệ
+104|編|BIÊN|ヘン|あ・む|編む;あむ;đan, bện // 編み物;あみもの;đồ đan // 短編;たんぺん;tác phẩm ngắn (thơ ca, phim ảnh...) // 編集;へんしゅう;biên tập
+105|綿|MIÊN|メン|わた|綿;わた;bông, sợi bông
+106|縮|SÚC|シュク|ちぢ・む、ちぢ・まる、ちぢ・める、ちぢ・らす、ちぢ・れる|縮れる;ちぢれる;xoắn, xoăn lại // 圧縮;あっしゅく;nén, ép // 恐縮;きょうしゅく;ngại ngùng, xấu hổ (khi làm phiền hoặc nhận được sự giúp đỡ từ người khác) // 縮小;しゅくしょう;thu nhỏ, giảm bớt // 短縮;たんしゅく;rút ngắn, thu gọn
+107|紅|HỒNG|コウ、ク|べに、くれない|口紅;くちべに;son môi // 紅葉;もみじ;cây phong lá đỏ, lá phong đỏ // 紅葉;こうよう;lá đỏ, sự chuyển màu sang đỏ của lá cây vào mùa thu
+108|納|NẠP|ノウ、トウ、ナッ、ナ、ナン|おさ・める、おさ・まる|納める;おさめる;nộp; giao; cất giữ // 納得;なっとく;hiểu, chấp nhận // 納期;のうき;thời hạn giao hàng // 納税;のうぜい;nộp thuế
+109|紹|THIỆU|ショウ||紹介;しょうかい;giới thiệu
+110|絡|LẠC|ラク|から・む、から・まる、から・める|絡まる;からまる;bị rối, bị vướng // 連絡先;れんらくさき;địa chỉ liên lạc
+111|絶|TUYỆT|ゼツ|た・える、た・つ、た・やす|絶えず;たえず;liên tục, không ngừng // 絶対;ぜったい;tuyệt đối // 絶滅;ぜつめつ;tuyệt chủng // 絶好調;ぜっこうちょう;trạng thái tuyệt vời, phong độ cao
+112|純|THUẦN|ジュン||単純;たんじゅん;đơn giản, dễ hiểu // 純粋;じゅんすい;thuần khiết, trong sáng
+113|継|KẾ|ケイ|つ・ぐ|継続;けいぞく;kế tục, kết nối
+114|素|TỐ|ソ、ス||酸素;さんそ;oxi // 素質;そしつ;tố chất // 質素;しっそ;đơn giản, giản dị // 要素;ようそ;yếu tố // 素朴;そぼく;mộc mạc, ngây thơ // 素直;すなお;thành thật, ngoan ngoãn // 素人;しろうと;người mới, nghiệp dư
+115|害|HẠI|ガイ||害;がい;tác hại // 公害;こうがい;ô nhiễm công cộng // 災害;さいがい;thảm họa // 障害;しょうがい;chướng ngại, khuyết tật
+116|毒|ĐỘC|ドク||毒;どく;chất độc // 消毒;しょうどく;tiệt trùng // 中毒;ちゅうどく;ngộ độc, nghiện～
+
+## c3-bai-1|Chương 3 · Bài 1
+117|松|TÙNG|ショウ|まつ|松;まつ;cây thông
+118|窓|SONG|ソウ|まど|窓側;まどがわ;bên cửa sổ, phía cửa sổ // 窓際;まどぎわ;sát cửa sổ
+119|総|TỔNG|ソウ||総合;そうごう;tổng hợp // 総売上;そううりあげ;tổng doanh thu // 総選挙;そうせんきょ;tổng tuyển cử // 総動員;そうどういん;huy động mọi người, huy động tất cả thành viên
+120|志|CHÍ|シ|こころざ・す、こころざし|意志;いし;ý chí, quyết tâm // 志願;しがん;tình nguyện, đăng ký, khao khát, ao ước // 志望;しぼう;nguyện vọng, mong muốn
+121|恵|HUỆ|ケイ、エ|めぐ・む|恵み;めぐみ;phúc lành, ân huệ // 恩恵;おんけい;ân huệ, ơn nghĩa // 知恵;ちえ;trí tuệ, sự thông minh
+122|優|ƯU|ユウ|やさ・しい、すぐ・れる|優れる;すぐれる;xuất sắc, vượt trội // 優良;ゆうりょう;tốt, ưu tú // 優勝;ゆうしょう;chiến thắng, vô địch // 準優勝;じゅんゆうしょう;giải nhì, á quân // 優先;ゆうせん;ưu tiên // 最優先;さいゆうせん;ưu tiên hàng đầu
+123|恐|KHỦNG|キョウ|おそ・れる、おそ・ろしい|恐ろしい;おそろしい;đáng sợ, khủng khiếp // 恐れる;おそれる;sợ hãi // 恐れ;おそれ;nỗi sợ, sự lo lắng // 恐縮;きょうしゅく;ngại, áy náy // 恐怖;きょうふ;nỗi sợ hãi, kinh hoàng
+124|態|THÁI|タイ||状態;じょうたい;tình trạng, trạng thái // 態度;たいど;thái độ
+125|密|MẬT|ミツ||密;みつ;dày đặc // 秘密;ひみつ;bí mật
+126|快|KHOÁI|カイ|こころよ・い|快晴;かいせい;thời tiết quang đãng, trời đẹp // 快速;かいそく;tốc độ nhanh, nhanh chóng // 快調;かいちょう;trạng thái tốt, tiến triển tốt // 快適;かいてき;thoải mái, dễ chịu // 不快;ふかい;khó chịu, không thoải mái // 不愉快;ふゆかい;khó chịu, không vui
+127|怪|QUÁI|カイ|あや・しい、あや・しむ|怪しい;あやしい;đáng ngờ, kỳ lạ // 怪我;けが;vết thương, bị thương
+128|悔|HỐI|カイ|く・いる、くや・む、くや・しい|悔しい;くやしい;hối hận, tiếc nuối // 後悔;こうかい;hối tiếc, ăn năn
+129|潔|KHIẾT|ケツ|いさぎよ・い|清潔;せいけつ;sạch sẽ, trong sạch // 不潔;ふけつ;bẩn thỉu, không sạch sẽ // 簡潔;かんけつ;ngắn gọn, súc tích
+130|契|KHẾ|ケイ|ちぎ・る|契約;けいやく;hợp đồng // 仮契約;かりけいやく;hợp đồng tạm thời
+131|喫|KHIẾT|キツ||喫茶店;きっさてん;quán cà phê // 喫煙;きつえん;hút thuốc
+132|召|TRIỆU|ショウ|め・す|召し上がる;めしあがる;Xin mời dùng (kính ngữ của ăn, uống)
+133|招|CHIÊU|ショウ|まね・く|招く;まねく;mời, rủ // 招待;しょうたい;mời, lời mời
+134|照|CHIẾU|ショウ|て・る、て・らす、て・れる|照る;てる;chiếu sáng, tỏa sáng // 照らす;てらす;chiếu sáng, soi sáng // 照明;しょうめい;chiếu sáng, ánh sáng // 対照;たいしょう;so sánh, đối chiếu // 参照;さんしょう;tham khảo, tham chiếu
+
+## c3-bai-2|Chương 3 · Bài 2
+135|刑|HÌNH|ケイ||刑事;けいじ;cảnh sát hình sự, thanh tra
+136|別|BIỆT|ベツ|わか・れる|差別;さつべ;sự phân biệt, phân biệt đối xử // 性別;せいつべ;giới tính // 分別;ぶんつべ;phân biệt, phân loại // 格別;かくつべ;đặc biệt, khác biệt // 別荘;べっそう;biệt thự // 別問題;つべもんだい;vấn đề khác // 職業別;しょくぎょうつべ;phân theo nghề nghiệp
+137|罰|PHẠT|バツ、バチ||罰金;ばっきん;tiền phạt
+138|刺|THÍCH|シ|さ・す、さ・さる|刺す;さす;đâm, chọc, chích // 刺さる;ささる;đâm, chích // 名刺;めいし;danh thiếp
+139|刷|LOÁT|サツ|す・る|印刷;いんさつ;sự in ấn
+140|劇|KỊCH|ゲキ||演劇;えんげき;kịch, diễn kịch // 劇場;げきじょう;nhà hát, rạp hát // 劇場版;げきじょうばん;phiên bản điện ảnh, bản chiếu rạp
+141|削|TƯỚC|サク|けず・る|削る;けずる;gọt, bào
+142|刻|KHẮC|コク|きざ・む|刻む;きざむ;khắc, thái nhỏ // 遅刻;ちこく;muộn, trễ // 時刻表;じこくひょう;lịch trình, bảng giờ // 彫刻;ちょうこく;điêu khắc
+143|剣|KIẾM|ケン|つるぎ|真剣;しんけん;đứng đắn, nghiêm chỉnh, nghiêm túc
+144|姿|TƯ|シ|すがた|姿;すがた;dáng vẻ, hình dáng // 姿勢;しせい;tư thế; thái độ // 容姿;ようし;dáng vẻ, ngoại hình
+145|資|TƯ|シ||資料;しりょう;tài liệu, tư liệu // 資格;しかく;quyền hạn, trình độ, tư cách, bằng cấp // 資源;しげん;tài nguyên // 資本;しほん;vốn, tiền vốn; tư bản
+146|盗|ĐẠO|トウ|ぬす・む|盗む;ぬすむ;trộm cắp // 強盗;ごうとう;cướp, kẻ cướp, vụ cướp // 盗難;とうなん;vụ trộm cắp
+147|軟|NHUYỄN|ナン|やわ・らかい、やわ・らか|軟らかい;やわらかい;mềm, xốp // 柔軟;じゅうなん;linh hoạt, mềm dẻo
+148|欧|ÂU|オウ||欧米;おういべ;Âu, Mỹ
+149|介|GIỚI|カイ||紹介;しょうかい;giới thiệu // 介護;かいご;chăm sóc, điều dưỡng // 魚介類;ぎょかいるい;hải sản
+150|企|XÍ|キ|くわだ・てる|企業;きぎょう;doanh nghiệp // 大企業;だいきぎょう;doanh nghiệp lớn // 大手企業;おおてきぎょう;doanh nghiệp lớn, công ty lớn
+151|輪|LUÂN|リン|わ|輪;わ;vòng, bánh xe // 駐輪場;ちゅうりんじょう;bãi đỗ xe đạp
+152|論|LUẬN|ロン||論ずる;ろんずる;bàn luận, thảo luận // 議論;ぎろん;thảo luận, tranh luận // 評論;ひょうろん;bình luận // 世論;よろん/せろん;dư luận, ý kiến công chúng // 理論;りろん;lý thuyết, học thuyết, lý luận // 論文;ろんぶん;bài luận, luận văn
+153|齢|LINH|レイ||年齢;ねんれい;tuổi tác // 高齢化;こうれいか;già hóa dân số
+154|領|LĨNH|リョウ||要領;ようりょう;ý chính, cốt lõi; cách thức, phương pháp, cách làm // 元大統領;もとだいとうりょう;nguyên tổng thống // 領収書;りょうしゅうしょ;biên lai, hóa đơn
+
+## c3-bai-3|Chương 3 · Bài 3
+155|頂|ĐỈNH|チョウ|いただ・く|頂く;いただく;nhận // 頂点;ちょうてん;đỉnh, chóp, điểm cao nhất
+156|額|NGẠCH|ガク|ひたい|額;がく;số tiền, giá trị // 金額;きんがく;số tiền, giá trị tiền tệ // 高額;こうがく;số tiền lớn, giá trị cao // 総額;そうがく;tổng số tiền // 半額;はんがく;một nửa giá
+157|傾|KHUYNH|ケイ|かたむ・く、かたむ・ける|傾く;かたむく;nghiêng về, có thiên hướng, có khuynh hướng
+158|頑|NGOAN|ガン||頑張る;がんばる;cố gắng, nỗ lực // 頑固;がんこ;bướng bỉnh, cứng đầu
+159|児|NHI|ジ、ニ||児童;じどう;trẻ em, thiếu nhi // 幼児;ようじ;trẻ sơ sinh, trẻ nhỏ // 育児;いくじ;nuôi dưỡng trẻ, chăm sóc trẻ
+160|匹|THẤT|ヒツ|ひき|～匹;～ひき;đơn vị đếm cho động vật nhỏ như chó, mèo
+161|兆|TRIỆU|チョウ|きざ・し、きざ・す|兆;ちょう;nghìn tỷ
+162|充|SUNG|ジュウ|あ・てる|拡充;かくじゅう;mở rộng, tăng cường // 充実;じゅうじつ;đầy đủ, hoàn thiện, viên mãn // 充電;じゅうでん;sạc điện
+163|銃|SÚNG|ジュウ||銃;じゅう;súng
+164|統|THỐNG|トウ|す・べる|系統;けいとう;hệ thống; dòng dõi // 統一;とういつ;thống nhất // 元大統領;もとだいとうりょう;nguyên tổng thống
+165|党|ĐẢNG|トウ||政党;せいとう;đảng chính trị // 野党;やとう;đảng đối lập // 与党;よとう;đảng cầm quyền
+166|鋭|NHUỆ|エイ|するど・い|鋭い;するどい;sắc, nhọn, sắc bén
+167|競|CẠNH|キョウ、ケイ|きそ・う、せ・る|競う;きそう;thi đấu, cạnh tranh // 競技;きょうぎ;môn thi đấu, cuộc thi // 競技場;きょうぎじょう;sân thi đấu // 競馬;けいば;đua ngựa // 競争心;きょうそうしん;tinh thần cạnh tranh
+168|宇|VŨ|ウ||宇宙;うちゅう;vũ trụ
+169|宝|BẢO|ホウ|たから|宝くじ;たからくじ;vé số, xổ số // 宝石;ほうせき;đá quý
+170|宛|UYỂN|エン|あ・てる|宛てる;あてる;gửi, chuyển đến // 宛先;あてさき;địa chỉ người nhận
+171|宗|TÔNG|シュウ、ソウ||宗教;しゅうきょう;tôn giáo
+172|祭|TẾ|サイ|まつ・る、まつ・り|祭る;まつる;thờ cúng
+173|際|TẾ|サイ|きわ|窓際;まどぎわ;gần cửa sổ // 壁際;かべぎわ;gần tường // 間際;まぎわ;ngay trước khi, vào phút chót // 帰り際;かえりぎわ;lúc về, khi ra về // 寝際;ねぎわ;lúc chuẩn bị đi ngủ // 別れ際;わかれぎわ;lúc chia tay
+174|票|PHIẾU|ヒョウ||投票;とうひょう;bầu cử, bỏ phiếu // 投票率;とうひょうりつ;tỷ lệ bỏ phiếu
+175|標|TIÊU|ヒョウ||目標;もくひょう;mục tiêu // 標準;ひょうじゅん;tiêu chuẩn
+
+## c4-bai-1|Chương 4 · Bài 1
+176|旧|CỰU|キュウ||旧暦;きゅうれき;lịch cũ, âm lịch // 旧正月;きゅうしょうがつ;Tết Nguyên đán theo lịch cũ // 旧制度;きゅうせいど;hệ thống cũ, chế độ cũ
+177|旬|TUẦN|ジュン、シュン||初旬;しょじゅん;đầu tháng // 下旬;げじゅん;cuối tháng // 上旬;じょうじゅん;đầu tháng, mười ngày đầu tháng // 中旬;ちゅうじゅん;giữa tháng
+178|昇|THĂNG|ショウ|のぼ・る|昇る;のぼる;lên, tăng lên // 上昇;じょうしょう;tăng lên, lên cao // 急上昇;きゅうじょうしょう;tăng vọt, tăng nhanh
+179|更|CANH|コウ|さら、ふ・ける、ふ・かす|更ける;ふける;trở nên muộn, đêm khuya // 更新;こうしん;cập nhật, đổi mới // 変更;へんこう;thay đổi
+180|凍|ĐÔNG|トウ|こお・る、こご・える|凍る;こおる;đông cứng, đóng băng // 凍える;こごえる;lạnh cóng, bị đóng băng // 冷凍;れいとう;làm lạnh, đông lạnh
+181|乾|CAN|カン|かわ・く、かわ・かす|乾く;かわく;khô, ráo // 乾かす;かわかす;làm khô, phơi khô // 乾燥;かんそう;sự khô ráo, sự làm khô // 乾杯;かんぱい;cụng ly, chúc mừng
+182|署|THỰ|ショ||署名;しょめい;chữ ký // 部署;ぶしょ;phòng ban, bộ phận // 警察署;けいさつしょ;đồn cảnh sát // 消防署;しょうぼうしょ;trạm cứu hỏa // 税務署;ぜいむしょ;cục thuế
+183|著|TRỨ, TRƯỚC|チョ|あらわ・す、いちじる・しい|著しい;いちじるしい;nổi bật, rõ ràng // 著者;ちょしゃ;tác giả // 著書;ちょしょ;sách, tác phẩm
+184|緒|TỰ|ショ、チョ|お|内緒;ないしょ;bí mật, riêng tư
+185|鏡|KÍNH|キョウ|かがみ|顕微鏡;けんびきょう;kính hiển vi // 望遠鏡;ぼうえんきょう;kính thiên văn
+186|境|CẢNH|キョウ、ケイ|さかい|境;さかい;biên giới, ranh giới // 境界;きょうかい;ranh giới, biên giới // 国境;こっきょう;biên giới quốc gia // 境目;さかいめ;ranh giới, điểm phân chia // 心境;しんきょう;tâm trạng, cảm xúc
+187|憶|ỨC|オク||記憶;きおく;ký ức, trí nhớ
+188|億|ỨC|オク||一億;いちおく;một trăm triệu
+189|章|CHƯƠNG|ショウ||文章;ぶんしょう;bài văn, đoạn văn
+190|織|CHỨC|ショク、シキ|お・る|組織;そしき;tổ chức
+191|響|HƯỞNG|キョウ|ひび・く|響く;ひびく;vang vọng; ảnh hưởng // 影響;えいきょう;ảnh hưởng // 悪影響;あくえいきょう;ảnh hưởng xấu
+192|景|CẢNH|ケイ||景色;けしき;cảnh vật, phong cảnh // 情景;じょうけい;cảnh tượng, quang cảnh // 景気;けいき;tình hình kinh tế // 背景;はいけい;bối cảnh, nền tảng
+193|影|ẢNH|エイ|かげ|影;かげ;bóng, bóng dáng // 撮影;さつえい;quay phim, chụp ảnh // 影響;えいきょう;ảnh hưởng // 悪影響;あくえいきょう;ảnh hưởng xấu
+194|涼|LƯƠNG|リョウ|すず・しい、すず・む|涼しい;すずしい;mát mẻ
+195|就|TỰU|シュウ、ジュ|つ・く、つ・ける|就く;つく;bắt đầu, đảm nhiệm, làm công việc // 就任;しゅうにん;nhậm chức, lên chức // 就職率;しゅうしょくりつ;tỷ lệ có việc làm
+
+## c4-bai-2|Chương 4 · Bài 2
+196|寮|LIÊU|リョウ||寮;りょう;ký túc xá
+197|療|LIỆU|リョウ||医療;いりょう;y tế // 治療;ちりょう;chữa trị, điều trị
+198|僚|LIÊU|リョウ||同僚;どうりょう;đồng nghiệp
+199|巣|SÀO|ソウ|す|巣;す;tổ, ổ
+200|菓|QUẢ|カ||お菓子;おかし;kẹo, bánh ngọt // 洋菓子;ようがし;bánh, kẹo ngọt phương Tây // 和菓子;わがし;bánh, kẹo ngọt truyền thống Nhật Bản
+201|課|KHÓA|カ||課す;かす;giao, áp đặt // 課題;かだい;bài tập về nhà; chủ đề, đề tài; vấn đề; nhiệm vụ
+202|専|CHUYÊN|セン|もっぱ・ら|専門;せんもん;chuyên môn // 専用;せんよう;dành riêng, chuyên dụng // 専攻;せんこう;chuyên ngành // 専属;せんぞく;thuộc về, chuyên trách
+203|博|BÁC|ハク、バク||博士;はかせ;tiến sĩ, học giả // 博士;はくし;tiến sĩ, học giả (cách đọc khi đi cùng hoặc liên quan đến học vị) // 博物館;はくぶつかん;bảo tàng
+204|薄|BẠC|ハク|うす・い、うす・める、うす・まる、うす・らぐ、うす・れる|薄い;うすい;mỏng, nhạt // 薄暗い;うすぐらい;mờ, âm u // 薄明るい;うすあかるい;lờ mờ sáng // 薄める;うすめる;làm loãng, làm nhạt // 薄れる;うすれる;nhạt đi, phai nhạt // 薄っぺら;うすっぺら;mỏng manh, hời hợt // 薄味;うすあじ;vị nhạt
+205|憎|TĂNG|ゾウ|にく・む、にく・い、にく・らしい、にく・しみ|憎い;にくい;đáng ghét, căm ghét // 憎らしい;にくらしい;đáng ghét, làm người ta căm phẫn // 憎む;にくむ;ghét, căm thù
+206|贈|TẶNG|ゾウ、ソウ|おく・る|贈る;おくる;tặng quà
+207|層|TẰNG|ソウ||一層;いっそう;hơn nữa, càng thêm // 高層;こうそう;cao tầng // 高層マンショ;こうそうマンショ;ン chung cư cao tầng
+208|異|DỊ|イ|こと・なる|差異;さい;khác biệt, sự khác nhau // 異常;いじょう;bất thường, bất ổn // 異国;いこく;nước ngoài, quốc gia khác // 異色;いしょく;khác biệt, độc đáo // 異文化;いぶんか;văn hóa khác biệt // 異分野;いぶんや;lĩnh vực khác
+209|畳|ĐIỆP|ジョウ|たた・む、たたみ|畳む;たたむ;gấp, xếp lại // 畳;たたみ;chiếu tatami // 折り畳み傘;おりたたみがさ;ô gấp, ô du lịch // ～畳;～じょう;đơn vị đo diện tích, dùng cho các gian phòng kiểu Nhật
+210|鼻|TỊ|ビ|はな|鼻水;はなみず;nước mũi
+211|略|LƯỢC|リャク||略す;りゃくす;rút gọn, tóm tắt // 省略;しょうりゃく;lược bỏ, rút gọn // 簡略;かんりゃく;đơn giản hóa, giản lược // 戦略;せんりゃく;chiến lược
+212|畜|SÚC|チク||家畜;かちく;gia súc
+213|雷|LÔI|ライ|かみなり|雷;かみなり;sấm sét
+
+## c4-bai-3|Chương 4 · Bài 3
+214|童|ĐỒNG|ドウ|わらべ|児童;じどう;trẻ em, thiếu nhi // 童話;どうわ;truyện cổ tích, đồng thoại
+215|埋|MAI|マイ|う・める、う・まる、う・もれる|埋まる;うまる;bị chôn, bị lấp đầy // 埋める;うめる;chôn, lấp đầy
+216|福|PHÚC|フク||福;ふく;phúc, may mắn // 福祉;ふくし;phúc lợi
+217|幅|PHÚC|フク|はば|幅;はば;chiều rộng, bề rộng // 大幅;おおはば;rộng lớn, đáng kể
+218|副|PHÓ|フク||副詞;ふくし;trạng từ // 副作用;ふくさよう;tác dụng phụ // 副社長;ふくしゃちょう;phó giám đốc // 副大臣;ふくだいじん;phó bộ trưởng, thứ trưởng
+219|咲|TIẾU|ショウ|さ・く|咲く;さく;nở hoa
+220|叫|KHIẾU|キョウ|さけ・ぶ|叫ぶ;さけぶ;kêu la, la hét
+221|吐|THỔ|ト|は・く|吐く;はく;nôn, ói // 吐き気;はきけ;cảm giác buồn nôn
+222|占|CHIÊM, CHIẾM|セン|し・める、うらな・う|占い;うらない;bói toán, dự đoán // 占う;うらなう;bói, dự đoán // 占める;しめる;chiếm, nắm giữ // 独占;どくせん;độc chiếm, độc quyền
+223|含|HÀM|ガン|ふく・む、ふく・める|含む;ふくむ;bao gồm, chứa đựng // 含める;ふくめる;bao gồm
+224|環|HOÀN|カン||環境;かんきょう;môi trường, hoàn cảnh
+225|摘|TRÍCH|テキ|つ・む|指摘;してき;chỉ ra, chỉ trích
+226|滴|TÍCH|テキ|しずく、したた・る|滴る;したたる;rơi nhỏ giọt, rỏ xuống // 点滴;てんてき;truyền dịch; nhỏ giọt
+227|敵|ĐỊCH|テキ|かたき|敵;てき;kẻ thù, đối thủ // 素敵;すてき;đáng yêu, tuyệt vời, đẹp
+228|硬|NGẠNH|コウ|かた・い|硬い;かたい;cứng, rắn
+229|砂|SA|サ|すな|砂;すな;cát // 砂漠;さばく;sa mạc
+230|周|CHU|シュウ|まわ・り|周り;まわり;xung quanh, vây quanh // 周囲;しゅうい;vùng xung quanh, phạm vi, chu vi // 周辺;しゅうへん;khu vực xung quanh, vùng lân cận
+231|彫|ĐIÊU|チョウ|ほ・る|彫る;ほる;khắc, chạm // 彫刻;ちょうこく;điêu khắc
+232|距|CỰ|キョ||距離;きょり;khoảng cách, cự ly
+233|踊|DŨNG|ヨウ|おど・る、おど・り|踊る;おどる;nhảy, múa // 踊り;おどり;múa, điệu múa, điệu nhảy
+234|践|TIỄN|セン||実践;じっせん;thực tiễn, thực hành, áp dụng vào thực tế
+
+## c5-bai-1|Chương 5 · Bài 1
+235|居|CƯ|キョ|い・る|居眠り;いねむり;ngủ gật // 居心地;いごこち;cảm giác thoải mái khi ở đâu đó // 芝居;しばい;kịch, vở diễn // 同居;どうきょ;sống chung // 住居;じゅうきょ;nơi ở, chỗ ở
+236|展|TRIỂN|テン||発展;はってん;phát triển // 展示会;てんじかい;cuộc triển lãm, buổi trưng bày // 展覧会;てんらんかい;triển lãm, cuộc triển lãm
+237|属|THUỘC|ゾク||属す;ぞくす;thuộc về // 所属;しょぞく;sự thuộc về // 専属;せんぞく;chuyên trách // 付属;ふぞく;phụ thuộc, kèm theo // 金属;きんぞく;kim loại
+238|屈|KHUẤT|クツ||退屈;たいくつ;chán nản, buồn tẻ, nhàm chán
+239|掘|QUẬT|クツ|ほ・る|掘る;ほる;đào, cuốc
+240|堀|QUẬT||ほり|堀;ほり;hào, rãnh
+241|辛|TÂN|シン|から・い|辛い;からい;cay (mùi vị) // 辛い;つらい;đau đớn, khó khăn
+242|避|TỊ|ヒ|さ・ける|避ける;さける;tránh, né // 避難;ひなん;lánh nạn, sơ tán
+243|壁|BÍCH|ヘキ|かべ|壁;かべ;tường // 壁際;かべぎわ;gần tường, sát tường
+244|封|PHONG|フウ、ホウ||封筒;ふうとう;bao thư // 開封;かいふう;mở thư, mở bao thư
+245|掛|QUẢI||か・ける、か・かる、かかり|掛かる;かかる;tốn/mất; vướng vào; bị treo; bị ảnh hưởng/ phụ thuộc // 掛ける;かける;treo; đeo; ngồi; gọi điện; bỏ vào; làm tốn // 追い掛ける;おいかける;đuổi theo // 話し掛ける;はなしかける;nói chuyện, bắt chuyện // 取り掛かる;とりかかる;bắt đầu làm, bắt tay vào // 引っ掛かる;ひっかかる;bị mắc, bị vướng
+246|街|NHAI|ガイ、カイ|まち|街;まち;thành phố, khu phố // 街角;まちかど;góc phố // オフィス街;オフィスがい;khu văn phòng // 商店街;しょうてんがい;khu chợ, phố mua sắm // 住宅街;じゅうたくがい;khu dân cư
+247|至|CHÍ|シ|いた・る|至る;いたる;đến, đạt tới, đi đến
+248|致|TRÍ|チ|いた・す|一致;いっち;sự thống nhất, đồng nhất
+249|握|ÁC|アク|にぎ・る|握る;にぎる;nắm, bắt // 握手;あくしゅ;bắt tay
+250|超|SIÊU|チョウ|こ・える、こ・す|超過;ちょうか;vượt quá, quá mức
+251|越|VIỆT|エツ|こ・す、こ・える|引っ越し;ひっこし;chuyển nhà // 追い越す;おいこす;vượt qua, vượt lên // 乗り越す;のりこす;lỡ trạm, vượt qua điểm dừng
+252|趣|THÚ|シュ|おもむき|趣味;しゅみ;sở thích
+253|垂|THÙY|スイ|た・れる、た・らす|垂れる;たれる;rủ xuống; chảy xuống, chảy nhỏ giọt; trao/ban cho // 垂直;すいちょく;sự vuông góc, thẳng đứng
+254|睡|THỤY|スイ||睡眠;すいみん;giấc ngủ
+
+## c5-bai-2|Chương 5 · Bài 2
+255|殴|ẨU|オウ|なぐ・る|殴る;なぐる;đánh, đấm
+256|殺|SÁT|サツ、サイ、セツ|ころ・す|殺す;ころす;giết // 殺菌;さっきん;tiệt trùng, diệt khuẩn // 自殺;じさつ;tự sát
+257|殿|ĐIỆN|デン、テン|との、どの|殿;どの;ngài // 宮殿;きゅうでん;cung điện
+258|設|THIẾT|セツ|もう・ける|施設;しせつ;cơ sở, cơ sở vật chất // 設計;せっけい;thiết kế // 設置;せっち;cài đặt; thành lập // 設定;せってい;cài đặt, thiết lập
+259|皮|BÌ|ヒ|かわ|皮;かわ;da, vỏ // 皮膚;ひふ;da, lớp da // 皮肉;ひにく;mỉa mai, châm biếm
+260|破|PHÁ|ハ|やぶ・る、やぶ・れる|破る;やぶる;xé, làm rách, phá vỡ // 破れる;やぶれる;bị rách, bị hỏng // 破片;はへん;mảnh vỡ // 破産;はさん;phá sản
+261|被|BỊ|ヒ|こうむ・る|被害;ひがい;thiệt hại, tổn thất // 大被害;だいひがい;thiệt hại lớn
+262|腕|OẢN|ワン|うで|腕;うで;cánh tay, tay; kỹ năng
+263|肌|CƠ|キ|はだ|肌;はだ;da, làn da
+264|脂|CHI|シ|あぶら|脂肪;しぼう;mỡ
+265|背|BỐI|ハイ|せ、せい、そむ・く、そむ・ける|背負う;せおう;cõng, mang vác; gánh vác // 背景;はいけい;bối cảnh, nền tảng
+266|骨|CỐT|コツ|ほね|骨;ほね;xương // 骨折;こっせつ;gãy xương
+267|肩|KIÊN|ケン|かた|肩;かた;vai
+268|胸|HUNG|キョウ|むね、むな|胸;むね;ngực, lồng ngực
+269|脳|NÃO|ノウ||脳;のう;não // 頭脳;ずのう;trí tuệ
+270|悩|NÃO|ノウ|なや・む、なや・ます|悩む;なやむ;lo lắng, phiền muộn // 悩み;なやみ;nỗi lo, vấn đề, sự phiền muộn
+271|離|LY|リ|はな・れる、はな・す|離す;はなす;thả ra, tách ra // 引き離す;ひきはなす;kéo ra xa, tách rời // 離れる;はなれる;rời đi, tách ra // 活字離れ;かつじばなれ;sự giảm đọc sách, không đọc sách // 現実離れ;げんじつばなれ;thoát ly thực tế, xa rời thực tế
+272|誰|THÙY|スイ|だれ|誰か;だれか;ai đó
+273|稚|TRĨ|チ||幼稚;ようち;ấu trĩ, chưa trưởng thành
+
+## c5-bai-3|Chương 5 · Bài 3
+274|勧|KHUYẾN|カン|すす・める|お勧め;おすすめ;sự giới thiệu, khuyến nghị // 勧める;すすめる;khuyên, đề nghị // 勧誘;かんゆう;mời gọi, dụ dỗ
+275|権|QUYỀN|ケン、ゴン||権利;けんり;quyền lợi, quyền hạn
+276|濯|TRẠC|タク||洗濯機;せんたくき;máy giặt // 洗濯物;せんたくもの;quần áo giặt, đồ giặt
+277|焦|TIÊU|ショウ|こ・げる、こ・がす、こ・がれる、あせ・る|焦げる;こげる;bị cháy, bị khê // 焦る;あせる;hoảng hốt, vội vã // 焦点;しょうてん;tiêu điểm, trọng tâm
+278|準|CHUẨN|ジュン||基準;きじゅん;tiêu chuẩn, chuẩn mực // 水準;すいじゅん;mức độ, tiêu chuẩn // 標準;ひょうじゅん;tiêu chuẩn, chuẩn mực // 高水準;こうすいじゅん;mức độ cao, tiêu chuẩn cao // 準決勝;じゅんけっしょう;bán kết // 準優勝;じゅんゆうしょう;giải nhì, á quân
+279|携|HUỀ|ケイ|たずさ・える、たずさ・わる|携帯電話;けいたいでんわ;điện thoại di động
+280|雇|CỐ|コ|やと・う|雇う;やとう;thuê mướn
+281|催|THÔI|サイ|もよお・す|催し;もよおし;sự kiện, buổi lễ // 開催;かいさい;tổ chức, khai mạc
+282|護|HỘ|ゴ||介護;かいご;chăm sóc, điều dưỡng bệnh nhân // 看護;かんご;điều dưỡng // 看護師;かんごし;y tá, điều dưỡng viên // 保護者;ほごは;người giám hộ // 弁護士;べんごし;luật sư
+283|穫|HOẠCH|カク||収穫;しゅうかく;thu hoạch, gặt hái
+284|暮|MỘ|ボ|く・れる、く・らす|暮らす;くらす;sống, sinh sống // 暮らし;くらし;cuộc sống, sinh hoạt // 一人暮らし;ひとりぐらし;sống một mình // 暮れ;くれ;hoàng hôn; cuối
+285|荒|HOANG|コウ|あら・い、あ・らす、あ・れる|荒い;あらい;thô bạo, dữ dội, khốc liệt
+286|芸|NGHỆ, VÂN|ゲイ||工芸;こうげい;nghệ thuật thủ công // 芸能界;げいのうかい;giới giải trí
+287|並|TỊNH|ヘイ|なみ、なら・ぶ、なら・べる、なら・びに|並ぶ;ならぶ;xếp hàng, đứng thành hàng; ngang hàng // 並べる;ならべる;sắp xếp, sắp đặt; bày ra // 並木;なみき;hàng cây // 立ち並ぶ;たちならぶ;đứng thành hàng, xếp thành hàng
+288|僕|BỘC|ボク||僕;ぼく;tôi, mình
+289|敬|KÍNH|ケイ|うやま・う|敬う;うやまう;tôn trọng, kính trọng // 敬意;けいい;lòng kính trọng, sự tôn kính, sự tôn trọng // 敬語;けいご;kính ngữ // 尊敬;そんけい;tôn kính, kính trọng
+290|警|CẢNH|ケイ||警告;けいこく;cảnh báo // 警備;けいび;bảo vệ, an ninh // 警察署;けいさつしょ;đồn cảnh sát
+291|驚|KINH|キョウ|おどろ・く、おどろ・かす|驚く;おどろく;ngạc nhiên, kinh ngạc, bất ngờ // 驚き;おどろき;sự ngạc nhiên, sự kinh ngạc, sự bất ngờ // 驚かす;おどろかす;làm cho ngạc nhiên, làm kinh ngạc, làm bất ngờ
+
+## c6-bai-1|Chương 6 · Bài 1
+292|牧|MỤC|ボク|まき|牧場;ぼくじょう;nông trại, trang trại chăn nuôi
+293|攻|CÔNG|コウ|せ・める|攻める;せめる;tấn công // 攻撃;こうげき;tấn công, công kích // 専攻;せんこう;chuyên ngành
+294|放|PHÓNG|ホウ|はな・す、はな・つ、はな・れる、ほう・る|放す;はなす;thả, buông // 放れる;はなれる;thoát ra, được thả ra // 放り出す;ほうりだす;ném ra, đẩy ra, bỏ cuộc // 解放;かいほう;giải phóng, giải thoát // 放棄;ほうき;từ bỏ, bỏ rơi // 開放感;かいほうかん;cảm giác tự do, thoải mái // 食べ放題;たべほうだい;ăn tự do, ăn thoải mái
+295|激|KÍCH, KHÍCH|ゲキ|はげ・しい|激しい;はげしい;mãnh liệt, quyết liệt // 刺激;しげき;kích thích
+296|徹|TRIỆT|テツ||徹夜;てつや;thức suốt đêm // 徹底的;てっていてき;triệt để, hoàn toàn
+297|徴|TRƯNG|チョウ||特徴;とくちょう;đặc điểm, đặc trưng // 象徴的;しょうちょうてき;biểu tượng, tượng trưng
+298|衛|VỆ|エイ||衛生;えいせい;vệ sinh // 衛星;えいせい;vệ tinh // 人工衛星;じんこうえいせい;vệ tinh nhân tạo
+299|往|VÃNG|オウ||往復;おうふく;khứ hồi // 往来;おうらい;đường phố; sự qua lại
+300|従|TÒNG, TÙNG|ジュウ、ショウ、ジュ|したが・う、したが・える|従う;したがう;tuân theo, vâng lời // 服従;ふくじゅう;phục tùng, tuân lệnh // 従業員;じゅうぎょういん;nhân viên
+301|縦|TUNG|ジュウ|たて|縦書き;たてがき;viết dọc, viết theo chiều dọc // 縦;たて;chiều dọc, hàng dọc
+302|兼|KIÊM|ケン|か・ねる|兼ねる;かねる;kiêm, kết hợp; không thể
+303|謙|KHIÊM|ケン||謙遜;けんそん;khiêm nhường, khiêm tốn // 謙虚;けんきょ;khiêm tốn, nhún nhường
+304|嫌|HIỀM|ケン、ゲン|きら・う、いや|嫌う;きらう;ghét, không thích // 嫌がる;いやがる;ghét, không thích ai đó làm điều gì // 好き嫌い;すききらい;thích và không thích // 機嫌;きげん;tâm trạng, sắc mặt
+305|姓|TÍNH|セイ、ショウ||旧姓;きゅうせい;họ cũ, họ thời con gái
+306|妊|NHÂM|ニン||妊娠;にんしん;mang thai // 妊婦;にんぷ;thai phụ
+307|宴|YẾN|エン||宴会;えんかい;tiệc, bữa tiệc
+308|宙|TRỤ|チュウ||宇宙;うちゅう;vũ trụ
+309|届|GIỚI|ケイ|とど・く、とど・ける|届く;とどく;đến, tới, được chuyển đến // 届ける;とどける;gửi đến, chuyển đến
+310|抽|TRỪU|チュウ||抽選;ちゅうせん;rút thăm, xổ số // 抽象的;ちゅうしょうてき;xa vời, một cách trừu tượng
+
+## c6-bai-2|Chương 6 · Bài 2
+311|暴|BẠO|ボウ、バク|あば・く、あば・れる|暴く;あばく;vạch trần, phơi bày // 暴れる;あばれる;nổi giận, làm ầm ĩ // 暴行;ぼうこう;hành hung, tấn công // 暴力;ぼうりょく;bạo lực // 乱暴;らんぼう;thô bạo, cục cằn
+312|爆|BỘC, BẠO|バク||爆発;ばくはつ;nổ, vụ nổ
+313|灯|ĐĂNG|トウ|ひ|電灯;でんとう;đèn điện // 灯台;とうだい;hải đăng
+314|燥|TÁO|ソウ||乾燥;かんそう;sự khô, làm khô
+315|災|TAI|サイ|わざわ・い|防災;ぼうさい;phòng chống thảm họa, phòng chống thiên tai // 火災;かさい;hỏa hoạn, vụ cháy // 災害;さいがい;thảm họa, thiên tai // 災難;さいなん;tai nạn, rủi ro
+316|灰|HÔI|カイ|はい|灰;はい;tro // 灰色;はいいろ;màu xám
+317|炭|THÁN|タン|すみ|炭;すみ;than // 二酸化炭素;にさんかたんそ;carbon dioxide, khí CO2
+318|缶|PHỮU|カン||缶;かん;lon, hộp kim loại // 缶詰;かんづめ;đồ hộp, thực phẩm đóng hộp
+319|崩|BĂNG|ホウ|くず・れる、くず・す|崩す;くずす;phá vỡ, làm đổ // 崩れる;くずれる;bị sụp đổ, bị hỏng
+320|岸|NGẠN|ガン|きし|岸;きし;bờ, bãi
+321|端|ĐOAN|タン|はし、は、はた|端;はし;đầu, cạnh, mép // 先端;せんたん;mũi nhọn, rìa bên ngoài; đi đầu, tiên tiến
+322|粒|LẠP|リュウ|つぶ|粒;つぶ;hạt, viên, hạt nhỏ
+323|粉|PHẤN|フン|こ、こな|粉;こな;bột, phấn // 花粉症;かふんしょう;dị ứng phấn hoa
+324|精|TINH|セイ、ショウ||精神;せいしん;tinh thần, tâm trí // 精いっぱい;せいいっぱい;hết sức, hết mình // 精々;せいぜい;tối đa, nhiều nhất
+325|粧|TRANG|ショウ||化粧;けしょう;trang điểm // 化粧品;けしょうひん;mỹ phẩm
+326|季|QUÝ|キ||季節;きせつ;mùa, mùa trong năm // 四季;しき;bốn mùa
+327|香|HƯƠNG|コウ、キョウ|か、かお・り、かお・る|香り;かおり;hương, mùi thơm // 香水;こうすい;nước hoa
+328|稼|GIÁ|カ|かせ・ぐ|稼ぐ;かせぐ;kiếm tiền, làm việc để kiếm sống
+329|委|ỦY|イ|ゆだ・ねる|委員;いいん;thành viên ủy ban // 委任状;いにんじょう;giấy ủy quyền
+330|秀|TÚ|シュウ|ひい・でる|優秀;ゆうしゅう;xuất sắc, ưu tú
+331|誘|DỤ|ユウ|さそ・う|誘う;さそう;mời, rủ
+
+## c6-bai-3|Chương 6 · Bài 3
+332|証|CHỨNG|ショウ||証拠;しょうこ;chứng cứ // 保証;ほしょう;bảo lãnh, bảo đảm // 保証金;ほしょうきん;tiền bảo lãnh, tiền đặt cọc // 暗証番号;あんしょうばんごう;mã PIN, mật khẩu // 身分証明書;みぶんしょうめいしょ;chứng minh thư // 健康保険証;けんこうほけんしょう;thẻ bảo hiểm y tế
+333|症|CHỨNG|ショウ||症状;しょうじょう;triệu chứng // 花粉症;かふんしょう;dị ứng phấn hoa // 熱中症;ねっちゅうしょう;say nắng, kiệt sức vì nhiệt // 炎症;えんしょう;viêm, sưng tấy // 後遺症;こういしょう;di chứng, hậu quả sau khi bệnh
+334|整|CHỈNH|セイ|ととの・える、ととの・う|整う;ととのう;được chuẩn bị, sắp xếp // 整える;ととのえる;chuẩn bị, sắp xếp, điều chỉnh // 整備;せいび;bảo dưỡng, sửa chữa // 調整;ちょうせい;điều chỉnh, điều hòa
+335|祉|CHỈ|シ||福祉;ふくし;phúc lợi
+336|肯|KHẲNG|コウ||肯定;こうてい;khẳng định // 肯定的;こうていてき;quả quyết, khẳng định
+337|渋|SÁP|ジュウ、シュウ|しぶ、しぶ・い、しぶ・る|渋い;しぶい;vị chát, đắng; khó chịu, cau có // 渋滞;じゅうたい;tắc nghẽn, ùn tắc
+338|歳|TUẾ|サイ、セイ||万歳;ばんざい;vạn tuế, sống lâu
+339|盛|THỊNH|セイ、ジョウ|も・る、さか・る、さか・ん|盛ん;さかん;thời hoàng kim; phổ biến, thịnh hành; mãnh liệt, sôi nổi // 繁盛;はんじょう;phồn vinh, thịnh vượng, phát đạt // 育ち盛り;そだちざかり;giai đoạn phát triển, độ tuổi đang lớn // 食べ盛り;たべざかり;thời kỳ ăn nhiều, tuổi ăn nhiều // 働き盛り;はたらきざかり;thời kỳ độ tuổi lao động chính, đỉnh cao sự nghiệp // 盛り上がる;もりあがる;tăng lên, sôi động
+340|城|THÀNH|ジョウ|しろ|城;しろ;lâu đài, thành
+341|武|VŨ|ブ、ム||武器;ぶき;vũ khí // 武士;ぶし;võ sĩ, chiến binh
+342|域|VỰC|イキ||地域;ちいき;khu vực, vùng
+343|裁|TÀI|サイ|さば・く、た・つ|裁判;さいばん;phiên tòa, xét xử // 裁判所;さいばんしょ;tòa án
+344|我|NGÃ|ガ|われ、わ|我々;われわれ;chúng tôi, chúng ta // 我慢;がまん;chịu đựng, nhẫn nại // 我慢強い;がまんづよい;chịu đựng giỏi, kiên nhẫn // 怪我;けが;vết thương, bị thương
+345|義|NGHĨA|ギ||意義;いぎ;ý nghĩa, ý tứ // 義務;ぎむ;nghĩa vụ, bổn phận // 主義;しゅぎ;chủ nghĩa // 講義;こうぎ;bài giảng, buổi giảng dạy
+346|儀|NGHI|ギ||お辞儀;おじぎ;cúi chào, chào hỏi // 儀式;ぎしき;nghi lễ, lễ nghi // 礼儀;れいぎ;lễ phép, phép tắc // 礼儀正しい;れいぎただしい;lễ phép, có phép tắc, lịch sự
+347|詳|TƯỜNG|ショウ|くわ・しい|詳しい;くわしい;chi tiết, tường tận // 詳細;しょうさい;chi tiết, tỉ mỉ
+348|群|QUẦN|グン|む・れる、む・れ、むら|群れ;むれ;đàn, bầy, nhóm
+349|鮮|TIÊN|セン|あざ・やか|鮮やか;あざやか;rực rỡ, sáng sủa // 新鮮;しんせん;tươi, tươi mới, mới mẻ
+350|善|THIỆN|ゼン|よ・い|善良;ぜんりょう;lương thiện, tốt bụng
+
+## c7-bai-1|Chương 7 · Bài 1
+351|仲|TRỌNG|チュウ|なか|仲良い;なかよい;mối quan hệ tốt, thân thiết // 仲良し;なかよし;bạn bè thân thiết, người bạn tốt // 仲直り;なかなおり;hòa giải, làm lành // 仲間;なかま;bạn bè, đồng đội
+352|串|XUYẾN|カン|くし|串焼き;くしやき;xiên nướng
+353|患|HOẠN|カン|わずら・う|患者;かんじゃ;bệnh nhân
+354|融|DUNG|ユウ||金融;きんゆう;tài chính
+355|騒|TAO|ソウ|さわ・ぐ|騒ぐ;さわぐ;làm ồn, làm ầm ĩ // 大騒ぎ;おおさわぎ;ồn ào, ầm ĩ // 騒々しい;そうぞうしい;ồn ào, ầm ĩ // 騒音;そうおん;tiếng ồn
+356|嵐|LAM|ラン|あらし|嵐;あらし;bão, giông tố
+357|触|XÚC|ショク|ふ・れる、さわ・る|触る;さわる;chạm vào, sờ // 触れる;ふれる;chạm vào, tiếp xúc, đề cập
+358|布|BỐ|フ|ぬの|布;ぬの;vải // 座布団;ざぶとん;chiếu, đệm ngồi // 配布;はいふ;phân phát // 分布;ぶんぷ;phân bố
+359|怖|BỐ|フ|こわ・い|怖い;こわい;sợ, đáng sợ // 怖がる;こわがる;sợ hãi, hoảng sợ // 恐怖;きょうふ;nỗi sợ, sự kinh hoàng
+360|希|HI|キ||希望;きぼう;hy vọng, mong muốn // 希望者;きぼうしゃ;người mong muốn, ứng viên
+361|帳|TRƯỚNG|チョウ||手帳;てちょう;sổ tay, cuốn sổ // 通帳;つうちょう;sổ tài khoản ngân hàng
+362|帽|MẠO|ボウ||帽子;ぼうし;mũ, nón
+363|帯|ĐỚI|タイ|お・びる、おび|帯;おび;dải, đai, đai lưng // 地帯;ちたい;vùng, khu vực // 熱帯;ねったい;vùng nhiệt đới // 包帯;ほうたい;băng vết thương
+364|衣|Y|イ|ころも|衣服;いふく;quần áo // 衣装;いしょう;trang phục, y phục // 衣料品;いりょうひん;sản phẩm may mặc // 浴衣;ゆかた;yukata, áo kimono mùa hè
+365|依|Ỷ|イ、エ||依頼;いらい;yêu cầu, nhờ vả
+366|補|BỔ|ホ|おぎな・う|補う;おぎなう;bổ sung, đền bù // 候補;こうほ;dự khuyết, ứng cử // 補助;ほじょ;hỗ trợ, trợ cấp // 補正;ほせい;sửa chữa, điều chỉnh
+367|壊|HOẠI|カイ|こわ・す、こわ・れる|壊す;こわす;làm hỏng, phá vỡ // 壊れる;こわれる;bị hỏng, bị vỡ
+368|装|TRANG|ソウ、ショウ|よそお・う|服装;ふくそう;trang phục, cách ăn mặc // 衣装;いしょう;y phục, trang phục // 包装;ほうそう;bao bì, sự đóng gói // 装置;そうち;thiết bị, dụng cụ
+369|袋|ĐẠI|タイ|ふくろ|袋;ふくろ;túi, bao // 手袋;てぶくろ;găng tay // 紙袋;かみぶくろ;túi giấy
+370|製|CHẾ|セイ||製作;せいさく;sản xuất, chế tạo // 製造;せいぞう;sản xuất, chế tạo // 木製;もくせい;làm bằng gỗ // 乳製品;にゅうせいひん;sản phẩm từ sữa
+
+## c7-bai-2|Chương 7 · Bài 2
+371|祖|TỔ|ソ||先祖;せんぞ;tổ tiên // 祖父;そふ;ông // 祖母;そぼ;bà
+372|祈|KỲ|キ|いの・る|祈る;いのる;cầu nguyện
+373|祝|CHÚC|シュク、シュウ|いわ・う|祝う;いわう;chúc mừng, kỷ niệm // お祝い;おいわい;lễ kỷ niệm, quà chúc mừng // 祝日;しゅくじつ;ngày lễ
+374|却|KHƯỚC|キャク||返却;へんきゃく;trả lại, hoàn trả
+375|即|TỨC|ソク||即座;そくざ;ngay lập tức, tức thì
+376|節|TIẾT|セツ、セチ|ふし|節約;せつやく;tiết kiệm // 季節;きせつ;mùa, mùa trong năm // 調節;ちょうせつ;điều chỉnh, điều tiết
+377|符|PHÙ|フ||切符;きっぷ;vé
+378|筆|BÚT|ヒツ|ふで|筆者;ひっしゃ;tác giả, người viết // 筆記;ひっき;viết, ghi chép
+379|築|TRÚC|チク|きず・く|築く;きずく;xây dựng, tạo dựng // 建築;けんちく;kiến trúc, xây dựng
+380|管|QUẢN|カン|くだ|管理;かんり;quản lý // 管理下;かんりか;dưới sự quản lý
+381|筒|ĐỒNG|トウ|つつ|封筒;ふうとう;bao thư, phong bì
+382|策|SÁCH|サク||対策;たいさく;biện pháp, đối sách
+383|簡|GIẢN|カン||簡単;かんたん;đơn giản, dễ dàng // 簡略;かんりゃく;rút gọn, đơn giản hóa // 簡潔;かんけつ;ngắn gọn, súc tích
+384|籍|TỊCH|セキ||在籍;ざいせき;đang ghi danh, hiện có trong danh sách // 書籍;しょせき;sách vở, tài liệu // 国籍;こくせき;quốc tịch // 多国籍;たこくせき;đa quốc tịch
+385|範|PHẠM|ハン||範囲;はんい;phạm vi, khu vực // 模範;もはん;hình mẫu, gương mẫu
+386|犯|PHẠM|ハン|おか・す|犯す;おかす;phạm, vi phạm // 犯罪;はんざい;tội phạm, tội ác // 防犯;ぼうはん;phòng chống tội phạm // 犯人;はんにん;kẻ phạm tội, thủ phạm
+387|猫|MIÊU|ビョウ|ねこ|猫;ねこ;con mèo
+388|狭|HIỆP|キョウ|せま・い、せば・める、せば・まる|狭い;せまい;hẹp, chật
+389|央|ƯƠNG|オウ||中央;ちゅうおう;trung tâm, trung ương
+390|状|TRẠNG|ジョウ||現状;げんじょう;tình hình hiện tại // 状況;じょうきょう;tình hình, hoàn cảnh // 状態;じょうたい;trạng thái, tình trạng // 症状;しょうじょう;triệu chứng // 案内状;あんないじょう;thư mời, thư hướng dẫn // クリーム状;クリームじょう;dạng kem, dạng như kem
+391|寄|KÍ|キ|よ・る、よ・せる|寄せる;よせる;gửi; tập trung lại; đến gần; dựa vào // 押し寄せる;おしよせる;ồ ạt kéo đến, đổ dồn // 立ち寄る;たちよる;ghé qua // 近寄る;ちかよる;tiến gần, đến gần // 持ち寄る;もちよる;mang đến, mang theo để tụ lại // 年寄り;としより;người già // 寄付;きふ;tặng, đóng góp
+
+## c7-bai-3|Chương 7 · Bài 3
+392|冊|SÁCH|サツ、サク||～冊;～さつ;đơn vị đếm sách
+393|再|TÁI|サイ、サ|ふたた・び|再び;ふたたび;một lần nữa, lại // 再会;さいかい;tái ngộ, gặp lại // 再開;さいかい;mở lại, bắt đầu lại // 再提出;さいていしゅつ;nộp lại, gửi lại
+394|典|ĐIỂN|テン||古典;こてん;cổ điển, tác phẩm cổ điển // 典型的;てんけいてき;đặc trưng, điển hình
+395|豊|PHONG|ホウ|ゆた・か|豊か;ゆたか;phong phú, giàu có
+396|農|NÔNG|ノウ||農家;のうか;nông dân // 農業;のうぎょう;nông nghiệp // 農作物;のうさくぶつ;sản phẩm nông nghiệp, nông sản // 農薬;のうやく;thuốc trừ sâu
+397|濃|NÙNG|ノウ|こ・い|濃い;こい;đậm, đặc // 濃度;のうど;nồng độ // 濃厚;のうこう;đậm đà, đậm đặc
+398|振|CHẤN|シン|ふ・る、ふ・るう、ふ・れる|振る舞う;ふるまう;cư xử, hành xử // 身振り;みぶり;cử chỉ, điệu bộ // 振り返る;ふりかえる;nhìn lại, quay đầu lại // 振り込む;ふりこむ;chuyển khoản
+399|震|CHẤN|シン|ふる・う、ふる・える|震える;ふるえる;run rẩy, rung động // 地震;じしん;động đất
+400|臣|THẦN|シン、ジン||大臣;だいじん;bộ trưởng // 副大臣;ふくだいじん;phó bộ trưởng, thứ trưởng
+401|蔵|TÀNG|ゾウ|くら|冷蔵庫;れいぞうこ;tủ lạnh // 貯蔵;ちょぞう;lưu trữ, bảo quản
+402|臓|TẠNG|ゾウ||心臓;しんぞう;tim
+403|堅|KIÊN|ケン|かた・い|堅実;けんじつ;vững chắc, chắc chắn; thiết thực
+404|緊|KHẨN|キン||緊張;きんちょう;căng thẳng, lo lắng // 緊張感;きんちょうかん;cảm giác căng thẳng
+405|賢|HIỀN|ケン|かしこ・い|賢い;かしこい;thông minh, sáng suốt // 賢明;けんめい;khôn ngoan, sáng suốt
+406|掃|TẢO|ソウ|は・く|掃く;はく;quét, lau // 清掃;せいそう;vệ sinh, dọn dẹp // 大掃除;おおそうじ;tổng vệ sinh
+407|侵|XÂM|シン|おか・す|侵す;おかす;xâm phạm, xâm lấn // 侵入;しんにゅう;xâm nhập
+408|寝|TẨM|シン|ね・る、ね・かす|寝る;ねる;ngủ // 寝付きが悪い;ねつきがわるい;khó ngủ // 寝不足;ねぶそく;thiếu ngủ // 寝際;ねぎわ;lúc sắp ngủ, lúc chợp mắt // 寝室;しんしつ;phòng ngủ
+409|販|PHIẾN|ハン||販売;はんばい;bán hàng, việc bán
+410|財|TÀI|ザイ、サイ||財布;さいふ;ví tiền // 財産;ざいさん;tài sản
+
+## c8-bai-1|Chương 8 · Bài 1
+411|片|PHIẾN|ヘン|かた|片方;かたほう;một bên, một phía // 破片;はへん;mảnh vỡ
+412|版|BẢN|ハン||出版;しゅっぱん;xuất bản // 英語版;えいごばん;phiên bản tiếng Anh // 劇場版;げきじょうばん;phiên bản chiếu rạp // 限定版;げんていばん;phiên bản giới hạn
+413|看|KHÁN|カン||看護;かんご;điều dưỡng, chăm sóc // 看病;かんびょう;chăm sóc bệnh nhân // 看護師;かんごし;y tá, điều dưỡng viên // 看板;かんばん;biển hiệu
+414|省|TỈNH|セイ、ショウ|はぶ・く、かえり・みる|省く;はぶく;loại bỏ, cắt bỏ // 省略;しょうりゃく;rút gọn, lược bỏ // 反省;はんせい;tự kiểm điểm, phản tỉnh // 帰省;きせい;về quê, về thăm nhà
+415|眼|NHÃN|ガン、ゲン|まなこ|眼科;がんか;khoa mắt // 眼鏡;めがね/がんきょう;kính mắt
+416|限|HẠN|ゲン|かぎ・る|限る;かぎる;giới hạn, hạn chế // 限度;げんど;giới hạn, mức độ // 制限;せいげん;hạn chế // 期限;きげん;thời hạn // 賞味期限;しょうみきげん;hạn sử dụng (đây là hạn để sử dụng, thưởng thức đồ ăn, uống lúc còn hương vị ngon nhất) // 期限切れ;きげんぎれ;hết hạn // 無限;むげん;vô hạn // 限定版;げんていばん;phiên bản giới hạn
+417|防|PHÒNG|ボウ|ふせ・ぐ|防ぐ;ふせぐ;ngăn ngừa, phòng tránh // 防止;ぼうし;ngăn chặn, phòng chống // 防犯;ぼうはん;phòng chống tội phạm // 防災;ぼうさい;phòng chống thảm họa, thiên tai // 消防署;しょうぼうしょ;trạm cứu hỏa // 消防団;しょうぼうだん;đội cứu hỏa tình nguyện
+418|隅|NGUNG|グウ|すみ|隅;すみ;góc, xó // 隅々;すみずみ;từng ngóc nghách, khắp mọi nơi
+419|除|TRỪ|ジョ、ジ|のぞ・く|除く;のぞく;loại bỏ, loại trừ // 削除;さくじょ;xóa bỏ, loại bỏ // 掃除;そうじ;dọn dẹp, vệ sinh // 掃除機;そうじき;máy hút bụi
+420|隠|ẨN|イン|かく・す、かく・れる|隠す;かくす;giấu, che giấu // 隠れる;かくれる;ẩn nấp, trốn
+421|隣|LÂN|リン|とな・る、となり|隣;となり;hàng xóm, bên cạnh
+422|迷|MÊ|メイ|まよ・う|迷信;めいしん;mê tín // 迷路;めいろ;mê cung, mê lộ // 迷惑行為;めいわくこうい;hành vi gây phiền phức
+423|述|THUẬT|ジュツ|の・べる|述べる;のべる;trình bày, diễn tả, nói ra
+424|途|ĐỒ|ト||途方;とほう;cách thức, phương pháp // 用途;ようと;công dụng, mục đích sử dụng // 途中;とちゅう;giữa chừng, dọc đường // 途端;とたん;ngay khi, vừa mới
+425|造|TẠO|ゾウ|つく・る|造る;つくる;làm, tạo ra // 改造;かいぞう;cải tạo, sửa đổi // 構造;こうぞう;cấu trúc, kết cấu // 創造;そうぞう;sáng tạo
+426|延|DUYÊN|エン|の・びる、の・べる、の・ばす|延びる;のびる;kéo dài, giãn ra, được kéo dài // 延ばす;のばす;kéo dài, làm cho dài ra, trì hoãn // 延期;えんき;hoãn, trì hoãn // 遅延;ちえん;trì hoãn, chậm trễ
+427|誕|ĐẢN|タン||誕生日;たんじょうび;sinh nhật
+428|絞|GIẢO|コウ|しぼ・る、し・める、し・まる|絞る;しぼる;vắt, siết chặt; tập trung
+429|較|GIÁC|カク||比較;ひかく;so sánh
+430|効|HIỆU|コウ|き・く|効く;きく;có tác dụng, có hiệu quả // 効果;こうか;hiệu quả // 効果的;こうかてき;có hiệu quả, hiệu quả // 逆効果;ぎゃくこうか;hiệu quả ngược lại, phản tác dụng
+
+## c8-bai-2|Chương 8 · Bài 2
+431|構|CẤU|コウ|かま・う、かま・える|構う;かまう;quan tâm, để ý, chăm sóc // 構成;こうせい;cấu thành, cấu tạo // 構造;こうぞう;cấu trúc, kết cấu
+432|購|CẤU|コウ||購入;こうにゅう;mua, sắm, mua sắm
+433|講|GIẢNG|カン||休講;きゅうこう;nghỉ học, hủy buổi học // 講演;こうえん;bài giảng, thuyết trình // 講座;こうざ;khóa học, lớp học
+434|軒|HIÊN|ケン|のき|軒;のき;mái hiên
+435|庫|KHỐ|コ、ク||金庫;きんこ;két sắt // 倉庫;そうこ;kho, nhà kho
+436|軍|QUÂN|グン||軍隊;ぐんたい;quân đội
+437|輩|BỐI|ハイ||後輩;こうはい;hậu bối, đàn em, người vào sau
+438|舟|CHU|シュウ|ふね、ふな|舟;ふね;thuyền
+439|航|HÀNG|コウ||欠航;けっこう;hủy chuyến bay // 航空;こうくう;hàng không
+440|飾|SỨC|ショク|かざ・る|飾り;かざり;đồ trang trí // 飾る;かざる;trang trí
+441|飼|TỰ|シ|か・う|飼う;かう;nuôi (động vật) // 飼い主;かいぬし;chủ nuôi
+442|養|DƯỠNG|ヨウ|やしな・う|教養;きょうよう;có nền tảng giáo dục, có học thức // 養成;ようせい;đào tạo, bồi dưỡng
+443|導|ĐẠO|ドウ|みちび・く|導く;みちびく;dẫn dắt, chỉ đạo // 指導;しどう;hướng dẫn, chỉ đạo
+444|射|XẠ|シャ|い・る|注射;ちゅうしゃ;tiêm, chích // 発射;はっしゃ;phóng, bắn
+445|謝|TẠ|シャ|あやま・る|謝る;あやまる;xin lỗi, tạ lỗi // 感謝;かんしゃ;biết ơn, cảm ơn
+446|鉱|KHOÁNG|コウ||鉱物;こうぶつ;khoáng vật, khoáng sản
+447|針|CHÂM|シン|はり|針;はり;cái kim
+448|銅|ĐỒNG|ドウ||銅メダル;どうメダル;huy chương đồng
+449|鈍|ĐỘN|ドン|にぶ・い、にぶ・る|鈍い;にぶい;cùn, chậm, lờ đờ // 鈍感;どんかん;vô cảm, thiếu nhạy cảm
+450|革|CÁCH|カク|かわ|革製;かわせい;làm bằng da
+451|靴|NGOA|カ|くつ|靴;くつ;giày // 靴下;くつした;vớ, tất
+
+## c9-bai-1|Chương 9 · Bài 1
+452|抱|BÃO|ホウ|だ・く、いだ・く、かか・える|抱く;だく/いだく;ôm, ôm ấp // 抱える;かかえる;mang, vác, chịu đựng
+453|泡|PHAO|ホウ|あわ|泡;あわ;bong bóng, bọt
+454|砲|PHÁO|ホウ||鉄砲;てっぽう;súng, khẩu súng
+455|巻|QUYỂN|カン|ま・く、まき|巻く;まく;cuốn, quấn // 巻き込む;まきこむ;kéo vào, cuốn vào
+456|底|ĐỂ|テイ|そこ|底;そこ;đáy // 奥底;おくそこ;sâu thẳm, tận cùng // 到底;とうてい;hoàn toàn, tuyệt đối (thường dùng với phủ định) // 徹底的;てっていてき;triệt để, hoàn toàn
+457|庭|ĐÌNH|テイ|にわ|庭;にわ;vườn // 庭園;ていえん;vườn hoa, khu vườn // 家庭;かてい;gia đình, hộ gia đình // 家庭用;かていよう;dành cho gia đình
+458|庁|SẢNH|チョウ||気象庁;きしょうちょう;cơ quan khí tượng, cục khí tượng
+459|労|LAO|ロウ||疲労;ひろう;mệt mỏi, kiệt sức // 労働;ろうどう;lao động // 苦労;くろう;khó khăn, vất vả
+460|劣|LIỆT|レツ|おと・る|劣る;おとる;kém, thua kém
+461|勇|DŨNG|ユウ|いさ・む|勇ましい;いさましい;dũng cảm, anh hùng // 勇気;ゆうき;dũng khí, can đảm
+462|勢|THẾ|セイ|いきお・い|大勢;おおぜい;đám đông, nhiều người // 勢い;いきおい;khí thế, sức mạnh, xu hướng // 姿勢;しせい;tư thế, thái độ
+463|易|DỊCH|イ、エキ|やさ・しい|易い;やすい;dễ dàng, đơn giản // 安易;あんい;dễ dàng, đơn giản // 貿易;ぼうえき;thương mại
+464|湯|THANG|トウ|ゆ|お湯;おゆ;nước nóng // 湯気;ゆげ;hơi nước, hơi nóng
+465|傷|THƯƠNG|ショウ|きず、いた・む、いた・める|傷;きず;vết thương, vết xước // 傷む;いたむ;bị hư, bị tổn thương // 傷つく;きずつく;bị tổn thương, bị thương tổn // 火傷;やけど;bỏng // 軽傷;けいしょう;vết thương nhẹ
+466|酔|TÚY|スイ|よ・う|酔う;よう;say, uống say // 酔っ払う;よっぱらう;say xỉn, say rượu // 酔っ払い;よっぱらい;người say, kẻ say rượu // 二日酔い;ふつかよい;cơn say rượu hôm sau, cảm giác sau khi say
+467|酢|TẠC|サク|す|酢;す;giấm
+468|尊|TÔN|ソン|たっと・い、とうと・い、たっと・ぶ、とうと・ぶ|尊敬;そんけい;tôn trọng, kính trọng
+469|瓦|NGÕA|ガ|かわら|瓦;かわら;ngói
+470|瓶|BÌNH|ビン||瓶;びん;chai, lọ // 花瓶;かびん;lọ hoa
+471|了|LIỄU|リョウ||終了;しゅうりょう;kết thúc, hoàn thành // 完了;かんりょう;hoàn tất, kết thúc // 了解;りょうかい;hiểu, nắm rõ
+472|承|THỪA|ショウ|うけたまわ・る|承る;うけたまわる;tiếp nhận, lắng nghe // 伝承;でんしょう;lưu truyền, truyền lại // 承知;しょうち;hiểu, chấp nhận // 承認;しょうにん;chấp nhận, thừa nhận
+
+## c9-bai-2|Chương 9 · Bài 2
+473|矛|MÂU|ム|ほこ|矛盾;むじゅん;mâu thuẫn
+474|務|VỤ|ム|つと・める、つと・まる|務め;つとめ;nhiệm vụ, công việc/chức vụ // 勤務;きんむ;công việc, làm việc // 義務;ぎむ;nghĩa vụ, bổn phận // 業務;ぎょうむ;công việc, nghiệp vụ // 実務;じつむ;công việc thực tế // 税務署;ぜいむしょ;cục thuế
+475|柔|NHU|ジュウ、ニュウ|やわ・らか、やわ・らかい|柔らかい;やわらかい;mềm mại // 柔道;じゅうどう;Judo, môn võ Nhu đạo // 柔軟;じゅうなん;linh hoạt, mềm dẻo
+476|批|PHÊ|ヒ||批判;ひはん;phê phán // 批判的;ひはんてき;phê phán, mang tính chỉ trích
+477|階|GIAI|カイ||段階;だんかい;giai đoạn // 段階的;だんかいてき;từng giai đoạn, theo từng bước // 現段階;げんだんかい;giai đoạn hiện tại
+478|混|HỖN|コン|ま・じる、ま・ざる、ま・ぜる、こ・む|混ざる;まざる;trộn lẫn, pha trộn // 混ぜる;まぜる;trộn, pha // かき混ぜる;かきまぜる;khuấy đều, đảo đều // 混雑;こんざつ;tắc nghẽn, đông đúc // 混乱;こんらん;hỗn loạn, rối loạn
+479|珍|TRÂN|チン|めずら・しい|珍しい;めずらしい;hiếm
+480|診|CHẨN|シン|み・る|診る;みる;khám, kiểm tra bệnh // 診察;しんさつ;khám bệnh // 受診;じゅしん;tham gia khám bệnh // 検診;けんしん;kiểm tra sức khỏe // 診断;しんだん;chẩn đoán // 健康診断;けんこうしんだん;khám sức khỏe định kỳ
+481|参|THAM|サン|まい・る|参照;さんしょう;tham khảo, tham chiếu // 参考;さんこう;tham khảo // 参観;さんかん;thăm quan, tham dự // 持参;じさん;mang theo // 参加賞;さんかしょう;giải thưởng tham gia
+482|修|TU|シュウ、シュ|おさ・める、おさ・まる|修理;しゅうり;sửa chữa // 修正;しゅうせい;sửa đổi, chỉnh sửa // 研修生;けんしゅうせい;học viên, thực tập sinh // 修理代;しゅうりだい;phí sửa chữa
+483|州|CHÂU|シュウ|す|州;しゅう;bang, tỉnh
+484|永|VĨNH|エイ|なが・い|永久;えいきゅう;vĩnh cửu, mãi mãi // 永遠に;えいえんに;mãi mãi, vĩnh viễn // 半永久;はんえいきゅう;nửa vĩnh cửu, gần như vĩnh cửu
+485|救|CỨU|キュウ|すく・う|救う;すくう;cứu // 救助;きゅうじょ;cứu trợ, cứu giúp // 救急車;きゅうきゅうしゃ;xe cấp cứu
+486|甘|CAM|カン|あま・い、あま・える、あま・やかす|甘い;あまい;ngọt; non nớt // 甘える;あまえる;làm nũng, dựa dẫm
+487|戸|HỘ|コ|と|戸;と;cửa, cánh cửa // 一戸建て;いっこだて;nhà riêng, nhà nguyên căn
+488|互|HỖ|ゴ|たが・い|お互い;おたがい;cùng nhau // 相互;そうご;lẫn nhau
+489|民|DÂN|ミン|たみ|民族;みんぞく;dân tộc
+490|久|CỬU|キュウ、ク|ひさ・しい|永久;えいきゅう;vĩnh cửu, mãi mãi // 半永久;はんえいきゅう;nửa vĩnh cửu, gần như vĩnh cửu
+491|乏|PHẠP|ボウ|とぼ・しい|乏しい;とぼしい;nghèo nàn, thiếu thốn
+492|卵|NOÃN|ラン|たまご|卵;たまご;quả trứng
+493|塾|THỤC|ジュク||塾;じゅく;lớp học thêm, trung tâm học thêm

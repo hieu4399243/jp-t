@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { allKana, kanaTables, toKatakana } from '../data/kana';
 import { findKanjiSet, findSet, kanjiSetOf, levelTabs } from '../data/level';
+import { kanjiMeanings } from '../data/kanji-meanings';
 import { partsOf, strokeCount } from '../lib/strokes';
 import { levels, roadmap } from '../data/levels';
 import { UNKNOWN_SLUG } from '../lib/router';
 import { coBan } from '../data/co-ban';
+import { n2 } from '../data/n2';
 import { n3 } from '../data/n3';
 import { hanvietOf as hanvietN4, n4 } from '../data/n4';
 import { hanvietOf, n5 } from '../data/n5';
@@ -329,6 +331,78 @@ describe('N3 theo giáo trình Gungun Joutatsu', () => {
   });
 });
 
+describe('N2 theo giáo trình Gungun Joutatsu', () => {
+  // 9 chương, chương 1–7 có 3 bài, chương 8–9 có 2 bài.
+  const lessons = Array.from({ length: 9 }, (_, i) => i + 1).flatMap((c) =>
+    Array.from({ length: c < 8 ? 3 : 2 }, (_, j) => `c${c}-bai-${j + 1}`),
+  );
+
+  it('ba mục, mỗi bài một bộ từ, một bộ chữ Hán, một bài ngữ pháp', () => {
+    expect(levelTabs(n2)).toEqual(['chu-han', 'tu-vung', 'ngu-phap']);
+    expect(n2.vocabSets.map((s) => s.slug)).toEqual(lessons);
+    expect(n2.kanjiSets.map((s) => s.slug)).toEqual(lessons);
+    expect(n2.grammarSections.map((s) => s.id)).toEqual(lessons);
+    expect(n2.vocabSets.map((s) => s.words.length)).toEqual([
+      89, 85, 84, 83, 79, 82, 82, 81, 83, 71, 73, 78, 78, 74, 75, 62, 80, 79, 72, 75, 81, 73, 77, 70, 77,
+    ]);
+    expect(n2.words).toHaveLength(1943);
+    expect(n2.kanjiSets.map((s) => s.kanji.length)).toEqual([
+      20, 18, 19, 20, 20, 19, 18, 20, 21, 20, 18, 21, 20, 19, 18, 19, 21, 19, 20, 21, 19, 20, 21, 21, 21,
+    ]);
+    expect(n2.kanji).toHaveLength(493);
+    expect(n2.kanji.at(-1)!.id).toBe('n2:kj-493');
+    expect(n2.grammarSections.map((s) => s.patterns.length)).toEqual([
+      4, 6, 6, 6, 6, 5, 6, 6, 6, 5, 6, 5, 6, 6, 6, 7, 6, 4, 6, 6, 6, 5, 5, 6, 6,
+    ]);
+    expect(n2.grammarParts.map((p) => p.id)).toEqual(['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9']);
+    for (const p of n2.grammarParts) expect(n2.grammarSections.some((s) => s.part === p.id), p.id).toBe(true);
+  });
+
+  it('từ vựng: loại từ theo sách, âm Hán Việt, từ có hai cách đọc', () => {
+    const code = '(N|V|Aい|Aな|Nする|PT|Tiền tố|Hậu tố|Đơn vị đo)';
+    const known = new RegExp(`^${code}(/${code})*$`);
+    for (const w of n2.words) expect(w.pos, w.word).toMatch(known);
+    const word = (w: string) => n2.words.find((x) => x.word === w)!;
+    expect(word('お札')).toMatchObject({ kana: 'おさつ/おふだ', hanviet: 'Trát', pos: 'N' });
+    expect(word('退屈')).toMatchObject({ kana: 'たいくつ', hanviet: 'Thoái Khuất', pos: 'N/Aな/Nする' });
+    expect(word('上回る')).toMatchObject({ kana: 'うわまわる', pos: 'V' });
+    // Ghi chú bị ngắt sang dòng câu ví dụ trong sách đã ghép lại.
+    expect(word('快速').note).toContain('快速電車');
+    expect(word('快速').moreExamples).toBeUndefined();
+    expect(word('～丼').moreExamples!.length).toBeGreaterThan(1);
+  });
+
+  it('chữ Hán: âm đọc như sách, nghĩa JP-T soạn', () => {
+    expect(n2.kanji[0]).toMatchObject({ id: 'n2:kj-001', char: '井', hanviet: 'TỈNH', on: ['ショウ', 'セイ'], kun: ['い'], meaning: 'giếng' });
+    for (const k of n2.kanji) expect(k.hanviet, k.char).toMatch(/^[A-ZÀ-ỸĐ]+( [A-ZÀ-ỸĐ]+)*(, [A-ZÀ-ỸĐ]+)*$/);
+    const kj = (c: string) => n2.kanji.find((k) => k.char === c)!;
+    expect(kj('司').hanviet).toBe('TƯ, TI');
+    // Cùng một chữ có hai cách đọc: chỉ ghi chữ một lần.
+    expect(kj('抱').words[0]).toEqual({ word: '抱く', kana: 'だく/いだく', meaning: 'ôm, ôm ấp' });
+  });
+
+  it('ngữ pháp: mỗi mẫu có công thức, nghĩa, giải thích trước ví dụ và bài dịch kèm đáp án', () => {
+    for (const s of n2.grammarSections) {
+      for (const p of s.patterns) {
+        expect(p.meaning, `${s.id} ${p.pattern}`).toMatch(/\S/);
+        expect((p.forms?.length ?? 0) + (p.tables?.length ?? 0), `${s.id} ${p.pattern}`).toBeGreaterThan(0);
+        expect(p.pointsFirst, `${s.id} ${p.pattern}`).toBe(true);
+        expect(p.examples.length, `${s.id} ${p.pattern}`).toBeGreaterThan(0);
+        expect(p.practice?.length, `${s.id} ${p.pattern}`).toBeGreaterThan(0);
+        for (const e of [...p.examples, ...(p.practice ?? [])]) expect(e.jp, `${s.id} ${p.pattern}`).not.toMatch(/[⓵-⓾❶-❿]/);
+        for (const q of p.practice ?? []) expect(q.vi, `${s.id} ${p.pattern}`).toMatch(/\S/);
+      }
+    }
+    expect(n2.grammarSections.flatMap((s) => s.patterns)).toHaveLength(142);
+    const first = n2.grammarSections[0].patterns[0];
+    expect(first).toMatchObject({ pattern: '～に応じて', meaning: 'Tùy theo…/ Tương ứng với…' });
+    expect(first.forms).toEqual(['N1 + に応じて', 'N1 + に応じた + N2']);
+    // Sách chỉ ghi tiêu đề hai cách dùng: nghĩa ghép từ hai tiêu đề.
+    const karashite = n2.grammarSections.find((s) => s.id === 'c9-bai-2')!.patterns.find((p) => p.pattern === '～からして')!;
+    expect(karashite.meaning).toBe('Ngay cả/ ngay từ... / Xét từ góc độ.../ xét về mặt...');
+  });
+});
+
 describe('bảng chữ cái', () => {
   it('đủ số chữ', () => {
     expect(allKana('hiragana', ['basic'])).toHaveLength(46);
@@ -352,19 +426,21 @@ describe('nghĩa và nét chữ Hán', () => {
   it.each([
     ['N5', n5],
     ['N4', n4],
+    ['N3', n3],
+    ['N2', n2],
   ] as const)('mọi chữ Hán %s đều có nghĩa', (_label, level) => {
     expect(level.kanji.filter((k) => !k.meaning).map((k) => k.char)).toEqual([]);
     for (const k of level.kanji) expect(k.meaning).toBe(k.meaning?.trim());
   });
 
-  it('N3 lấy nghĩa từ câu chuyện, không trùng âm Hán Việt', () => {
-    const withMeaning = n3.kanji.filter((k) => k.meaning);
-    expect(withMeaning.length).toBeGreaterThan(n3.kanji.length / 2);
-    for (const k of withMeaning) expect(k.meaning!.toLowerCase()).not.toBe(k.hanviet.toLowerCase());
+  it('N3: nghĩa lấy từ câu chuyện không chỉ là âm Hán Việt', () => {
+    const fromStory = n3.kanji.filter((k) => !kanjiMeanings.has(k.char));
+    expect(fromStory.length).toBeGreaterThan(100);
+    for (const k of fromStory) expect(k.meaning!.toLowerCase()).not.toBe(k.hanviet.toLowerCase());
   });
 
   it('mọi chữ Hán đều có dữ liệu nét KanjiVG', () => {
-    for (const level of [n5, n4, n3]) {
+    for (const level of [n5, n4, n3, n2]) {
       expect(level.kanji.filter((k) => strokeCount(k.char) === undefined).map((k) => k.char)).toEqual([]);
     }
     expect(strokeCount('一')).toBe(1);

@@ -230,7 +230,9 @@ export function parseKanji(text: string, opts: KanjiOptions = {}): Kanji[] {
           .map((w) => w.trim())
           .filter(Boolean)
           .map((w) => {
-            const [word, kana, meaning] = cells(w, ';');
+            // Nghĩa có thể chứa "; " (nhiều nghĩa): ghép lại phần sau cách đọc.
+            const [word, kana, ...rest] = cells(w, ';');
+            const meaning = rest.filter(Boolean).join('; ');
             if (!word || !kana || !meaning) fail('từ ví dụ của chữ Hán', line);
             return { word, kana, meaning };
           }),
