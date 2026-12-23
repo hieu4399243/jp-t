@@ -11,6 +11,7 @@ import {
   parseAnalysis,
   parseCounters,
   parseGrammar,
+  parseKaiwa,
   parseKanji,
   parseKanjiLessons,
   parseKanjiMeanings,
@@ -43,6 +44,7 @@ import { movedId } from '../lib/migrate';
 import type { NoteEntry } from '../lib/notebook';
 import { migrateMoved, migrateV1, normalizeProgress } from '../lib/progress';
 import { parseRoute, routeToSearch, type Route } from '../lib/router';
+import { bestMatch, kaiwaId, matchAnswer } from '../lib/kaiwa';
 import { speechText } from '../lib/speech';
 import { buildPartsQuestions, isPartsCorrect, pairOf } from '../lib/strokes';
 import { mergeNotes, mergePlans, mergeProgress } from '../lib/sync';
@@ -547,6 +549,81 @@ describe('đọc dữ liệu', () => {
     expect(() => parseReading('## c1|a\n=== b\nQ 1 | x\n① y\nK ③ | z')).toThrow(/đáp án/);
     expect(() => parseReading('## c1|a\n=== b\nX lạ')).toThrow(/sai định dạng/);
   });
+
+  it('hội thoại: bài, điểm ngữ pháp, câu hỏi và câu trả lời mẫu, ghi chú gắn vào dòng ngay trên', () => {
+    const [l] = parseKaiwa(
+      [
+        '# chú thích',
+        '## 36.2|Đã có thể: ～ようになりました',
+        'G|V{辞書形|じしょけい} + ようになりました|Đã có thể…',
+        'N|ghi chú của bài',
+        'Q|{日本語|にほんご}が{話|はな}せますか。|Bạn nói được tiếng Nhật không?',
+        'N|tình huống',
+        'A|はい、{少|すこ}し。|Vâng, một chút.',
+        'N|đã sửa',
+        'A|いいえ。|Không.',
+      ].join('\n'),
+    );
+    expect(l).toEqual({
+      id: '36.2',
+      title: 'Đã có thể: ～ようになりました',
+      grammar: [{ pattern: 'V{辞書形|じしょけい} + ようになりました', meaning: 'Đã có thể…' }],
+      notes: ['ghi chú của bài'],
+      items: [
+        {
+          jp: '{日本語|にほんご}が{話|はな}せますか。',
+          vi: 'Bạn nói được tiếng Nhật không?',
+          notes: ['tình huống'],
+          answers: [{ jp: 'はい、{少|すこ}し。', vi: 'Vâng, một chút.', note: 'đã sửa' }, { jp: 'いいえ。', vi: 'Không.' }],
+        },
+      ],
+    });
+    expect(() => parseKaiwa('Q|a|b')).toThrow(/chưa có bài/);
+    expect(() => parseKaiwa('## 1|a\nA|x|y')).toThrow(/câu trả lời khi chưa có câu hỏi/);
+    expect(() => parseKaiwa('## 1|a\nQ|x|y')).toThrow(/chưa có câu trả lời/);
+    expect(() => parseKaiwa('## 1|a\nQ|x')).toThrow(/sai định dạng/);
+    expect(() => parseKaiwa('## 1|a\nQ|x|y|z')).toThrow(/sai định dạng/);
+    expect(() => parseKaiwa('## 1|a\n## 1|b')).toThrow(/trùng số bài/);
+    expect(() => parseKaiwa('## 1|a\nX|lạ')).toThrow(/sai định dạng/);
+    expect(() => parseKaiwa('## 1|a\nG|～ば')).toThrow(/sai định dạng/);
+  });
+});
+
+describe('hội thoại: tự trả lời', () => {
+  const sample = 'はい、{少|すこ}し{話|はな}せます。';
+  const hits = (typed: string) =>
+    matchAnswer(typed, sample)
+      .segments.filter((s) => s.hit)
+      .map((s) => s.text)
+      .join('');
+
+  it('gõ chữ Hán hay kana, hiragana hay katakana, có hay không dấu câu đều khớp', () => {
+    for (const typed of ['はい、少し話せます。', 'はいすこしはなせます', 'ハイ　スコシ　ハナセマス', 'はい、少しはなせます']) {
+      expect(matchAnswer(typed, sample).score, typed).toBe(100);
+    }
+    // Dấu câu không tính, không bị đánh dấu thiếu.
+    expect(matchAnswer('はい', sample).segments.filter((s) => s.hit === null).map((s) => s.text)).toEqual(['、', '。']);
+  });
+
+  it('đánh dấu phần có và phần thiếu theo thứ tự câu mẫu, điểm tính theo số âm', () => {
+    expect(hits('はい、話せます')).toBe('はい話せます');
+    // はい(2) + はなせます(5) trên tổng はいすこしはなせます(10)
+    expect(matchAnswer('はい、話せます', sample).score).toBe(70);
+    expect(matchAnswer('', sample).score).toBe(0);
+    expect(matchAnswer('いいえ、全然', sample).score).toBeLessThan(30);
+    // Gõ đủ cách đọc của cụm chữ Hán thì tính cả cụm, gõ một phần thì chưa tính.
+    expect(hits('すこ')).toBe('少');
+    expect(hits('こ')).toBe('');
+  });
+
+  it('nhiều câu mẫu thì so với câu giống nhất; mã tiến độ theo cấp, bài, số câu', () => {
+    const answers = [
+      { jp: 'はい、{行|い}きます。', vi: 'Có' },
+      { jp: 'いいえ、{行|い}きません。', vi: 'Không' },
+    ];
+    expect(bestMatch('いいえ、いきません', answers).answer.vi).toBe('Không');
+    expect(kaiwaId('n4', '36.2', 0)).toBe('n4:ht-36.2-1');
+  });
 });
 
 describe('định tuyến', () => {
@@ -563,6 +640,10 @@ describe('định tuyến', () => {
     { page: 'hub', level: 'n4', tab: 'phan-tich', script: 'hiragana' },
     { page: 'hub', level: 'n2', tab: 'doc-hieu', script: 'hiragana' },
     { page: 'reading', level: 'n3', id: 'c1' },
+    { page: 'hub', level: 'n4', tab: 'hoi-thoai', script: 'hiragana' },
+    { page: 'kaiwa', level: 'n4', id: '36.2', mode: 'danh-sach' },
+    { page: 'kaiwa', level: 'n4', id: '26', mode: 'tu-tra-loi' },
+    { page: 'kaiwa', level: 'n4', id: '50', mode: 'flashcard' },
     { page: 'vocab', level: 'n5', slug: 'danh-tu', mode: 'danh-sach' },
     { page: 'vocab', level: 'co-ban', slug: 'chao-hoi', mode: 'flashcard' },
     { page: 'vocab', level: 'n5', slug: 'chua-thuoc', mode: 'trac-nghiem' },

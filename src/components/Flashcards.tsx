@@ -22,9 +22,11 @@ interface Props {
   cards: FlashCard[];
   /** Danh từ chỉ đơn vị học: "từ", "chữ" */
   unit?: string;
+  /** Lời nhắc dưới mặt trước khi chưa mở đáp án */
+  hint?: string;
 }
 
-export function Flashcards({ cards, unit = 'từ' }: Props) {
+export function Flashcards({ cards, unit = 'từ', hint = 'Bấm để xem nghĩa' }: Props) {
   const progress = useProgress();
   const [onlyUnknown, setOnlyUnknown] = useState(false);
   const [autoSpeak, setAutoSpeak] = useState(true);
@@ -150,7 +152,7 @@ export function Flashcards({ cards, unit = 'từ' }: Props) {
             aria-expanded={revealed}
           >
             <div className="flashcard-front">{card.front}</div>
-            {revealed ? <div className="flashcard-answer">{card.back}</div> : <div className="flashcard-hint">👆 Bấm để xem nghĩa</div>}
+            {revealed ? <div className="flashcard-answer">{card.back}</div> : <div className="flashcard-hint">👆 {hint}</div>}
           </div>
 
           <div className="flash-actions">

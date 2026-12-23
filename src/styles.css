@@ -5273,3 +5273,252 @@ button.tab:disabled {
 .reading-guide p {
   margin: 4px 0;
 }
+
+/* ===== Hội thoại ===== */
+.kaiwa-grammar h2 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  color: var(--indigo);
+}
+
+.kaiwa-points {
+  display: grid;
+  grid-template-columns: fit-content(45%) 1fr;
+  margin: 0;
+}
+
+.kaiwa-point {
+  display: contents;
+}
+
+.kaiwa-point dt,
+.kaiwa-point dd {
+  margin: 0;
+  padding: 6px 0;
+  border-top: 1px solid var(--border);
+  line-height: 1.9;
+}
+
+.kaiwa-point:first-child dt,
+.kaiwa-point:first-child dd {
+  border-top: 0;
+}
+
+.kaiwa-point dt {
+  padding-right: 18px;
+  font-weight: 600;
+  color: var(--primary-ink);
+}
+
+.kaiwa-point dd {
+  color: var(--ink);
+}
+
+.kaiwa-toolbar {
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 16px;
+}
+
+.kaiwa-list {
+  display: grid;
+  gap: 12px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reading .kaiwa-item {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 14px 16px;
+}
+
+.kaiwa-no {
+  flex: none;
+  width: 2em;
+  height: 2em;
+  border-radius: 50%;
+  background: var(--indigo-soft);
+  color: var(--indigo);
+  font-weight: 700;
+  line-height: 2em;
+  text-align: center;
+}
+
+.kaiwa-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.kaiwa-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.kaiwa-line .speak {
+  flex: none;
+  margin-top: 4px;
+}
+
+.kaiwa-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.kaiwa-a {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+
+.kaiwa-tag {
+  display: inline-block;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: var(--ok-soft);
+  color: var(--ok);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.kaiwa-jp {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 2.1;
+}
+
+.kaiwa-vi {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.kaiwa-note {
+  margin: 6px 0 0;
+  padding-left: 10px;
+  border-left: 3px solid var(--indigo);
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.kaiwa-reveal {
+  margin-top: 10px;
+}
+
+@media (max-width: 560px) {
+  .kaiwa-points {
+    grid-template-columns: 1fr;
+  }
+
+  .kaiwa-point dd {
+    padding-top: 0;
+    border-top: 0;
+    color: var(--muted);
+  }
+
+  .reading .kaiwa-item {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .kaiwa-a {
+    padding: 8px 10px;
+  }
+}
+
+/* Hội thoại: tự trả lời, flashcard */
+.kaiwa-mark {
+  flex-direction: row;
+  min-width: 0;
+}
+
+.kaiwa-body > .kaiwa-mark {
+  margin-top: 10px;
+}
+
+.kaiwa-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.kaiwa-input {
+  flex: 1 1 260px;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1.05rem;
+}
+
+.kaiwa-input:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.kaiwa-mine {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+}
+
+.kaiwa-tag-mine {
+  background: var(--indigo-soft);
+  color: var(--indigo);
+}
+
+.kaiwa-after {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-top: 10px;
+}
+
+.ans-hit {
+  border-radius: 3px;
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.ans-miss {
+  text-decoration: underline wavy var(--bad);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.kaiwa.hide-vi .kaiwa-card-vi {
+  display: none;
+}
+
+.kaiwa-card-q {
+  font-size: clamp(1.3rem, 1rem + 1.4vw, 1.75rem);
+  font-weight: 600;
+  line-height: 2.1;
+}
+
+.kaiwa-card-answer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.kaiwa-card-a {
+  font-size: clamp(1.1rem, 0.95rem + 0.8vw, 1.35rem);
+  line-height: 2.1;
+}
+
+.kaiwa .flashcard .kaiwa-note {
+  text-align: left;
+}

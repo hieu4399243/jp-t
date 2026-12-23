@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { allKana, kanaTables, toKatakana } from '../data/kana';
-import { findKanjiSet, findSet, kanjiSetOf, levelTabs, ownSets, setOfWord } from '../data/level';
+import { findKaiwa, findKanjiSet, findSet, kanjiSetOf, levelTabs, ownSets, setOfWord } from '../data/level';
 import { kanjiMeanings } from '../data/kanji-meanings';
 import { partsOf, strokeCount } from '../lib/strokes';
 import { levels, roadmap } from '../data/levels';
@@ -203,8 +203,8 @@ describe('N5 theo sách', () => {
 });
 
 describe('N4 theo tài liệu', () => {
-  it('ba mục: chữ Hán, từ vựng theo bài 15–33, ngữ pháp 137 mẫu', () => {
-    expect(levelTabs(n4)).toEqual(['chu-han', 'tu-vung', 'ngu-phap']);
+  it('bốn mục: chữ Hán, từ vựng theo bài 15–33, ngữ pháp 137 mẫu, hội thoại', () => {
+    expect(levelTabs(n4)).toEqual(['chu-han', 'tu-vung', 'ngu-phap', 'hoi-thoai']);
     const lessons = Array.from({ length: 19 }, (_, i) => `bai-${i + 15}`);
     expect(ownSets(n4).map((s) => s.slug)).toEqual(lessons);
     expect(n4.kanjiSets.map((s) => s.slug)).toEqual(lessons);
@@ -533,5 +533,62 @@ describe('đọc hiểu N3, N2', () => {
     expect(q.text).toBe('{三寒四温|さんかんしおん}の時期は、どんなことをしなければならないか。');
     expect(n3.reading!.flatMap((c) => c.practices).flatMap((p) => p.questions)).toHaveLength(46);
     expect(n2.reading!.flatMap((c) => c.practices).flatMap((p) => p.questions)).toHaveLength(36);
+  });
+});
+
+describe('hội thoại N4', () => {
+  const lessons = n4.kaiwa!;
+  const ruby = /\{([^{}|]+)\|([^{}|]+)\}/g;
+
+  /** Furigana đủ hai nửa, cách đọc chỉ có kana, không còn ngoặc hay dấu | lẻ. */
+  function expectRuby(text: string, where: string) {
+    expect(text.replace(ruby, ''), where).not.toMatch(/[{}|]/);
+    for (const [, , kana] of text.matchAll(ruby)) expect(kana, where).toMatch(/^[ぁ-ゖァ-ヺー]+$/);
+  }
+
+  it('bài 26–50 của Minna (tài liệu không có bài 32, bài 36 có phần luyện thêm 36.2)', () => {
+    const ids = ['26', '27', '28', '29', '30', '31', '33', '34', '35', '36', '36.2', ...Array.from({ length: 14 }, (_, i) => String(i + 37))];
+    expect(lessons.map((l) => l.id)).toEqual(ids);
+    expect(lessons.map((l) => l.items.length)).toEqual([15, 15, 15, 15, 15, 15, 15, 15, 22, 18, 15, 20, 25, 18, 22, 18, 19, 20, 20, 20, 20, 20, 15, 20, 15]);
+    expect(lessons.flatMap((l) => l.items)).toHaveLength(447);
+    expect(findKaiwa(n4, '33')?.notes).toEqual(['Tài liệu không có bài 32.']);
+    expect(findKaiwa(n4, '32')).toBeUndefined();
+  });
+
+  it('điểm ngữ pháp có nghĩa; câu nào cũng có tiếng Nhật, bản dịch và ít nhất một câu trả lời mẫu; chữ Hán đều có furigana', () => {
+    for (const l of lessons) {
+      expect(l.title, l.id).toMatch(/\S/);
+      expect(l.grammar.length, l.id).toBeGreaterThan(0);
+      for (const g of l.grammar) {
+        expect(g.meaning, `bài ${l.id} ${g.pattern}`).toMatch(/[a-zà-ỹ]/i);
+        for (const t of [g.pattern, g.meaning]) {
+          expectRuby(t, `bài ${l.id} ${g.pattern}`);
+          expect(t.replace(ruby, ''), `bài ${l.id} ${g.pattern}`).not.toMatch(/[一-鿿々]/);
+        }
+      }
+      for (const n of l.notes) expectRuby(n, l.id);
+      l.items.forEach((item, i) => {
+        const where = `bài ${l.id} câu ${i + 1}`;
+        expect(item.answers.length, where).toBeGreaterThan(0);
+        for (const n of item.notes) expectRuby(n, where);
+        for (const line of [item, ...item.answers]) {
+          expect(line.jp, where).toMatch(/[ぁ-ゖァ-ヺ]/);
+          expect(line.vi, where).toMatch(/[a-zà-ỹ]/i);
+          expect(line.vi, where).not.toMatch(/[{}|]/);
+          expectRuby(line.jp, where);
+          // Chữ Hán nào cũng nằm trong furigana, để bật/tắt furigana không làm mất cách đọc.
+          expect(line.jp.replace(ruby, ''), where).not.toMatch(/[一-鿿々]/);
+          if (line !== item && 'note' in line && line.note) expectRuby(line.note, where);
+        }
+      });
+    }
+  });
+
+  it('ghi chú sau câu trả lời gắn vào câu trả lời đó', () => {
+    const q = findKaiwa(n4, '49')!.items.find((i) => i.jp.startsWith('{昨日|きのう}'))!;
+    expect(q.answers[0].note).toMatch(/出ました/);
+    const salt = findKaiwa(n4, '47')!.items.find((i) => i.jp.startsWith('{変|へん}な{味|あじ}'))!;
+    expect(salt.notes[0]).toMatch(/^Tình huống/);
+    expect(salt.answers[0].note).toBeUndefined();
   });
 });

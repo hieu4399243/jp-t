@@ -11,6 +11,7 @@ import { titleHanviet } from '../data/kanji-info';
 import { defaultTab, levelTabs, patternCount, sectionsOf, setOfWord, setsOf } from '../data/level';
 import type { KanjiSet, Level, VocabPart, VocabSet } from '../data/types';
 import { normalizeRomaji } from '../lib/answer';
+import { kaiwaId } from '../lib/kaiwa';
 import { planAvailable } from '../lib/plan';
 import { countKnown, countUnknown, hasLevelProgress, resetLevelProgress, scoreKey, useProgress, type Progress } from '../lib/progress';
 import { tabInfo, UNKNOWN_SLUG, type HubTab } from '../lib/router';
@@ -71,6 +72,7 @@ export function HubPage({ level, tab: requested, script }: { level: Level; tab: 
       {tab === 'tu-vung' && <VocabHub level={level} />}
       {tab === 'ngu-phap' && <GrammarHub level={level} />}
       {tab === 'doc-hieu' && <ReadingHub level={level} />}
+      {tab === 'hoi-thoai' && <KaiwaHub level={level} />}
       {tab === 'phan-tich' && <AnalysisHub level={level} />}
     </>
   );
@@ -618,6 +620,48 @@ function ReadingHub({ level }: { level: Level }) {
                 {quizzes.length > 0 && (
                   <span className={`tag ${done === quizzes.length ? 'tag-ok' : ''}`}>
                     {done}/{quizzes.length} bài
+                  </span>
+                )}
+              </Link>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
+}
+
+// ─── Hội thoại ──────────────────────────────────────────────────────────────
+
+function KaiwaHub({ level }: { level: Level }) {
+  const progress = useProgress();
+  const lessons = level.kaiwa ?? [];
+  const count = lessons.reduce((n, l) => n + l.items.length, 0);
+  return (
+    <section aria-labelledby="kaiwa-title">
+      <div className="section-head">
+        <div>
+          <h2 id="kaiwa-title">Hội thoại {level.label}</h2>
+          <p className="muted">
+            {count} câu hỏi giao tiếp theo từng bài Minna no Nihongo, mỗi câu có câu trả lời mẫu, bản dịch và nút nghe. Mỗi bài học được theo ba cách:
+            xem cả bài, tự gõ câu trả lời rồi so với câu mẫu, hoặc flashcard.
+          </p>
+        </div>
+      </div>
+      <ol className="lesson-list">
+        {lessons.map((l) => {
+          const known = l.items.filter((_, i) => progress.known[kaiwaId(level.id, l.id, i)]).length;
+          return (
+            <li key={l.id}>
+              <Link to={{ page: 'kaiwa', level: level.id, id: l.id, mode: 'danh-sach' }} className="card lesson-card">
+                <span className="lesson-no">Bài {l.id}</span>
+                <div className="lesson-info">
+                  <strong>{l.title}</strong>
+                  <div className="muted small">{l.items.length} câu</div>
+                </div>
+                {known > 0 && (
+                  <span className={`tag ${known === l.items.length ? 'tag-ok' : ''}`}>
+                    Nhớ {known}/{l.items.length}
                   </span>
                 )}
               </Link>

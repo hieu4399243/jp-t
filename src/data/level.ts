@@ -1,6 +1,6 @@
 /** Tra cứu trong dữ liệu của một cấp độ. Mọi trang đều nhận cấp độ đang học và tra qua các hàm này. */
 import type { HubTab } from '../lib/router';
-import type { Analysis, GrammarPart, GrammarSection, Kanji, KanjiSet, Level, ReadingChapter, VocabPart, VocabSet } from './types';
+import type { Analysis, GrammarPart, GrammarSection, KaiwaLesson, Kanji, KanjiSet, Level, ReadingChapter, VocabPart, VocabSet } from './types';
 
 export function setsOf(level: Level, part: VocabPart): VocabSet[] {
   return level.vocabSets.filter((s) => s.part === part);
@@ -49,6 +49,10 @@ export function findReading(level: Level, id: string): ReadingChapter | undefine
   return level.reading?.find((c) => c.id === id);
 }
 
+export function findKaiwa(level: Level, id: string): KaiwaLesson | undefined {
+  return level.kaiwa?.find((l) => l.id === id);
+}
+
 export function patternCount(level: Level): number {
   return level.grammarSections.reduce((n, s) => n + s.patterns.length, 0);
 }
@@ -61,6 +65,7 @@ export function levelTabs(level: Level): HubTab[] {
     'tu-vung': level.vocabSets.some((s) => s.part !== 'co-ban'),
     'ngu-phap': level.grammarSections.length > 0,
     'doc-hieu': (level.reading?.length ?? 0) > 0,
+    'hoi-thoai': (level.kaiwa?.length ?? 0) > 0,
     'phan-tich': level.analyses.length > 0,
   };
   return (Object.keys(has) as HubTab[]).filter((t) => has[t]);

@@ -221,6 +221,29 @@ export interface ReadingChapter {
   practices: ReadingPractice[];
 }
 
+/** Một câu hỏi (hoặc câu nói) của phần hội thoại và các câu trả lời mẫu. */
+export interface KaiwaItem {
+  /** Câu tiếng Nhật, furigana viết {漢字|かな} */
+  jp: string;
+  vi: string;
+  /** Câu trả lời mẫu; ghi chú của một câu trả lời (chỗ JP-T sửa so với tài liệu...) nằm ở `note` */
+  answers: Example[];
+  /** Ghi chú cho câu hỏi (tình huống...), hiện trước câu trả lời */
+  notes: string[];
+}
+
+/** Một bài hội thoại (kaiwa) theo giáo trình Minna no Nihongo. */
+export interface KaiwaLesson {
+  /** Số bài, dùng trong URL: "26", "36.2" */
+  id: string;
+  title: string;
+  /** Các điểm ngữ pháp luyện trong bài: mẫu (có furigana) và nghĩa tiếng Việt */
+  grammar: { pattern: string; meaning: string }[];
+  /** Ghi chú chung của bài */
+  notes: string[];
+  items: KaiwaItem[];
+}
+
 export interface GrammarPartInfo {
   id: GrammarPart;
   title: string;
@@ -252,4 +275,6 @@ export interface Level {
   analyses: Analysis[];
   /** Đọc hiểu theo chương (N3, N2); cấp không có thì bỏ trống */
   reading?: ReadingChapter[];
+  /** Hội thoại theo bài (N4); cấp không có thì bỏ trống */
+  kaiwa?: KaiwaLesson[];
 }

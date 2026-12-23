@@ -11,6 +11,7 @@ import type {
   Example,
   GrammarPart,
   GrammarSection,
+  KaiwaLesson,
   Kanji,
   KanjiSet,
   Radical,
@@ -529,6 +530,47 @@ export function parseReading(text: string): ReadingChapter[] {
     }
   }
   return chapters;
+}
+
+// ─── Hội thoại ──────────────────────────────────────────────────────────────
+
+/**
+ * Hội thoại theo bài (định dạng ghi ở đầu file hoi-thoai.txt): `## số bài|tiêu đề`, `G|mẫu ngữ pháp|nghĩa`,
+ * `Q|câu tiếng Nhật|dịch` rồi một hay nhiều `A|câu trả lời mẫu|dịch`, `N|ghi chú` (của dòng Q hoặc A ngay trên, chưa có câu nào thì của bài).
+ */
+export function parseKaiwa(text: string): KaiwaLesson[] {
+  const lessons: KaiwaLesson[] = [];
+  for (const line of contentLines(text)) {
+    if (line.startsWith('## ')) {
+      const [id, title, ...rest] = rubyCells(line.slice(3));
+      if (!id || !title || rest.length > 0) fail('hội thoại (bài)', line);
+      if (lessons.some((l) => l.id === id)) fail('hội thoại (trùng số bài)', line);
+      lessons.push({ id, title, grammar: [], notes: [], items: [] });
+      continue;
+    }
+    const lesson = lessons.at(-1) ?? fail('hội thoại (chưa có bài)', line);
+    const [tag, ...cols] = rubyCells(line);
+    const item = lesson.items.at(-1);
+    if (tag === 'N') {
+      if (cols.length !== 1 || !cols[0]) fail('hội thoại', line);
+      const answer = item?.answers.at(-1);
+      if (answer) answer.note = answer.note ? `${answer.note} ${cols[0]}` : cols[0];
+      else (item?.notes ?? lesson.notes).push(cols[0]);
+    } else if (tag === 'G' || tag === 'Q' || tag === 'A') {
+      const [jp, vi] = cols;
+      if (cols.length !== 2 || !jp || !vi) fail('hội thoại', line);
+      if (tag === 'G') lesson.grammar.push({ pattern: jp, meaning: vi });
+      else if (tag === 'Q') lesson.items.push({ jp, vi, answers: [], notes: [] });
+      else (item ?? fail('hội thoại (câu trả lời khi chưa có câu hỏi)', line)).answers.push({ jp, vi });
+    } else {
+      fail('hội thoại', line);
+    }
+  }
+  for (const l of lessons) {
+    const q = l.items.find((i) => i.answers.length === 0);
+    if (q) fail('hội thoại (câu chưa có câu trả lời)', q.jp);
+  }
+  return lessons;
 }
 
 // ─── Âm Hán Việt của từ ─────────────────────────────────────────────────────

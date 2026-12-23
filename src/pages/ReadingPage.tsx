@@ -5,30 +5,9 @@ import { plainText, RichText } from '../components/RichText';
 import { SpeakButton } from '../components/SpeakButton';
 import { findReading } from '../data/level';
 import type { Level, ReadingBlock, ReadingChapter, ReadingLine, ReadingPractice } from '../data/types';
+import { useFurigana } from '../lib/furigana';
 import { recordScore, scoreKey, useProgress } from '../lib/progress';
 import { NotFound } from './NotFound';
-
-const FURIGANA_KEY = 'jpt-furigana';
-
-/** Bật/tắt furigana trên bài đọc, nhớ lựa chọn cho lần sau. */
-function useFurigana(): [boolean, (on: boolean) => void] {
-  const [on, setOn] = useState(() => {
-    try {
-      return localStorage.getItem(FURIGANA_KEY) !== 'off';
-    } catch {
-      return true;
-    }
-  });
-  const set = (next: boolean) => {
-    setOn(next);
-    try {
-      localStorage.setItem(FURIGANA_KEY, next ? 'on' : 'off');
-    } catch {
-      // Trình duyệt chặn lưu trữ: chỉ đổi trong phiên này.
-    }
-  };
-  return [on, set];
-}
 
 /** Số thứ tự chương: "c3" → "3". */
 function chapterNo(c: ReadingChapter): string {

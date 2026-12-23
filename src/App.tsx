@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Layout } from './components/Layout';
 import { plainText } from './components/RichText';
-import { defaultTab, findAnalysis, findKanjiSet, findReading, findSection, findSet, levelTabs } from './data/level';
+import { defaultTab, findAnalysis, findKaiwa, findKanjiSet, findReading, findSection, findSet, levelTabs } from './data/level';
 import { findLevel, roadmap } from './data/levels';
 import type { Level } from './data/types';
 import { tabInfo, UNKNOWN_SLUG, useRoute, type LevelRoute, type Route } from './lib/router';
@@ -11,6 +11,7 @@ import { DocsPage } from './pages/DocsPage';
 import { GrammarPage } from './pages/GrammarPage';
 import { HomePage } from './pages/HomePage';
 import { HubPage } from './pages/HubPage';
+import { KaiwaPage } from './pages/KaiwaPage';
 import { KanjiSetPage } from './pages/KanjiSetPage';
 import { NotebookPage } from './pages/NotebookPage';
 import { NotFound } from './pages/NotFound';
@@ -48,6 +49,10 @@ function pageTitle(route: LevelRoute, level: Level): string {
       const c = findReading(level, route.id);
       return c ? `Đọc hiểu: ${c.subtitle || c.title}` : 'Không tìm thấy';
     }
+    case 'kaiwa': {
+      const l = findKaiwa(level, route.id);
+      return l ? `Hội thoại bài ${l.id}: ${l.title}` : 'Không tìm thấy';
+    }
     case 'plan':
       return route.day ? `Ngày ${route.day} · Lộ trình học` : 'Lộ trình học';
   }
@@ -83,6 +88,8 @@ function LevelPage({ route, level }: { route: LevelRoute; level: Level }) {
       return <AnalysisPage level={level} id={route.id} />;
     case 'reading':
       return <ReadingPage key={route.id} level={level} id={route.id} />;
+    case 'kaiwa':
+      return <KaiwaPage key={route.id} level={level} id={route.id} mode={route.mode} />;
     case 'plan':
       // key: chuyển giữa bảng các ngày và từng ngày thì làm mới trang (đóng khung đổi số ngày nếu đang mở).
       return <PlanPage key={route.day ?? 0} level={level} day={route.day} part={route.part} mode={route.mode} />;

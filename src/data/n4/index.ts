@@ -2,12 +2,14 @@
  * Cấp N4: nội dung chép từ ba tài liệu khóa sơ cấp N4 của Dũng Mori: Từ vựng N4 và Kanji N4 (bài 15–33),
  * Tổng hợp ngữ pháp N4 (137 mẫu, chia thành các bài theo chủ đề). Mỗi phần một file văn bản trong thư mục này.
  * Từ vựng theo bài còn được gom lại theo loại từ (ký hiệu của sách) và theo chủ đề (chu-de.txt, JP-T tự chia).
+ * Hội thoại (hoi-thoai.txt): câu hỏi giao tiếp theo bài Minna no Nihongo 26–50, chép từ tài liệu của Phương Dung (Học Từ Gốc).
  */
 import { n5 } from '../n5';
 import { kanjiMeanings } from '../kanji-meanings';
-import { groupByPos, makeHanviet, parseGrammar, parseKanjiLessons, parseVocab, parseVocabGroups, type PosGroup } from '../parse';
+import { groupByPos, makeHanviet, parseGrammar, parseKaiwa, parseKanjiLessons, parseVocab, parseVocabGroups, type PosGroup } from '../parse';
 import type { GrammarPartInfo, Level } from '../types';
 import topicText from './chu-de.txt?raw';
+import kaiwaText from './hoi-thoai.txt?raw';
 import kanjiText from './kanji.txt?raw';
 import grammarText from './ngu-phap.txt?raw';
 import vocabText from './tu-vung.txt?raw';
@@ -69,4 +71,5 @@ export const n4: Level = {
   grammarParts,
   grammarSections: parseGrammar(grammarText),
   analyses: [],
+  kaiwa: parseKaiwa(kaiwaText),
 };

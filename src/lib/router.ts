@@ -9,7 +9,7 @@ import { BASIC_LEVEL, movedSets } from './migrate';
  *   ?so-tay&cap=n5                        sổ tay từ khó (chung mọi cấp); cap là cấp đang học lúc mở, để quay về đúng chỗ
  *   ?tai-lieu&cap=n5                      tài liệu PDF (chung mọi cấp, cap như sổ tay)
  *   ?tai-lieu=<tài liệu>                  xem thử một tài liệu trước khi tải
- *   ?cap=n5&muc=co-ban | chu-han | tu-vung | ngu-phap | doc-hieu | phan-tich   (&bang=katakana ở mục cơ bản)
+ *   ?cap=n5&muc=co-ban | chu-han | tu-vung | ngu-phap | doc-hieu | hoi-thoai | phan-tich   (&bang=katakana ở mục cơ bản)
  *   ?cap=n5&tv=<bộ từ vựng>&che-do=danh-sach|flashcard|trac-nghiem
  *   ?cap=n5&tv=chua-thuoc&che-do=...     các từ chưa thuộc của cả cấp, gom từ mọi bộ
  *   ?cap=n5&kj=<bộ chữ Hán>&che-do=danh-sach|go-de-nho|flashcard|trac-nghiem
@@ -19,19 +19,22 @@ import { BASIC_LEVEL, movedSets } from './migrate';
  *   ?cap=n5&np=<phần ngữ pháp>            ví dụ ?cap=n5&np=the-te
  *   ?cap=n5&pt=<bài phân tích>            ví dụ ?cap=n5&pt=phan-biet-wa-ga
  *   ?cap=n3&dh=<chương đọc hiểu>          ví dụ ?cap=n3&dh=c1
+ *   ?cap=n4&ht=<bài hội thoại>&che-do=danh-sach|tu-tra-loi|flashcard   ví dụ ?cap=n4&ht=26
  *   ?cap=n5&lo-trinh                      lộ trình học (chưa lập thì là trang tư vấn chọn số ngày)
  *   ?cap=n5&lo-trinh=5&phan=chu-han&che-do=flashcard   ngày 5 của lộ trình
  * Đường dẫn cũ (trước khi chia cấp độ) không có `cap` thì hiểu là N5.
  * Chỉ dùng query nên chạy được trên mọi static hosting mà không cần cấu hình rewrite.
  */
 
-export type HubTab = 'co-ban' | 'chu-han' | 'tu-vung' | 'ngu-phap' | 'doc-hieu' | 'phan-tich';
+export type HubTab = 'co-ban' | 'chu-han' | 'tu-vung' | 'ngu-phap' | 'doc-hieu' | 'hoi-thoai' | 'phan-tich';
 export type VocabMode = 'danh-sach' | 'flashcard' | 'trac-nghiem';
 /** Bộ chữ Hán có thêm chế độ "Gõ để nhớ" (tự điền Hán Việt, On, Kun) */
 export type KanjiMode = VocabMode | 'go-de-nho';
 /** Bài kiểm tra mở thẳng từ thẻ nhóm: tổng hợp 20 câu, hoặc ghép thành phần */
 export type KanjiTest = 'tong-hop' | 'ghep';
 export type RadicalFilter = 'tat-ca' | 'thuong-gap';
+/** Bài hội thoại: xem cả bài, tự gõ câu trả lời rồi so với câu mẫu, hoặc flashcard */
+export type KaiwaMode = 'danh-sach' | 'tu-tra-loi' | 'flashcard';
 /** Phần học trong một ngày của lộ trình */
 export type PlanPart = 'tu-vung' | 'chu-han' | 'ngu-phap';
 
@@ -43,6 +46,7 @@ export type LevelRoute =
   | { page: 'grammar'; level: string; id: string }
   | { page: 'analysis'; level: string; id: string }
   | { page: 'reading'; level: string; id: string }
+  | { page: 'kaiwa'; level: string; id: string; mode: KaiwaMode }
   | { page: 'plan'; level: string; day?: number; part?: PlanPart; mode?: VocabMode };
 
 /** Sổ tay, tài liệu chung cho mọi cấp; `level` là cấp đang học lúc mở (để header và đường dẫn quay về đúng cấp). */
@@ -52,7 +56,7 @@ export type Route =
   | { page: 'docs'; level?: string; slug?: string }
   | LevelRoute;
 
-export const hubTabs: HubTab[] = ['co-ban', 'chu-han', 'tu-vung', 'ngu-phap', 'doc-hieu', 'phan-tich'];
+export const hubTabs: HubTab[] = ['co-ban', 'chu-han', 'tu-vung', 'ngu-phap', 'doc-hieu', 'hoi-thoai', 'phan-tich'];
 
 export const tabInfo: Record<HubTab, { label: string; short: string; jp: string }> = {
   'co-ban': { label: 'Kiến thức cơ bản', short: 'Cơ bản', jp: '基本' },
@@ -60,6 +64,7 @@ export const tabInfo: Record<HubTab, { label: string; short: string; jp: string 
   'tu-vung': { label: 'Từ vựng', short: 'Từ vựng', jp: '単語' },
   'ngu-phap': { label: 'Ngữ pháp', short: 'Ngữ pháp', jp: '文法' },
   'doc-hieu': { label: 'Đọc hiểu', short: 'Đọc hiểu', jp: '読解' },
+  'hoi-thoai': { label: 'Hội thoại', short: 'Hội thoại', jp: '会話' },
   'phan-tich': { label: 'Phân tích chuyên sâu', short: 'Phân tích', jp: '比較' },
 };
 
@@ -68,10 +73,11 @@ export const UNKNOWN_SLUG = 'chua-thuoc';
 
 const vocabModes: VocabMode[] = ['danh-sach', 'flashcard', 'trac-nghiem'];
 const kanjiTests: KanjiTest[] = ['tong-hop', 'ghep'];
+const kaiwaModes: KaiwaMode[] = ['danh-sach', 'tu-tra-loi', 'flashcard'];
 
 /** Cấp độ cho đường dẫn cũ, khi trang chỉ có N5. */
 const LEGACY_LEVEL = 'n5';
-const levelParams = ['muc', 'tv', 'kj', 'bt', 'np', 'pt', 'dh', 'lo-trinh'];
+const levelParams = ['muc', 'tv', 'kj', 'bt', 'np', 'pt', 'dh', 'ht', 'lo-trinh'];
 const planParts: PlanPart[] = ['tu-vung', 'chu-han', 'ngu-phap'];
 
 /** Đường dẫn cũ vẫn mở được. */
@@ -116,6 +122,11 @@ export function parseRoute(search: string): Route {
   if (pt) return { page: 'analysis', level, id: pt };
   const dh = q.get('dh');
   if (dh) return { page: 'reading', level, id: dh };
+  const ht = q.get('ht');
+  if (ht) {
+    const mode = q.get('che-do') as KaiwaMode | null;
+    return { page: 'kaiwa', level, id: ht, mode: mode && kaiwaModes.includes(mode) ? mode : 'danh-sach' };
+  }
   if (q.has('lo-trinh')) {
     const day = Number(q.get('lo-trinh'));
     const phan = q.get('phan') as PlanPart | null;
@@ -171,6 +182,10 @@ export function routeToSearch(route: Route): string {
     case 'reading':
       q.set('dh', route.id);
       break;
+    case 'kaiwa':
+      q.set('ht', route.id);
+      if (route.mode !== 'danh-sach') q.set('che-do', route.mode);
+      break;
     case 'plan':
       q.set('lo-trinh', route.day ? String(route.day) : '');
       if (route.day && route.part) q.set('phan', route.part);
@@ -200,6 +215,8 @@ export function tabOf(route: LevelRoute): HubTab {
       return 'phan-tich';
     case 'reading':
       return 'doc-hieu';
+    case 'kaiwa':
+      return 'hoi-thoai';
     case 'vocab':
     case 'plan':
       return 'tu-vung';
