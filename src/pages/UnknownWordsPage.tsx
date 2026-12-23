@@ -5,6 +5,7 @@ import { ProgressBar } from '../components/ProgressBar';
 import { TabBar } from '../components/TabBar';
 import { VoiceNotice } from '../components/VoiceNotice';
 import { WordList } from '../components/WordList';
+import { ownSets } from '../data/level';
 import type { Level, VocabPart, VocabSet, Word } from '../data/types';
 import { countKnown, useProgress } from '../lib/progress';
 import { hubRoute, UNKNOWN_SLUG, type VocabMode } from '../lib/router';
@@ -24,7 +25,7 @@ const partOrder: VocabPart[] = ['co-ban', 'bai-hoc', 'so-dem', 'thoi-gian', 'chu
 
 function groupsOf(level: Level, ids: Set<string>): Group[] {
   const groups: Group[] = [];
-  const sets = [...level.vocabSets].sort((a, b) => partOrder.indexOf(a.part) - partOrder.indexOf(b.part));
+  const sets = [...ownSets(level)].sort((a, b) => partOrder.indexOf(a.part) - partOrder.indexOf(b.part));
   for (const set of sets) {
     const words = set.words.filter((w) => ids.has(w.id));
     if (words.length === 0) continue;
@@ -47,7 +48,7 @@ export function UnknownWordsPage({ level, mode }: { level: Level; mode: VocabMod
   const [groupId, setGroupId] = useState('all');
   const groups = useMemo(() => groupsOf(level, ids), [level, ids]);
   const group = groups.find((g) => g.id === groupId);
-  const setOfWord = useMemo(() => new Map(level.vocabSets.flatMap((s) => s.words.map((w) => [w.id, s] as const))), [level]);
+  const setOfWord = useMemo(() => new Map(ownSets(level).flatMap((s) => s.words.map((w) => [w.id, s] as const))), [level]);
 
   // Bộ từ ghép tạm để dùng chung danh sách, flashcard, trắc nghiệm với trang bộ từ.
   const set = useMemo<VocabSet>(

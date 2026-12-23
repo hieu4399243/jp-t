@@ -20,6 +20,7 @@ import type {
   Table,
   VocabPart,
   VocabSet,
+  Word,
 } from './types';
 
 /** Các dòng có nội dung, bỏ dòng trống và dòng chú thích "# ...". */
@@ -163,6 +164,70 @@ export function parseCounters(text: string, opts: IdOptions = {}): VocabSet[] {
     });
   }
   return sets;
+}
+
+// ─── Nhóm từ gom lại từ các bộ theo bài ─────────────────────────────────────
+
+/** Chữ của từ, bỏ phần gợi ý trong ngoặc (kể cả ngoặc lồng nhau): "（（人）に～を）頼む" → "頼む". */
+export function wordKey(word: string): string {
+  let s = word;
+  for (let prev = ''; prev !== s; ) {
+    prev = s;
+    s = s.replace(/[（(][^（）()]*[）)]/g, '');
+  }
+  return s.trim();
+}
+
+function groupSet(slug: string, title: string, titleJp: string, icon: string, part: VocabPart): VocabSet {
+  return { slug, title, titleJp, icon, part, grouped: true, description: '', words: [] };
+}
+
+/**
+ * Nhóm từ tự chia (theo chủ đề...) từ các từ đã có trong `words`: dòng `## slug|tên|tên tiếng Nhật|biểu tượng`
+ * rồi các từ ngăn bằng ";", ghi theo wordKey. Chữ trùng nhiều mục thì lấy cả các mục; "取る#2" là mục thứ 2 theo thứ tự trong `words`.
+ */
+export function parseVocabGroups(text: string, words: Word[], part: VocabPart): VocabSet[] {
+  const byKey = new Map<string, Word[]>();
+  for (const w of words) {
+    const k = wordKey(w.word);
+    byKey.set(k, [...(byKey.get(k) ?? []), w]);
+  }
+  const sets: VocabSet[] = [];
+  for (const line of contentLines(text)) {
+    if (line.startsWith('## ')) {
+      const [slug, title, titleJp = '', icon = ''] = cells(line.slice(3));
+      if (!slug || !title) fail('nhóm từ', line);
+      sets.push(groupSet(slug, title, titleJp, icon, part));
+      continue;
+    }
+    const set = sets.at(-1) ?? fail('nhóm từ (chưa có tiêu đề nhóm)', line);
+    for (const item of cells(line, ';').filter(Boolean)) {
+      const [, key, nth] = item.match(/^(.*?)(?:#(\d+))?$/)!;
+      const found = byKey.get(key) ?? fail('nhóm từ (không có từ này)', item);
+      set.words.push(...(nth ? [found[Number(nth) - 1] ?? fail('nhóm từ (không có mục này)', item)] : found));
+    }
+  }
+  return sets;
+}
+
+/** Một nhóm loại từ: các ký hiệu loại từ của sách thuộc nhóm (chuỗi rỗng là từ sách không ghi loại). */
+export interface PosGroup {
+  slug: string;
+  title: string;
+  titleJp: string;
+  icon: string;
+  pos: string[];
+}
+
+/** Gom từ theo loại từ của sách, giữ thứ tự trong sách; nhóm không có từ nào thì bỏ. */
+export function groupByPos(words: Word[], groups: PosGroup[]): VocabSet[] {
+  return groups
+    .map((g) => {
+      const set = groupSet(g.slug, g.title, g.titleJp, g.icon, 'tu-loai');
+      set.words = words.filter((w) => g.pos.includes(w.pos ?? ''));
+      return set;
+    })
+    .filter((s) => s.words.length > 0);
 }
 
 // ─── Chữ Hán ────────────────────────────────────────────────────────────────

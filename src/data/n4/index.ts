@@ -1,11 +1,13 @@
 /**
  * Cấp N4: nội dung chép từ ba tài liệu khóa sơ cấp N4 của Dũng Mori: Từ vựng N4 và Kanji N4 (bài 15–33),
  * Tổng hợp ngữ pháp N4 (137 mẫu, chia thành các bài theo chủ đề). Mỗi phần một file văn bản trong thư mục này.
+ * Từ vựng theo bài còn được gom lại theo loại từ (ký hiệu của sách) và theo chủ đề (chu-de.txt, JP-T tự chia).
  */
 import { n5 } from '../n5';
 import { kanjiMeanings } from '../kanji-meanings';
-import { makeHanviet, parseGrammar, parseKanjiLessons, parseVocab } from '../parse';
+import { groupByPos, makeHanviet, parseGrammar, parseKanjiLessons, parseVocab, parseVocabGroups, type PosGroup } from '../parse';
 import type { GrammarPartInfo, Level } from '../types';
+import topicText from './chu-de.txt?raw';
 import kanjiText from './kanji.txt?raw';
 import grammarText from './ngu-phap.txt?raw';
 import vocabText from './tu-vung.txt?raw';
@@ -35,8 +37,24 @@ const { kanji, sets: kanjiSets } = parseKanjiLessons(kanjiText, { level: LEVEL, 
 /** Âm Hán Việt của một từ, ghép từ chữ Hán N5 và N4. */
 export const hanvietOf = makeHanviet(new Map([...n5.kanji, ...kanji].filter((k) => k.hanviet).map((k) => [k.char, k.hanviet])));
 
-const vocabSets = parseVocab(vocabText, { level: LEVEL, hanviet: hanvietOf });
-for (const s of vocabSets) s.description = `Từ vựng ${s.title.toLowerCase()} (${s.words.length} từ).`;
+const lessonSets = parseVocab(vocabText, { level: LEVEL, hanviet: hanvietOf });
+for (const s of lessonSets) s.description = `Từ vựng ${s.title.toLowerCase()} (${s.words.length} từ).`;
+const words = lessonSets.flatMap((s) => s.words);
+
+/** Nhóm loại từ theo ký hiệu của sách; từ ghép hai loại (N/V III, N/Aな...) vào nhóm hay dùng hơn. */
+const posGroups: PosGroup[] = [
+  { slug: 'danh-tu', title: 'Danh từ', titleJp: '名詞', icon: '📦', pos: ['N', 'N/Adv'] },
+  { slug: 'dong-tu-1', title: 'Động từ nhóm 1', titleJp: '動詞Ⅰグループ', icon: '🏃', pos: ['V I'] },
+  { slug: 'dong-tu-2', title: 'Động từ nhóm 2', titleJp: '動詞Ⅱグループ', icon: '🚶', pos: ['V II'] },
+  { slug: 'dong-tu-3', title: 'Động từ nhóm 3, danh từ + する', titleJp: '動詞Ⅲグループ', icon: '🛠️', pos: ['V III', 'N/V III'] },
+  { slug: 'tinh-tu-i', title: 'Tính từ đuôi い', titleJp: 'い形容詞', icon: '🌡️', pos: ['Aい'] },
+  { slug: 'tinh-tu-na', title: 'Tính từ đuôi な', titleJp: 'な形容詞', icon: '💎', pos: ['Aな', 'N/Aな', 'Adv/Aな'] },
+  { slug: 'pho-tu', title: 'Phó từ, liên từ', titleJp: '副詞・接続詞', icon: '🔗', pos: ['Adv', ''] },
+  { slug: 'cum-tu', title: 'Cụm từ, câu giao tiếp', titleJp: '表現', icon: '💬', pos: ['Exp'] },
+];
+const groups = [...parseVocabGroups(topicText, words, 'chu-de'), ...groupByPos(words, posGroups)];
+for (const s of groups) s.description = `${s.title} (${s.words.length} từ), gom từ các bài 15–33.`;
+const vocabSets = [...lessonSets, ...groups];
 
 export const n4: Level = {
   id: LEVEL,
@@ -44,7 +62,7 @@ export const n4: Level = {
   name: 'Sơ cấp',
   book: 'Dũng Mori: Từ vựng N4, Kanji N4, Tổng hợp ngữ pháp N4',
   vocabSets,
-  words: vocabSets.flatMap((s) => s.words),
+  words,
   radicals: [],
   kanji,
   kanjiSets,

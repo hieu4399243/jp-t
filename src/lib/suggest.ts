@@ -2,6 +2,7 @@
  * Gợi ý từ khi thêm từ vào sổ tay: gõ cách đọc (kana hoặc romaji), chữ Hán, hoặc nghĩa tiếng Việt
  * thì tìm trong từ vựng và từ ví dụ của chữ Hán ở mọi cấp.
  */
+import { ownSets } from '../data/level';
 import type { Level } from '../data/types';
 import { normalizeKana, normalizeRomaji, relaxLongVowels } from './answer';
 import { toRomaji } from './romaji';
@@ -60,7 +61,7 @@ export function buildIndex(levels: Level[]): Entry[] {
     out.push(e);
   };
   for (const level of levels)
-    for (const set of level.vocabSets)
+    for (const set of ownSets(level))
       for (const w of set.words)
         add(
           entry(

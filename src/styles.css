@@ -414,6 +414,14 @@ a.card:hover {
   color: var(--muted);
 }
 
+.group-title:has(+ .group-note) {
+  margin-bottom: 4px;
+}
+
+.group-note {
+  margin: 0 0 12px;
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));

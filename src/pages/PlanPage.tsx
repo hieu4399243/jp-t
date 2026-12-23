@@ -6,7 +6,7 @@ import { RichText } from '../components/RichText';
 import { TabBar } from '../components/TabBar';
 import { VoiceNotice } from '../components/VoiceNotice';
 import { WordList } from '../components/WordList';
-import { defaultTab } from '../data/level';
+import { defaultTab, ownSets } from '../data/level';
 import { findLevel } from '../data/levels';
 import type { KanjiSet, Level, VocabSet } from '../data/types';
 import { BASIC_LEVEL } from '../lib/migrate';
@@ -146,20 +146,8 @@ function PlanSetup({ level, current, onDone }: { level: Level; current?: Plan; o
           <h1>
             {current ? 'Chọn lại lộ trình' : 'Lộ trình học'} {level.label}
           </h1>
-          <p className="muted">
-            Chọn thời gian muốn học xong, JP-T chia đều {level.words.length} từ vựng
-            {level.kanji.length > 0 && `, ${level.kanji.length} chữ Hán`}, {level.grammarSections.length} bài ngữ pháp ra từng ngày. Cứ 7 ngày có 1
-            ngày ôn. Học lần lượt từng ngày, đầu mỗi ngày có bài kiểm tra ngắn ôn lại ngày hôm trước.
-          </p>
         </div>
       </header>
-
-      {current && (
-        <p className="notice">
-          Lộ trình {current.days} ngày đang học (đã xong {current.done.length} ngày) được lưu lại cùng tiến độ khi bạn chọn lộ trình khác. Lộ trình
-          nào đã lập thì chọn lại đúng số ngày đó để học tiếp chỗ cũ.
-        </p>
-      )}
 
       <form className="plan-setup" onSubmit={submit}>
         <fieldset>
@@ -551,7 +539,7 @@ function PlanDay({ level, plan, day, part, mode }: { level: Level; plan: Plan; d
   // Ngày ôn chỉ gồm những gì chưa thuộc, chốt lúc mở trang để từ vừa thuộc không biến mất giữa lúc học.
   const [words] = useState(() => (review ? d.words.filter((w) => !progress.known[w.id]) : d.words));
   const [kanji] = useState(() => (review ? d.kanji.filter((k) => !progress.known[k.id]) : d.kanji));
-  const setOfWord = useMemo(() => new Map(level.vocabSets.flatMap((s) => s.words.map((w) => [w.id, s] as const))), [level]);
+  const setOfWord = useMemo(() => new Map(ownSets(level).flatMap((s) => s.words.map((w) => [w.id, s] as const))), [level]);
   const vocabSet = useMemo<VocabSet>(
     () => ({
       slug: `lo-trinh-${day}`,

@@ -331,6 +331,8 @@ function VocabHub({ level }: { level: Level }) {
   const [query, setQuery] = useState('');
   const results = useMemo(() => (query.trim() ? matches(level, query) : []), [level, query]);
   const words = level.words;
+  // Cấp chia từ theo bài (N4): các bộ theo chủ đề, loại từ là bộ gom lại từ các bài.
+  const byLesson = setsOf(level, 'bai-hoc').length > 0;
   const totalKnown = countKnown(
     progress,
     words.map((w) => w.id),
@@ -414,7 +416,12 @@ function VocabHub({ level }: { level: Level }) {
           )}
           {['chu-de', 'so-dem', 'thoi-gian'].some((p) => setsOf(level, p as VocabPart).length > 0) && (
             <>
-              <h3 className="group-title">Phần 1: Từ vựng theo chủ đề</h3>
+              <h3 className="group-title">{byLesson ? 'Từ vựng theo chủ đề' : 'Phần 1: Từ vựng theo chủ đề'}</h3>
+              {byLesson && (
+                <p className="muted small group-note">
+                  Cùng các từ trong bài, gom lại theo chủ đề và theo loại từ để ôn. Đánh dấu thuộc ở bộ nào cũng tính chung một từ.
+                </p>
+              )}
               <div className="grid">
                 <TableGroupCard
                   title="Số đếm và lượng từ"
@@ -442,7 +449,7 @@ function VocabHub({ level }: { level: Level }) {
           )}
           {setsOf(level, 'tu-loai').length > 0 && (
             <>
-              <h3 className="group-title">Phần 2: Từ vựng theo từ loại</h3>
+              <h3 className="group-title">{byLesson ? 'Từ vựng theo loại từ' : 'Phần 2: Từ vựng theo từ loại'}</h3>
               <div className="grid">
                 {setsOf(level, 'tu-loai').map((s) => (
                   <SetCard key={s.slug} level={level} set={s} progress={progress} />

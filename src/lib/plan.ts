@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { ownSets } from '../data/level';
 import type { Analysis, GrammarSection, Kanji, Level, Word } from '../data/types';
 import { scoreKey, type Progress } from './progress';
 import { buildGrammarQuestions, buildKanjiQuestions, buildVocabQuestions, grammarSentences, type ChoiceQuestion } from './quiz';
@@ -122,10 +123,12 @@ export function spread<T>(items: T[], slots: number): T[][] {
  * Ngày nào cũng lấy một phần của mọi dòng, nên ngày nào cũng có danh từ, động từ, tính từ.
  */
 function wordStreams(level: Level): Word[][] {
+  // Chỉ bộ gốc: bộ gom lại theo loại từ, chủ đề (N4) chứa lại từ của các bài.
+  const sets = ownSets(level);
   const themes = (['bai-hoc', 'chu-de', 'so-dem', 'thoi-gian'] as const).flatMap((part) =>
-    level.vocabSets.filter((s) => s.part === part).flatMap((s) => s.words),
+    sets.filter((s) => s.part === part).flatMap((s) => s.words),
   );
-  const byType = level.vocabSets.filter((s) => s.part === 'tu-loai').map((s) => s.words);
+  const byType = sets.filter((s) => s.part === 'tu-loai').map((s) => s.words);
   return [themes, ...byType].filter((s) => s.length > 0);
 }
 

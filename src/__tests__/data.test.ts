@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { allKana, kanaTables, toKatakana } from '../data/kana';
-import { findKanjiSet, findSet, kanjiSetOf, levelTabs } from '../data/level';
+import { findKanjiSet, findSet, kanjiSetOf, levelTabs, ownSets, setOfWord } from '../data/level';
 import { kanjiMeanings } from '../data/kanji-meanings';
 import { partsOf, strokeCount } from '../lib/strokes';
 import { levels, roadmap } from '../data/levels';
@@ -206,10 +206,11 @@ describe('N4 theo tài liệu', () => {
   it('ba mục: chữ Hán, từ vựng theo bài 15–33, ngữ pháp 137 mẫu', () => {
     expect(levelTabs(n4)).toEqual(['chu-han', 'tu-vung', 'ngu-phap']);
     const lessons = Array.from({ length: 19 }, (_, i) => `bai-${i + 15}`);
-    expect(n4.vocabSets.map((s) => s.slug)).toEqual(lessons);
+    expect(ownSets(n4).map((s) => s.slug)).toEqual(lessons);
     expect(n4.kanjiSets.map((s) => s.slug)).toEqual(lessons);
-    for (const s of n4.vocabSets) expect(s.part).toBe('bai-hoc');
-    expect(n4.words.length).toBeGreaterThan(800);
+    for (const s of ownSets(n4)) expect(s.part).toBe('bai-hoc');
+    expect(n4.words).toEqual(ownSets(n4).flatMap((s) => s.words));
+    expect(n4.words).toHaveLength(847);
     expect(n4.kanji).toHaveLength(202);
     const nos = n4.grammarSections.flatMap((s) => s.patterns.map((p) => p.no));
     expect(nos).toEqual(Array.from({ length: 137 }, (_, i) => String(i + 1).padStart(3, '0')));
@@ -223,6 +224,35 @@ describe('N4 theo tài liệu', () => {
     expect(hanvietN4('動物')).toBe('Động Vật');
     expect(hanvietN4('（～を）中止（する）')).toBe('Trung Chỉ');
     expect(hanvietN4('協力')).toBeUndefined();
+  });
+
+  it('từ theo bài còn được gom theo chủ đề và theo loại từ: mỗi từ nằm đúng một nhóm mỗi cách gom', () => {
+    const ids = n4.words.map((w) => w.id).sort();
+    for (const part of ['chu-de', 'tu-loai'] as const) {
+      const groups = n4.vocabSets.filter((s) => s.part === part);
+      for (const g of groups) {
+        expect(g.grouped, g.slug).toBe(true);
+        expect(g.words.length, g.slug).toBeGreaterThan(0);
+      }
+      expect(groups.flatMap((g) => g.words.map((w) => w.id)).sort(), part).toEqual(ids);
+    }
+    expect(n4.vocabSets.filter((s) => s.part === 'chu-de')).toHaveLength(21);
+    expect(n4.vocabSets.filter((s) => s.part === 'tu-loai').map((s) => [s.slug, s.words.length])).toEqual([
+      ['danh-tu', 408],
+      ['dong-tu-1', 141],
+      ['dong-tu-2', 64],
+      ['dong-tu-3', 87],
+      ['tinh-tu-i', 40],
+      ['tinh-tu-na', 23],
+      ['pho-tu', 43],
+      ['cum-tu', 41],
+    ]);
+    // Bộ gom dùng lại chính từ của bài: tiến độ tính chung; tra từ vẫn trả về bộ theo bài.
+    const topic = (slug: string) => findSet(n4, slug)!.words.map((w) => w.word);
+    expect(topic('an-uong')).toContain('（お）刺身');
+    expect(topic('quan-ao')).toContain('（～を）取る');
+    expect(topic('hoc-tap')).toContain('100点を取る');
+    expect(setOfWord(n4, findSet(n4, 'kinh-ngu')!.words[0].id)?.part).toBe('bai-hoc');
   });
 
   it('chữ Hán theo bài có âm Hán Việt và từ ví dụ', () => {

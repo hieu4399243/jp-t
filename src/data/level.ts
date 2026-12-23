@@ -10,8 +10,14 @@ export function findSet(level: Level, slug: string): VocabSet | undefined {
   return level.vocabSets.find((s) => s.slug === slug);
 }
 
+/** Các bộ gốc của cấp, mỗi từ nằm đúng một bộ (bỏ các bộ gom lại theo loại từ, chủ đề). */
+export function ownSets(level: Level): VocabSet[] {
+  return level.vocabSets.filter((s) => !s.grouped);
+}
+
+/** Bộ gốc chứa từ (bộ theo bài ở N4, không phải bộ gom lại). */
 export function setOfWord(level: Level, id: string): VocabSet | undefined {
-  return level.vocabSets.find((s) => s.words.some((w) => w.id === id));
+  return ownSets(level).find((s) => s.words.some((w) => w.id === id));
 }
 
 export function findKanjiSet(level: Level, slug: string): KanjiSet | undefined {

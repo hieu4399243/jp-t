@@ -47,6 +47,8 @@ export interface VocabSet {
   part: VocabPart;
   /** true: chỉ luyện cách đọc (bảng số đếm...), vì các đáp án nghĩa quá dễ đoán */
   readingOnly?: boolean;
+  /** Bộ gom lại từ các bộ theo bài (theo loại từ, theo chủ đề): từ đã nằm trong bộ khác, không tính thêm lần nữa */
+  grouped?: boolean;
   words: Word[];
 }
 

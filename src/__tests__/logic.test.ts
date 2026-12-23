@@ -5,7 +5,21 @@ import { defaultTab, findSet as findSetIn, levelTabs, makeKanjiSets, sectionsOf 
 import { coBan } from '../data/co-ban';
 import { n3 } from '../data/n3';
 import { n5 } from '../data/n5';
-import { makeHanviet, parseAnalysis, parseCounters, parseGrammar, parseKanji, parseKanjiLessons, parseKanjiMeanings, parseReading, parseVocab, storyMeaning } from '../data/parse';
+import {
+  groupByPos,
+  makeHanviet,
+  parseAnalysis,
+  parseCounters,
+  parseGrammar,
+  parseKanji,
+  parseKanjiLessons,
+  parseKanjiMeanings,
+  parseReading,
+  parseVocab,
+  parseVocabGroups,
+  storyMeaning,
+  wordKey,
+} from '../data/parse';
 import { posLabel } from '../data/pos';
 import type { Level } from '../data/types';
 import { checkHanviet, checkMeaning, checkReading, checkReadings, normalizeRomaji } from '../lib/answer';
@@ -465,6 +479,31 @@ describe('đọc dữ liệu', () => {
   it('báo lỗi khi sai định dạng', () => {
     expect(() => parseVocab('thiếu tiêu đề|x|y')).toThrow(/sai định dạng/);
     expect(() => parseGrammar('=== a | b | c | dong-tu\nE câu | nghĩa')).toThrow(/sai định dạng/);
+  });
+
+  it('nhóm từ gom lại: theo danh sách tự chia, theo loại từ', () => {
+    expect(wordKey('（（人）に～を）頼む')).toBe('頼む');
+    expect(wordKey('（～を）中止（する）')).toBe('中止');
+    const [set] = parseVocab('## bai-1|Bài 1|第1課|1|bai-hoc|word\n（～を）取る|とる|tháo||||V I\n取る|とる|lấy||||V I\n本|ほん|sách||||N\nまず||trước hết||||', {
+      level: 'x',
+    });
+    const [a, b] = parseVocabGroups('# chú thích\n## a|Nhóm A|A|🅰️\n取る#2; 本\n## b|Nhóm B\n取る#1;まず', set.words, 'chu-de');
+    expect(a).toMatchObject({ slug: 'a', title: 'Nhóm A', icon: '🅰️', part: 'chu-de', grouped: true });
+    expect(a.words.map((w) => w.meaning)).toEqual(['lấy', 'sách']);
+    expect(b.words.map((w) => w.meaning)).toEqual(['tháo', 'trước hết']);
+    expect(parseVocabGroups('## c|C\n取る', set.words, 'chu-de')[0].words).toHaveLength(2);
+    expect(() => parseVocabGroups('## c|C\n本棚', set.words, 'chu-de')).toThrow(/không có từ này/);
+    expect(() => parseVocabGroups('## c|C\n取る#3', set.words, 'chu-de')).toThrow(/không có mục này/);
+    expect(() => parseVocabGroups('本', set.words, 'chu-de')).toThrow(/chưa có tiêu đề/);
+    const byPos = groupByPos(set.words, [
+      { slug: 'dt', title: 'Động từ', titleJp: '', icon: '', pos: ['V I'] },
+      { slug: 'tt', title: 'Tính từ', titleJp: '', icon: '', pos: ['Aい'] },
+      { slug: 'khac', title: 'Khác', titleJp: '', icon: '', pos: ['N', ''] },
+    ]);
+    expect(byPos.map((s) => [s.slug, s.part, s.words.length])).toEqual([
+      ['dt', 'tu-loai', 2],
+      ['khac', 'tu-loai', 2],
+    ]);
   });
 
   it('đọc hiểu: lý thuyết, bài đọc, câu hỏi; dấu | trong furigana không tách ô', () => {

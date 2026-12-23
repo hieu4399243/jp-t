@@ -1,0 +1,65 @@
+# Hội thoại (Kaiwa) N4 theo giáo trình Minna no Nihongo bài 26–50.
+# Nguồn: tài liệu "Toàn bộ Kaiwa 25 bài Minna N4" của Phương Dung (Học Từ Gốc), chép lại từ ảnh, có sửa lỗi chữ.
+#
+# Định dạng:
+#   ## <số bài>|<tiêu đề ngắn>            mở một bài
+#   G|<điểm ngữ pháp>                     điểm ngữ pháp của bài (khung "Điểm ngữ pháp")
+#   Q|<câu hỏi tiếng Nhật>|<dịch>         một câu hỏi; các dòng A sau nó là câu trả lời mẫu
+#   A|<câu trả lời tiếng Nhật>|<dịch>
+#   N|<ghi chú>                           ghi chú cho câu hỏi ngay trước (hoặc cho bài nếu chưa có câu hỏi)
+# Furigana viết {漢字|かな}; dấu | bên trong {} không phải dấu ngăn cột.
+
+## 26|Hỏi lý do, nhờ vả lịch sự
+G|Thể thông thường + んです
+G|～んですが、～ていただけませんか
+G|Vたらいいですか
+G|Vる前に
+G|～てもいいですか
+G|～なければなりません
+G|Vたほうがいいです
+G|～させていただけませんか
+
+Q|{何|なに}を{探|さが}しているんですか。|Bạn đang tìm gì vậy?
+A|{駅|えき}の{近|ちか}くの{喫茶店|きっさてん}を{探|さが}しているんです。{友|とも}だちと{会|あ}う{約束|やくそく}があるんです。|Mình đang tìm quán cà phê gần ga. Mình có hẹn gặp bạn.
+
+Q|{明日|あした}は{運動会|うんどうかい}があるんです。{参加|さんか}しませんか。|Ngày mai có hội thao đấy. Bạn có tham gia không?
+A|はい、ぜひ{参加|さんか}したいです。{何時|なんじ}に{行|い}ったらいいですか。|Có, mình rất muốn tham gia. Mấy giờ thì mình nên đến?
+
+Q|{今度|こんど}は{一緒|いっしょ}に{飲|の}みに{行|い}かないんですか。|Lần này đi uống cùng mình không?
+A|いいですね。{仕事|しごと}が{終|お}わったら、{一緒|いっしょ}に{行|い}きましょう。|Hay đấy. Khi công việc xong, mình cùng đi nhé.
+
+Q|この{会社|かいしゃ}に{入|はい}る{前|まえ}に{一度|いちど}{見学|けんがく}しましたか。|Trước khi vào công ty này, bạn đã từng tham quan một lần chưa?
+A|はい、{入|はい}る{前|まえ}に{一度|いちど}{見学|けんがく}しました。{会社|かいしゃ}の{人|ひと}にいろいろ{教|おし}えていただきました。|Vâng, trước khi vào, tôi đã tham quan một lần. Tôi đã được người trong công ty chỉ cho nhiều điều.
+
+Q|どうして{授業|じゅぎょう}に{遅|おく}れたんですか。|Vì sao bạn đến lớp muộn vậy?
+A|{電車|でんしゃ}が{遅|おく}れたんです。それで、{少|すこ}し{遅|おそ}くなりました。|Vì tàu điện bị trễ. Vì vậy tôi đã đến muộn một chút.
+
+Q|{今年|ことし}の7{月|がつ}にN5の{試験|しけん}があるね。{申|もう}し{込|こ}んだんですか。|Tháng 7 năm nay có kỳ thi N5 nhỉ. Bạn đã đăng ký chưa?
+A|はい、もう{申|もう}し{込|こ}みました。{毎日|まいにち}{少|すこ}しずつ{勉強|べんきょう}しているんです。|Rồi, mình đã đăng ký rồi. Mình đang học từng chút mỗi ngày.
+
+Q|{気分|きぶん}が{悪|わる}いんですが、{先|さき}に{帰|かえ}ってもいいんですか。|Mình thấy không khỏe, mình về trước có được không?
+A|はい、いいですよ。{無理|むり}しないで、{早|はや}く{帰|かえ}ったほうがいいです。|Ừ, được chứ. Đừng cố quá, bạn nên về sớm thì hơn.
+
+Q|{今|いま}8{時|じ}ですね。これから{本社|ほんしゃ}に{会議|かいぎ}に{行|い}きたいんですが、バスで{行|い}ったら、{間|ま}に{合|あ}いますか。|Bây giờ là 8 giờ rồi nhỉ. Từ giờ tôi muốn đến trụ sở chính để họp, nếu đi bằng xe buýt thì có kịp không?
+A|バスだと{少|すこ}し{遅|おそ}いですから、タクシーで{行|い}ったらいいです。たぶん{間|ま}に{合|あ}います。|Nếu đi xe buýt thì hơi chậm, nên bạn đi taxi thì tốt hơn. Chắc sẽ kịp.
+
+Q|{仕事|しごと}を{休|やす}む{前|まえ}に、{連絡|れんらく}しなくていいんですか。|Trước khi nghỉ làm, không cần liên lạc sao?
+A|いいえ、{休|やす}む{前|まえ}に{部長|ぶちょう}に{連絡|れんらく}しなければなりません。{電話|でんわ}したほうがいいです。|Không, trước khi nghỉ phải liên lạc với trưởng bộ phận. Bạn nên gọi điện thì hơn.
+
+Q|{第|だい}1センターの{電話番号|でんわばんごう}を{教|おし}えていただけませんか。|Anh/chị có thể cho tôi biết số điện thoại của trung tâm số 1 được không?
+A|はい、いいですよ。03-1234-5678です。|Vâng, được chứ. Số là 03-1234-5678.
+
+Q|おしゃれな{靴|くつ}ですね。どこで{買|か}ったんですか。|Đôi giày đẹp thật đấy. Bạn mua ở đâu vậy?
+A|{駅前|えきまえ}のデパートで{買|か}ったんです。{先週|せんしゅう}、{母|はは}に{買|か}ってもらいました。|Mình mua ở cửa hàng bách hóa trước ga. Tuần trước mẹ đã mua cho mình.
+
+Q|ここで{日本語|にほんご}を{勉強|べんきょう}する{前|まえ}に{別|べつ}の{所|ところ}で{勉強|べんきょう}したんですか。|Trước khi học tiếng Nhật ở đây, bạn đã học ở chỗ khác phải không?
+A|はい、{国|くに}の{日本語学校|にほんごがっこう}で{半年|はんとし}ぐらい{勉強|べんきょう}したんです。でも、ここへ{来|き}てからもっと{楽|たの}しくなりました。|Vâng, tôi đã học khoảng nửa năm ở trường tiếng Nhật của nước mình. Nhưng sau khi đến đây thì thấy vui hơn nhiều.
+
+Q|{電話番号|でんわばんごう}を{教|おし}えていただけませんか。|Anh/chị có thể cho tôi biết số điện thoại được không?
+A|はい、090-2345-6789です。あとでメッセージを{送|おく}ってください。|Vâng, số là 090-2345-6789. Sau đó hãy gửi tin nhắn cho tôi nhé.
+
+Q|{明日|あした}から{雨|あめ}が{降|ふ}るんですが、{明日|あした}は{何|なに}を{持|も}って{出|で}かけたらいいですか。|Từ ngày mai trời sẽ mưa, vậy ngày mai nên mang gì khi ra ngoài?
+A|{傘|かさ}を{持|も}って{行|い}ったらいいです。{寒|さむ}いですから、{上着|うわぎ}も{持|も}ったほうがいいです。|Bạn nên mang ô đi. Vì trời lạnh nên cũng nên mang áo khoác.
+
+Q|{来週|らいしゅう}の{日曜日|にちようび}は{用事|ようじ}がありますので、{休|やす}ませていただけませんか。|Chủ nhật tuần sau tôi có việc, tôi xin phép nghỉ được không?
+A|はい、わかりました。{前|まえ}の{日|ひ}までに{仕事|しごと}を{終|お}わらせてください。|Vâng, tôi hiểu rồi. Hãy hoàn thành công việc trước ngày hôm đó nhé.
