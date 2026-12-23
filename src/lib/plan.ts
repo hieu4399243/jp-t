@@ -9,6 +9,8 @@ import { sample, shuffle } from './random';
  * Cứ 7 ngày có một ngày ôn, ngày cuối là ngày tổng ôn.
  * Chỉ lưu số ngày, ngày bắt đầu, các ngày đã xong và điểm bài kiểm tra đầu ngày; nội dung từng ngày tính lại từ dữ liệu của cấp.
  * Học lần lượt: ngày sau chỉ mở khi các ngày trước đã xong; vào ngày mới thì làm bài kiểm tra ôn ngày hôm trước.
+ * Chọn lại số ngày thì lập lộ trình mới; lộ trình đang học được cất lại nguyên tiến độ (mỗi số ngày một lộ trình),
+ * chọn lại đúng số ngày đó là học tiếp chỗ cũ.
  */
 
 export const PLAN_MIN_DAYS = 7;
@@ -291,8 +293,8 @@ export function formatDate(iso: string, withWeekday = true): string {
 
 // ─── Lộ trình đã lập (lưu trên máy, đồng bộ theo tài khoản) ────────────────
 
-export interface Plan {
-  level: string;
+/** Một lần lập lộ trình: số ngày, lịch và tiến độ. `createdAt` là mã của lần lập đó. */
+export interface PlanRun {
   days: number;
   /** Ngày bắt đầu, YYYY-MM-DD */
   start: string;
@@ -305,37 +307,95 @@ export interface Plan {
   tests: Record<number, number>;
 }
 
+/** Lộ trình đang học của một cấp, kèm các lộ trình đã lập trước đó. */
+export interface Plan extends PlanRun {
+  level: string;
+  /** Lúc chọn lộ trình này để học (lập mới hoặc chuyển lại): khi gộp hai máy, bản chọn sau thắng. */
+  activeAt: number;
+  /** Lộ trình khác đã lập, giữ nguyên tiến độ để chuyển lại học tiếp; mỗi số ngày một lộ trình, sửa gần nhất đứng trước. */
+  saved: PlanRun[];
+}
+
 export type Plans = Record<string, Plan>;
 
 const STORAGE_KEY = 'jpt-plan-v1';
 const empty: Plans = {};
 
-/** Kiểm tra dữ liệu lộ trình (từ máy hoặc từ tài khoản), bỏ mục hỏng. */
+function normalizeRun(raw: unknown): PlanRun | undefined {
+  const p = raw as Partial<PlanRun> | null;
+  if (!p || typeof p !== 'object' || typeof p.days !== 'number' || typeof p.start !== 'string' || !ISO.test(p.start)) return undefined;
+  const days = clampDays(p.days);
+  const done = Array.isArray(p.done) ? p.done.filter((d): d is number => Number.isInteger(d) && d >= 1 && d <= days) : [];
+  const createdAt = typeof p.createdAt === 'number' ? p.createdAt : 0;
+  const tests: Record<number, number> = {};
+  if (p.tests && typeof p.tests === 'object' && !Array.isArray(p.tests)) {
+    for (const [k, v] of Object.entries(p.tests)) {
+      const d = Number(k);
+      if (Number.isInteger(d) && d >= 2 && d <= days && typeof v === 'number' && v >= 0 && v <= 100) tests[d] = Math.round(v);
+    }
+  }
+  return {
+    days,
+    start: p.start,
+    createdAt,
+    updatedAt: typeof p.updatedAt === 'number' ? p.updatedAt : createdAt,
+    done: [...new Set(done)].sort((a, b) => a - b),
+    tests,
+  };
+}
+
+/** Chỉ phần lộ trình (bỏ cấp, danh sách đã lưu). */
+function runOf(p: PlanRun): PlanRun {
+  return { days: p.days, start: p.start, createdAt: p.createdAt, updatedAt: p.updatedAt, done: p.done, tests: p.tests };
+}
+
+/**
+ * Ghép lộ trình đang học với các lộ trình đã lưu: mỗi số ngày giữ một lộ trình (trùng số ngày với lộ trình đang học thì bỏ,
+ * trùng nhau thì giữ bản sửa sau), sửa gần nhất đứng trước.
+ */
+function makePlan(level: string, active: PlanRun, others: PlanRun[], activeAt: number): Plan {
+  const byDays = new Map<number, PlanRun>();
+  for (const r of others) {
+    if (r.createdAt === active.createdAt || r.days === active.days) continue;
+    const s = byDays.get(r.days);
+    if (!s || r.updatedAt > s.updatedAt) byDays.set(r.days, r);
+  }
+  const saved = [...byDays.values()].map(runOf).sort((a, b) => b.updatedAt - a.updatedAt || b.createdAt - a.createdAt);
+  return { level, ...runOf(active), activeAt, saved };
+}
+
+/** Cùng một lần lập trên hai máy: gộp các ngày đã xong và điểm bài kiểm tra (lấy cao nhất), lịch lấy theo bản sửa sau (dời lịch). */
+function mergeRun(a: PlanRun, b: PlanRun): PlanRun {
+  const newer = b.updatedAt > a.updatedAt ? b : a;
+  const tests = { ...a.tests };
+  for (const [d, v] of Object.entries(b.tests)) tests[Number(d)] = Math.max(tests[Number(d)] ?? -1, v);
+  return { ...runOf(newer), done: [...new Set([...a.done, ...b.done])].sort((x, y) => x - y), tests };
+}
+
+/**
+ * Gộp lộ trình một cấp từ hai máy: lộ trình được chọn học sau cùng là lộ trình đang học (bằng nhau thì lộ trình lập sau),
+ * mọi lộ trình còn lại được giữ trong danh sách đã lưu; cùng một lần lập thì gộp tiến độ.
+ */
+export function mergePlan(a: Plan, b: Plan): Plan {
+  const runs = new Map<number, PlanRun>();
+  for (const r of [a, ...a.saved, b, ...b.saved]) {
+    const x = runs.get(r.createdAt);
+    runs.set(r.createdAt, x ? mergeRun(x, r) : runOf(r));
+  }
+  const winner = b.activeAt > a.activeAt || (b.activeAt === a.activeAt && b.createdAt > a.createdAt) ? b : a;
+  return makePlan(a.level, runs.get(winner.createdAt)!, [...runs.values()], Math.max(a.activeAt, b.activeAt));
+}
+
+/** Kiểm tra dữ liệu lộ trình (từ máy hoặc từ tài khoản), bỏ mục hỏng. Dữ liệu cũ chưa có danh sách đã lưu vẫn đọc được. */
 export function normalizePlans(data: unknown): Plans {
   const out: Plans = {};
   if (!data || typeof data !== 'object' || Array.isArray(data)) return out;
   for (const [id, raw] of Object.entries(data as Record<string, unknown>)) {
-    const p = raw as Partial<Plan> | null;
-    if (!p || typeof p.days !== 'number' || typeof p.start !== 'string' || !ISO.test(p.start)) continue;
-    const days = clampDays(p.days);
-    const done = Array.isArray(p.done) ? p.done.filter((d): d is number => Number.isInteger(d) && d >= 1 && d <= days) : [];
-    const createdAt = typeof p.createdAt === 'number' ? p.createdAt : 0;
-    const tests: Record<number, number> = {};
-    if (p.tests && typeof p.tests === 'object' && !Array.isArray(p.tests)) {
-      for (const [k, v] of Object.entries(p.tests)) {
-        const d = Number(k);
-        if (Number.isInteger(d) && d >= 2 && d <= days && typeof v === 'number' && v >= 0 && v <= 100) tests[d] = Math.round(v);
-      }
-    }
-    out[id] = {
-      level: id,
-      days,
-      start: p.start,
-      createdAt,
-      updatedAt: typeof p.updatedAt === 'number' ? p.updatedAt : createdAt,
-      done: [...new Set(done)].sort((a, b) => a - b),
-      tests,
-    };
+    const active = normalizeRun(raw);
+    if (!active) continue;
+    const p = raw as Partial<Plan>;
+    const saved = Array.isArray(p.saved) ? p.saved.map(normalizeRun).filter((r): r is PlanRun => !!r) : [];
+    out[id] = makePlan(id, active, saved, typeof p.activeAt === 'number' ? p.activeAt : active.createdAt);
   }
   return out;
 }
@@ -398,17 +458,46 @@ export function onPlansChange(cb: () => void): () => void {
   };
 }
 
+/**
+ * Lập lộ trình mới và học theo nó. Lộ trình đang học được cất vào danh sách đã lưu, giữ nguyên tiến độ.
+ * Đã có lộ trình cùng số ngày thì lộ trình đó bị thay (làm lại từ đầu); muốn học tiếp thì dùng `switchPlan`.
+ */
 export function createPlan(level: string, days: number, start = todayISO()) {
-  const now = Date.now();
+  const cur = state[level];
+  const runs = cur ? [runOf(cur), ...cur.saved] : [];
+  // createdAt là mã lộ trình: không trùng với lộ trình đã có của cấp.
+  const now = Math.max(Date.now(), ...runs.map((r) => r.createdAt + 1));
+  const fresh: PlanRun = { days: clampDays(days), start: ISO.test(start) ? start : todayISO(), createdAt: now, updatedAt: now, done: [], tests: {} };
   commit({
     ...state,
-    [level]: { level, days: clampDays(days), start: ISO.test(start) ? start : todayISO(), createdAt: now, updatedAt: now, done: [], tests: {} },
+    [level]: makePlan(
+      level,
+      fresh,
+      runs.filter((r) => r.days !== fresh.days),
+      now,
+    ),
   });
 }
 
+/** Chuyển sang học tiếp một lộ trình đã lưu (mã là `createdAt`); lộ trình đang học được cất lại. */
+export function switchPlan(level: string, createdAt: number) {
+  const cur = state[level];
+  const run = cur?.saved.find((r) => r.createdAt === createdAt);
+  if (!cur || !run) return;
+  commit({ ...state, [level]: makePlan(level, run, [runOf(cur), ...cur.saved], Date.now()) });
+}
+
+/** Xoá một lộ trình đã lưu. */
+export function removeSavedPlan(level: string, createdAt: number) {
+  const cur = state[level];
+  if (cur) commit({ ...state, [level]: { ...cur, saved: cur.saved.filter((r) => r.createdAt !== createdAt) } });
+}
+
+/** Xoá lộ trình đang học; còn lộ trình đã lưu thì lộ trình sửa gần nhất thành lộ trình đang học. */
 export function deletePlan(level: string) {
-  const { [level]: _removed, ...rest } = state;
-  commit(rest);
+  const { [level]: cur, ...rest } = state;
+  const [next, ...others] = cur?.saved ?? [];
+  commit(next ? { ...rest, [level]: makePlan(level, next, others, Date.now()) } : rest);
 }
 
 function update(level: string, change: (p: Plan) => Partial<Plan>) {

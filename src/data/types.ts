@@ -167,6 +167,58 @@ export interface Analysis {
   rows: AnalysisRow[];
 }
 
+/** Một dòng phần lý thuyết của chương đọc hiểu: tiêu đề mục, ý giải thích, câu ví dụ tiếng Nhật hoặc bảng. */
+export interface ReadingBlock {
+  kind: 'heading' | 'point' | 'example' | 'table';
+  text: string;
+  /** Bảng: dòng đầu là tiêu đề cột */
+  rows?: string[][];
+}
+
+/** Một phần của bài đọc: tiêu đề, dòng căn phải (người viết, ngày tháng), đoạn văn, dòng giữ nguyên (thư, thông báo), chú thích (注). */
+export interface ReadingLine {
+  kind: 'title' | 'right' | 'para' | 'line' | 'note';
+  text: string;
+}
+
+export interface ReadingQuestion {
+  /** Nhãn câu hỏi như trong sách: "問1", "問い" */
+  label: string;
+  /** Đề câu hỏi; trống khi câu hỏi là chỗ trống ［1］ trong bài */
+  text: string;
+  options: string[];
+  /** Chỉ số đáp án đúng trong `options` (JP-T soạn, sách không có đáp án) */
+  answer: number;
+  /** Giải thích đáp án (JP-T soạn) */
+  explain: string;
+}
+
+/** Một bài luyện (練習) trong chương đọc hiểu. */
+export interface ReadingPractice {
+  /** Mã dạng `c1-1` */
+  id: string;
+  /** Nhãn như trong sách: "練習❶" */
+  label: string;
+  /** Đề bài */
+  instruction: string;
+  body: ReadingLine[];
+  questions: ReadingQuestion[];
+  /** Bài không có câu hỏi trắc nghiệm (luyện dịch, đoán nghĩa...): gợi ý đáp án, bản dịch do JP-T soạn */
+  guide: string[];
+}
+
+/** Một chương của tài liệu đọc hiểu: lý thuyết kỹ năng rồi các bài luyện. */
+export interface ReadingChapter {
+  /** "c1" */
+  id: string;
+  /** "Chuyên đề ❶ · Kỹ năng đọc sâu" */
+  title: string;
+  /** Nội dung chính của chương, ví dụ "Kiến thức ngữ pháp quan trọng trong đọc hiểu" */
+  subtitle: string;
+  theory: ReadingBlock[];
+  practices: ReadingPractice[];
+}
+
 export interface GrammarPartInfo {
   id: GrammarPart;
   title: string;
@@ -196,4 +248,6 @@ export interface Level {
   grammarParts: GrammarPartInfo[];
   grammarSections: GrammarSection[];
   analyses: Analysis[];
+  /** Đọc hiểu theo chương (N3, N2); cấp không có thì bỏ trống */
+  reading?: ReadingChapter[];
 }

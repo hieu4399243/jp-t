@@ -3,7 +3,7 @@
  * (tiến độ học lúc chưa đăng nhập được giữ lại), hoặc khi máy có thay đổi chưa kịp lưu lên.
  */
 import type { NoteEntry } from './notebook';
-import type { Plans } from './plan';
+import { mergePlan, type Plans } from './plan';
 import type { Progress } from './progress';
 
 /** Thuộc ở một bên là thuộc; chưa thuộc chỉ giữ nếu không bên nào đã thuộc; điểm lấy cao nhất. */
@@ -33,21 +33,12 @@ export function mergeNotes(a: NoteEntry[], b: NoteEntry[]): NoteEntry[] {
   return out.sort((x, y) => y.addedAt - x.addedAt);
 }
 
-/**
- * Lộ trình lập sau thắng (lập lại là bỏ lộ trình cũ). Cùng một lộ trình thì gộp các ngày đã xong
- * và điểm bài kiểm tra (lấy cao nhất), ngày bắt đầu lấy theo bản sửa sau (dời lịch).
- */
+/** Mỗi cấp: lộ trình chọn học sau cùng là lộ trình đang học, các lộ trình khác giữ nguyên tiến độ trong danh sách đã lưu (xem mergePlan). */
 export function mergePlans(a: Plans, b: Plans): Plans {
   const out: Plans = { ...a };
   for (const [id, p] of Object.entries(b)) {
     const q = out[id];
-    if (!q || p.createdAt > q.createdAt) out[id] = p;
-    else if (p.createdAt === q.createdAt) {
-      const newer = p.updatedAt > q.updatedAt ? p : q;
-      const tests = { ...q.tests };
-      for (const [d, v] of Object.entries(p.tests)) tests[Number(d)] = Math.max(tests[Number(d)] ?? -1, v);
-      out[id] = { ...newer, done: [...new Set([...q.done, ...p.done])].sort((x, y) => x - y), tests };
-    }
+    out[id] = q ? mergePlan(q, p) : p;
   }
   return out;
 }

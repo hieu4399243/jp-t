@@ -14,6 +14,9 @@ import type {
   Kanji,
   KanjiSet,
   Radical,
+  ReadingChapter,
+  ReadingLine,
+  ReadingPractice,
   Table,
   VocabPart,
   VocabSet,
@@ -390,6 +393,77 @@ export function parseAnalysis(text: string): Analysis[] {
     }
   }
   return list;
+}
+
+// ─── Đọc hiểu ───────────────────────────────────────────────────────────────
+
+const readingLineKinds: Record<string, ReadingLine['kind']> = { T: 'title', R: 'right', P: 'para', L: 'line', N: 'note' };
+const optionMarks = ['①', '②', '③', '④', '⑤'];
+
+/** Như cells nhưng giữ nguyên dấu | nằm trong furigana {漢字|かな}. */
+function rubyCells(line: string): string[] {
+  return line.split(/\|(?![^{}]*\})/).map((c) => c.trim());
+}
+
+/**
+ * Tài liệu đọc hiểu theo chương (định dạng ghi ở đầu file doc-hieu.txt):
+ * phần lý thuyết (### mục, - ý, > ví dụ, | bảng |) rồi các bài luyện (=== 練習❶ | đề bài).
+ */
+export function parseReading(text: string): ReadingChapter[] {
+  const chapters: ReadingChapter[] = [];
+  let practice: ReadingPractice | null = null;
+  for (const line of contentLines(text)) {
+    if (line.startsWith('## ')) {
+      const [id, title, subtitle = ''] = rubyCells(line.slice(3));
+      if (!id || !title) fail('đọc hiểu (chương)', line);
+      chapters.push({ id, title, subtitle, theory: [], practices: [] });
+      practice = null;
+      continue;
+    }
+    const chapter = chapters.at(-1) ?? fail('đọc hiểu (chưa có chương)', line);
+    if (line.startsWith('=== ')) {
+      const [label, instruction = ''] = rubyCells(line.slice(4));
+      // Mã bài không có tiền tố cấp: điểm lưu bằng scoreKey(cấp, 'dh', mã).
+      practice = { id: `${chapter.id}-${chapter.practices.length + 1}`, label, instruction, body: [], questions: [], guide: [] };
+      chapter.practices.push(practice);
+      continue;
+    }
+    if (!practice) {
+      // Phần lý thuyết
+      const [, mark, body = ''] = line.match(/^(###|-|>|\|)\s?(.*)$/) ?? fail('đọc hiểu (lý thuyết)', line);
+      if (mark === '|') {
+        const row = rubyCells(line.replace(/^\||\|$/g, ''));
+        const last = chapter.theory.at(-1);
+        if (last?.kind === 'table') last.rows!.push(row);
+        else chapter.theory.push({ kind: 'table', text: '', rows: [row] });
+      } else {
+        chapter.theory.push({ kind: mark === '###' ? 'heading' : mark === '-' ? 'point' : 'example', text: body });
+      }
+      continue;
+    }
+    const [, tag, body = ''] = line.match(/^(\S+)\s?(.*)$/) ?? [];
+    if (readingLineKinds[tag]) {
+      practice.body.push({ kind: readingLineKinds[tag], text: body });
+    } else if (tag === 'Q') {
+      const [no, q = ''] = rubyCells(body);
+      practice.questions.push({ label: `問${no}`, text: q, options: [], answer: -1, explain: '' });
+    } else if (optionMarks.includes(tag)) {
+      const q = practice.questions.at(-1) ?? fail('đọc hiểu (lựa chọn khi chưa có câu hỏi)', line);
+      if (optionMarks.indexOf(tag) !== q.options.length) fail('đọc hiểu (lựa chọn sai thứ tự)', line);
+      q.options.push(body);
+    } else if (tag === 'K') {
+      const q = practice.questions.at(-1) ?? fail('đọc hiểu (đáp án khi chưa có câu hỏi)', line);
+      const [mark, explain = ''] = rubyCells(body);
+      q.answer = optionMarks.indexOf(mark);
+      if (q.answer < 0 || q.answer >= q.options.length) fail('đọc hiểu (đáp án)', line);
+      q.explain = explain;
+    } else if (tag === 'D') {
+      practice.guide.push(body);
+    } else {
+      fail('đọc hiểu', line);
+    }
+  }
+  return chapters;
 }
 
 // ─── Âm Hán Việt của từ ─────────────────────────────────────────────────────

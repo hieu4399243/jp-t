@@ -70,6 +70,7 @@ export function HubPage({ level, tab: requested, script }: { level: Level; tab: 
       {tab === 'chu-han' && <KanjiHub level={level} />}
       {tab === 'tu-vung' && <VocabHub level={level} />}
       {tab === 'ngu-phap' && <GrammarHub level={level} />}
+      {tab === 'doc-hieu' && <ReadingHub level={level} />}
       {tab === 'phan-tich' && <AnalysisHub level={level} />}
     </>
   );
@@ -577,6 +578,46 @@ function GrammarHub({ level }: { level: Level }) {
           </ol>
         </div>
       ))}
+    </section>
+  );
+}
+
+// ─── Đọc hiểu ───────────────────────────────────────────────────────────────
+
+function ReadingHub({ level }: { level: Level }) {
+  const progress = useProgress();
+  return (
+    <section aria-labelledby="reading-title">
+      <div className="section-head">
+        <div>
+          <h2 id="reading-title">Đọc hiểu {level.label}</h2>
+          <p className="muted">Mỗi chương học một kỹ năng đọc rồi luyện trên bài đọc có furigana; bài có câu hỏi trắc nghiệm được chấm ngay.</p>
+        </div>
+      </div>
+      <ol className="lesson-list">
+        {(level.reading ?? []).map((c) => {
+          const quizzes = c.practices.filter((p) => p.questions.length > 0);
+          const done = quizzes.filter((p) => progress.best[scoreKey(level.id, 'dh', p.id)] !== undefined).length;
+          return (
+            <li key={c.id}>
+              <Link to={{ page: 'reading', level: level.id, id: c.id }} className="card lesson-card">
+                <span className="lesson-no">{c.id.replace(/^c/, '')}</span>
+                <div className="lesson-info">
+                  <strong>{c.subtitle || c.title}</strong>
+                  <div className="muted small">
+                    {c.title} · {c.practices.length} bài luyện
+                  </div>
+                </div>
+                {quizzes.length > 0 && (
+                  <span className={`tag ${done === quizzes.length ? 'tag-ok' : ''}`}>
+                    {done}/{quizzes.length} bài
+                  </span>
+                )}
+              </Link>
+            </li>
+          );
+        })}
+      </ol>
     </section>
   );
 }

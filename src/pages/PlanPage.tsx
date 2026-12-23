@@ -33,13 +33,16 @@ import {
   planPresets,
   rangeLabel,
   recordDayTest,
+  removeSavedPlan,
   reschedule,
   setDayDone,
   summarize,
+  switchPlan,
   todayISO,
   usePlan,
   type DayPlan,
   type Plan,
+  type PlanRun,
 } from '../lib/plan';
 import { countKnown, countUnknown, scoreKey, setMark, useProgress } from '../lib/progress';
 import { hubRoute, UNKNOWN_SLUG, type PlanPart, type VocabMode } from '../lib/router';
@@ -83,13 +86,24 @@ function PlanCrumb({ level, plan, children }: { level: Level; plan?: Plan; child
 
 function PlanSetup({ level, current, onDone }: { level: Level; current?: Plan; onDone: () => void }) {
   const [days, setDays] = useState(current?.days ?? 30);
-  const [custom, setCustom] = useState(() => (current && !planPresets.some((p) => p.days === current.days) ? String(current.days) : ''));
+  const [custom, setCustom] = useState('');
   const [start, setStart] = useState(todayISO);
-  const presets = useMemo(() => planPresets.map((p) => ({ ...p, minutes: summarize(buildPlan(level, p.days)).minutes })), [level]);
+  // Lộ trình đã lập của cấp (đang học và đã lưu): chọn lại đúng số ngày là học tiếp chỗ cũ.
+  const runs: PlanRun[] = useMemo(() => (current ? [current, ...current.saved] : []), [current]);
+  const choices = useMemo(() => {
+    const earlier = runs
+      .filter((r) => !planPresets.some((p) => p.days === r.days))
+      .map((r) => ({ days: r.days, label: 'Đã lập trước đây', recommended: false }));
+    return [...planPresets, ...earlier]
+      .sort((a, b) => a.days - b.days)
+      .map((p) => ({ ...p, minutes: summarize(buildPlan(level, p.days)).minutes, run: runs.find((r) => r.days === p.days) }));
+  }, [level, runs]);
   const plan = useMemo(() => buildPlan(level, days), [level, days]);
   const summary = summarize(plan);
   const intensity = intensityOf(summary.minutes);
-  const isCustom = !planPresets.some((p) => p.days === days);
+  const isCustom = !choices.some((p) => p.days === days);
+  const existing = runs.find((r) => r.days === days);
+  const isCurrent = !!current && current.days === days;
   const basic = level.id === BASIC_LEVEL ? undefined : findLevel(BASIC_LEVEL);
 
   function pickCustom(value: string) {
@@ -98,29 +112,40 @@ function PlanSetup({ level, current, onDone }: { level: Level; current?: Plan; o
     if (value && Number.isFinite(n)) setDays(clampDays(n));
   }
 
-  function submit(e: FormEvent) {
-    e.preventDefault();
-    const done = current?.done.length ?? 0;
-    if (
-      done > 0 &&
-      !window.confirm(`Lập lộ trình mới sẽ bỏ đánh dấu ${done} ngày đã xong của lộ trình cũ (các từ đã thuộc vẫn giữ nguyên). Tiếp tục?`)
-    )
-      return;
-    createPlan(level.id, days, start);
+  function finish() {
     onDone();
     window.scrollTo({ top: 0 });
   }
 
+  function submit(e: FormEvent) {
+    e.preventDefault();
+    if (!existing) createPlan(level.id, days, start);
+    else if (!isCurrent) switchPlan(level.id, existing.createdAt);
+    finish();
+  }
+
+  function restart() {
+    if (!existing) return;
+    const msg = `Làm lại lộ trình ${days} ngày từ đầu, bắt đầu từ hôm nay? Tiến độ ${existing.done.length}/${days} ngày đã xong của lộ trình này sẽ mất (các từ, chữ Hán đã thuộc vẫn giữ nguyên).`;
+    if (!window.confirm(msg)) return;
+    createPlan(level.id, days);
+    finish();
+  }
+
   return (
     <>
-      <PlanCrumb level={level}>Lộ trình học</PlanCrumb>
+      <PlanCrumb level={level} plan={current}>
+        {current ? 'Chọn lại lộ trình' : 'Lộ trình học'}
+      </PlanCrumb>
 
       <header className="page-head">
         <span className="set-icon big" aria-hidden="true">
           🗓️
         </span>
         <div className="page-head-text">
-          <h1>Lộ trình học {level.label}</h1>
+          <h1>
+            {current ? 'Chọn lại lộ trình' : 'Lộ trình học'} {level.label}
+          </h1>
           <p className="muted">
             Chọn thời gian muốn học xong, JP-T chia đều {level.words.length} từ vựng
             {level.kanji.length > 0 && `, ${level.kanji.length} chữ Hán`}, {level.grammarSections.length} bài ngữ pháp ra từng ngày. Cứ 7 ngày có 1
@@ -129,11 +154,18 @@ function PlanSetup({ level, current, onDone }: { level: Level; current?: Plan; o
         </div>
       </header>
 
+      {current && (
+        <p className="notice">
+          Lộ trình {current.days} ngày đang học (đã xong {current.done.length} ngày) được lưu lại cùng tiến độ khi bạn chọn lộ trình khác. Lộ trình
+          nào đã lập thì chọn lại đúng số ngày đó để học tiếp chỗ cũ.
+        </p>
+      )}
+
       <form className="plan-setup" onSubmit={submit}>
         <fieldset>
           <legend>Bạn muốn học xong {level.label} trong bao lâu?</legend>
           <div className="plan-presets">
-            {presets.map((p) => (
+            {choices.map((p) => (
               <button
                 key={p.days}
                 type="button"
@@ -148,6 +180,11 @@ function PlanSetup({ level, current, onDone }: { level: Level; current?: Plan; o
                 <strong>{p.days} ngày</strong>
                 <span className="plan-preset-label">{p.label}</span>
                 <span className="small muted">~{p.minutes} phút/ngày</span>
+                {p.run && (
+                  <span className="plan-preset-saved">
+                    {p.run === current ? 'Đang học' : 'Đã lưu'} · xong {p.run.done.length}/{p.days} ngày
+                  </span>
+                )}
               </button>
             ))}
             <label className={`plan-preset plan-custom ${isCustom ? 'active' : ''}`}>
@@ -213,19 +250,33 @@ function PlanSetup({ level, current, onDone }: { level: Level; current?: Plan; o
         )}
 
         <div className="plan-start">
-          <label className="plan-date">
-            <span>Bắt đầu từ</span>
-            <input type="date" value={start} onChange={(e) => setStart(e.target.value || todayISO())} required />
-          </label>
-          <span className="small muted">Xong vào {formatDate(addDays(start, days - 1))}</span>
+          {existing ? (
+            <span className="small muted">
+              {isCurrent ? 'Đang học' : 'Đã lưu'}: xong {existing.done.length}/{existing.days} ngày · {formatDate(existing.start)} →{' '}
+              {formatDate(addDays(existing.start, existing.days - 1))}
+            </span>
+          ) : (
+            <>
+              <label className="plan-date">
+                <span>Bắt đầu từ</span>
+                <input type="date" value={start} onChange={(e) => setStart(e.target.value || todayISO())} required />
+              </label>
+              <span className="small muted">Xong vào {formatDate(addDays(start, days - 1))}</span>
+            </>
+          )}
           <div className="plan-start-actions">
             {current && (
               <button type="button" className="btn" onClick={onDone}>
                 Huỷ
               </button>
             )}
+            {existing && (
+              <button type="button" className="btn" onClick={restart}>
+                Làm lại từ đầu
+              </button>
+            )}
             <button type="submit" className="btn btn-primary btn-3d">
-              Bắt đầu lộ trình {days} ngày →
+              {!existing ? `Bắt đầu lộ trình ${days} ngày →` : isCurrent ? 'Học tiếp lộ trình đang học →' : `Học tiếp lộ trình ${days} ngày →`}
             </button>
           </div>
         </div>
@@ -244,7 +295,11 @@ function PlanOverview({ level, plan, onEdit }: { level: Level; plan: Plan; onEdi
   const weeks = Array.from({ length: Math.ceil(days.length / 7) }, (_, i) => days.slice(i * 7, i * 7 + 7));
 
   function remove() {
-    if (window.confirm('Xoá lộ trình này? Các từ, chữ Hán đã thuộc vẫn giữ nguyên.')) deletePlan(level.id);
+    const next = plan.saved[0];
+    const msg = next
+      ? `Xoá lộ trình ${plan.days} ngày này? Lộ trình ${next.days} ngày đã lưu sẽ thành lộ trình đang học. Các từ, chữ Hán đã thuộc vẫn giữ nguyên.`
+      : 'Xoá lộ trình này? Các từ, chữ Hán đã thuộc vẫn giữ nguyên.';
+    if (window.confirm(msg)) deletePlan(level.id);
   }
 
   return (
@@ -300,15 +355,55 @@ function PlanOverview({ level, plan, onEdit }: { level: Level; plan: Plan; onEdi
         ))}
       </section>
 
+      {plan.saved.length > 0 && <SavedPlans level={level} plan={plan} />}
+
       <div className="plan-actions">
         <button type="button" className="btn" onClick={onEdit}>
-          Đổi số ngày
+          Chọn lại lộ trình
         </button>
         <button type="button" className="link-btn" onClick={remove}>
           Xoá lộ trình
         </button>
       </div>
     </>
+  );
+}
+
+/** Các lộ trình đã lập trước đó của cấp: tiến độ giữ nguyên, chuyển sang để học tiếp. */
+function SavedPlans({ level, plan }: { level: Level; plan: Plan }) {
+  function remove(r: PlanRun) {
+    if (window.confirm(`Xoá lộ trình ${r.days} ngày đã lưu (đã xong ${r.done.length}/${r.days} ngày)? Các từ, chữ Hán đã thuộc vẫn giữ nguyên.`))
+      removeSavedPlan(level.id, r.createdAt);
+  }
+
+  return (
+    <section className="plan-saved" aria-labelledby="plan-saved-title">
+      <h2 id="plan-saved-title" className="group-title">
+        Lộ trình đã lưu
+      </h2>
+      <p className="small muted">Tiến độ của các lộ trình bạn lập trước đó vẫn giữ nguyên. Chuyển sang để học tiếp đúng chỗ đã dừng.</p>
+      <ul className="plan-saved-list">
+        {plan.saved.map((r) => (
+          <li key={r.createdAt} className="card plan-saved-item">
+            <div className="plan-saved-text">
+              <strong>Lộ trình {r.days} ngày</strong>
+              <span className="small muted">
+                Đã xong {r.done.length}/{r.days} ngày · {formatDate(r.start)} → {formatDate(addDays(r.start, r.days - 1))}
+              </span>
+              <ProgressBar value={r.done.length} max={r.days} label={`Số ngày đã xong của lộ trình ${r.days} ngày`} />
+            </div>
+            <div className="plan-saved-actions">
+              <button type="button" className="btn" onClick={() => switchPlan(level.id, r.createdAt)}>
+                Học tiếp
+              </button>
+              <button type="button" className="link-btn" onClick={() => remove(r)}>
+                Xoá
+              </button>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

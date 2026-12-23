@@ -5,7 +5,7 @@ import { defaultTab, findSet as findSetIn, levelTabs, makeKanjiSets, sectionsOf 
 import { coBan } from '../data/co-ban';
 import { n3 } from '../data/n3';
 import { n5 } from '../data/n5';
-import { makeHanviet, parseAnalysis, parseCounters, parseGrammar, parseKanji, parseKanjiLessons, parseKanjiMeanings, parseVocab, storyMeaning } from '../data/parse';
+import { makeHanviet, parseAnalysis, parseCounters, parseGrammar, parseKanji, parseKanjiLessons, parseKanjiMeanings, parseReading, parseVocab, storyMeaning } from '../data/parse';
 import { posLabel } from '../data/pos';
 import type { Level } from '../data/types';
 import { checkHanviet, checkMeaning, checkReading, checkReadings, normalizeRomaji } from '../lib/answer';
@@ -37,18 +37,24 @@ import {
   buildEntryTest,
   buildPlan,
   calendarDay,
+  createPlan,
   curated,
   dayChecklist,
   dayUnlocked,
   daysBetween,
+  deletePlan,
+  getPlans,
   formatDate,
   isReviewDay,
   needsEntryTest,
   nextDay,
   normalizePlans,
   planAvailable,
+  removeSavedPlan,
+  setDayDone,
   spread,
   summarize,
+  switchPlan,
   type Plan,
 } from '../lib/plan';
 import { buildIndex, suggest } from '../lib/suggest';
@@ -460,6 +466,48 @@ describe('đọc dữ liệu', () => {
     expect(() => parseVocab('thiếu tiêu đề|x|y')).toThrow(/sai định dạng/);
     expect(() => parseGrammar('=== a | b | c | dong-tu\nE câu | nghĩa')).toThrow(/sai định dạng/);
   });
+
+  it('đọc hiểu: lý thuyết, bài đọc, câu hỏi; dấu | trong furigana không tách ô', () => {
+    const [c] = parseReading(
+      [
+        '# chú thích',
+        '## c1|Chuyên đề ❶|Hỏi {理由|りゆう}',
+        '### Mục',
+        '- ý',
+        '> ・{例|れい}',
+        '| Cột | Ví dụ |',
+        '| a | {雨|あめ} |',
+        '=== 練習❶ | {次|つぎ}の文章を読んで',
+        'T お知らせ',
+        'P {桜|さくら}が咲きます。',
+        'N （注）x',
+        'Q い | {三寒四温|さんかんしおん}の時期は？',
+        '① {風邪|かぜ}',
+        '② 雨',
+        'K ① | {風邪|かぜ}を引く人も多い。',
+        'D dịch',
+      ].join('\n'),
+    );
+    expect(c).toMatchObject({ id: 'c1', title: 'Chuyên đề ❶', subtitle: 'Hỏi {理由|りゆう}' });
+    expect(c.theory.map((b) => b.kind)).toEqual(['heading', 'point', 'example', 'table']);
+    expect(c.theory[3].rows).toEqual([['Cột', 'Ví dụ'], ['a', '{雨|あめ}']]);
+    expect(c.practices[0]).toEqual({
+      id: 'c1-1',
+      label: '練習❶',
+      instruction: '{次|つぎ}の文章を読んで',
+      body: [
+        { kind: 'title', text: 'お知らせ' },
+        { kind: 'para', text: '{桜|さくら}が咲きます。' },
+        { kind: 'note', text: '（注）x' },
+      ],
+      questions: [{ label: '問い', text: '{三寒四温|さんかんしおん}の時期は？', options: ['{風邪|かぜ}', '雨'], answer: 0, explain: '{風邪|かぜ}を引く人も多い。' }],
+      guide: ['dịch'],
+    });
+    expect(() => parseReading('### chưa có chương')).toThrow(/sai định dạng/);
+    expect(() => parseReading('## c1|a\n=== b\nQ 1 | x\n② y')).toThrow(/lựa chọn sai thứ tự/);
+    expect(() => parseReading('## c1|a\n=== b\nQ 1 | x\n① y\nK ③ | z')).toThrow(/đáp án/);
+    expect(() => parseReading('## c1|a\n=== b\nX lạ')).toThrow(/sai định dạng/);
+  });
 });
 
 describe('định tuyến', () => {
@@ -474,6 +522,8 @@ describe('định tuyến', () => {
     { page: 'hub', level: 'n5', tab: 'tu-vung', script: 'hiragana' },
     { page: 'hub', level: 'co-ban', tab: 'co-ban', script: 'katakana' },
     { page: 'hub', level: 'n4', tab: 'phan-tich', script: 'hiragana' },
+    { page: 'hub', level: 'n2', tab: 'doc-hieu', script: 'hiragana' },
+    { page: 'reading', level: 'n3', id: 'c1' },
     { page: 'vocab', level: 'n5', slug: 'danh-tu', mode: 'danh-sach' },
     { page: 'vocab', level: 'co-ban', slug: 'chao-hoi', mode: 'flashcard' },
     { page: 'vocab', level: 'n5', slug: 'chua-thuoc', mode: 'trac-nghiem' },
@@ -602,6 +652,7 @@ describe('xử lý văn bản', () => {
 
   it('bỏ ký hiệu đánh dấu', () => {
     expect(plainText('V~~ます~~たい **muốn**')).toBe('V(ます)たい muốn');
+    expect(plainText('__{現代|げんだい}社会__の{問題|もんだい}')).toBe('現代社会の問題');
     expect(speechText('なん/なに')).toBe('なん、なに');
     expect(speechText('この～')).toBe('この');
     expect(speechText('A: 大丈夫？　B: うん。')).toBe('大丈夫？　うん。');
@@ -863,7 +914,7 @@ describe('lộ trình học', () => {
     expect(daysBetween('2026-12-10', '2027-01-09')).toBe(30);
     expect(formatDate('2026-12-10')).toBe('T5, 10/12');
     expect(formatDate('2026-12-13', false)).toBe('13/12');
-    const plan: Plan = { level: 'n5', days: 30, start: '2026-12-10', createdAt: 1, updatedAt: 1, done: [1, 2, 4], tests: {} };
+    const plan: Plan = { level: 'n5', days: 30, start: '2026-12-10', createdAt: 1, updatedAt: 1, done: [1, 2, 4], tests: {}, activeAt: 1, saved: [] };
     expect(calendarDay(plan, '2026-12-10')).toBe(1);
     expect(calendarDay(plan, '2026-12-14')).toBe(5);
     expect(calendarDay(plan, '2026-12-01')).toBeLessThan(1);
@@ -878,26 +929,93 @@ describe('lộ trình học', () => {
       n3: null,
     });
     expect(Object.keys(plans)).toEqual(['n5']);
-    expect(plans.n5).toEqual({ level: 'n5', days: 30, start: '2026-12-10', createdAt: 5, updatedAt: 5, done: [1, 3], tests: { 2: 80, 5: 67 } });
+    expect(plans.n5).toEqual({
+      level: 'n5',
+      days: 30,
+      start: '2026-12-10',
+      createdAt: 5,
+      updatedAt: 5,
+      done: [1, 3],
+      tests: { 2: 80, 5: 67 },
+      activeAt: 5,
+      saved: [],
+    });
     expect(normalizePlans({ n5: { days: 30, start: '2026-12-10' } }).n5.tests).toEqual({});
+    // Lộ trình đã lưu: bỏ mục hỏng, trùng số ngày với lộ trình đang học thì bỏ, sửa gần nhất đứng trước.
+    const withSaved = normalizePlans({
+      n5: {
+        days: 30,
+        start: '2026-12-10',
+        createdAt: 9,
+        activeAt: 12,
+        saved: [
+          { days: 60, start: '2026-11-01', createdAt: 3, updatedAt: 4, done: [1] },
+          { days: 30, start: '2026-11-01', createdAt: 2 },
+          { days: 90, start: '2026-11-01', createdAt: 5, updatedAt: 8 },
+          'x',
+        ],
+      },
+    }).n5;
+    expect(withSaved.activeAt).toBe(12);
+    expect(withSaved.saved.map((r) => [r.days, r.done])).toEqual([
+      [90, []],
+      [60, [1]],
+    ]);
     expect(normalizePlans([1, 2])).toEqual({});
     expect(normalizePlans(undefined)).toEqual({});
   });
 
-  it('gộp lộ trình hai máy: lập sau thắng, cùng lộ trình thì gộp ngày đã xong', () => {
-    const base: Plan = { level: 'n5', days: 30, start: '2026-12-10', createdAt: 10, updatedAt: 10, done: [1, 2], tests: { 2: 60 } };
+  it('gộp lộ trình hai máy: chọn sau thắng, lộ trình kia vào danh sách đã lưu, cùng lộ trình thì gộp ngày đã xong', () => {
+    const base: Plan = { level: 'n5', days: 30, start: '2026-12-10', createdAt: 10, updatedAt: 10, done: [1, 2], tests: { 2: 60 }, activeAt: 10, saved: [] };
+    const run = ({ level: _l, activeAt: _a, saved: _s, ...r }: Plan) => r;
     expect(mergePlans({ n5: base }, {})).toEqual({ n5: base });
     expect(mergePlans({}, { n5: base })).toEqual({ n5: base });
-    const newer: Plan = { ...base, days: 60, createdAt: 20, updatedAt: 20, done: [], tests: {} };
-    expect(mergePlans({ n5: base }, { n5: newer }).n5).toEqual(newer);
-    expect(mergePlans({ n5: newer }, { n5: base }).n5).toEqual(newer);
+    const newer: Plan = { ...base, days: 60, createdAt: 20, updatedAt: 20, done: [], tests: {}, activeAt: 20 };
+    expect(mergePlans({ n5: base }, { n5: newer }).n5).toEqual({ ...newer, saved: [run(base)] });
+    expect(mergePlans({ n5: newer }, { n5: base }).n5).toEqual({ ...newer, saved: [run(base)] });
+    // Máy kia chuyển lại lộ trình 30 ngày sau đó: 30 ngày là lộ trình đang học, 60 ngày vào danh sách đã lưu.
+    const back: Plan = { ...base, activeAt: 30, saved: [run(newer)] };
+    expect(mergePlans({ n5: newer }, { n5: back }).n5).toEqual({ ...base, activeAt: 30, saved: [run(newer)] });
+    // Lập lại cùng số ngày (làm lại từ đầu): lộ trình cũ cùng số ngày bị bỏ.
+    const restart: Plan = { ...base, createdAt: 40, updatedAt: 40, done: [], tests: {}, activeAt: 40 };
+    expect(mergePlans({ n5: base }, { n5: restart }).n5).toEqual(restart);
     const moved: Plan = { ...base, start: '2026-12-12', updatedAt: 30, done: [3], tests: { 2: 40, 3: 90 } };
     expect(mergePlans({ n5: base }, { n5: moved }).n5).toEqual({ ...moved, done: [1, 2, 3], tests: { 2: 60, 3: 90 } });
     expect(mergePlans({ n5: moved }, { n5: base }).n5).toEqual({ ...moved, done: [1, 2, 3], tests: { 2: 60, 3: 90 } });
   });
 
+  it('chọn lại lộ trình: lập mới, lộ trình cũ giữ nguyên tiến độ, chuyển lại học tiếp', () => {
+    const lv = 'test-chon-lai';
+    const cur = () => getPlans()[lv];
+    createPlan(lv, 30, '2026-12-01');
+    setDayDone(lv, 1, true);
+    setDayDone(lv, 2, true);
+    const first = cur().createdAt;
+    // Chọn 60 ngày: lộ trình mới, lộ trình 30 ngày vào danh sách đã lưu với 2 ngày đã xong.
+    createPlan(lv, 60, '2026-12-20');
+    expect(cur()).toMatchObject({ days: 60, start: '2026-12-20', done: [] });
+    expect(cur().saved.map((r) => [r.days, r.createdAt, r.done])).toEqual([[30, first, [1, 2]]]);
+    setDayDone(lv, 1, true);
+    // Chuyển lại 30 ngày: học tiếp đúng chỗ cũ, 60 ngày được cất lại.
+    switchPlan(lv, first);
+    expect(cur()).toMatchObject({ days: 30, start: '2026-12-01', createdAt: first, done: [1, 2] });
+    expect(cur().saved.map((r) => [r.days, r.done])).toEqual([[60, [1]]]);
+    // Lập lại cùng số ngày: làm lại từ đầu, chỉ lộ trình cùng số ngày bị thay.
+    createPlan(lv, 60, '2026-12-22');
+    expect(cur()).toMatchObject({ days: 60, start: '2026-12-22', done: [] });
+    expect(cur().saved.map((r) => [r.days, r.done])).toEqual([[30, [1, 2]]]);
+    // Xoá lộ trình đang học: lộ trình đã lưu thành lộ trình đang học.
+    deletePlan(lv);
+    expect(cur()).toMatchObject({ days: 30, done: [1, 2], saved: [] });
+    createPlan(lv, 90);
+    removeSavedPlan(lv, first);
+    expect(cur().saved).toEqual([]);
+    deletePlan(lv);
+    expect(cur()).toBeUndefined();
+  });
+
   it('học lần lượt: ngày sau chỉ mở khi các ngày trước đã xong', () => {
-    const plan: Plan = { level: 'n5', days: 30, start: '2026-12-10', createdAt: 1, updatedAt: 1, done: [], tests: {} };
+    const plan: Plan = { level: 'n5', days: 30, start: '2026-12-10', createdAt: 1, updatedAt: 1, done: [], tests: {}, activeAt: 1, saved: [] };
     expect(dayUnlocked(plan, 1)).toBe(true);
     expect(dayUnlocked(plan, 2)).toBe(false);
     const p2 = { ...plan, done: [1, 2] };
@@ -912,7 +1030,7 @@ describe('lộ trình học', () => {
 
   it('bài kiểm tra đầu ngày: ôn ngày hôm trước, làm một lần', () => {
     const days = buildPlan(n5, 30);
-    const plan: Plan = { level: 'n5', days: 30, start: '2026-12-10', createdAt: 1, updatedAt: 1, done: [1], tests: {} };
+    const plan: Plan = { level: 'n5', days: 30, start: '2026-12-10', createdAt: 1, updatedAt: 1, done: [1], tests: {}, activeAt: 1, saved: [] };
     expect(needsEntryTest(plan, days, 1)).toBe(false);
     expect(needsEntryTest(plan, days, 2)).toBe(true);
     expect(needsEntryTest({ ...plan, tests: { 2: 40 } }, days, 2)).toBe(false);

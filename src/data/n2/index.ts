@@ -1,13 +1,15 @@
 /**
  * Cấp N2: nội dung chép từ giáo trình "Gungun Joutatsu N2" (Dũng Mori), bản tổng hợp ba file chữ Hán, từ vựng, ngữ pháp.
  * Sách chia 9 chương, chương 1–7 có 3 bài, chương 8–9 có 2 bài; mỗi bài gồm chữ Hán, từ vựng và ngữ pháp.
+ * Đọc hiểu (doc-hieu.txt) chép từ tài liệu đọc hiểu đi kèm, 9 chương theo kỹ năng; đáp án do JP-T soạn.
  */
 import { kanjiMeanings } from '../kanji-meanings';
 import { n3 } from '../n3';
 import { n4 } from '../n4';
 import { n5 } from '../n5';
-import { makeHanviet, parseGrammar, parseKanjiLessons, parseVocab } from '../parse';
+import { makeHanviet, parseGrammar, parseKanjiLessons, parseReading, parseVocab } from '../parse';
 import type { GrammarPartInfo, Level } from '../types';
+import readingText from './doc-hieu.txt?raw';
 import kanjiText from './kanji.txt?raw';
 import grammarText from './ngu-phap.txt?raw';
 import vocabText from './tu-vung.txt?raw';
@@ -59,4 +61,5 @@ export const n2: Level = {
   grammarParts,
   grammarSections,
   analyses: [],
+  reading: parseReading(readingText),
 };

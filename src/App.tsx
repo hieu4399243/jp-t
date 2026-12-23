@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Layout } from './components/Layout';
 import { plainText } from './components/RichText';
-import { defaultTab, findAnalysis, findKanjiSet, findSection, findSet, levelTabs } from './data/level';
+import { defaultTab, findAnalysis, findKanjiSet, findReading, findSection, findSet, levelTabs } from './data/level';
 import { findLevel, roadmap } from './data/levels';
 import type { Level } from './data/types';
 import { tabInfo, UNKNOWN_SLUG, useRoute, type LevelRoute, type Route } from './lib/router';
@@ -16,6 +16,7 @@ import { NotebookPage } from './pages/NotebookPage';
 import { NotFound } from './pages/NotFound';
 import { PlanPage } from './pages/PlanPage';
 import { RadicalsPage } from './pages/RadicalsPage';
+import { ReadingPage } from './pages/ReadingPage';
 import { UnknownWordsPage } from './pages/UnknownWordsPage';
 import { VocabSetPage } from './pages/VocabSetPage';
 
@@ -42,6 +43,10 @@ function pageTitle(route: LevelRoute, level: Level): string {
     case 'analysis': {
       const a = findAnalysis(level, route.id);
       return a ? plainText(a.title) : 'Không tìm thấy';
+    }
+    case 'reading': {
+      const c = findReading(level, route.id);
+      return c ? `Đọc hiểu: ${c.subtitle || c.title}` : 'Không tìm thấy';
     }
     case 'plan':
       return route.day ? `Ngày ${route.day} · Lộ trình học` : 'Lộ trình học';
@@ -76,6 +81,8 @@ function LevelPage({ route, level }: { route: LevelRoute; level: Level }) {
       return <GrammarPage level={level} id={route.id} />;
     case 'analysis':
       return <AnalysisPage level={level} id={route.id} />;
+    case 'reading':
+      return <ReadingPage key={route.id} level={level} id={route.id} />;
     case 'plan':
       // key: chuyển giữa bảng các ngày và từng ngày thì làm mới trang (đóng khung đổi số ngày nếu đang mở).
       return <PlanPage key={route.day ?? 0} level={level} day={route.day} part={route.part} mode={route.mode} />;

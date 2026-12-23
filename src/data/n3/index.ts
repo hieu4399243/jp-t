@@ -1,12 +1,14 @@
 /**
  * Cấp N3: nội dung chép từ giáo trình "Gungun Joutatsu N3" (Dũng Mori). Sách chia 9 chương, chương 1–8 có 3 bài,
  * chương 9 có 2 bài; mỗi bài gồm chữ Hán, từ vựng và ngữ pháp thường gặp trong đề thi. Mỗi phần một file văn bản trong thư mục này.
+ * Đọc hiểu (doc-hieu.txt) chép từ tài liệu đọc hiểu đi kèm, 9 chương theo kỹ năng; đáp án do JP-T soạn.
  */
 import { n4 } from '../n4';
 import { n5 } from '../n5';
 import { kanjiMeanings } from '../kanji-meanings';
-import { makeHanviet, parseGrammar, parseKanjiLessons, parseVocab } from '../parse';
+import { makeHanviet, parseGrammar, parseKanjiLessons, parseReading, parseVocab } from '../parse';
 import type { GrammarPartInfo, Level } from '../types';
+import readingText from './doc-hieu.txt?raw';
 import kanjiText from './kanji.txt?raw';
 import grammarText from './ngu-phap.txt?raw';
 import vocabText from './tu-vung.txt?raw';
@@ -47,4 +49,5 @@ export const n3: Level = {
   grammarParts,
   grammarSections,
   analyses: [],
+  reading: parseReading(readingText),
 };

@@ -238,8 +238,8 @@ describe('N3 theo giáo trình Gungun Joutatsu', () => {
     Array.from({ length: c < 9 ? 3 : 2 }, (_, j) => `c${c}-bai-${j + 1}`),
   );
 
-  it('ba mục, mỗi bài một bộ từ, một bộ chữ Hán, một bài ngữ pháp', () => {
-    expect(levelTabs(n3)).toEqual(['chu-han', 'tu-vung', 'ngu-phap']);
+  it('bốn mục, mỗi bài một bộ từ, một bộ chữ Hán, một bài ngữ pháp', () => {
+    expect(levelTabs(n3)).toEqual(['chu-han', 'tu-vung', 'ngu-phap', 'doc-hieu']);
     expect(n3.vocabSets.map((s) => s.slug)).toEqual(lessons);
     expect(n3.kanjiSets.map((s) => s.slug)).toEqual(lessons);
     expect(n3.grammarSections.map((s) => s.id)).toEqual(lessons);
@@ -337,8 +337,8 @@ describe('N2 theo giáo trình Gungun Joutatsu', () => {
     Array.from({ length: c < 8 ? 3 : 2 }, (_, j) => `c${c}-bai-${j + 1}`),
   );
 
-  it('ba mục, mỗi bài một bộ từ, một bộ chữ Hán, một bài ngữ pháp', () => {
-    expect(levelTabs(n2)).toEqual(['chu-han', 'tu-vung', 'ngu-phap']);
+  it('bốn mục, mỗi bài một bộ từ, một bộ chữ Hán, một bài ngữ pháp', () => {
+    expect(levelTabs(n2)).toEqual(['chu-han', 'tu-vung', 'ngu-phap', 'doc-hieu']);
     expect(n2.vocabSets.map((s) => s.slug)).toEqual(lessons);
     expect(n2.kanjiSets.map((s) => s.slug)).toEqual(lessons);
     expect(n2.grammarSections.map((s) => s.id)).toEqual(lessons);
@@ -449,3 +449,59 @@ describe('nghĩa và nét chữ Hán', () => {
   });
 });
 
+
+describe('đọc hiểu N3, N2', () => {
+  // Số bài luyện của từng chương, theo tài liệu đọc hiểu đi kèm sách.
+  const practices = { n3: [4, 2, 3, 3, 4, 5, 5, 3, 5], n2: [2, 1, 3, 4, 7, 4, 2, 7, 7] };
+  const ruby = /\{[^{}|]+\|[^{}|]+\}/g;
+
+  /** Đánh dấu hợp lệ: furigana đủ hai nửa, không còn ngoặc hay dấu | lẻ, ** và __ đi theo cặp. */
+  function expectMarkup(text: string, where: string) {
+    expect(text.replace(ruby, ''), where).not.toMatch(/[{}|]/);
+    expect(text.split('**').length % 2, where).toBe(1);
+    expect(text.split('__').length % 2, where).toBe(1);
+  }
+
+  it.each([
+    ['n3', n3],
+    ['n2', n2],
+  ] as const)('%s: 9 chương, mỗi bài có câu hỏi chấm được hoặc gợi ý đáp án', (id, level) => {
+    const chapters = level.reading!;
+    expect(chapters.map((c) => c.id)).toEqual(['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9']);
+    expect(chapters.map((c) => c.practices.length)).toEqual(practices[id]);
+    const ids = chapters.flatMap((c) => c.practices.map((p) => p.id));
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const c of chapters) {
+      expect(c.subtitle, c.id).toMatch(/\S/);
+      expect(c.theory.length, c.id).toBeGreaterThan(0);
+      for (const b of c.theory) for (const t of [b.text, ...(b.rows?.flat() ?? [])]) expectMarkup(t, c.id);
+      for (const p of c.practices) {
+        expect(p.body.length + p.questions.length, p.id).toBeGreaterThan(0);
+        expect(p.questions.length + p.guide.length, p.id).toBeGreaterThan(0);
+        for (const l of p.body) expectMarkup(l.text, p.id);
+        for (const g of p.guide) expectMarkup(g, p.id);
+        expectMarkup(p.instruction, p.id);
+        for (const q of p.questions) {
+          expect(q.options.length, `${p.id} ${q.label}`).toBeGreaterThanOrEqual(2);
+          expect(q.answer, `${p.id} ${q.label}`).toBeGreaterThanOrEqual(0);
+          expect(q.answer, `${p.id} ${q.label}`).toBeLessThan(q.options.length);
+          expect(q.explain, `${p.id} ${q.label}`).toMatch(/\S/);
+          for (const t of [q.text, q.explain, ...q.options]) expectMarkup(t, `${p.id} ${q.label}`);
+        }
+      }
+    }
+  });
+
+  it('N3: chương 1 có cấu trúc đề N3, câu hỏi giữ nguyên furigana', () => {
+    const [c1] = n3.reading!;
+    expect(c1.theory[0]).toEqual({ kind: 'heading', text: 'Cấu trúc đề đọc hiểu JLPT N3' });
+    expect(c1.practices[3].questions.map((q) => [q.options.length, q.answer])).toEqual([
+      [3, 0],
+      [3, 0],
+    ]);
+    const q = n3.reading!.find((c) => c.id === 'c5')!.practices[2].questions[0];
+    expect(q.text).toBe('{三寒四温|さんかんしおん}の時期は、どんなことをしなければならないか。');
+    expect(n3.reading!.flatMap((c) => c.practices).flatMap((p) => p.questions)).toHaveLength(46);
+    expect(n2.reading!.flatMap((c) => c.practices).flatMap((p) => p.questions)).toHaveLength(36);
+  });
+});

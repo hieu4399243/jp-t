@@ -1,0 +1,750 @@
+# Đọc hiểu N2: chép từ "GG N2 - ĐỌC HIỂU C1–C9" (Dũng Mori), tài liệu đọc hiểu đi kèm giáo trình Gungun Joutatsu N2.
+# Sách không in đáp án: đáp án (dòng K), giải thích và gợi ý đáp án, bản dịch (dòng D) do JP-T soạn, cần người biết tiếng Nhật rà lại.
+# Chương:      ## mã|tiêu đề (chuyên đề, kỹ năng)|nội dung chính của chương
+# Lý thuyết:   ### tiêu đề mục   - ý giải thích   > câu ví dụ tiếng Nhật   | ô | ô | (bảng, dòng đầu là tiêu đề cột)
+# Bài luyện:   === 練習❶ | đề bài
+#   T tiêu đề bài đọc   R dòng căn phải (người viết, ngày)   P đoạn văn   L dòng giữ nguyên (thư, thông báo)   N chú thích (注, ＊)
+#   Q 1 | câu hỏi (trống nếu là chỗ trống trong bài)   rồi ① ② ③ ④ mỗi dòng một lựa chọn   K ② | giải thích đáp án
+#   D gợi ý đáp án, bản dịch (bài không có câu hỏi trắc nghiệm)
+# Đánh dấu: {漢字|かんじ} furigana, **đậm**, __gạch chân__, ［1］ chỗ trống trong bài. Dòng "# trang N" ghi trang trong file PDF.
+
+## c1|Chuyên đề ❶ · Kỹ năng "đọc sâu"|Kiến thức ngữ pháp quan trọng trong đọc hiểu
+# trang 3
+### Tổng quan chương trình đọc hiểu
+| Chuyên đề | Nội dung |
+| (1) Kỹ năng "đọc sâu" | Kiến thức ngữ pháp quan trọng trong đọc hiểu · Phân tích cụm danh từ, khung câu |
+| (2) Kỹ năng "đọc lướt, đọc đoán" | Luyện dịch lướt ý tổng thể của đoạn, của bài · Luyện đoán nghĩa từ, sắc thái |
+| (3) Kỹ năng "xử lý các dạng câu hỏi trong đề đọc" | Câu hỏi từ gạch chân, từ khoá · Câu hỏi lý do, nguyên nhân · Câu hỏi chỉ thị từ · Câu hỏi điều tác giả muốn nói · Dạng bài về mail |
+| (4) Chiến lược làm đề | Cách làm bài Tanbun, Chuubun, Choubun, Tougourikai (Hikaku), Jouhoukensaku |
+# trang 4
+### Cấu trúc
+- **(1) Cho – Nhận**
+> ・{加藤|かとう}さんに仕事を**{手伝|てつだ}ってもらいました**。
+> ・山田さんが日本語を**教えてくれました**。
+> ・昨日、{友達|ともだち}にラーメンをごちそう**してあげました**。
+- **(2) Bị động**
+> ・田中さんが誰かに{財布|さいふ}を**{盗|ぬす}まれた**。
+> ・私がナムさんにいつも**助けられて**いる。
+- **(3) Sai khiến**
+> ・{親|おや}が子供をスーパーに**行かせました**。
+> ・先生が学生に教室を**{掃除|そうじ}させました**。
+- **(4) Bị động sai khiến**
+> ・妹は兄に**泣かされました**。
+> ・子供たちは親に{掃除|そうじ}や{料理|りょうり}を**{手伝|てつだ}わされた**。
+### Đuôi trích dẫn, đuôi thể hiện suy đoán
+- **(5) ～そうだ、～らしい**
+> ・あの二人は{別|わか}れた**らしい**。
+> ・あのお店、おいしい**らしい**ね。
+> ・森先生は{厳|きび}しい**そうです**よ。
+- **(6) ～と言われている**
+> ・日本語を勉強するベトナム人は、これからも増える**と言われている**。
+> ・{自動販売機|じどうはんばいき}の{数|かず}は、世界でアメリカが一番多い**と言われている**。
+- **(7) ～という**
+> ・A：この漢字は何と読むんですか。
+> 　B：「{使用禁止|しようきんし}」です。使うな**という**意味です。
+> ・好きな歌手が{警察|けいさつ}に{捕|つか}まった**という**ニュースを聞いて、本当にがっかりしたよ。
+- **(8) ～ようだ、～みたいだ**
+> ・このレストランは人気がある**ようです**。
+> ・ミンさんはチャンさんが好きな**ようです**。
+- **(9) ～に{違|ちが}いない**
+> ・いつも人が{並|なら}んでいるレストランは{美味|お}いしい**に{違|ちが}いない**。
+> ・彼女は{怒|おこ}っている**に{違|ちが}いない**。
+# trang 5
+### Đuôi thể hiện quan điểm tác giả
+- **(10) ～はずだ**
+> ・田中さんなら、火曜日が休みだと言っていたから、今日は休みの**はずだ**よ。
+> ・これ、食べてみてください。有名な店のお{菓子|かし}だから、きっとおいしい**はずです**。
+- **(11) ～べきだ**
+> ・学生はアルバイトをしないで、毎日しっかり勉強す**べきだ**。
+- **(12) ～だろう**
+> ・{謝|あやま}れば、彼女は{優|やさ}しいから{許|ゆる}してくれる**だろう**。
+- **(13) ～ではないか**
+> ・そんなに大きな{秘密|ひみつ}を僕にさえ隠していたなんてひどい**じゃないか**。
+- **(14) ～{必要|ひつよう}がある**
+> ・この問題に関しては、世界中が{着目|ちゃくもく}する**{必要|ひつよう}がある**。
+- **(15) ～と思う**
+> ・田中さんはいい人だ**と思います**。
+- **(16) ～{重要|じゅうよう}だ／大切だ**
+> ・子供の{要求|ようきゅう}を全部聞くことはない。我慢させることも**大切だ**。
+### Cấu trúc nhân – quả, điều kiện
+- **(17) ～から**
+> ・大学に{合格|ごうかく}できなかったのだ**から**、{就職|しゅうしょく}するしかないだろう。
+- **(18) ～ため**
+> ・祖父は病気の**ため**、亡くなりました。
+- **(19) ～ので**
+> ・この{薬|くすり}は、飲むと{眠|ねむ}くなりやすい**ので**、飲んだら車を運転しないでください。
+- **(20) ～ば**
+> ・高けれ**ば**、ここでは買いません。
+- **(21) ～たら**
+> ・雨が降っ**たら**、{試合|しあい}は{中止|ちゅうし}します。
+- **(22) ～と**
+> ・雨が{降|ふ}る**と**、バスが{込|こ}みます。
+- **(23) ～ならば**
+> ・本来**ならば**{罰|ばつ}を受けるところを、{温情|おんじょう}をかけていただき{感謝|かんしゃ}の{至|いた}りです。
+- **(24) ～のであれば**
+> ・日本語を話せる**のであれば**、日本の会社で働けます。
+# trang 6
+### Từ nối tổ chức văn bản
+- **それに、しかし、つまり、したがって、たとえば、とはいえ、{逆|ぎゃく}に**
+> ・山田：この店、{素敵|すてき}ですね。
+> 　マイ：はい。**それに**、静かできれいですね。
+> ・雨が降っている。**つまり**お{祭|まつ}りは{中止|ちゅうし}ということだ。
+> ・{睡眠|すいみん}は長すぎると、**{逆|ぎゃく}に**体に悪いらしい。
+
+=== 練習❶ | 次の文章を読んで、文章全体の内容を考えて、［1］から［4］の中に入る最もよいものを、①・②・③・④から一つ選びなさい。
+T 紅葉の{異変|いへん}
+R サリム・ソフィア
+P 私は日本の秋の景色が好きです。秋になって紅葉が始まり、緑だった葉が黄色やオレンジ、赤に変わると、とてもきれいです。秋の紅葉は、日本の四季の変化を感じさせてくれるものです。
+P ［1］ですが、先日テレビで、紅葉がピークを迎える時期が年々遅くなっているというニュースを見ました。中には、１月になってからピークを迎えたところもあるそうで、驚きました。温暖化によって平均気温が{上昇|じょうしょう}していることが大きな原因だそうです。私は、夏が過ぎて気温が下がってくれば、必ず紅葉が始まると思っていました。［2］、そうではありませんでした。紅葉には、条件となる気温の変化があります。
+P 葉の変色が始まるのは、１日の最低気温が大体８度以下になってからです。秋になっても、最低気温が一定の気温まで下がらなければ、紅葉は［3］。その後、さらに寒くなり、５〜６度まで下がると、紅葉は一気に進みます。また、５度以下の日が続くと、最も美しい紅葉が見られると言われています。
+P 紅葉に起きている異変を知り、このまま温暖化が進むと、日本の秋の景色が変わってしまう可能性もあるのではないかと思いました。もしかしたら、紅葉自体が見られなくなる日も来るかもしれません。紅葉を通して、温暖化が身近な問題であることをより強く［4］。
+# trang 7
+Q 1 |
+① そこの紅葉
+② そんな紅葉
+③ そちら
+④ 紅葉
+K ② | Câu trước vừa tả lá đỏ mùa thu đẹp, giúp cảm nhận bốn mùa. 「そんな紅葉ですが」 = "Lá đỏ như thế, vậy mà…": そんな chỉ lại điều vừa nói ở câu trước. 「そこの」 chỉ vị trí, 「そちら」 chỉ phương hướng/người, 「紅葉」 trơn thì mất liên kết với đoạn trước.
+Q 2 |
+① 結局
+② 確かに
+③ しかし
+④ つまり
+K ③ | Trước: "Tôi cứ nghĩ hễ qua hè, nhiệt độ giảm là lá sẽ đỏ". Sau: "không phải như vậy". Hai vế trái ngược nhau nên dùng từ nối nghịch しかし (tuy nhiên).
+Q 3 |
+① 始まらないのです
+② 始まらないためです
+③ 始まらないのでしょうか
+④ 始まらないためでしょうか
+K ① | Câu giải thích điều kiện: "nếu nhiệt độ thấp nhất không giảm tới mức nhất định thì lá **không bắt đầu đổi màu**". ～のです dùng để giải thích. ～ためです nêu nguyên nhân (không hợp vì trước đó là điều kiện ～なければ), ③④ là câu hỏi, không hợp với đoạn văn giải thích.
+Q 4 |
+① 感じているからだと思います
+② 感じられるところだと思います
+③ 感じさせることができました
+④ 感じるようになりました
+K ④ | "Qua chuyện lá đỏ, tôi **đã cảm nhận rõ hơn** rằng nóng lên toàn cầu là vấn đề gần gũi". ～ようになる diễn tả sự thay đổi nhận thức của người viết sau khi biết tin; より強く cũng đi với sự thay đổi này.
+
+# trang 8
+=== 練習❷ | 次の文章を読んで、文章全体の内容を考えて、［1］から［4］の中に入る最もよいものを、①・②・③・④から一つ選びなさい。
+P わたしが手伝っているのは南さんという農家だ。40代の夫婦がトマトやキャベツなど、いろいろな野菜を作っている。農作業は初めての経験だったが、農業は想像していた以上に知識や経験が必要だと感じた。［1］、{収穫|しゅうかく}のタイミングは、成長の具合や天気予報をもとに、いつがいいかを判断しなければならない。また、トマトなどは成長の段階に応じて与える水の量を変えないとしっかり育たない。体力［2］必要で、農業は本当に大変な仕事だ。{収穫|しゅうかく}したばかりのトマトを初めて食べさせてもらったときはあまりにおいしくて［3］。{収穫|しゅうかく}したときの達成感や大切に育てた野菜を味わう喜びは、このボランティアに参加しなければ感じられなかっただろう。
+P 農業［4］役に立てたことが嬉しかったし、多くの貴重な経験をすることができます。本当に良かったと思う。
+Q 1 |
+① 一方
+② そして
+③ 例えば
+④ ただし
+K ③ | Câu trước: "nông nghiệp cần nhiều kiến thức, kinh nghiệm hơn tưởng tượng". Câu sau đưa ra ví dụ cụ thể (thời điểm thu hoạch, lượng nước tưới) nên dùng 例えば (ví dụ như).
+Q 2 |
+① だけ
+② も
+③ は
+④ こそ
+K ② | Ngoài kiến thức, kinh nghiệm (đã nói ở trên) thì "thể lực **cũng** cần": trợ từ も thêm vào một điều nữa.
+Q 3 |
+① 感動したことだ
+② 感動していた
+③ 感動したはずだ
+④ 感動してしまった
+K ④ | あまりに～て diễn tả mức độ quá cao dẫn đến kết quả ngoài ý muốn: "ngon quá đến mức xúc động (không kìm được)". ～てしまった hợp với sắc thái này; ③ はずだ là suy đoán, không dùng cho cảm xúc của chính mình.
+Q 4 |
+① やってみて
+② やってみても
+③ やってみたら
+④ やってみたから
+K ① | "Làm thử nông nghiệp **và** được giúp ích nên vui". Thể て nối hai hành động/nguyên nhân nhẹ. ～ても (dù) trái nghĩa; ～たら thường dẫn tới phát hiện bất ngờ; ～たから nêu lý do nhưng vế sau 役に立てたことが嬉しかった không phải kết quả trực tiếp.
+
+## c2|Chuyên đề ❶ · Kỹ năng "đọc sâu"|Phân tích cụm danh từ, khung câu
+# trang 10
+### ❶ Nền tảng quan trọng giúp dịch câu tốt
+- ◦ **Ngữ pháp** → Giúp hình thành mạch văn cho câu.
+- ◦ **Từ vựng, chữ Hán** → Nguyên liệu đắp lên mạch văn có nghĩa.
+### ❷ Các loại câu cơ bản
+| Loại câu | Ví dụ |
+| 1. Câu đơn (短文) – có 1 vị ngữ | ・私は本が好きです。 |
+| 2. Câu ghép (重文) – hai/nhiều mệnh đề chính, nối song song bằng liên từ | ・私は本が好きで、弟はスポーツが好きです。 |
+| 3. Câu phức ({複文|ふくぶん}): câu có mệnh đề bổ ngữ cho danh từ ({連体節|れんたいせつ}) | ・彼女が作ったケーキは、おいしかった。 |
+| 3. Câu phức: câu có mệnh đề được danh từ hoá bằng 「の」「こと」({名詞節|めいしせつ}) | ・テーブルの上のケーキを食べたのは、私です。 |
+| 3. Câu phức: câu có trích dẫn gián tiếp ({補足節|ほそくせつ}－{引用節|いんようせつ}) | ・彼は、僕はケーキを食べてないと言った。 |
+| 3. Câu phức: câu có mệnh đề nghi vấn gián tiếp ({補足節|ほそくせつ}－{疑問表現|ぎもんひょうげん}) | ・何をしていたかを説明しなさい。 |
+- Câu phức gồm một mệnh đề chính và một/nhiều mệnh đề phụ.
+### ❸ Các bước phân tích & dịch sâu
+| Các bước | Cụ thể |
+| Bước 1: Xác định loại câu | Câu đơn, ghép, phức. |
+| Bước 2: Gạch khung câu chính | Tách mệnh đề phụ ra ngoài. |
+| Bước 3: Dịch tuần tự | |
+
+# trang 11
+=== 練習❶ | Luyện dịch câu
+L ① ホームページ内の{時刻表|じこくひょう}や{運賃表|うんちんひょう}は通常どおり{閲覧|えつらん}が可能です。
+L ② {新緑|しんりょく}の時期に森を歩くと、地面に小さなロールキャベツ状の物体が落ちているのを見かけます。
+L ③ この虫のメスは、数分の間に産んだ卵を木の葉で包んでから地面に落とす{習性|しゅうせい}をもちます。
+L ④ {視点|してん}を変えれば、{現代|げんだい}社会にはさまざまな生き方の世界が広がっているのです。
+L ⑤ {機能性|きのうせい}とシンプルなデザインは社内で評価が高く、取り扱い商品に加える方向で{検討|けんとう}を進めております。
+L ⑥ 「もう何年もかけて撮ってるんだけど、いい写真が撮れなくてね」とぼやく人がいますが、そういう人は頭の中で思い描いた「上手い写真」の{構図|こうず}から離れることができずにいて、すでにいろいろと見慣れている同じような画像を撮らされるだけだからなのです。
+L ⑦ 相手がどういう意味でその言葉を使用しているのか、自分と同じ意味で使用しているのかを確認することは大切なことです。
+L ⑧ {同封|どうふう}されていた最近のカタログによると、来月から新色として３色が追加で発売され、全部で５色になるとのことですので、新色の見本も{送付|そうふ}していただけないでしょうか。
+L ⑨ たとえ、受験や就職、あるいは出世などの{競争|きょうそう}ゲームのただ中にあったとしても、そしてそれにある時、{敗|やぶ}れてしまったとしても、私たちの人生の選択肢はそれだけではないし、「それで終わり」というわけでもありません。
+D ① Bảng giờ chạy và bảng giá vé trên trang web vẫn xem được như bình thường.
+D ② Đi dạo trong rừng vào mùa lá non, ta sẽ bắt gặp những vật nhỏ trông như cuộn bắp cải nằm rơi trên mặt đất.
+D ③ Con cái của loài côn trùng này có tập tính gói những quả trứng vừa đẻ trong vài phút bằng lá cây rồi thả xuống đất.
+D ④ Chỉ cần đổi góc nhìn, ta sẽ thấy xã hội hiện đại đang mở ra một thế giới với đủ mọi cách sống.
+D ⑤ Tính năng và thiết kế đơn giản (của sản phẩm) được đánh giá cao trong công ty, chúng tôi đang xem xét theo hướng đưa vào danh mục mặt hàng kinh doanh.
+D ⑥ Có người than: "Tôi chụp mấy năm trời rồi mà vẫn không chụp được tấm nào đẹp". Đó là vì những người như vậy không thoát ra được khỏi bố cục "ảnh đẹp" đã vẽ sẵn trong đầu, nên chỉ toàn (bị dẫn tới) chụp những bức ảnh na ná những gì đã quá quen mắt.
+D ⑦ Việc xác nhận xem đối phương đang dùng từ đó với nghĩa gì, có dùng cùng nghĩa với mình hay không là điều quan trọng.
+D ⑧ Theo cuốn catalogue mới gửi kèm, từ tháng sau sẽ bán thêm 3 màu mới, tổng cộng thành 5 màu, vậy quý công ty có thể gửi cho chúng tôi cả hàng mẫu các màu mới được không?
+D ⑨ Dù ta đang ở giữa cuộc cạnh tranh như thi cử, tìm việc hay thăng tiến, và dù có lúc thua cuộc trong cuộc cạnh tranh ấy, thì lựa chọn trong đời ta cũng không chỉ có vậy, và cũng không có nghĩa là "thế là hết".
+
+## c3|Chuyên đề ❷ · Kỹ năng "đọc lướt, đọc đoán"|Luyện dịch lướt ý tổng thể của đoạn, của bài
+# trang 13
+### ❶ Mục tiêu dịch lướt ý
+- • Xác định được cơ bản, đại khái nội dung của đoạn văn/bài văn đó đang nói về chủ đề, vấn đề gì.
+- • Xác định được những đoạn có vẻ đề cập đến thông điệp chính.
+- • Từ đó, kết hợp với đọc sâu để hiểu chính xác thông điệp.
+### ❷ Cách nhận biết chủ đề, mạch văn chính của bài
+| Các bước | Cụ thể |
+| Bước 1 | Hình dung bối cảnh/đề tài bài văn thông qua 1 hoặc 2 câu chủ đề đầu đoạn và 1, 2 câu kết luận cuối đoạn. |
+| Bước 2 | Tìm các từ khoá lặp đi lặp lại/các từ nổi bật liên quan đến bối cảnh xuyên suốt văn bản và xâu chuỗi mạch văn. |
+| Bước 3 | Nhìn vào cấu trúc triển khai. Liên tục suy nghĩ: câu sau liên quan gì câu trước, đoạn sau liên quan gì đoạn trước, mạch triển khai đang hướng về kết luận gì? |
+| Bước 4 | Đặc biệt chú trọng vào những câu kết luận hoặc những câu mang tính bày tỏ quan điểm để chốt thông điệp chính của bài. |
+
+=== 練習❶ | Đọc lướt, nắm ý tổng thể của đoạn văn.
+P 物事をし進めていくうえで、その{土台|どだい}となるのは{創造力|そうぞうりょく}でも企画力でもない。いくら{創造力|そうぞうりょく}や企画力を働かせようとしても、道具となる知識や材料となる情報がなければ何も始まらないのだ。知識は、頭の中に{貯|たくわ}えられた記憶や体験が{土台|どだい}になるのである。つまり、{創造力|そうぞうりょく}やアイデアの{源|みなもと}は、頭の中の記憶の組み合わせから生まれるもので、その{土台|どだい}がしっかりしていなければ、良いアイデアが{閃|ひらめ}くわけがないのだ。
+D **Ý chính:** Nền tảng để làm việc là kiến thức (ký ức, trải nghiệm tích luỹ trong đầu), không phải óc sáng tạo hay năng lực lên kế hoạch. Ý tưởng sinh ra từ sự kết hợp các ký ức, nên nền tảng không vững thì không thể nảy ra ý tưởng hay. Từ khoá lặp lại: {土台|どだい}, {創造力|そうぞうりょく}; câu kết luận bắt đầu bằng つまり.
+D **Dịch tham khảo:** Khi xúc tiến một việc gì đó, thứ làm nền tảng không phải là óc sáng tạo hay năng lực lên kế hoạch. Dù cố vận dụng óc sáng tạo hay năng lực lên kế hoạch đến đâu, nếu không có kiến thức làm công cụ và thông tin làm nguyên liệu thì chẳng có gì bắt đầu được. Kiến thức thì lấy ký ức và trải nghiệm tích luỹ trong đầu làm nền. Nói cách khác, nguồn gốc của óc sáng tạo và ý tưởng sinh ra từ sự kết hợp những ký ức trong đầu; nền tảng ấy không vững thì không đời nào nảy ra được ý tưởng hay.
+
+# trang 14
+=== 練習❷ | Đọc lướt, nắm ý tổng thể của đoạn văn.
+P もし、何かの作品を見て、最初は「どうかな？」と感じたとしても、ふと「もしかしたら面白いかも」と思うことを私は「{肯定|こうてい}のカケラ」と呼んでいます。「{肯定|こうてい}のカケラ」を感じた時、その自分の変化を「見方がブレたのでは？」と思ってしまう場合がありますが、気の迷いとしてすませてしまっては、とてももったいないことです。それまで自分が認められなかったことを認めるのは、自分の可能性が広がることです。決してブレではありません。自分の変化に{柔軟|じゅうなん}であることが大事です。
+D **Ý chính:** Khi chợt thấy "biết đâu lại hay" với một tác phẩm lúc đầu mình không thích ("mảnh vỡ của sự khẳng định"), đừng coi đó là dao động rồi bỏ qua. Chấp nhận điều trước đây mình không chấp nhận là mở rộng khả năng của bản thân; cần linh hoạt với sự thay đổi của chính mình (câu kết luận cuối đoạn).
+D **Dịch tham khảo:** Khi xem một tác phẩm nào đó, dù lúc đầu thấy "chẳng biết thế nào", nhưng rồi chợt nghĩ "biết đâu lại thú vị", tôi gọi cảm giác đó là "mảnh vỡ của sự khẳng định". Khi cảm nhận được nó, có lúc ta lại nghĩ về sự thay đổi ấy của mình là "phải chăng cách nhìn của mình bị lung lay?", nhưng nếu cho qua như một phút phân vân thì thật đáng tiếc. Thừa nhận điều trước giờ mình không chấp nhận được chính là mở rộng khả năng của bản thân. Đó tuyệt đối không phải là sự lung lay. Điều quan trọng là linh hoạt trước sự thay đổi của chính mình.
+
+=== 練習❸ | 以下の文章は{就職|しゅうしょく}に対する学生の意識調査の結果について書かれたものである。
+P 新年度が始まった。{進級|しんきゅう}や進学、{転勤|てんきん}やそれに{伴|ともな}う{転居|てんきょ}など変化の多い季節だ。新しい学校に進学したり職場が変わったりして新しい{環境|かんきょう}に入っていく人も多いだろう。（中略）
+P 新しい{環境|かんきょう}では{緊張|きんちょう}や不安を感じるものだ。人見知りが強い性格だと、こうした変化が苦手だ。私もその一人だが、どんな場所でもいつも通り元気に自分の力を{発揮|はっき}する人を見ると、うらやましくも思える。こちらは少々なことで気持ちが揺れ動いているように思え、いつでも{平常心|へいじょうしん}で行動できればと考える。
+P しかし新しい{環境|かんきょう}で不安を感じないというのは、必ずしも良いことではない。慣れない{環境|かんきょう}で、何の不安も感じずにこれまでと同じような行動をしていたのでは、思いがけない失敗をする可能性がある。これまでの経験からは{想定|そうてい}できないことが起きるかもしれない。人生、何があるかわからないのだ。
+P 慣れない場所では、むしろ良くないことが起きる可能性を考えて{慎重|しんちょう}に行動した方が安全だ。私たちは不安を感じるからこそ、良くない事態に備えて準備しようと考える。緊張するからこそ、集中して、しかも{慎重|しんちょう}に問題に対応できる。実際に良くないことが起きたときの対応法もシミュレーションできる。
+P 不安や緊張は自分を守る安全の働きをしている。不安や緊張を感じたときは、そのような気持ちを感じられる自分のこころの力を信じて、あれこれ考えすぎずに今自分にできることに集中するようにしてほしい。
+D **Ý chính:** Ở môi trường mới ai cũng lo lắng, căng thẳng. Nhưng không lo lắng chút nào chưa chắc đã tốt, vì dễ gặp thất bại bất ngờ. Chính nhờ lo lắng, căng thẳng mà ta thận trọng, chuẩn bị và tập trung: lo lắng, căng thẳng có tác dụng bảo vệ bản thân. Mạch văn đổi hướng ở しかし (đoạn 3) và chốt ý ở đoạn cuối.
+D **Đoạn 1:** Năm học mới bắt đầu, mùa có nhiều thay đổi (lên lớp, chuyển trường, chuyển công tác, chuyển nhà); nhiều người bước vào môi trường mới.
+D **Đoạn 2:** Ở môi trường mới ai cũng căng thẳng, lo lắng. Người hay ngại người lạ như tác giả không giỏi thích nghi, thấy ghen tị với người ở đâu cũng phát huy được sức mình.
+D **Đoạn 3:** Nhưng không thấy bất an ở môi trường mới chưa chắc là tốt: cứ hành động như mọi khi ở nơi lạ thì dễ thất bại không ngờ, vì đời có những chuyện kinh nghiệm cũ không lường được.
+D **Đoạn 4:** Ở nơi chưa quen, nên tính đến khả năng xảy ra chuyện xấu mà hành động thận trọng. Nhờ bất an ta chuẩn bị, nhờ căng thẳng ta tập trung, cẩn thận và có thể hình dung trước cách đối phó.
+D **Đoạn 5:** Bất an và căng thẳng có tác dụng bảo vệ ta. Khi cảm thấy vậy, hãy tin vào sức mạnh tâm hồn mình, đừng nghĩ ngợi quá nhiều mà tập trung vào việc mình làm được lúc này.
+
+## c4|Chuyên đề ❷ · Kỹ năng "đọc lướt, đọc đoán"|Luyện đoán nghĩa từ, sắc thái
+# trang 16
+### ❶ Đoán nghĩa của từ mới qua ngữ cảnh
+- ◦ Ba điểm nên lưu ý để đoán nghĩa từ đúng:
+- 1. Tập nhìn cấu trúc câu xung quanh từ mới: chủ ngữ, vị ngữ, liên từ (しかし、つまり、たとえば、そのため、...).
+- 2. Tập chú ý các từ trái nghĩa hoặc đồng nghĩa ngay gần từ mới.
+- 3. Dùng hiểu biết đời sống để suy đoán. Hoặc dựa vào vốn tiếng Anh, tiếng nước ngoài của cá nhân để đoán nghĩa từ vựng katakana; đối với chữ Hán thì có thể dựa vào thành phần cấu tạo, ...
+### ❷ Nhận diện sắc thái: tích cực – tiêu cực/tán thành – phản đối
+- ◦ Tác dụng: Tránh chọn nhầm đáp án lệch với định hướng sắc thái của tác giả. Ví dụ: Tác giả đang tỏ ý tán thành với một vấn đề → Đáp án cũng phải tỏ ý tán thành với vấn đề đó.
+- ◦ Cách luyện: **Tập để ý các phó từ/cụm từ cảm xúc.** Ví dụ:
+> ・**Tích cực:** {嬉|うれ}しい、ありがたい、{期待|きたい}される、役に立つ、前向きに、助かる ...
+> ・**Tiêu cực:** {残念|ざんねん}、{心配|しんぱい}、{無駄|むだ}、問題だ、{批判|ひはん}される、{失敗|しっぱい}する ...
+- **Tập để ý sắc thái ngầm:** Dù không dùng từ cảm xúc rõ ràng nhưng ngữ điệu vẫn hé lộ (しかし、～にすぎない、むしろ、{逆|ぎゃく}に、...).
+
+=== 練習❶ | Đọc, đoán nghĩa từ mới qua ngữ cảnh và nhận diện sắc thái của người viết.
+L {総務課|そうむか}　ご担当者
+P 休憩室について、お願いがあってメールいたしました。
+P より多くの人が休憩室を利用できるように、先日テーブルと椅子を増やしていただきましたが、まだ昼食時に多くの人が利用できず不便を感じています。そのため、昼休みの間は会議室を{開放|かいほう}していただけないでしょうか。そうすれば、より多く人がそこで休憩できるようになると思います。
+P ご{検討|けんとう}をお願いいたします。
+R 営業１グループ　{大月友代|おおつきともよ}
+D **Sắc thái:** Lịch sự, mang tính đề nghị. Người viết ghi nhận việc đã thêm bàn ghế (～ていただきましたが) nhưng vẫn thấy bất tiện (不便を感じています: tiêu cực), rồi đề nghị mở phòng họp vào giờ nghỉ trưa.
+D **Đoán nghĩa:** {開放|かいほう}する: mở cửa cho mọi người dùng tự do (vế sau "như vậy nhiều người sẽ nghỉ được ở đó hơn").
+D **Dịch tham khảo:** Gửi người phụ trách, phòng Tổng vụ. Tôi viết mail này vì có đề nghị về phòng nghỉ. Để nhiều người dùng được phòng nghỉ hơn, hôm trước quý phòng đã thêm bàn ghế, nhưng giờ ăn trưa vẫn còn nhiều người không dùng được nên thấy bất tiện. Vì vậy, trong giờ nghỉ trưa quý phòng có thể mở phòng họp cho mọi người dùng được không? Tôi nghĩ như vậy sẽ có nhiều người nghỉ ngơi được ở đó hơn. Mong quý phòng xem xét. Otsuki Tomoyo, Nhóm kinh doanh 1.
+
+# trang 17
+=== 練習❷ | Đọc, đoán nghĩa từ mới qua ngữ cảnh và nhận diện sắc thái của người viết.
+P 条件が違えば、{勝者|しょうしゃ}が敗者になり、{敗者|はいしゃ}が勝者になるのが自然の生物社会です。どの生物もすべての環境条件で{競争|きょうそう}の勝者になることはできません。{生態学|せいたいがく}の研究が示すのは多様な{環境|かんきょう}の重要性です。生物は{競争|きょうそう}があることで多様な{環境|かんきょう}の中に自分に{適|てき}した{環境|かんきょう}を見つけることができます。
+P {競争|きょうそう}は{敗者|はいしゃ}を{排除|はいじょ}するプロセスではなく、多様な{環境|かんきょう}の中にそれぞれの生物の{居場所|いばしょ}をつくり出すプロセスといってもよいかもしれません。
+D **Sắc thái:** Tác giả nhìn cạnh tranh theo hướng tích cực: 「～ではなく、～といってもよい」 phủ định cách hiểu tiêu cực (loại bỏ kẻ thua) rồi đưa ra cách hiểu tích cực.
+D **Đoán nghĩa:** {排除|はいじょ}する (loại bỏ) đối lập với つくり出す (tạo ra); {居場所|いばしょ} (chỗ đứng, nơi thuộc về) gần nghĩa với 自分に{適|てき}した{環境|かんきょう} ở câu trước.
+D **Dịch tham khảo:** Trong thế giới sinh vật tự nhiên, điều kiện khác đi thì kẻ thắng thành kẻ thua, kẻ thua thành kẻ thắng. Không sinh vật nào thắng trong cạnh tranh ở mọi điều kiện môi trường. Điều mà các nghiên cứu sinh thái học chỉ ra là tầm quan trọng của môi trường đa dạng. Nhờ có cạnh tranh mà sinh vật tìm được môi trường hợp với mình giữa muôn vàn môi trường. Có lẽ có thể nói cạnh tranh không phải là quá trình loại bỏ kẻ thua, mà là quá trình tạo ra chỗ đứng cho từng sinh vật trong môi trường đa dạng.
+
+=== 練習❸ | Đọc, đoán nghĩa từ mới qua ngữ cảnh và nhận diện sắc thái của người viết.
+P 読み聞かせの時には、まず子どもたちに表紙を見せます。そして、ゆっくりと書名と筆者や画家の名前を読み上げます。表紙をめくると、見返し紙が出てきて、それは{無地|むじ}の色紙であったり、または本の中身とかかわる絵があったりするのですが、それもゆっくりと見せます。ここは、その本の中身に入る前の気持ちの準備のためのページなのです。それから{扉|とびら}のページがあって、開けるとその本の世界が広がります。
+P つまり、すぐに本の中身に飛び込んでゆくのではなく、じっくりと本を見せて、そのお話の世界に子どもたちを案内する。ただ子どもたちがおもしろがればいいのではなく、一人ひとりがその世界に入っていく、そうして自分で何かを感じ取る、それが図書館でのお話し会なのです。
+P その時、{語|かた}り{手|て}が{主役|しゅやく}ではありません。筆者が読者に伝えたいことを、その代わりになって伝える仕事ですから、大げさな{身振|みぶ}りや{声色|こわいろ}よりも、ごく自然な話し方と、それに{伴|ともな}う{控|ひか}えめな{身振|みぶ}りで、筆者の思いを伝えようとします。
+P （中略）
+P そこで、{司書|ししょ}は、読み聞かせやお話をする前に、その本を何度も読みこんで、この筆者が何をいおうとするのかを考え、どこに間を入れたらよいのかを考えます。それから練習に入ります。読み聞かせの場合も、本文をほとんど暗記するほどに読みこむことが必要とされています。子どもと本とを結びつけるのには、そういう{配慮|はいりょ}と{厳|きび}しい{訓練|くんれん}が必要なのです。
+D **Ý chính:** Buổi đọc truyện ở thư viện không lao ngay vào nội dung mà từ từ cho trẻ xem bìa, trang lót, trang tên sách để dẫn trẻ vào thế giới câu chuyện, cho mỗi em tự cảm nhận. Người kể không phải nhân vật chính mà truyền đạt thay tác giả, nên kể tự nhiên, cử chỉ tiết chế; vì thế thủ thư phải đọc kỹ đến mức gần thuộc lòng và luyện tập nghiêm túc.
+D **Sắc thái:** Tán thành cách đọc chậm rãi, tự nhiên; không tán thành cách kể cường điệu (大げさな{身振|みぶ}りや{声色|こわいろ}よりも...).
+D **Đoán nghĩa:** 見返し紙: tờ giấy lót ngay sau bìa (xuất hiện khi lật bìa); {扉|とびら}のページ: trang tên sách (mở ra là vào thế giới câu chuyện); {声色|こわいろ}: giọng giả, đổi giọng (đi cùng {身振|みぶ}り, đối lập với 自然な話し方); {控|ひか}えめ: tiết chế, vừa phải (đối lập với 大げさ).
+
+# trang 18
+=== 練習❹ | Đọc, đoán nghĩa từ mới qua ngữ cảnh và nhận diện sắc thái của người viết.
+P いま、ハーバードやMIT（マサチューセッツ工科大学）、あるいは日本の京都大学でも、授業内容のインターネットでの公開を始めている。せっかく大学に入って授業料も支払っているのに、その内容がインターネットで見られるというのは、どういうことだろう。
+P {要|よう}するに、もはや、そこで得られる知識や情報＝コンテンツは世界{共有|きょうゆう}になってしまったのだ。かつては、東京に行かなければ得られない知識、あるいはパリやニューヨークまで行かなければ得られない情報というものが確かにあった。しかし、いまや、どんな情報も知識も、インターネットで簡単に手に入れることができる。そのことを{大前提|だいぜんてい}にしつつ、それでも「ここで、共に、学ぶ」ことが重要な時代になってきたのだ。もはや、学校の、少なくとも大学以上の{高等|こうとう}教育機関の存在価値は、新しい知識や情報を得る場所としてではなく、共に学び、議論し、共同作業を行うという点だけになった。
+P だとするならば、大学側も、どのような学びの共同体をそこに実現するかを、きちんと公表していかなければならない。どんな学生に来て欲しいのかを示すと共に、どんな教職員がそこにいて、そこにどのような「学び」が実現するのかを、はっきりと示していかなければならない。
+D **Ý chính:** Các trường đại học đã đưa bài giảng lên Internet: kiến thức, thông tin nay là của chung toàn thế giới. Giá trị của đại học không còn là nơi lấy kiến thức mà là nơi cùng học, thảo luận, làm việc chung; vì vậy trường phải công bố rõ cộng đồng học tập mà mình muốn xây dựng.
+D **Sắc thái:** Đoạn 1 đặt câu hỏi (どういうことだろう), đoạn 2 giải thích (要するに), đoạn 3 nêu yêu cầu dứt khoát của tác giả (～なければならない).
+D **Đoán nghĩa:** 世界{共有|きょうゆう}: của chung toàn thế giới (đối lập với "phải đến Tokyo, Paris mới có được"); {大前提|だいぜんてい}: tiền đề lớn, điều mặc định; 共同体: cộng đồng (cùng học, thảo luận, làm chung).
+
+## c5|Chuyên đề ❸ · Kỹ năng "xử lý các dạng câu hỏi trong đề đọc"|Hỏi về chi tiết (内容理解)
+# trang 20
+- (Luyện đọc bài hỏi nghĩa từ, hỏi chi tiết)
+### ❶ Dạng câu hỏi
+- ◦ Dạng câu hỏi: Xuất hiện 1 keyword được đề cập đến trong bài và hỏi giải thích về keyword đó.
+- ◦ Phần này của mỗi level sẽ cho ra các ví dụ câu hỏi khác nhau. Ví dụ:
+> ・～について、筆者の考え・説明に合うのはどれか。
+> ・～について、筆者はどのように考えているか。
+> ・筆者は～について、どう述べているか。
+### ❷ Các bước xử lí câu hỏi
+- ◦ Đọc kĩ câu hỏi → gạch chân nội dung được hỏi.
+- ◦ Nhìn lướt qua bài đọc → xác định nhanh đề tài, khoanh vùng những khu vực xuất hiện keyword của câu hỏi.
+- ◦ Đọc kĩ vùng được khoanh vùng.
+- ◦ So 4 đáp án với khu vực nội dung được khoanh vùng đó.
+
+=== 練習❶
+P 雑誌で「友達や家族と待ち合わせるとき、その場所に行く時間」についての{調査|ちょうさ}の記事を読んだ。早めに行く人は、全体の59%で最も多く、次に多かったのが、時間に間に合うように行く人で36%だった。一方で、多少遅れても気にしないという人は、3%しかいなかった。私はいつも早めに行くが、友人たちはたいてい遅れて来る。私が{珍|めずら}しいタイプなのかと思っていたが、この結果から、そうではないとわかって、__意外だった__。
+Q い | 意外だったとあるが、調査結果のどのような点からそう思ったか。
+① 「私」と同じタイプの人が、最も多い点
+② 「私」と同じタイプの人が、二番目に多い点
+③ 「私」と同じタイプの人が、最も少ない点
+④ 「私」と反対のタイプの人が、最も多い点
+K ① | "Tôi" luôn đi sớm và tưởng mình thuộc kiểu hiếm. Kết quả: người đi sớm chiếm 59%, **nhiều nhất**, nên "tôi" bất ngờ vì mình thuộc kiểu đông nhất.
+
+# trang 21
+=== 練習❷
+P インタビューでは準備も重要だが、実際のインタビューの場面になったら、いったんその準備で得たものをすべて捨てなくてはならない。そして、相手の話を真剣に深く聞き、その人が何を言わんとしている（注1）のか、丸ごと（注2）{捉|とら}えて、そこで出てきた素晴らしい言葉、豊かな言葉、言葉に込められた大事なメッセージをしっかりつかむことこそが必要なのだ。そこから良い対話が生まれてくる。良いインタビューは、次の質問を忘れて相手の話を聞けたときに初めて行えるものなのだ。
+N （注1）言わんとしている：言おうとしている
+N （注2）丸ごと：そのまま全部
+Q い | インタビューについて、筆者の考えに合うのはどれか。
+① 準備したものから離れて、相手の話をよく聞くことが重要だ。
+② 準備した質問に沿って、相手から大事なメッセージを引き出すことが重要だ。
+③ 相手の話をしっかり聞くことが大切なので、準備をする必要はない。
+④ 相手から素晴らしい言葉を引き出すには、準備しすぎないほうがいい。
+K ① | Khi phỏng vấn thật thì phải "tạm vứt bỏ hết những gì đã chuẩn bị" và lắng nghe đối phương thật sâu. ② trái ý (bám theo câu hỏi đã chuẩn bị); ③ sai vì bài nói 準備も重要; ④ bài không nói chuyện chuẩn bị nhiều hay ít.
+
+=== 練習❸
+P 企業は開発にあたり{消費者|しょうひしゃ}のニーズ＊を{把握|はあく}し、それに合わせて商品を作る。そのため、{消費者|しょうひしゃ}のニーズに合わないものを作ってしまえば、それは失敗である。しかし、それまで売れなかった「失敗」の商品が、売る対象を変えただけで急に売れるようになった、という話をよく聞く。また、SNSがきっかけで、それまで知られていなかった商品が{爆発的|ばくはつてき}な人気を得たなどということもある。正しいターゲット＊に情報が届くかどうかというのも、売れる商品の大事な{要素|ようそ}なのだと思う。
+N ＊ニーズ：{需要|じゅよう}、{求|もと}める物
+N ＊ターゲット：ここでは、売る{対象|たいしょう}となる{消費者|しょうひしゃ}
+Q い | 売れる商品について、筆者の考えと合うものはどれか。
+① {消費者|しょうひしゃ}のニーズにばかり合わせて作った商品は売れない。
+② 売れるために必要な{要素|ようそ}は、{消費者|しょうひしゃ}のニーズだけではない。
+③ SNSで{宣伝|せんでん}すれば、商品が売れるようになる。
+④ {消費者|しょうひしゃ}のニーズを正しく{把握|はあく}していない企業が多い。
+K ② | Câu cuối: thông tin có đến được đúng đối tượng hay không "**cũng** là yếu tố quan trọng" (というのも...大事な要素), tức là ngoài nhu cầu người tiêu dùng còn có yếu tố khác. ① ③ ④ bài không nói.
+
+# trang 22
+=== 練習❹
+P {貯金|ちょきん}できる人と、できない人の違いは何だろうか。まず、貯金できない人の多くに共通していることは、「残ったお金を貯めればいい」と考えているということだ。そういう人は、たいていの場合買いたいもの、使いたいこと優先で{出費|しゅっぴ}している。そして{浪費|ろうひ}したあげくお金が残らないと、「今月も出費がかさんだから仕方ない」などと、{貯金|ちょきん}できずに終わる。逆に、{貯金|ちょきん}できる人は、最初から{貯金額|ちょきんがく}を{明確|めいかく}にして、それに合わせて{出費|しゅっぴ}を{調整|ちょうせい}しているものだ。
+Q い | 筆者は、{貯金|ちょきん}できる人とできない人の違いは何だと言っているか。
+① 買いたいものや使いたいことを優先することができるかどうか
+② 買いたいものを買わずに{我慢|がまん}できるかどうか
+③ お金を使う{優先順位|ゆうせんじゅんい}を{明確|めいかく}にしているかどうか
+④ {貯金|ちょきん}するお金を最初に計算に入れておくかどうか
+K ④ | Người không để dành được thì "tiền thừa mới để dành"; người để dành được thì "**ngay từ đầu** xác định số tiền để dành rồi điều chỉnh chi tiêu theo đó" (逆に...). ③ nói về thứ tự ưu tiên chi tiêu, không phải số tiền để dành.
+
+=== 練習❺
+P 人は寝ているときに、{脳|のう}の下にある{下垂体|かすいたい}というところから{体内|たいない}に様々なホルモンを{分泌|ぶんぴつ}＊しているそうだ。そのうちの一つである成長ホルモンは、子供の成長を助けるホルモンとして有名だが、大人になってからも、{分泌|ぶんぴつ}される。{脂肪|しぼう}を燃やして、そのエネルギーで{細胞|さいぼう}を{修復|しゅうふく}したり、{代謝|たいしゃ}＊を{促進|そくしん}するといった働きをもっているのだという。当然、{睡眠不足|すいみんぶそく}になれば成長ホルモンの量は少なくなり、やせにくくなってしまうことになる。{睡眠不足|すいみんぶそく}はダイエットの敵と言える。
+N ＊{分泌|ぶんぴつ}：{細胞|さいぼう}から、{体内|たいない}や{体外|たいがい}に{物質|ぶっしつ}が出ること。
+N ＊{代謝|たいしゃ}：体がエネルギーを{消費|しょうひ}すること
+Q い | 筆者は、成長ホルモンは、どのようなものだと述べているか。
+① ダイエットのじゃまになる{物質|ぶっしつ}である。
+② {分泌|ぶんぴつ}されるのは子供のときのみであり、成長期を過ぎたら分泌されない。
+③ 不足すると、体のエネルギーが使われにくくなり、効果的にダイエットができなくなる。
+④ {脳|のう}に{分泌|ぶんぴつ}されて、{睡眠|すいみん}に{影響|えいきょう}をおよぼす。
+K ③ | Hormone tăng trưởng đốt mỡ, thúc đẩy trao đổi chất (代謝 = cơ thể tiêu hao năng lượng); thiếu ngủ thì lượng hormone giảm nên khó gầy. ① ngược lại (thiếu ngủ mới là kẻ thù của ăn kiêng); ② sai vì người lớn vẫn tiết ra; ④ hormone tiết vào cơ thể từ tuyến yên, không phải "tiết vào não".
+
+# trang 23
+=== 練習❻
+P 「できるリーダー」と聞くと、強い{信念|しんねん}を持ってメンバーを{引|ひ}っ{張|ぱ}っていくようなイメージを持つ人が多い。しかしそういったリーダーの場合、リーダー自身がいなくなったとたんに、チームを{導|みちび}く力が失われ、その{組織|そしき}は{崩壊|ほうかい}する可能性が高い。それよりも、メンバーの成長を{促|うなが}し、リーダーが{交替|こうたい}しても機能する{組織|そしき}づくりができるようなリーダーの方が私はいいと思う。自分がトップに立つのではなく、周りを{活|い}かせる人間のほうがリーダーには向いているのではないか。
+Q い | 筆者によると、「できるリーダー」とはどんな人か。
+① 強い{信念|しんねん}を持ち、自分が{先頭|せんとう}に立ってチームを{導|みちび}く力を持っている人
+② メンバーと{競争|きょうそう}しながら、自分も成長していく{向上心|こうじょうしん}のある人
+③ みんなを{引|ひ}っ{張|ぱ}るより、むしろ自分以外の人の能力を伸ばせる人
+④ 自分がいなくなっても{組織|そしき}が機能するように、チームを{引|ひ}っ{張|ぱ}る次のリーダーを育てられる人
+K ③ | Tác giả cho rằng người lãnh đạo tốt là người thúc đẩy thành viên phát triển, "không tự đứng đầu mà phát huy được những người xung quanh". ① là hình ảnh nhiều người nghĩ, tác giả phản bác (しかし); ④ vẫn là "kéo cả nhóm đi", lệch ý tác giả.
+
+=== 練習❼
+P 自分の好きなことをして過ごしているはずなのに、なぜか{充実感|じゅうじつかん}がない、という人がたまにいる。何かが足りないと思ったら、他の人を喜ばせるようなことをしてみるのも一つの手だ。人間は、人に喜んでもらうと本能的に{幸福|こうふく}を感じる生き物だそうだ。ボランティア活動でも、友達の{相談|そうだん}に乗るのでも何でもいい。そうやって人の役に立つことで、社会の中での自分の存在{意義|いぎ}を見出すことができるし、自分のことが好きになれる。逆に、自分のためだけに生きることは、楽しいようでどこかむなしい＊ものだ。
+N ＊むなしい：満たされず、空っぽのような気持ち
+Q い | 筆者によると、人の役に立つことをするといいのはどんな人か。
+① 自分のためだけに生きているが、何かが足りないと思っている人
+② 他の人を喜ばせようと考えている人
+③ ボランティア活動をして、自分の存在{意義|いぎ}を感じている人
+④ 自分のことが好きで、楽しく生きたいと思っている人
+K ① | Bài nói đến người "sống theo ý thích mà không thấy trọn vẹn", "nếu thấy thiếu gì đó thì thử làm người khác vui"; cuối bài: sống chỉ vì mình thì trống rỗng. ② ③ là người đã làm việc giúp người rồi; ④ bài không nói.
+
+## c6|Chuyên đề ❸ · Kỹ năng "xử lý các dạng câu hỏi trong đề đọc"|Hỏi lí do – nguyên nhân (理由・原因を問う問題)
+# trang 25
+### ❶ Dạng câu hỏi
+- ◦ Câu hỏi thường xuất hiện từ để hỏi như: なぜ、どうして ...
+- ◦ Với dạng câu hỏi này, thường nội dung giải thích nguyên nhân sẽ nằm ngay gần khu vực chứa nội dung câu hỏi.
+- ◦ Đặc biệt chú ý vào những từ, ngữ pháp thể hiện giải thích.
+### ❷ Những từ, ngữ pháp thể hiện giải thích
+| Nhóm | Cách nói | Nghĩa |
+| (1) Biểu hiện ngữ pháp | ～から | Vì ～ |
+| | ～ので | Vì ～ (lý do khách quan, nhẹ nhàng hơn ～から) |
+| | ～ため（に） | Do ～, vì ～ (trang trọng hơn から／ので) |
+| | ～ことから | Vì ～ |
+| | ～おかげで | Nhờ có ～ (nguyên nhân tích cực) |
+| | ～せいで | Tại vì ～ (nguyên nhân tiêu cực) |
+| (2) Từ vựng chỉ nguyên nhân | {原因|げんいん} | Nguyên nhân |
+| | {理由|りゆう} | Lý do |
+| | {要因|よういん} | Yếu tố (gây ra kết quả) |
+| (3) Liên từ, từ nối | なぜなら（ば）／というのは | Bởi vì |
+| | なぜかというと | Sở dĩ là vì |
+| | そのため | Vì lý do đó → hệ quả |
+| | したがって | Do đó (văn viết trang trọng) |
+| (4) Cấu trúc câu văn giải thích | ～のは～からだ | Việc ～ là vì ～ |
+| | なぜなら～からだ／ためだ | Vì ～ |
+| | ～によって | Do ～ |
+| | ～により／に{起因|きいん}して | Vì ～ (trang trọng hơn, hay gặp trong các bài đọc học thuật) |
+# trang 26
+### ❸ Điều cần nhớ khi làm các bài đọc hiểu
+- ◦ Đề tài, mạch văn bài này là gì?
+- ◦ Câu hỏi đang hỏi là hỏi về cái gì?
+- ◦ Luôn luôn đọc hết, và phân tích kĩ càng đúng sai của cả 4 đáp án.
+- ◦ Điều này là điều tác giả viết trong bài hay là điều mình đang tự suy ra?
+### ❹ Cách hình thành đáp án đúng sai
+| Đáp án sai | Đáp án đúng |
+| Nội dung sai, tiểu tiết sai. | Trích nguyên hoặc dùng những cách diễn đạt tương đương. |
+| Nội dung không được đề cập đến trong bài, hoàn toàn mới. | |
+| Nội dung mang tính chất suy diễn. | |
+
+=== 練習❶
+P {納豆|なっとう}は、体にいいし、おいしいので、私は毎日食べている。そのまま食べる人も多いが、私は卵に{混|ま}ぜて焼いたり、みそ{汁|しる}に入れたり、いろいろな料理に使っている。
+P しかし、今朝テレビを見て驚いた。{納豆|なっとう}には、ほかの食べ物にはない種類の{酵素|こうそ}（注）が入っている。これには{血液|けつえき}の流れをよくする効果があるが、50度以上の熱で減ってしまうそうなのだ。そうだとすると、私は今まで、とても__もったいない食べ方をしていた__ことになる。
+N （注）{酵素|こうそ}：ここでは、食べ物に入っている{栄養|えいよう}のような物
+Q い | もったいない食べ方をしていたとあるが、なぜもったいないと思ったのか。
+① 体へのよい効果が弱くなってしまう料理のしかたで、{納豆|なっとう}を食べていたから
+② 体へのよい効果が消えるような、たくさんの量の{納豆|なっとう}を食べていたから
+③ おいしさがわからなくなるような料理のしかたで、{納豆|なっとう}を食べていたから
+④ おいしくなる料理方法があるのに、それを知らないで{納豆|なっとう}を食べていたから
+K ① | Enzyme trong natto giúp máu lưu thông tốt nhưng giảm đi ở nhiệt trên 50 độ, mà "tôi" toàn nấu natto (rán với trứng, cho vào canh miso). Cách nấu làm **giảm tác dụng tốt** cho cơ thể nên thấy phí.
+
+# trang 27
+=== 練習❷
+P ナスやトマトは人間が{栽培|さいばい}するときも、何日間か水を与えず、そのあと、たっぷりの水を与える{栽培|さいばい}方法がとられることがあります。水を{断|た}つ（注1）のですから、その時期と期間を間違えば、植物は枯れてしまいます。でもこれは、__①根の性質__を考えると、{納得|なっとく}できる理論です。
+P 成長する{芽生|めば}えは、毎日、水をたっぷりと与えられると、根をあまり発達させません。根を発達させなくても、水が十分に得られるからです。逆に、水が不足すると、植物は水を求めて根を張り（注2）めぐらせます。何日間も水が与えられないと、植物は根を強く長く張りめぐらせるのです。
+P 根を強く長く張りめぐらせた植物に、水が与えられると、この根が水をいっせいに吸収します。
+P （中略）
+P 「多くの水が一気に吸収されて、果実が大きくなると、果実が水っぽくなって、{甘|あま}みや{旨|うま}みが少ない果実になるのではないか」との心配があるかもしれません。しかし、__②心配はいりません__。根が水を吸収する力が強くなると、{養分|ようぶん}（注3）もよく吸収され、葉が大きく{展開|てんかい}し、{光合成|こうごうせい}（注4）が十分にできます。だから、甘みや{旨|うま}みのもとになる物質も多くつくられるのです。
+N （注1）{断|た}つ：ここでは、与えるのをやめる
+N （注2）{張|は}りめぐらせる：広く張る
+N （注3）{養分|ようぶん}：栄養となる成分
+N （注4）{光合成|こうごうせい}：ここでは、植物が光を使って栄養となる成分を作り出すこと
+Q 1 | ①根の性質について、筆者の説明に合うのはどれか。
+① {芽生|めば}えのとき何日も水を与えないでおくと、よく発達し水を吸収するようになる。
+② {芽生|めば}えのとき水が不足すると、そのあと水を与えても吸収しなくなる。
+③ 水を毎日適度に与え続けていると、強く長く張り水を吸収しやすくなる。
+④ 根が発達したあと水を与えない期間があると、さらに強く長くなる。
+K ① | Đoạn 2–3: cây non không được tưới nhiều ngày sẽ phát triển rễ dài và khoẻ để tìm nước, khi được tưới thì rễ hút nước một lượt. ② ngược lại; ③ tưới đủ mỗi ngày thì rễ ít phát triển; ④ bài nói về giai đoạn cây non (芽生え), không nói "sau khi rễ đã phát triển".
+# trang 28
+Q 2 | ②心配はいりませんとあるが、なぜか。
+① 根から吸収された水で、果実が甘みや旨みのもとをつくるから
+② 葉が水を吸収し、果実に甘みや旨みのもとを送るから
+③ 果実が大きくなれば、甘みや旨みを{蓄|たくわ}えることができるから
+④ 大きくなった葉が、光を使って甘みや旨みのもとをつくるから
+K ④ | Ngay sau câu hỏi: rễ hút mạnh thì hút được nhiều dưỡng chất, lá xoè to, quang hợp (dùng ánh sáng tạo chất dinh dưỡng) đầy đủ, **だから** tạo ra nhiều chất làm nên vị ngọt, vị ngon. Chất đó do lá tạo ra bằng ánh sáng, không phải do quả hay do nước.
+
+=== 練習❸
+P 「自分は絶対にだまされない」という自信がある人ほど、{詐欺|さぎ}＊の{被害|ひがい}に合うものだ。そもそもその自信の{根拠|こんきょ}は何なのか。私は人の話をすぐに信じないからとか、{冷静|れいせい}に判断する力があるだとか、そういう風に考える人が多いが、{詐欺|さぎ}を働く人間というのはたいてい{悪知恵|わるぢえ}が働く。向こうが入念に準備をして、こちらを{罠|わな}にはめようとしているところに、「私は大丈夫」などと{無防備|むぼうび}＊な状態でいたら、それこそ{詐欺|さぎ}のいい{獲物|えもの}になるというものだ。
+N ＊{詐欺|さぎ}：人をだましてお金などを取ること
+N ＊{無防備|むぼうび}：{危険|きけん}に対する{備|そな}えがないこと
+Q い | 筆者によると、絶対にだまされないという自信がある人ほどだまされやすいのはなぜか。
+① {詐欺|さぎ}を働く人間は、準備をしているから
+② だまされやすい人には、冷静に判断する力があるから
+③ 人の話をすぐに信じてしまう、{純粋|じゅんすい}さがあるから
+④ そういう自信があること自体、{用心|ようじん}が足りない状態だから
+K ④ | Câu cuối: kẻ lừa đảo chuẩn bị kỹ để gài bẫy, mà mình lại ở trạng thái 「私は大丈夫」, không phòng bị (無防備) thì thành con mồi. Chính sự tự tin đó là **thiếu cảnh giác**. ① chỉ là bối cảnh, chưa giải thích vì sao người tự tin dễ bị lừa hơn.
+
+# trang 29
+=== 練習❹
+P 最近は、コンビニのスイーツ＊も専門店に負けないくらいおしゃれでおいしくなってきた。うちの近くのコンビニに寄るとつい、大した値段ではないので買ってしまう。しかし、コンビニに行く度に買っているのではお財布にも健康にも悪いし、毎回同じ物を買っているとあきてくる。いいかげん、甘い物を買うのはやめておこう。そう決意したときに限って、タイミングよく、おいしそうな新商品のスイーツが発売されているのだ。こうして、コンビニの{戦略|せんりゃく}におどらされて、また買ってしまうのだ。
+N ＊スイーツ：ケーキやプリンなどのお菓子
+Q い | 筆者が、甘い物を買うのをやめられないのはなぜか。
+① 「もう甘い物は買わない」という筆者の決意があまり強くないから
+② 専門店と同じくらいの値段で、おしゃれでおいしいものが買えるから
+③ コンビニがうちの近くにあって、つい用もないのに寄ってしまうから
+④ 同じ商品に飽きたころに、ちょうどよく新商品が発売されるから
+K ④ | Mua mãi một món thì chán, định thôi không mua nữa thì "đúng lúc đó" (～ときに限って) lại có món mới ra mắt, bị chiến lược của cửa hàng tiện lợi "dắt mũi". ② sai vì bài nói giá 大した値段ではない (rẻ), không phải giá như cửa hàng chuyên.
+
+## c7|Chuyên đề ❸ · Kỹ năng "xử lý các dạng câu hỏi trong đề đọc"|Hỏi chỉ thị từ (指示語)
+# trang 31
+### ❶ Chỉ thị từ là gì trong JLPT?
+- ◦ Chỉ thị từ (指示語) là từ/cụm từ chỉ người, sự việc, ý tưởng đã được đề cập trước đó hoặc sẽ được nói tới ngay sau đó.
+- ◦ Trong bài đọc hiểu JLPT, dạng câu hỏi này thường xuất hiện như:
+> ・「このことばは何を指しているか。」
+> ・「それは何のことか。」
+> ・「こうした考えとは、何のことか。」
+> ・「この場合の～とは、何か。」
+### ❷ Các nhóm chỉ thị từ hay gặp
+| Loại | Ví dụ |
+| Chỉ vật / việc / ý | これ、それ、あれ、このこと、それについて、こうした、そういう |
+| Chỉ người | この人、その人、あの人 |
+| Chỉ câu / đoạn | この場合、この時、このように、それは… |
+### ❸ Cách xác định nội dung mà chỉ thị từ chỉ tới
+- ◦ Xác định vị trí chỉ thị từ trong văn bản.
+- ◦ Đọc lùi lại từ vị trí chỉ thị từ tối đa 1–3 câu trước để tìm từ khoá/nội dung mà nó thay thế → so đáp án luôn.
+- ◦ Nếu không rõ, đọc tiếp 1 câu sau, đôi khi tác giả sẽ giải thích ngay sau đó.
+- ◦ Loại bỏ các thông tin phụ (ví dụ, chi tiết giải thích thêm) và giữ lại ý chính/cách nói tương đồng ở trong đáp án.
+### ❹ Các dấu hiệu nhận biết nhanh
+| Nếu là | Thì |
+| これ／このこと／こうした | Gần như luôn chỉ ý vừa nói ngay trước đó. |
+| それ／そのこと／そうした | Thường chỉ ý đã nói trước đó xa hơn hoặc kết quả rút ra từ các câu trước. |
+| この場合／このとき | Chỉ tình huống cụ thể được mô tả ngay trước đó. |
+| こういう＋danh từ | Chỉ ví dụ/tình huống vừa nêu. |
+
+# trang 32
+=== 練習❶
+L 営業部の皆様
+L お疲れ様です。
+P 皆さんもご存知のように、中村さんが来月でお辞めになります。そこで、中村さんに花束と記念品を差し上げたいと思いますが、いかがでしょうか。中村さんのお好きなものなど、ご存知の方がいらっしゃったら、アドバイスをいただければうれしいです。
+P __この案__に賛成の方は、今週中にご返信ください。代金などについては、また後で連絡いたします。よろしくお願いいたします。
+R 石田
+Q い | この案とあるが、何か。
+① 中村さんのためにお別れ会をすること。
+② 中村さんにみんなでプレゼントをあげること。
+③ 中村さんの好きな物をそれぞれが買って贈ること。
+④ 中村さんにどんなプレゼントをもらいたいか聞くこと。
+K ② | この案 chỉ đề xuất ngay trước đó: "muốn tặng anh Nakamura bó hoa và quà kỷ niệm" (gửi cả phòng, tiền sẽ báo sau), tức là mọi người cùng tặng quà. ③ sai vì không phải mỗi người tự mua; ④ chỉ là nhờ góp ý, không phải bản thân đề xuất.
+
+# trang 33
+=== 練習❷ | 以下は、ある{将棋|しょうぎ}のプロが書いた文章である。
+P {将棋|しょうぎ}の世界には、「{不調|ふちょう}も三年続けば実力」という言葉があります。自分自身が「自分には実力があるが、今は調子が悪いだけだ」と考えていたとしても、三年も結果を出せなければ、それが本人の持っている実力である、という結構シビアな言葉です。
+P しかし、どのような物事でも、今日一生懸命やったからといって、明日すぐに結果が出るということはありません。やっていることは間違っていないし、方向性も正しい。それでも成果が出ていないときこそが、「不調」ということになります。
+P __そのようなとき__は、まず気分を変えることです。どうしてもモチベーションが下がりやすくなっているので、気分{転換|てんかん}を{図|はか}る。つまり、何かを変えてみればいいということになります。これは本当に何でもいいのです。
+P ただし、調子は悪いので、いきなり大きなことではなく、小さなことから始めるのが良いでしょう。
+P たとえば、今までの生活習慣を変えてみる。早起きをしてみる。新しい趣味を始めてみる。あるいは{服装|ふくそう}を変えて、気持ちを切り替える。何でも良いのですが、生活の中にメリハリをつけて、気持ちが行き詰まらないように、落ちないようにするのです。
+Q い | そのようなときとはどのようなときか。
+① 努力や練習が不足して、結果が出ていないとき
+② どのような結果を出せばいいか分からないとき
+③ 実力があっても、結果につながらないとき
+④ やるべきことをやっても、結果につながらないとき
+K ④ | Câu ngay trước: "việc đang làm không sai, hướng đi cũng đúng, vậy mà chưa có kết quả", đó là lúc "phong độ kém" (不調). ① ngược ý (không phải do thiếu cố gắng); ③ "dù có thực lực" là suy nghĩ của người chơi ở đoạn 1, không phải điều そのようなとき chỉ tới.
+
+## c8|Chuyên đề ❸ · Kỹ năng "xử lý các dạng câu hỏi trong đề đọc"|Hỏi điều tác giả muốn nói
+# trang 35
+- Dạng câu hỏi về thông điệp bao trùm văn bản/ý kiến chủ quan của tác giả về đề tài đang được đề cập đến.
+### ❶ Nhận dạng dạng câu hỏi
+> ・筆者がこの文章で伝えたいことは何か。
+> ・筆者の考えに合うのはどれか。
+> ・筆者が最も言いたいことはどれか。
+> ・この文章で一番言いたいことは何か。
+> ・この文章全体のテーマは何か。
+- → Đây là ý chính/thông điệp trung tâm của toàn bài, không phải chi tiết hay ví dụ.
+### ❷ Các bước làm bài
+- **Bước 1: Đọc lướt toàn bài** → Hiểu bối cảnh văn bản, đề tài chính đang được đề cập. Đặc biệt chú ý đến những câu/đoạn kết bài.
+- **Bước 2:** Nếu văn bản có chứa những câu có các cụm sau thì đặc biệt đọc kĩ những phần nội dung đó:
+- ・Các liên từ mang tính tổng hợp ý: 要するに (tóm lại), つまり (nói cách khác), だから／ですから (vì vậy), このように (như vậy),...
+- ・Các liên từ thể hiện tính chuyển ý mạnh (しかし、ところが、けれども…) vì đôi khi ý chính nằm sau khi tác giả bác bỏ quan điểm.
+- ・Các đuôi câu thể hiện ý kiến chủ quan: ～べきだ (nên…), ～たい (muốn…), 大切だ (quan trọng là…), 重要だ, だろうか, ではないか／ではないだろうか, ...
+- **Bước 3: Khái quát hoá ý chính**
+- ・Đọc lại câu chủ đề và câu kết luận, tìm điểm chung → Đó là thông điệp chính.
+- ・Nếu bài có nhiều ví dụ → Tất cả ví dụ thường hỗ trợ cho một luận điểm chính.
+- **Bước 4: Loại trừ đáp án sai.** Sai thường gặp:
+- ・Quá hẹp: chỉ nói về 1 ví dụ hoặc 1 khía cạnh nhỏ.
+- ・Quá rộng: mở rộng ra những điều bài không đề cập.
+- ・Ngược ý: trái với quan điểm của tác giả.
+- ・Chi tiết phụ: chỉ là thông tin nền, không phải mục tiêu chính.
+
+# trang 36
+=== 練習❶
+P コーヒーを飲むと{眠|ねむ}れなくなるから、寝る前には飲まないという人が多いだろう。しかし最近、昼寝の前にはコーヒーを飲むといいと言われるようになってきた。昼寝をすると起きたあとの集中力が上がるが、長く寝るのはよくない。そこで、飲むと目が覚めるというコーヒーの効果を利用するのだ。この効果は、飲んでから約30分後に出るので、昼寝の前に飲むと、30分ぐらいで自然に目が覚める。ぜひやってみてほしい。
+Q い | この文章を書いた人が言いたいことは何か。
+① コーヒーを飲むと眠れなくなるから、昼寝の前には飲まないほうがいい。
+② 集中力が高くなるから、昼寝のあとで30分以内にコーヒーを飲むといい。
+③ 昼寝で寝すぎないためには、昼寝をする30分前にコーヒーを飲むといい。
+④ 昼寝で、30分ぐらいで自然に起きるためには、昼寝の直前にコーヒーを飲むといい。
+K ④ | Ngủ trưa lâu không tốt, nên uống cà phê **ngay trước khi** ngủ trưa: tác dụng tỉnh ngủ đến sau khoảng 30 phút nên sẽ tự thức dậy. ③ sai: uống trước 30 phút thì lúc định ngủ cà phê đã có tác dụng; ① là ý kiến phổ biến bị phản bác (しかし).
+
+=== 練習❷
+P {競争|きょうそう}や{出世|しゅっせ}には{関係|かんけい}のない、たとえばだれかを支えたり{育|はぐく}んだり（注1）する仕事に喜びを感じる人もいるでしょう。仕事はそこそこに（注2）、{趣味|しゅみ}に生きることを楽しむ人もいるでしょう。たとえ、受験や{就職|しゅうしょく}、あるいは{出世|しゅっせ}などの{過酷|かこく}な（注3）{競争|きょうそう}ゲームのただ中（注4）にあったとしても、そしてそれにある時、{敗|やぶ}れてしまったとしても、わたしたちの人生の{選択肢|せんたくし}はそれだけではないし、「それで終わり」というわけでもありません。視点を変えれば、現代社会にはさまざまな生き方の世界が広がっているのです。
+N （注1）{育|はぐく}む：育てる
+N （注2）そこそこに：{適度|てきど}に
+N （注3）{過酷|かこく}な：{非常|ひじょう}に{厳|きび}しい
+N （注4）ただ{中|なか}：{最中|さいちゅう}
+Q い | 筆者の考えに合うのはどれか。
+① 他人と{競争|きょうそう}せずに、自分の生き方を見つければいい。
+② 人生の{選択肢|せんたくし}は多様であり、生き方は一つではない。
+③ 人生の{選択肢|せんたくし}が多ければ多いほど、世界が広がっていく。
+④ 仕事や{趣味|しゅみ}を通して、さまざまな生き方を知ることができる。
+K ② | Câu chốt: lựa chọn trong đời không chỉ có cuộc cạnh tranh ấy, đổi góc nhìn thì có cả thế giới với nhiều cách sống. ① quá đà (bài không khuyên tránh cạnh tranh); ③ ④ bài không nói.
+
+# trang 37
+=== 練習➌
+P 昔は相手を{敬|うやま}って呼ぶ言い方だった「{貴様|きさま}」「お{前|まえ}」は、今は相手を{蔑|さげす}んで呼ぶ呼び方へと変わってしまった。「{貴様|きさま}」も「お{前|まえ}」も、「あなた様」という意味で使われていたのが、使われ続けるうちにその価値を下げてしまったように見える。逆に現代語の「やばい」のように、かつてはマイナスの意味を持っていたものが、「すごい」という、プラスの意味で使われるようになる場合もある。とすると、100年後には、「かわいい」も「つらい」も違う意味になっていても不思議ではない。
+Q い | 筆者の言いたいことは何か。
+① 「{貴様|きさま}」という言葉の価値が下がってしまい、残念だ。
+② 悪い意味を持った言葉は、そのうち消えていくだろう。
+③ 同じ言葉でも、時代によってその意味は変化していく。
+④ 意味が変化していく言葉には、価値がない。
+K ③ | Bài đưa hai chiều ví dụ: 貴様／お前 từ nghĩa tôn kính thành coi thường, やばい từ nghĩa xấu thành nghĩa tốt, rồi kết luận 100 năm sau かわいい, つらい cũng có thể đổi nghĩa. ① chỉ là một ví dụ (quá hẹp), bài không nói 残念.
+
+=== 練習❹
+P メダルを期待されていた選手が、実力を{発揮|はっき}できなくて{競技|きょうぎ}で負けてしまったとき、{競技経験者|きょうぎけいけんしゃ}である解説の人が言った言葉が印象に残った。その人が言うには、100％の実力を試合で発揮できる人が勝てるのではなくて、70％や80％の力でも勝てるように準備をする人が、メダルを取るのだそうだ。なるほど、と思った。人間はいつも最高の状態で戦えるわけではない。それを計算に入れた上でパフォーマンスができるということが大切だというわけだ。
+Q い | 筆者が一番伝えたいのはどういうことか。
+① 勝つためには、自分が最高じゃないときの状態の場合を考えておくべきだ。
+② 70％や80％の力で勝てるように準備をすれば、常に最高の状態で戦える。
+③ 100％の実力が{発揮|はっき}できない人は、戦いの舞台で勝つことはできない。
+④ 勝つためには、自分の状態をきちんと{把握|はあく}しておかなければならない。
+K ① | Câu chốt: con người không phải lúc nào cũng ở trạng thái tốt nhất, điều quan trọng là tính trước điều đó (それを計算に入れた上で) để vẫn thi đấu tốt. ② sai lô-gic; ③ ngược ý; ④ quá chung.
+
+# trang 38
+=== 練習❺
+P 少し前までは、{眼鏡|めがね}というと「ダサい」「暗く見える」などのイメージがあり、特に若い人には人気がなかったが、最近は{眼鏡|めがね}もおしゃれになってきて、色やデザインも多様になってきた。ファッションとして使われる、いわゆる「だて{眼鏡|めがね}」は自分の欠点を目立たなくさせたり、イメージチェンジができたりと、若者にとっては気軽に使えるファッションアイテムのようだ。また、近年はパソコンの{有害|ゆうがい}な光から目を守る{眼鏡|めがね}や、{花粉症|かふんしょう}の人が{花粉|かふん}が目に入るのを防ぐための{眼鏡|めがね}も登場した。もはや昔のダサい、暗いイメージの{眼鏡|めがね}はどこにもないのだろう。
+Q い | 筆者がこの文章で一番伝えたいことは何か。
+① {眼鏡|めがね}は、昔はあまりおしゃれではなかった。
+② {眼鏡|めがね}は自分の顔の欠点を隠せるからいいものだ。
+③ {眼鏡|めがね}の{機能|きのう}や{役割|やくわり}が、最近は多様になってきた。
+④ 有害なものから目を守るために、{眼鏡|めがね}をかけたほうがいい。
+K ③ | Bài liệt kê: kính thành đồ thời trang (đa dạng màu, kiểu), kính chống ánh sáng máy tính, kính chống phấn hoa, rồi kết luận hình ảnh "quê mùa" xưa không còn. Ý bao trùm là chức năng, vai trò của kính đa dạng hơn. ① là thông tin nền; ② ④ chỉ là một ví dụ.
+
+=== 練習❻
+P 自分にぴったり合っている仕事を「{天職|てんしょく}」と言うが、その{天職|てんしょく}に就くことは簡単ではない。そもそも、自分に向いているものや、自分が好きな事がわかっている人は少ない。たとえ好きなことがわかっていて、「この仕事がしたい！」と思っていても、自分が持っていたイメージと、実際の仕事とは違うこともある。また、「自分は〇〇が得意だから」と決めつけて、選択肢を{狭|せば}めてしまう人もいる。まずは思い込みやイメージを捨てて、色々な経験をすることだ。そうすることで、自分にどんな仕事が向いているか、何が好きかが見えてくるはずだ。
+Q い | 次のうち、筆者が一番言いたいことは何か。
+① 自分の好きな事や、自分の性質がわかっていない人は、{天職|てんしょく}に就けない。
+② 自分が持っている仕事のイメージと、実際の仕事とは違うものだ。
+③ 色々な経験を通すことで、自分の{天職|てんしょく}がわかってくる。
+④ {天職|てんしょく}を見つけるには、自分の{得意|とくい}なことを決めて、選択肢を広げることが大事だ。
+K ③ | Câu kết (～ことだ: lời khuyên): bỏ định kiến, trải nghiệm nhiều thứ thì sẽ thấy việc gì hợp với mình. ① quá đà; ② chỉ là một ý phụ; ④ ngược ý (tự quyết "mình giỏi cái này" là thu hẹp lựa chọn).
+
+# trang 39
+=== 練習❼
+P パソコンを使うようになってから、手で漢字を書く必要がなくなり、漢字が書けなくなったという話をよく聞く。また、携帯電話を使い始めてから、電話番号が覚えられなくなったという話も聞く。こういう話を聞くと、便利な機械の出現のおかげで、私たちの記憶力は低下してしまったように思える。記憶力に限ったことではない。{電卓|でんたく}を使うようになってから、{暗算|あんざん}が苦手になった人や、自動車の{普及|ふきゅう}{以降|いこう}、運動不足になった人も多いだろう。技術の進歩とともに、私たちは失っているものがあるのではないか。
+Q い | 筆者が最も言いたいことは何か。
+① 人間は、便利になればなるほど、能力が低下してしまうのではないか。
+② 昔の人間は、今の人間よりも数字を覚える能力が優れていた。
+③ パソコンや携帯電話をはじめとした機械は、人間の生活に欠かせないものだ。
+④ {電卓|でんたく}やパソコンを使うと、漢字や数字が覚えられなくなるのでやめたほうがいい。
+K ① | Các ví dụ (không viết được chữ Hán, không nhớ số điện thoại, kém tính nhẩm, thiếu vận động) cùng dẫn tới câu kết dạng ～のではないか: cùng với tiến bộ kỹ thuật, con người đang đánh mất năng lực. ② chỉ là chi tiết; ④ bài không khuyên bỏ dùng máy.
+
+## c9|Chuyên đề ❸ · Kỹ năng "xử lý các dạng câu hỏi trong đề đọc"|Dạng bài về email, thông báo
+# trang 41
+### ❶ Đặc điểm chung
+- ◦ Nội dung thường là thông báo, yêu cầu, xác nhận, hoặc hướng dẫn từ một cá nhân hoặc tổ chức.
+- ◦ Có cấu trúc mở đầu → nội dung chính → yêu cầu/hành động cần thực hiện → lời kết.
+### ❷ Các câu hỏi hay kiểm tra
+- ◦ Mục đích gửi mail/thông báo.
+- ◦ Nội dung xác nhận/điều được truyền đạt.
+- ◦ Chi tiết quan trọng (thời gian, điều kiện, đối tượng).
+- ◦ Giải thích chỉ thị từ (この件、この案、それ、このこと, v.v.).
+### ❸ Quy trình làm bài
+| Bước | Nội dung |
+| Bước 1: Xác định người gửi – người nhận – bối cảnh | Thường nằm ở phần đầu (địa chỉ, tên người gửi/nhận, chức danh). Giúp hiểu quan hệ, từ đó đoán sắc thái và mục đích email. |
+| Bước 2: Xác định mục đích chính của email | Thường nằm ở tiêu đề. Tìm câu chứa các từ khoá như: ご案内、お知らせ、お願い、ご確認、ご提案、ご報告、... |
+| Bước 3: Tìm các thông tin then chốt | Ngày giờ, địa điểm, số lượng, điều kiện → thường nằm ở đoạn giữa. Nếu có mốc thời gian hoặc hành động, gạch chân để tránh nhầm. |
+| Bước 4: Xử lý câu hỏi | Câu hỏi về mục đích email: chọn đáp án khái quát nhất, không sa vào chi tiết. Câu hỏi về điều cần được xác nhận/yêu cầu làm: chú ý những câu có nội dung hỏi/yêu cầu/nhờ vả: ～てください、お願いします、～ていただけませんか、可能でしょうか、... Chỉ thị từ: đọc câu trước và câu sau → chọn nội dung mà từ đó thay thế (làm giống như dạng bài xử lí câu hỏi về chỉ thị từ). |
+
+# trang 42
+=== 練習❶ | これは、今川さんが{後輩|こうはい}のミゲルさんに書いたメールである。
+L ミゲルさん
+L メールをありがとう。
+L 同じ会社で働くことになって、うれしいです。
+P 住む所についてアドバイスをくださいと書いてあったので、お答えします。
+P 会社まで歩いて行きたいと書いてありましたが、会社の周りはオフィスばかりで、アパートはほとんどありません。電車通勤になりますが、私が以前住んでいた{緑野|みどりの}という町はいいです。{緑野|みどりの}駅から会社のある{北園|きたぞの}駅まで電車で15分だし、いろいろなお店があって便利です。
+P いい所が見つかるといいですね。会えるのを楽しみにしています。
+R {今川|いまがわ}
+Q い | 今川さんは、ミゲルさんの住む所について、どんなアドバイスをしているか。
+① 生活に便利な所より、通勤のしやすい所にしたらどうか。
+② 会社に歩いて行きたいなら、{緑野|みどりの}にしたらどうか。
+③ {北園|きたぞの}駅まで電車で15分で行けるし、店も多いので、{緑野|みどりの}にしたらどうか。
+④ いろいろな店があって便利なので、{北園|きたぞの}駅の近くにしたらどうか。
+K ③ | Quanh công ty (ga Kitazono) toàn văn phòng, hầu như không có căn hộ, nên anh Imagawa giới thiệu khu Midorino: đi tàu 15 phút tới ga Kitazono, lại nhiều cửa hàng tiện lợi. ② sai vì từ Midorino phải đi tàu; ④ nhầm địa danh.
+
+# trang 43
+=== 練習➋ | 以下は、ある会社の社内文書である。
+R 10月15日
+L 担当者{各位|かくい}
+R 商品管理部長
+T {納品|のうひん}時の確認について
+P 先週千川営業所で、注文とは違う商品を{納品|のうひん}するというミスが発生しました。原因を調査したところ、当日、{納品|のうひん}が重なったため、商品{配送|はいそう}時の最終確認をしていなかったとのことです。
+P 最終確認では、倉庫から商品を取り出した人とは別の人が、注文書と商品の内容・個数に間違いがないか確認することになっています。どんな{状況|じょうきょう}でもミスが起こらないように確認を{徹底|てってい}してください。よろしくお願いします。
+R 以上
+Q い | 社員が求められていることは何か。
+① ミスが起きた原因を調べ直すこと。
+② 最終確認をする人数を増やすこと。
+③ 今までの最終確認の方法を見直すこと。
+④ 決められている最終確認の方法を守ること。
+K ④ | Lỗi xảy ra vì hôm đó không làm bước kiểm tra cuối. Cách kiểm tra đã được quy định (～ことになっています: người khác với người lấy hàng đối chiếu đơn hàng); yêu cầu là "thực hiện triệt để" (確認を徹底してください), tức là **tuân thủ quy định sẵn có**, không phải đổi cách làm hay tăng người.
+
+# trang 44
+=== 練習❸
+L 差出人：gakuseika_ta@●●univ.ac.jp
+L 件名：{勤務表|きんむひょう}について
+L 送信日時：20XX年5月28日
+L 授業アシスタントの学生の方へ
+P 授業のアシスタントをされている学生の方にお知らせします。
+P 今月の最終勤務日が30日になっている方は、勤務終了後、31日までに{勤務表|きんむひょう}を学生課まで提出してください。
+P 31日までに提出がされない場合、事務{手続|てつづ}きが進まず、給料の支払いに遅れが発生する場合があります。
+P ご協力、よろしくお願いいたします。
+P なお、学生課の事務{手続|てつづ}きは午後6時までですので、それ以降に提出された場合は次の月の月末に{処理|しょり}されますので、ご{了承|りょうしょう}ください。
+R 学生課　山本
+Q い | この文章で一番伝えたいことは何か。
+① その月の最後の勤務日が月末に近い学生は、給料の支払いが遅れる可能性がある。
+② 月末の午後6時までに、給料の支払いに必要な書類を学生課に送ってほしい。
+③ 学生課は、毎日午後6時までに作業を終えることになっているので、その時間までしか書類を受け付けることができない。
+④ 学生が30日までに提出した書類は、次の月の月末に{処理|しょり}されるので、理解してほしい。
+K ② | Yêu cầu chính: nộp bảng chấm công cho phòng Công tác sinh viên trước ngày 31 (cuối tháng 5), và phòng chỉ làm thủ tục đến 6 giờ chiều, nộp muộn hơn thì sang cuối tháng sau mới xử lý (lương chậm). ① ③ là chi tiết/hệ quả; ④ sai: nộp sau 6 giờ chiều mới bị xử lý vào tháng sau.
+
+# trang 45
+=== 練習❹
+L 営業部社員各位
+P 最近、営業部で共用している自動車を、事前{申告|しんこく}なしで使用している事例が見られます。
+P {申告|しんこく}のない日に、車のメンテナンスや別{部署|ぶしょ}への貸し出しなどを行うことになっているので、当日車が使えないと業務に差しさわり、困る人がいます。
+P 自動車を使用する場合は、{部署|ぶしょ}内にある「営業車使用カレンダー」の{該当|がいとう}する日付に、名前と使用する時間帯を前日までに記入することになっていますので、もう一度ご確認ください。業務を{円滑|えんかつ}に進めるため、皆さんのご協力をお願いいたします。
+Q い | このお知らせは何のために作られたか。
+① 車を修理するときや、別{部署|ぶしょ}の人が車を使うときに、車に乗れなくて困る人を出さないため
+② 営業部で使っている車を、他の{部署|ぶしょ}に人に勝手に使われて困ることをなくすため
+③ 営業部の社員に、車を使う際には社内のカレンダーに必要事項を記入する規則を守らせるため
+④ 新しく作った、車の予定を書き込むカレンダーの使用方法を、営業部の人に知らせるため
+K ③ | Vấn đề: có người dùng xe chung mà không đăng ký trước. Thông báo nhắc lại quy định đã có (～ことになっていますので、もう一度ご確認ください): ghi tên, khung giờ vào lịch trước một ngày. ① là hệ quả phụ; ④ sai vì lịch không phải mới làm.
+
+# trang 46
+=== 練習❺
+L 差出人：kutsushita_onlineshop@mai.●●com
+L 件名：Re:Re:［重要］ご注文いただいた商品について
+L 送信日時：20XX年10月3日
+L {安田|やすだ}かなえ様
+P いつも{靴下|くつした}ショップをご利用いただき、ありがとうございます。
+P 10月1日にご注文いただいた商品TS-75「{綿混|めんこん}{靴下|くつした}白」が{欠品|けっぴん}していた件について、色を白から黒に変更とのこと、{承|うけたまわ}りました。
+P {在庫切|ざいこぎ}れでご不便をおかけして、まことに申し訳ありません。他の商品は在庫がありますので、TS-75「{綿混|めんこん}{靴下|くつした}黒」と合わせて、ご注文通り発送いたします。
+P ご{迷惑|めいわく}をおかけして大変申し訳ございませんでした。今後とも、変わらず{靴下|くつした}ショップをご利用くださいますよう、お願い申し上げます。
+P 何かありましたら、10月4日の発送前にご連絡ください。
+R {靴下|くつした}ショップ担当　{岩本|いわもと}
+Q い | このメールは客に何を知らせるためのものか。
+① 注文していた{靴下|くつした}の色を、{在庫|ざいこ}がある色に変更したことを店が受け付けたこと
+② 注文した{靴下|くつした}の色が売り切れていたので、店が白から黒に色を変更したこと
+③ 色を変更した{靴下|くつした}と一緒に、注文を受けた全ての商品を発送したこと
+④ 黒い{靴下|くつした}が欠品していたので、代わりに別の色の{靴下|くつした}の注文を{承|うけたまわ}ったこと
+K ① | Tất màu trắng hết hàng, khách xin đổi sang màu đen và cửa hàng "đã tiếp nhận" (承りました). ② sai: khách đổi chứ không phải cửa hàng tự đổi; ③ sai: ngày 4/10 mới gửi; ④ nhầm màu (hết màu trắng).
+
+# trang 47
+=== 練習❻
+L 社員{各位|かくい}
+P {各|かく}{部署|ぶしょ}でのミーティングで通達したとおり、わが社の{創立|そうりつ}30周年を記念して、記念グッズのボールペンとTシャツを制作することになりました。
+P 年末の記念パーティーで、社員と{顧客|こきゃく}に記念グッズの{配布|はいふ}を予定していますので、ボールペンとTシャツの{発注|はっちゅう}数を{総務|そうむ}までお知らせください。なお、Tシャツに関しては、サイズも明記してください。S、M、Lの3種類あります。色は白、グレー、水色の3色ですが、選択できないのでご{了承|りょうしょう}ください。
+P {総務|そうむ}へは、下記QRコードかURLからご連絡ください。通常業務の{妨|さまた}げとなるため、メールでは受け付けておりません。よろしくお願いいたします。
+Q い | この社内文書で一番伝えたいことは何か。
+① {総務|そうむ}に、メールでボールペンとTシャツの{希望|きぼう}の色を知らせてほしい。
+② {総務|そうむ}に、記念パーティーに参加する人数を知らせてほしい。
+③ {総務|そうむ}に、発注するボールペンの数とTシャツの数およびサイズを知らせてほしい。
+④ {総務|そうむ}に連絡する際は、QRコードかURLからアクセスしてほしい。
+K ③ | Yêu cầu chính: báo cho phòng Tổng vụ số lượng bút bi và áo phông cần đặt, kèm cỡ áo. ① sai hai chỗ (không nhận qua email, không được chọn màu); ④ chỉ là cách liên lạc, là chi tiết phụ.
+
+# trang 48
+=== 練習❼
+L 差出人：kingudenki@denki.co.jp
+L 件名：商品の発送について
+L 日時：202X年8月15日
+L 長田まこと様
+P この度はキング・デンキをご利用いただきありがとうございます。
+P 8月13日（月）にオンラインショップでご注文いただいた商品は、8月15日（水）に発送を予定でしたが、台風10号により{弊社|へいしゃ}{倉庫|そうこ}が一部被害を受けたため、{保管|ほかん}してある以下の商品につきましては{検品|けんぴん}のため発送に遅れが出ております。
+L 商品名：デスクライトTE-187
+P 商品の発送日に関しては改めてメールでお知らせします。
+P なお、当店から直接発送する他の商品につきましては予定どおり発送いたします。ただし、台風の影響で配送業者のトラックに遅れが生じる可能性がありますので、ご{了承|りょうしょう}ください。
+P ご不便をおかけして、申し訳ありません。
+R キング・デンキ
+R http://www.kingudenki ／ 088-777-xxxx
+Q い | このメールで最も伝えたいことは何か。
+① 台風の影響で、注文した商品のうち予定どおり発送できないものがあること
+② 配送業者のトラックが台風の影響で遅れているために、商品が予定通りに届かないこと
+③ 台風により{倉庫|そうこ}が被害を受けたため、{保管|ほかん}してあるすべての商品に{検品|けんぴん}が必要なこと
+④ 遅れている商品がいつ発送できるかわからないので、後日またメールすること
+K ① | Ý chính: do bão làm kho hư hại một phần, riêng mặt hàng đèn bàn TE-187 bị chậm gửi; các hàng khác vẫn gửi đúng hẹn. ② chỉ là khả năng (可能性); ③ sai: chỉ hàng lưu ở kho bị ảnh hưởng mới phải kiểm; ④ là chi tiết phụ.

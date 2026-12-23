@@ -3648,6 +3648,13 @@ button.tab:disabled {
   font-weight: 700;
 }
 
+.plan-preset-saved {
+  margin-top: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ok);
+}
+
 .plan-custom {
   cursor: text;
 }
@@ -3819,6 +3826,7 @@ button.tab:disabled {
 
 .plan-start-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   margin-left: auto;
 }
@@ -3982,6 +3990,38 @@ button.tab:disabled {
   align-items: center;
   gap: 16px;
   margin-top: 20px;
+}
+
+/* Lộ trình đã lưu */
+.plan-saved {
+  margin-top: 24px;
+}
+
+.plan-saved-list {
+  display: grid;
+  gap: 10px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plan-saved-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.plan-saved-text {
+  display: grid;
+  flex: 1 1 240px;
+  gap: 4px;
+}
+
+.plan-saved-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
 
 /* Một ngày */
@@ -5007,4 +5047,221 @@ button.tab:disabled {
   .kanji-group-progress {
     flex-wrap: wrap;
   }
+}
+
+/* ===== Đọc hiểu ===== */
+.reading-toolbar {
+  margin-bottom: 8px;
+}
+
+.reading ruby rt {
+  font-size: 0.55em;
+  color: var(--muted);
+}
+
+.reading.no-furigana ruby rt,
+.reading.no-furigana ruby rp {
+  display: none;
+}
+
+.reading .card {
+  margin-top: 16px;
+}
+
+.reading-heading {
+  margin: 18px 0 6px;
+  font-size: 1.02rem;
+  color: var(--indigo);
+}
+
+.reading-heading:first-of-type {
+  margin-top: 4px;
+}
+
+.reading-point {
+  margin: 4px 0;
+  line-height: 1.7;
+}
+
+.reading-example {
+  margin: 2px 0 2px 14px;
+  line-height: 2.1;
+}
+
+.reading-table {
+  margin: 8px 0 12px;
+}
+
+.reading-table td {
+  line-height: 2;
+}
+
+.reading-practice .practice-head h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--primary-ink);
+}
+
+.reading-instruction {
+  margin: 6px 0 10px;
+  line-height: 1.7;
+}
+
+.passage {
+  position: relative;
+  padding: 14px 16px 12px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  line-height: 2.2;
+  font-size: 1.02rem;
+}
+
+.passage p {
+  margin: 0 0 6px;
+}
+
+.passage-speak {
+  float: right;
+  margin: -4px -6px 0 8px;
+}
+
+.passage-para {
+  text-indent: 1em;
+}
+
+.passage-title {
+  text-align: center;
+  font-weight: 600;
+}
+
+.passage-right {
+  text-align: right;
+}
+
+.passage-line {
+  margin-bottom: 0 !important;
+}
+
+.passage-note {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.reading .blank {
+  display: inline-block;
+  min-width: 3.2em;
+  margin: 0 2px;
+  padding: 0 6px;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  font-size: 0.85em;
+  line-height: 1.5;
+  text-align: center;
+  text-indent: 0;
+}
+
+.reading-questions {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+}
+
+.reading-question fieldset {
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+}
+
+.reading-question legend {
+  padding: 0;
+  margin-bottom: 6px;
+  line-height: 2;
+}
+
+.q-label {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: var(--ok-soft);
+  color: var(--ok);
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.reading-options {
+  display: grid;
+  gap: 4px;
+}
+
+.reading-option {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  line-height: 2;
+}
+
+.reading-option:hover {
+  background: var(--surface-2);
+}
+
+.reading-option input {
+  accent-color: var(--primary);
+}
+
+.reading-option.right {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+}
+
+.reading-option.wrong {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+}
+
+.opt-mark {
+  color: var(--muted);
+}
+
+.reading-explain {
+  margin: 6px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  line-height: 1.8;
+}
+
+.reading-explain.ok strong {
+  color: var(--ok);
+}
+
+.reading-explain.bad strong {
+  color: var(--bad);
+}
+
+.reading-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.reading-guide {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--indigo);
+  background: var(--indigo-soft);
+  border-radius: 0 8px 8px 0;
+  line-height: 1.9;
+}
+
+.reading-guide p {
+  margin: 4px 0;
 }

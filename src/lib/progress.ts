@@ -9,7 +9,7 @@ export interface Progress {
 
 export type Mark = 'known' | 'unknown' | null;
 
-export type ScoreKind = 'tv' | 'kj' | 'bt' | 'np';
+export type ScoreKind = 'tv' | 'kj' | 'bt' | 'np' | 'dh';
 
 export function scoreKey(level: string, kind: ScoreKind, id: string): string {
   return `${level}:${kind}:${id}`;
