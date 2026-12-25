@@ -3,6 +3,7 @@ import { Breadcrumb } from '../components/Breadcrumb';
 import { Flashcards, type FlashCard } from '../components/Flashcards';
 import { LessonMedia } from '../components/LessonMedia';
 import { Link } from '../components/Link';
+import { ListeningPractice } from '../components/ListeningPractice';
 import { ProgressBar } from '../components/ProgressBar';
 import { plainText, RichText } from '../components/RichText';
 import { SpeakButton } from '../components/SpeakButton';
@@ -73,6 +74,7 @@ export function KaiwaPage({ level, id, mode }: { level: Level; id: string; mode:
       <div className={`reading kaiwa${furigana ? '' : ' no-furigana'}${showVi ? '' : ' hide-vi'}`}>
         {/* key: sang bài khác thì tắt trình phát của bài cũ; đổi chế độ học vẫn nghe tiếp. */}
         {lesson.media.length > 0 && <LessonMedia key={lesson.id} media={lesson.media} />}
+        {lesson.listening?.map((l) => <ListeningPractice key={l.id} lesson={l} />)}
         {mode !== 'flashcard' && <Grammar lesson={lesson} />}
 
         <div className="toolbar reading-toolbar kaiwa-toolbar">

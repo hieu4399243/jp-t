@@ -689,6 +689,7 @@ function KaiwaHub({ level }: { level: Level }) {
                     {l.items.length} câu
                     {l.media.some((m) => m.kind === 'video') && ' · 🎬 video'}
                     {l.media.some((m) => m.kind === 'audio') && ' · 🎧 bài nghe'}
+                    {(l.listening?.length ?? 0) > 0 && ' · 🔊 luyện nghe'}
                   </div>
                 </div>
                 {known > 0 && (

@@ -18,7 +18,7 @@ export default defineConfig({
             { name: 'du-lieu-n2', test: /\/src\/data\/n2\/.+\.txt/, priority: 1 },
             { name: 'du-lieu-n3-tu-vung', test: /\/src\/data\/n3\/tu-vung\.txt/, priority: 2 },
             { name: 'du-lieu-n3', test: /\/src\/data\/n3\/.+\.txt/, priority: 1 },
-            { name: 'du-lieu-hoi-thoai', test: /\/src\/data\/n[45]\/hoi-thoai\.txt/, priority: 1 },
+            { name: 'du-lieu-hoi-thoai', test: /\/src\/data\/n[45]\/(hoi-thoai|nghe)\.txt/, priority: 1 },
             { name: 'du-lieu', test: /\/src\/data\/.+\.(txt|json)/ },
           ],
         },

@@ -6,12 +6,13 @@
  */
 import { n5 } from '../n5';
 import { kanjiMeanings } from '../kanji-meanings';
-import { groupByPos, makeHanviet, parseGrammar, parseKaiwa, parseKanjiLessons, parseVocab, parseVocabGroups, type PosGroup } from '../parse';
+import { groupByPos, makeHanviet, parseGrammar, parseKaiwa, parseListening, parseKanjiLessons, parseVocab, parseVocabGroups, type PosGroup } from '../parse';
 import type { GrammarPartInfo, Level } from '../types';
 import topicText from './chu-de.txt?raw';
 import kaiwaText from './hoi-thoai.txt?raw';
 import kanjiText from './kanji.txt?raw';
 import grammarText from './ngu-phap.txt?raw';
+import listeningText from './nghe.txt?raw';
 import vocabText from './tu-vung.txt?raw';
 
 const LEVEL = 'n4';
@@ -34,6 +35,7 @@ const grammarParts: GrammarPartInfo[] = [
   },
 ];
 
+const listening = parseListening(listeningText);
 const { kanji, sets: kanjiSets } = parseKanjiLessons(kanjiText, { level: LEVEL, meanings: kanjiMeanings });
 
 /** Âm Hán Việt của một từ, ghép từ chữ Hán N5 và N4. */
@@ -71,5 +73,5 @@ export const n4: Level = {
   grammarParts,
   grammarSections: parseGrammar(grammarText),
   analyses: [],
-  kaiwa: parseKaiwa(kaiwaText),
+  kaiwa: parseKaiwa(kaiwaText).map((k) => ({ ...k, listening: listening.filter((l) => l.page === k.id) })),
 };

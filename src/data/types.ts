@@ -244,6 +244,19 @@ export interface KaiwaMedia {
   group?: string;
 }
 
+/** Bài luyện nghe do JP-T soạn, trình duyệt đọc bằng giọng tiếng Nhật (không có file âm thanh). */
+export interface ListeningLesson {
+  /** Số bài Minna no Nihongo mà nội dung bám theo ngữ pháp */
+  id: string;
+  /** Bài hội thoại chứa phần nghe này; thường trùng `id` */
+  page: string;
+  words: Example[];
+  sentences: Example[];
+  dialog: (Example & { speaker: string })[];
+  question: Example;
+  options: { jp: string; correct: boolean }[];
+}
+
 /** Một bài hội thoại (kaiwa) theo giáo trình Minna no Nihongo. */
 export interface KaiwaLesson {
   /** Số bài, dùng trong URL: "26", "36.2" */
@@ -255,6 +268,8 @@ export interface KaiwaLesson {
   notes: string[];
   items: KaiwaItem[];
   media: KaiwaMedia[];
+  /** Phần luyện nghe của JP-T (N4) */
+  listening?: ListeningLesson[];
 }
 
 export interface GrammarPartInfo {

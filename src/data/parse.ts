@@ -13,6 +13,7 @@ import type {
   GrammarSection,
   KaiwaLesson,
   KaiwaMedia,
+  ListeningLesson,
   Kanji,
   KanjiSet,
   Radical,
@@ -662,4 +663,32 @@ export function makeHanviet(map: Map<string, string>) {
     }
     return parts.length ? parts.join(' ') : undefined;
   };
+}
+
+// ─── Luyện nghe ─────────────────────────────────────────────────────────────
+
+/** Bài luyện nghe (định dạng ghi ở đầu file nghe.txt). Mỗi bài phải có đủ từ, câu, hội thoại, câu hỏi với đúng một đáp án đúng. */
+export function parseListening(text: string): ListeningLesson[] {
+  const lessons: ListeningLesson[] = [];
+  for (const line of contentLines(text)) {
+    if (line.startsWith('## ')) {
+      const [id, page = id] = rubyCells(line.slice(3));
+      lessons.push({ id, page, words: [], sentences: [], dialog: [], question: { jp: '', vi: '' }, options: [] });
+      continue;
+    }
+    const lesson = lessons.at(-1) ?? fail('luyện nghe (chưa có bài)', line);
+    const [tag, ...cols] = rubyCells(line);
+    const size = tag === 'D' ? 3 : tag === '*' || tag === '-' ? 1 : 2;
+    if (cols.length !== size || cols.some((c) => !c)) fail('luyện nghe', line);
+    if (tag === 'W') lesson.words.push({ jp: cols[0], vi: cols[1] });
+    else if (tag === 'S') lesson.sentences.push({ jp: cols[0], vi: cols[1] });
+    else if (tag === 'D') lesson.dialog.push({ speaker: cols[0], jp: cols[1], vi: cols[2] });
+    else if (tag === '?') lesson.question = { jp: cols[0], vi: cols[1] };
+    else if (tag === '*' || tag === '-') lesson.options.push({ jp: cols[0], correct: tag === '*' });
+    else fail('luyện nghe', line);
+  }
+  for (const l of lessons)
+    if (!l.words.length || !l.sentences.length || !l.dialog.length || !l.question.jp || l.options.filter((o) => o.correct).length !== 1)
+      fail('luyện nghe (thiếu phần)', `## ${l.id}`);
+  return lessons;
 }

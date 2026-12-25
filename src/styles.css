@@ -5697,3 +5697,70 @@ button.tab:disabled {
     align-items: stretch;
   }
 }
+
+/* ===== Luyện nghe cùng JP-T (trang Hội thoại) ===== */
+.listening h2 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+  color: var(--indigo);
+}
+
+.listening-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.listening-controls select {
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  font: inherit;
+}
+
+.listening-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.listening-lines li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 10px;
+  border-radius: 10px;
+}
+
+.listening-lines li .btn {
+  flex: none;
+}
+
+.listening-lines li.is-playing {
+  background: var(--primary-soft);
+}
+
+.listening-question {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.listening-options {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.listening-options .btn {
+  justify-content: flex-start;
+  gap: 0;
+  text-align: left;
+}
+
+.listening-options .btn:disabled {
+  opacity: 1;
+}

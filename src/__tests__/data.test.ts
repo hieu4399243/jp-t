@@ -686,6 +686,22 @@ describe('hội thoại N5, N4', () => {
     }
   });
 
+  it('luyện nghe của JP-T: đủ bài 26–50, bài 32 nằm ở trang bài 33, chữ Hán nào cũng có furigana', () => {
+    const all = lessons.flatMap((l) => l.listening ?? []);
+    expect(all.map((l) => Number(l.id))).toEqual(Array.from({ length: 25 }, (_, i) => 26 + i));
+    expect(findKaiwa(n4, '33')!.listening!.map((l) => l.id)).toEqual(['32', '33']);
+    for (const l of all) {
+      expect([l.words.length, l.sentences.length, l.dialog.length, l.options.length], l.id).toEqual([8, 5, 4, 3]);
+      for (const { jp } of [...l.words, ...l.sentences, ...l.dialog, l.question, ...l.options]) {
+        expect(jp.replace(/\{[^{}|]+\|[^{}|]+\}/g, ''), `${l.id}: ${jp}`).not.toMatch(/[一-鿿々{}]/);
+        for (const m of jp.matchAll(/\{([^{}|]+)\|([^{}|]+)\}/g)) {
+          expect(m[1], jp).toMatch(/^[一-鿿々]+$/);
+          expect(m[2], jp).toMatch(/^[ぁ-ゖー]+$/);
+        }
+      }
+    }
+  });
+
   it('ghi chú sau câu trả lời gắn vào câu trả lời đó', () => {
     const q = findKaiwa(n4, '49')!.items.find((i) => i.jp.startsWith('{昨日|きのう}'))!;
     expect(q.answers[0].note).toMatch(/出ました/);
