@@ -1,10 +1,12 @@
 /** Cấp N5: nội dung chép từ sách "Tổng ôn sơ cấp N5", mỗi phần một file văn bản trong thư mục này.
+ * Hội thoại (hoi-thoai.txt): câu hỏi giao tiếp theo bài Minna no Nihongo 1–25, chép từ tài liệu của Phương Dung (Học Từ Gốc).
  * Phần Kiến thức cơ bản của sách là chặng riêng, xem src/data/co-ban/. */
 import { kanjiMeanings } from '../kanji-meanings';
 import { makeKanjiSets } from '../level';
-import { makeHanviet, parseAnalysis, parseCounters, parseGrammar, parseKanji, parseRadicals, parseVocab } from '../parse';
+import { makeHanviet, parseAnalysis, parseCounters, parseGrammar, parseKaiwa, parseKanji, parseRadicals, parseVocab } from '../parse';
 import type { GrammarPartInfo, Level } from '../types';
 import analysisText from './phan-tich.txt?raw';
+import kaiwaText from './hoi-thoai.txt?raw';
 import radicalText from './bo-thu.txt?raw';
 import kanjiText from './kanji.txt?raw';
 import grammarText from './ngu-phap.txt?raw';
@@ -60,4 +62,5 @@ export const n5: Level = {
   grammarParts,
   grammarSections: parseGrammar(grammarText),
   analyses: parseAnalysis(analysisText),
+  kaiwa: parseKaiwa(kaiwaText),
 };

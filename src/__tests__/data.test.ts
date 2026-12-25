@@ -146,11 +146,11 @@ describe.each(levels.map((l) => [l.label, l] as const))('%s', (_label, level) =>
 describe('N5 theo sách', () => {
   const set = (slug: string) => findSet(n5, slug)!;
 
-  it('Kiến thức cơ bản là chặng riêng, N5 còn bốn mục như trong sách', () => {
+  it('Kiến thức cơ bản là chặng riêng, N5 còn bốn mục như trong sách, thêm hội thoại', () => {
     expect(levelTabs(coBan)).toEqual(['co-ban']);
     expect(findSet(coBan, 'chao-hoi')!.words).toHaveLength(24);
     expect(findSet(coBan, 'chao-hoi')!.words[0].id).toBe('co-ban:chao-hoi-01');
-    expect(levelTabs(n5)).toEqual(['chu-han', 'tu-vung', 'ngu-phap', 'phan-tich']);
+    expect(levelTabs(n5)).toEqual(['chu-han', 'tu-vung', 'ngu-phap', 'hoi-thoai', 'phan-tich']);
     expect(findSet(n5, 'chao-hoi')).toBeUndefined();
     for (const part of ['chu-de', 'tu-loai', 'so-dem', 'thoi-gian'] as const) {
       expect(
@@ -270,10 +270,10 @@ describe('N3 theo giáo trình Gungun Joutatsu', () => {
 
   it('bốn mục, mỗi bài một bộ từ, một bộ chữ Hán, một bài ngữ pháp', () => {
     expect(levelTabs(n3)).toEqual(['chu-han', 'tu-vung', 'ngu-phap', 'doc-hieu']);
-    expect(n3.vocabSets.map((s) => s.slug)).toEqual(lessons);
+    expect(ownSets(n3).map((s) => s.slug)).toEqual(lessons);
     expect(n3.kanjiSets.map((s) => s.slug)).toEqual(lessons);
     expect(n3.grammarSections.map((s) => s.id)).toEqual(lessons);
-    expect(n3.vocabSets.map((s) => s.words.length)).toEqual([
+    expect(ownSets(n3).map((s) => s.words.length)).toEqual([
       87, 75, 84, 78, 73, 76, 74, 77, 73, 73, 68, 71, 73, 76, 79, 83, 71, 80, 79, 77, 87, 88, 82, 87, 79, 73,
     ]);
     expect(n3.words).toHaveLength(2023);
@@ -369,10 +369,10 @@ describe('N2 theo giáo trình Gungun Joutatsu', () => {
 
   it('bốn mục, mỗi bài một bộ từ, một bộ chữ Hán, một bài ngữ pháp', () => {
     expect(levelTabs(n2)).toEqual(['chu-han', 'tu-vung', 'ngu-phap', 'doc-hieu']);
-    expect(n2.vocabSets.map((s) => s.slug)).toEqual(lessons);
+    expect(ownSets(n2).map((s) => s.slug)).toEqual(lessons);
     expect(n2.kanjiSets.map((s) => s.slug)).toEqual(lessons);
     expect(n2.grammarSections.map((s) => s.id)).toEqual(lessons);
-    expect(n2.vocabSets.map((s) => s.words.length)).toEqual([
+    expect(ownSets(n2).map((s) => s.words.length)).toEqual([
       89, 85, 84, 83, 79, 82, 82, 81, 83, 71, 73, 78, 78, 74, 75, 62, 80, 79, 72, 75, 81, 73, 77, 70, 77,
     ]);
     expect(n2.words).toHaveLength(1943);
@@ -536,7 +536,26 @@ describe('đọc hiểu N3, N2', () => {
   });
 });
 
-describe('hội thoại N4', () => {
+describe('từ N3, N2 gom theo chủ đề và loại từ', () => {
+  it.each([n3, n2])('$label: mỗi từ nằm đúng một nhóm mỗi cách gom, dùng chung từ với bài', (level) => {
+    const ids = level.words.map((w) => w.id).sort();
+    for (const [part, count] of [
+      ['chu-de', 27],
+      ['tu-loai', 8],
+    ] as const) {
+      const groups = level.vocabSets.filter((s) => s.part === part);
+      expect(groups).toHaveLength(count);
+      for (const g of groups) expect(g.grouped, g.slug).toBe(true);
+      expect(groups.flatMap((g) => g.words.map((w) => w.id)).sort(), part).toEqual(ids);
+      expect(setOfWord(level, groups[0].words[0].id)?.part).toBe('bai-hoc');
+    }
+    const topic = (slug: string) => findSet(level, slug)!.words.map((w) => w.word);
+    expect(topic('suc-khoe')).toContain('診察');
+    expect(topic('mua-sam')).toContain('通帳');
+  });
+});
+
+describe('hội thoại N5, N4', () => {
   const lessons = n4.kaiwa!;
   const ruby = /\{([^{}|]+)\|([^{}|]+)\}/g;
 
@@ -546,7 +565,17 @@ describe('hội thoại N4', () => {
     for (const [, , kana] of text.matchAll(ruby)) expect(kana, where).toMatch(/^[ぁ-ゖァ-ヺー]+$/);
   }
 
-  it('bài 26–50 của Minna (tài liệu không có bài 32, bài 36 có phần luyện thêm 36.2)', () => {
+  it('N5: bài 1–25 của Minna, bài 20 có phần 2 (20.2), bài 25 thiếu trang cuối', () => {
+    const list = n5.kaiwa!;
+    const upTo20 = Array.from({ length: 20 }, (_, i) => String(i + 1));
+    expect(list.map((l) => l.id)).toEqual([...upTo20, '20.2', '21', '22', '23', '24', '25']);
+    expect(list.map((l) => l.items.length)).toEqual([
+      20, 20, 20, 20, 20, 21, 20, 20, 20, 20, 21, 20, 20, 20, 20, 20, 20, 20, 20, 15, 15, 20, 22, 24, 20, 22,
+    ]);
+    expect(findKaiwa(n5, '25')!.notes).toHaveLength(1);
+  });
+
+  it('N4: bài 26–50 của Minna (tài liệu không có bài 32, bài 36 có phần luyện thêm 36.2)', () => {
     const ids = ['26', '27', '28', '29', '30', '31', '33', '34', '35', '36', '36.2', ...Array.from({ length: 14 }, (_, i) => String(i + 37))];
     expect(lessons.map((l) => l.id)).toEqual(ids);
     expect(lessons.map((l) => l.items.length)).toEqual([15, 15, 15, 15, 15, 15, 15, 15, 22, 18, 15, 20, 25, 18, 22, 18, 19, 20, 20, 20, 20, 20, 15, 20, 15]);
@@ -556,7 +585,7 @@ describe('hội thoại N4', () => {
   });
 
   it('điểm ngữ pháp có nghĩa; câu nào cũng có tiếng Nhật, bản dịch và ít nhất một câu trả lời mẫu; chữ Hán đều có furigana', () => {
-    for (const l of lessons) {
+    for (const l of [...n5.kaiwa!, ...lessons]) {
       expect(l.title, l.id).toMatch(/\S/);
       expect(l.grammar.length, l.id).toBeGreaterThan(0);
       for (const g of l.grammar) {

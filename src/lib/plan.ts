@@ -123,7 +123,7 @@ export function spread<T>(items: T[], slots: number): T[][] {
  * Ngày nào cũng lấy một phần của mọi dòng, nên ngày nào cũng có danh từ, động từ, tính từ.
  */
 function wordStreams(level: Level): Word[][] {
-  // Chỉ bộ gốc: bộ gom lại theo loại từ, chủ đề (N4) chứa lại từ của các bài.
+  // Chỉ bộ gốc: bộ gom lại theo loại từ, chủ đề (N4, N3, N2) chứa lại từ của các bài.
   const sets = ownSets(level);
   const themes = (['bai-hoc', 'chu-de', 'so-dem', 'thoi-gian'] as const).flatMap((part) =>
     sets.filter((s) => s.part === part).flatMap((s) => s.words),

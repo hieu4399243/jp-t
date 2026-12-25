@@ -1,0 +1,1763 @@
+# Hội thoại (Kaiwa) N5 theo giáo trình Minna no Nihongo bài 1–25.
+# Nguồn: tài liệu "Kaiwa Minna N5" của Phương Dung (Học Từ Gốc), chép lại từ ảnh, có sửa lỗi chữ.
+#
+# Định dạng:
+#   ## <số bài>|<tiêu đề ngắn>            mở một bài
+#   G|<mẫu ngữ pháp>|<nghĩa>               điểm ngữ pháp của bài, nghĩa do JP-T viết
+#   Q|<câu hỏi tiếng Nhật>|<dịch>         một câu hỏi; các dòng A sau nó là câu trả lời mẫu
+#   A|<câu trả lời tiếng Nhật>|<dịch>
+#   N|<ghi chú>                           ghi chú cho dòng Q hoặc A ngay trên (chưa có câu nào thì là ghi chú của bài)
+# Furigana viết {漢字|かな}; dấu | bên trong {} không phải dấu ngăn cột.
+# Câu trả lời là câu mẫu của tài liệu; chỗ JP-T sửa so với tài liệu có ghi chú N ngay dưới.
+
+## 1|Giới thiệu bản thân, nghề nghiệp, tuổi
+G|N1はN2です|N1 là N2
+G|N1はN2じゃありません|N1 không phải là N2
+G|N1はN2ですか|N1 có phải là N2 không?
+G|N1のN2|N2 của N1, N2 thuộc N1 (công ty, trường…)
+G|Nも|N cũng…
+G|{何歳|なんさい} / おいくつですか|Bao nhiêu tuổi? (おいくつ lịch sự hơn)
+
+Q|あなたはサントスさんですか。|Bạn có phải là anh Santos không?
+A|いいえ、サントスさんじゃありません。ミラーです。|Không, tôi không phải Santos. Tôi là Miller.
+
+Q|あなたは{教師|きょうし}ですか。|Bạn là giáo viên phải không?
+A|はい、{教師|きょうし}です。|Vâng, tôi là giáo viên.
+
+Q|あの{方|かた}はABCの{先生|せんせい}ですか。|Vị kia là giáo viên của ABC phải không?
+A|はい、ABCの{先生|せんせい}です。|Vâng, đó là giáo viên của ABC.
+
+Q|タンさんは{銀行員|ぎんこういん}ですか。|Anh Tân là nhân viên ngân hàng phải không?
+A|いいえ、{銀行員|ぎんこういん}じゃありません。{会社員|かいしゃいん}です。|Không, anh ấy là nhân viên công ty.
+
+Q|{今年|ことし}、{何歳|なんさい}ですか。|Năm nay bạn bao nhiêu tuổi?
+A|{二十五歳|にじゅうごさい}です。|Tôi 25 tuổi.
+
+Q|あなたはABCの{実習生|じっしゅうせい}ですか。|Bạn là thực tập sinh của ABC phải không?
+A|はい、ABCの{実習生|じっしゅうせい}です。|Vâng, tôi là thực tập sinh của ABC.
+
+Q|{佐藤|さとう}さんは{学生|がくせい}ですか。|Anh Satō là học sinh phải không?
+A|いいえ、{学生|がくせい}じゃありません。{研究者|けんきゅうしゃ}です。|Không, anh ấy là nhà nghiên cứu.
+
+Q|あなたは{第|だい}1センターの{先生|せんせい}ですか。|Bạn là giáo viên của Trung tâm số 1 phải không?
+A|はい、{第|だい}1センターの{先生|せんせい}です。|Vâng, tôi là giáo viên của Trung tâm số 1.
+
+Q|アインさんはベトナム{人|じん}ですか。|Chị Ain là người Việt Nam phải không?
+A|はい、ベトナム{人|じん}です。|Vâng, chị ấy là người Việt Nam.
+
+Q|{鈴木先生|すずきせんせい}は{日本人|にほんじん}ですか。|Thầy Suzuki là người Nhật phải không?
+A|はい、{日本人|にほんじん}です。|Vâng, thầy ấy là người Nhật.
+
+Q|あなたは{医者|いしゃ}ですか。|Bạn là bác sĩ phải không?
+A|いいえ、{医者|いしゃ}じゃありません。エンジニアです。|Không, tôi là kỹ sư.
+
+Q|{山田|やまだ}さんはABCの{社員|しゃいん}ですか。|Anh Yamada là nhân viên của ABC phải không?
+A|はい、ABCの{社員|しゃいん}です。|Vâng, anh ấy là nhân viên của ABC.
+
+Q|フンさんはエンジニアですか。|Anh Hùng là kỹ sư phải không?
+A|はい、エンジニアです。|Vâng, anh ấy là kỹ sư.
+
+Q|あの{方|かた}はどなたですか。|Vị kia là ai vậy?
+A|{山田|やまだ}さんです。ABCの{社員|しゃいん}です。|Đó là anh Yamada, nhân viên của ABC.
+
+Q|タムさんは{研究者|けんきゅうしゃ}ですか。|Anh Tâm là nhà nghiên cứu phải không?
+A|いいえ、{研究者|けんきゅうしゃ}じゃありません。{学生|がくせい}です。|Không, anh ấy là học sinh.
+
+Q|あなたは{第|だい}1センターの{実習生|じっしゅうせい}ですか。|Bạn là thực tập sinh của Trung tâm số 1 phải không?
+A|はい、{第|だい}1センターの{実習生|じっしゅうせい}です。|Vâng, tôi là thực tập sinh của Trung tâm số 1.
+
+Q|アンさんはベトナム{人|じん}です。あなたもベトナム{人|じん}ですか。|Chị An là người Việt Nam. Bạn cũng là người Việt Nam phải không?
+A|はい、わたしもベトナム{人|じん}です。|Vâng, tôi cũng là người Việt Nam.
+
+Q|おいくつですか。|Bạn bao nhiêu tuổi?
+A|{二十二歳|にじゅうにさい}です。|Tôi 22 tuổi.
+
+Q|あの{人|ひと}はサントスさんですか。|Người kia là anh Santos phải không?
+A|はい、サントスさんです。|Vâng, đó là anh Santos.
+
+Q|ミラーさんはIMCの{社員|しゃいん}ですか。|Anh Miller là nhân viên của IMC phải không?
+A|はい、IMCの{社員|しゃいん}です。|Vâng, anh ấy là nhân viên của IMC.
+
+## 2|Đồ vật: cái này, cái đó, cái kia
+G|これ・それ・あれ|Cái này, cái đó, cái kia
+G|この・その・あの + N|N này, N đó, N kia
+G|{何|なん}ですか / {誰|だれ}のですか|Là cái gì? / Của ai?
+G|N1のN2|N2 của N1, N2 về N1
+G|Aですか、Bですか|Là A hay là B?
+
+Q|これは{何|なん}ですか。|Đây là cái gì?
+A|{本|ほん}です。|Đây là quyển sách.
+
+Q|あれは{本|ほん}ですか、{辞書|じしょ}ですか。|Kia là sách hay từ điển?
+A|{辞書|じしょ}です。|Đó là từ điển.
+
+Q|それはあなたのボールペンですか。|Đó có phải là bút bi của bạn không?
+A|はい、{私|わたし}のです。|Vâng, là của tôi.
+
+Q|それは{何|なん}の{雑誌|ざっし}ですか。|Đó là tạp chí về gì?
+A|コンピューターの{雑誌|ざっし}です。|Đó là tạp chí về máy tính.
+
+Q|この{鉛筆|えんぴつ}は{誰|だれ}のですか。|Cây bút chì này là của ai?
+A|{佐藤|さとう}さんのです。|Là của bạn Satō.
+
+Q|あれはテレホンカードですか、{名刺|めいし}ですか。|Kia là thẻ điện thoại hay danh thiếp?
+A|{名刺|めいし}です。|Đó là danh thiếp.
+
+Q|ゆあ{先生|せんせい}は{日本人|にほんじん}ですか、{韓国人|かんこくじん}ですか。|Cô Yua là người Nhật hay người Hàn Quốc?
+A|{韓国人|かんこくじん}です。|Cô ấy là người Hàn Quốc.
+
+Q|これはあなたのノートですか。|Đây có phải là vở của bạn không?
+A|いいえ、{私|わたし}のじゃありません。{田中|たなか}さんのです。|Không, không phải của tôi. Là của bạn Tanaka.
+
+Q|それは{何|なん}の{辞書|じしょ}ですか。|Đó là từ điển gì?
+A|{日本語|にほんご}の{辞書|じしょ}です。|Đó là từ điển tiếng Nhật.
+
+Q|それは「7」ですか、「1」ですか。|Đó là số 7 hay số 1?
+A|「7」です。|Đó là số 7.
+
+Q|このノートは{佐藤|さとう}さんのですか。|Quyển vở này có phải của bạn Satō không?
+A|はい、{佐藤|さとう}さんのです。|Vâng, là của bạn Satō.
+
+Q|この{本|ほん}は{何|なん}の{本|ほん}ですか。|Quyển sách này là sách gì?
+A|{日本語|にほんご}の{本|ほん}です。|Đây là sách tiếng Nhật.
+
+Q|これは{誰|だれ}の{手帳|てちょう}ですか。|Đây là sổ tay của ai?
+A|{山田|やまだ}さんの{手帳|てちょう}です。|Đây là sổ tay của bạn Yamada.
+
+Q|それは{何|なん}ですか。|Đó là cái gì?
+A|カメラです。|Đó là máy ảnh.
+
+Q|それは{誰|だれ}の{鍵|かぎ}ですか。|Đó là chìa khóa của ai?
+A|ミラーさんのです。|Là của anh Miller.
+
+Q|タム{先生|せんせい}は{何|なん}の{先生|せんせい}ですか。|Thầy Tâm là giáo viên môn gì?
+A|{日本語|にほんご}の{先生|せんせい}です。|Thầy ấy là giáo viên tiếng Nhật.
+
+Q|それは「ツ」ですか、「シ」ですか。|Đó là chữ ツ hay chữ シ?
+A|「ツ」です。|Đó là chữ ツ.
+
+Q|これは{誰|だれ}の{傘|かさ}ですか。|Đây là chiếc ô của ai?
+A|リーさんの{傘|かさ}です。|Đây là ô của chị Lee.
+
+Q|あれは{誰|だれ}のカメラですか。|Kia là máy ảnh của ai?
+A|サントスさんのです。|Là của anh Santos.
+
+Q|この{筆箱|ふでばこ}は{誰|だれ}のですか。|Hộp bút này là của ai?
+A|{私|わたし}のです。|Là của tôi.
+
+## 3|Địa điểm, tầng mấy, giá tiền
+G|ここ・そこ・あそこ|Chỗ này, chỗ đó, chỗ kia
+G|こちら・そちら・あちら|Phía này, phía đó, phía kia (lịch sự)
+G|Nはどこ / どちらですか|N ở đâu? (どちら lịch sự; cũng dùng hỏi nước, công ty nào)
+G|{何階|なんがい}ですか|Ở tầng mấy?
+G|いくらですか|Bao nhiêu tiền?
+G|どこのNですか|N của nước nào, hãng nào?
+
+Q|お{国|くに}はどちらですか。|Bạn đến từ nước nào?
+A|ベトナムです。|Tôi đến từ Việt Nam.
+
+Q|{会社|かいしゃ}はどちらですか。|Công ty của bạn là công ty nào?
+A|さくら{会社|かいしゃ}です。|Là Công ty Sakura.
+
+Q|すみません、トイレはどこですか。|Xin lỗi, nhà vệ sinh ở đâu?
+A|あちらです。|Ở đằng kia.
+
+Q|{事務所|じむしょ}は{何階|なんがい}ですか。|Văn phòng ở tầng mấy?
+A|3{階|がい}です。|Ở tầng 3.
+
+Q|あなたの{教室|きょうしつ}は{何階|なんがい}ですか。|Phòng học của bạn ở tầng mấy?
+A|5{階|かい}です。|Ở tầng 5.
+
+Q|あなたのコンピューターはどこのですか。|Máy tính của bạn là của nước nào?
+A|{日本|にほん}のです。|Là của Nhật Bản.
+
+Q|あなたの{携帯電話|けいたいでんわ}は{日本|にほん}のですか。|Điện thoại di động của bạn là của Nhật phải không?
+A|はい、{日本|にほん}のです。|Vâng, là của Nhật.
+
+Q|あなたの{時計|とけい}はいくらですか。|Đồng hồ của bạn bao nhiêu tiền?
+A|{3,000円|さんぜんえん}です。|Giá 3.000 yên.
+
+Q|{受付|うけつけ}はどこですか。|Quầy lễ tân ở đâu?
+A|{1階|いっかい}です。|Ở tầng 1.
+
+Q|あなたの{本|ほん}はいくらですか。|Quyển sách của bạn bao nhiêu tiền?
+A|{1,500円|せんごひゃくえん}です。|Giá 1.500 yên.
+
+Q|そのネクタイはどこのですか。|Chiếc cà vạt đó là của nước nào?
+A|イタリアのです。|Là của Ý.
+
+Q|あなたの{筆箱|ふでばこ}はいくらですか。|Hộp bút của bạn bao nhiêu tiền?
+A|{800円|はっぴゃくえん}です。|Giá 800 yên.
+
+Q|あなたの{部屋|へや}はどこですか。|Phòng của bạn ở đâu?
+A|2{階|かい}です。|Ở tầng 2.
+
+Q|{食堂|しょくどう}はどこですか。|Nhà ăn ở đâu?
+A|あそこです。|Ở đằng kia.
+
+Q|{鈴木先生|すずきせんせい}は{事務所|じむしょ}ですか。|Thầy Suzuki ở văn phòng phải không?
+A|いいえ、{教室|きょうしつ}です。|Không, thầy ở phòng học.
+
+Q|すみません、エレベーターはどこですか。|Xin lỗi, thang máy ở đâu?
+A|そこです。|Ở đó.
+
+Q|ふるさとはどこですか。|Quê hương của bạn ở đâu?
+A|ダナンです。|Ở Đà Nẵng.
+
+Q|トゥ{先生|せんせい}はどこですか。|Cô Tú ở đâu?
+A|{事務所|じむしょ}です。|Cô ấy ở văn phòng.
+
+Q|トヨタは{何|なん}の{会社|かいしゃ}ですか。|Toyota là công ty về lĩnh vực gì?
+A|{自動車|じどうしゃ}の{会社|かいしゃ}です。|Là công ty ô tô.
+
+Q|タム{先生|せんせい}の{会社|かいしゃ}はどちらですか。|Công ty của thầy Tâm là công ty nào?
+A|さくら{会社|かいしゃ}です。|Là Công ty Sakura.
+
+## 4|Giờ giấc, thứ trong tuần, sinh hoạt
+G|{今|いま}、{何時|なんじ}ですか|Bây giờ là mấy giờ?
+G|{何曜日|なんようび}ですか|Thứ mấy?
+G|～から～まで|Từ… đến…
+G|N({時間|じかん})にVます|Làm… vào lúc…
+G|Vます / Vません / Vました / Vませんでした|Làm / không làm / đã làm / đã không làm
+G|{何番|なんばん}ですか|Số mấy? (số điện thoại)
+
+Q|{今|いま}、{何時|なんじ}ですか。じゃ、{日本|にほん}は{今|いま}、{何時|なんじ}ですか。|Bây giờ là mấy giờ? Vậy Nhật Bản bây giờ là mấy giờ?
+A|ベトナムは{午後|ごご}5{時|じ}です。{日本|にほん}は{午後|ごご}7{時|じ}です。|Việt Nam là 5 giờ chiều. Nhật Bản là 7 giờ tối.
+
+Q|{第|だい}1センターは{何時|なんじ}から{何時|なんじ}までですか。|Trung tâm số 1 mở cửa từ mấy giờ đến mấy giờ?
+A|{午前|ごぜん}8{時|じ}から{午後|ごご}5{時|じ}までです。|Từ 8 giờ sáng đến 5 giờ chiều.
+
+Q|{毎朝|まいあさ}、{何時|なんじ}に{起|お}きますか。|Mỗi sáng bạn thức dậy lúc mấy giờ?
+A|{毎朝|まいあさ}、6{時|じ}に{起|お}きます。|Mỗi sáng tôi thức dậy lúc 6 giờ.
+
+Q|{昨日|きのう}の{晩|ばん}、{何時|なんじ}に{寝|ね}ましたか。|Tối hôm qua bạn đã đi ngủ lúc mấy giờ?
+A|{午後|ごご}11{時|じ}に{寝|ね}ました。|Tôi đã đi ngủ lúc 11 giờ đêm.
+
+Q|{昨日|きのう}の{晩|ばん}、{勉強|べんきょう}しましたか。|Tối hôm qua bạn có học bài không?
+A|はい、{勉強|べんきょう}しました。|Vâng, tôi đã học.
+
+Q|{昨日|きのう}、{何時|なんじ}から{何時|なんじ}まで{勉強|べんきょう}しましたか。|Hôm qua bạn đã học từ mấy giờ đến mấy giờ?
+A|{午後|ごご}7{時|じ}から{午後|ごご}9{時|じ}まで{勉強|べんきょう}しました。|Tôi đã học từ 7 giờ tối đến 9 giờ tối.
+
+Q|あなたの{国|くに}の{銀行|ぎんこう}は{何時|なんじ}から{何時|なんじ}までですか。|Ngân hàng ở nước bạn mở từ mấy giờ đến mấy giờ?
+A|{午前|ごぜん}8{時|じ}から{午後|ごご}4{時|じ}までです。|Từ 8 giờ sáng đến 4 giờ chiều.
+
+Q|さくら{会社|かいしゃ}は{何時|なんじ}から{何時|なんじ}まで{働|はたら}きますか。|Công ty Sakura làm việc từ mấy giờ đến mấy giờ?
+A|{午前|ごぜん}8{時|じ}から{午後|ごご}5{時|じ}まで{働|はたら}きます。|Làm việc từ 8 giờ sáng đến 5 giờ chiều.
+
+Q|{毎晩|まいばん}、{何時|なんじ}に{寝|ね}ますか。|Mỗi tối bạn đi ngủ lúc mấy giờ?
+A|{毎晩|まいばん}、11{時|じ}に{寝|ね}ます。|Mỗi tối tôi đi ngủ lúc 11 giờ.
+
+Q|{昼休|ひるやす}みは{何時|なんじ}から{何時|なんじ}までですか。|Giờ nghỉ trưa từ mấy giờ đến mấy giờ?
+A|12{時|じ}から1{時|じ}までです。|Từ 12 giờ đến 1 giờ.
+
+Q|センターの{休|やす}みは{何曜日|なんようび}ですか。|Trung tâm nghỉ vào thứ mấy?
+A|{日曜日|にちようび}です。|Chủ nhật.
+
+Q|{今朝|けさ}、{何時|なんじ}に{起|お}きましたか。|Sáng nay bạn đã thức dậy lúc mấy giờ?
+A|6{時|じ}に{起|お}きました。|Tôi đã thức dậy lúc 6 giờ.
+
+Q|{休|やす}みの{日|ひ}、{何時|なんじ}に{起|お}きますか。|Ngày nghỉ bạn thức dậy lúc mấy giờ?
+A|{午前|ごぜん}8{時|じ}に{起|お}きます。|Tôi thức dậy lúc 8 giờ sáng.
+
+Q|{日本語|にほんご}の{勉強|べんきょう}は{何時|なんじ}に{終|お}わりますか。|Buổi học tiếng Nhật kết thúc lúc mấy giờ?
+A|{午後|ごご}9{時|じ}に{終|お}わります。|Kết thúc lúc 9 giờ tối.
+
+Q|{土曜日|どようび}は{何時|なんじ}から{何時|なんじ}まで{勉強|べんきょう}しますか。|Thứ Bảy bạn học từ mấy giờ đến mấy giờ?
+A|{午後|ごご}7{時|じ}から{午後|ごご}9{時|じ}まで{勉強|べんきょう}します。|Tôi học từ 7 giờ tối đến 9 giờ tối.
+
+Q|{夜|よる}、{何時|なんじ}から{何時|なんじ}まで{勉強|べんきょう}しますか。|Buổi tối bạn học từ mấy giờ đến mấy giờ?
+A|{午後|ごご}8{時|じ}から{午後|ごご}10{時|じ}まで{勉強|べんきょう}します。|Tôi học từ 8 giờ tối đến 10 giờ tối.
+
+Q|センターは{何曜日|なんようび}から{何曜日|なんようび}までですか。|Trung tâm làm việc từ thứ mấy đến thứ mấy?
+A|{月曜日|げつようび}から{金曜日|きんようび}までです。|Từ thứ Hai đến thứ Sáu.
+
+Q|あなたのお{父|とう}さんは{日曜日|にちようび}も{働|はたら}きますか。|Bố của bạn cũng làm việc vào Chủ nhật phải không?
+A|いいえ、{日曜日|にちようび}は{働|はたら}きません。{休|やす}みます。|Không, Chủ nhật bố tôi không làm việc. Bố tôi nghỉ.
+
+Q|あなたの{電話番号|でんわばんごう}は{何番|なんばん}ですか。|Số điện thoại của bạn là số mấy?
+A|090-1234-5678です。|Là số 090-1234-5678.
+
+Q|うちの{電話番号|でんわばんごう}は{何番|なんばん}ですか。|Số điện thoại nhà bạn là số mấy?
+A|03-1234-5678です。|Là số 03-1234-5678.
+
+## 5|Đi, đến, về; ngày tháng, phương tiện
+G|N({場所|ばしょ})へ{行|い}きます・{来|き}ます・{帰|かえ}ります|Đi / đến / về nơi nào
+G|N({乗|の}り{物|もの})で|Bằng phương tiện gì
+G|N({人|ひと})と / {一人|ひとり}で|Cùng với ai / một mình
+G|いつ|Khi nào?
+G|{何月何日|なんがつなんにち}・{何曜日|なんようび}|Ngày mấy tháng mấy, thứ mấy
+
+Q|{今日|きょう}は{何月何日|なんがつなんにち}ですか。|Hôm nay là ngày mấy tháng mấy?
+A|8{月|がつ}28{日|にち}です。|Hôm nay là ngày 28 tháng 8.
+
+Q|{今日|きょう}は{何曜日|なんようび}ですか。|Hôm nay là thứ mấy?
+A|{金曜日|きんようび}です。|Hôm nay là thứ Sáu.
+
+Q|{来週|らいしゅう}の{金曜日|きんようび}は{何日|なんにち}ですか。|Thứ Sáu tuần sau là ngày mấy?
+A|9{月|がつ}{4日|よっか}です。|Là ngày 4 tháng 9.
+
+Q|いつ{第|だい}1センターへ{来|き}ましたか。|Bạn đã đến Trung tâm số 1 khi nào?
+A|{去年|きょねん}の9{月|がつ}に{来|き}ました。|Tôi đã đến vào tháng 9 năm ngoái.
+
+Q|あなたは{誰|だれ}と{第|だい}1センターへ{来|き}ましたか。|Bạn đã đến Trung tâm số 1 cùng ai?
+A|{友達|ともだち}と{来|き}ました。|Tôi đã đến cùng bạn.
+
+Q|{先週|せんしゅう}の{日曜日|にちようび}、どこへ{行|い}きましたか。|Chủ nhật tuần trước, bạn đã đi đâu?
+A|ハノイへ{行|い}きました。|Tôi đã đi Hà Nội.
+
+Q|{何|なん}で{日本|にほん}へ{行|い}きますか。|Bạn đi Nhật Bản bằng phương tiện gì?
+A|{飛行機|ひこうき}で{行|い}きます。|Tôi đi bằng máy bay.
+
+Q|{一人|ひとり}でふるさとへ{帰|かえ}りますか。|Bạn về quê một mình phải không?
+A|はい、{一人|ひとり}で{帰|かえ}ります。|Vâng, tôi về một mình.
+
+Q|{何|なん}でうちへ{帰|かえ}りますか。|Bạn về nhà bằng phương tiện gì?
+A|バスで{帰|かえ}ります。|Tôi về bằng xe buýt.
+
+Q|{今週|こんしゅう}の{日曜日|にちようび}、ふるさとへ{帰|かえ}りますか。|Chủ nhật tuần này, bạn có về quê không?
+A|いいえ、{帰|かえ}りません。{友達|ともだち}と{公園|こうえん}へ{行|い}きます。|Không, tôi không về. Tôi đi công viên cùng bạn.
+
+Q|{今日|きょう}、スーパーへ{行|い}きますか。|Hôm nay bạn có đi siêu thị không?
+A|はい、{行|い}きます。|Vâng, tôi có đi.
+
+Q|{日曜日|にちようび}、{市場|いちば}へ{行|い}きますか。|Chủ nhật bạn có đi chợ không?
+A|いいえ、{行|い}きません。スーパーへ{行|い}きます。|Không, tôi không đi chợ. Tôi đi siêu thị.
+
+Q|いつ{日本|にほん}へ{行|い}きますか。|Khi nào bạn đi Nhật Bản?
+A|{来年|らいねん}の4{月|がつ}に{行|い}きます。|Tôi đi vào tháng 4 năm sau.
+
+Q|{誰|だれ}と{日本|にほん}へ{行|い}きますか。|Bạn đi Nhật Bản cùng ai?
+A|{家族|かぞく}と{行|い}きます。|Tôi đi cùng gia đình.
+
+Q|{飛行機|ひこうき}で{日本|にほん}へ{行|い}きますか。|Bạn đi Nhật Bản bằng máy bay phải không?
+A|はい、{飛行機|ひこうき}で{行|い}きます。|Vâng, tôi đi bằng máy bay.
+
+Q|{日本|にほん}のどこへ{行|い}きますか。|Bạn đi đâu ở Nhật Bản?
+A|{東京|とうきょう}へ{行|い}きます。|Tôi đi Tokyo.
+
+Q|ハロン{湾|わん}へ{行|い}きましたか。|Bạn đã đi Vịnh Hạ Long phải không?
+A|はい、{家族|かぞく}と{行|い}きました。|Vâng, tôi đã đi cùng gia đình.
+
+Q|{日曜日|にちようび}、{家族|かぞく}と{公園|こうえん}へ{行|い}きますか。|Chủ nhật bạn đi công viên cùng gia đình phải không?
+A|はい、{家族|かぞく}と{行|い}きます。|Vâng, tôi đi cùng gia đình.
+
+Q|{何|なん}でノイバイ{空港|くうこう}へ{行|い}きますか。|Bạn đi sân bay Nội Bài bằng phương tiện gì?
+A|タクシーで{行|い}きます。|Tôi đi bằng taxi.
+
+Q|お{国|くに}はどちらですか。|Đất nước của bạn là nước nào?
+A|ベトナムです。|Là Việt Nam.
+
+## 6|Ăn uống, việc hằng ngày, rủ rê
+G|NをVます|Làm gì với N (を chỉ đối tượng của hành động)
+G|N({場所|ばしょ})でVます|Làm… ở đâu
+G|NとVます|Làm… cùng với ai
+G|Vませんか|Cùng làm… nhé? (mời, rủ)
+G|Vましょう|Cùng làm… nào (nhận lời, đề nghị)
+
+Q|タバコを{吸|す}いますか。|Bạn có hút thuốc không?
+A|いいえ、{吸|す}いません。|Không, tôi không hút.
+
+Q|お{酒|さけ}を{飲|の}みますか。|Bạn có uống rượu không?
+A|はい、{時々|ときどき}{飲|の}みます。|Vâng, thỉnh thoảng tôi uống.
+
+Q|{明日|あした}、{何|なに}をしますか。|Ngày mai bạn làm gì?
+A|{日本語|にほんご}を{勉強|べんきょう}します。|Tôi học tiếng Nhật.
+
+Q|{休|やす}みの{日|ひ}、いつも{何|なに}をしますか。|Ngày nghỉ bạn thường làm gì?
+A|{本|ほん}を{読|よ}みます。|Tôi đọc sách.
+
+Q|{日本|にほん}で{休|やす}みの{日|ひ}、{勉強|べんきょう}しますか、{寝|ね}ますか。|Ngày nghỉ ở Nhật, bạn học hay ngủ?
+A|{勉強|べんきょう}しません。{寝|ね}ます。|Tôi không học. Tôi ngủ.
+
+Q|{毎朝|まいあさ}、{新聞|しんぶん}を{読|よ}みますか。|Mỗi sáng bạn có đọc báo không?
+A|はい、{毎朝|まいあさ}{読|よ}みます。|Vâng, sáng nào tôi cũng đọc.
+
+Q|いつもどこで{昼|ひる}ごはんを{食|た}べますか。|Bạn thường ăn trưa ở đâu?
+A|{会社|かいしゃ}の{食堂|しょくどう}で{食|た}べます。|Tôi ăn tại nhà ăn công ty.
+
+Q|{今朝|けさ}、{何|なに}を{食|た}べましたか。|Sáng nay bạn đã ăn gì?
+A|パンと{卵|たまご}を{食|た}べました。|Tôi đã ăn bánh mì và trứng.
+
+Q|{毎日|まいにち}、どこでスポーツをしますか。|Mỗi ngày bạn chơi thể thao ở đâu?
+A|{公園|こうえん}でテニスをします。|Tôi chơi tennis ở công viên.
+
+Q|あなたのシャツはどこで{買|か}いましたか。いくらでしたか。|Bạn mua chiếc áo sơ mi của bạn ở đâu? Giá bao nhiêu?
+A|ABCデパートで{買|か}いました。{3,000円|さんぜんえん}でした。|Tôi mua ở trung tâm thương mại ABC. Giá 3.000 yên.
+
+Q|どこで{恋人|こいびと}に{会|あ}いますか。|Bạn gặp người yêu ở đâu?
+A|{駅|えき}で{恋人|こいびと}に{会|あ}います。|Tôi gặp người yêu ở nhà ga.
+
+Q|{毎晩|まいばん}、{何時|なんじ}に{晩|ばん}ご{飯|はん}を{食|た}べますか。|Mỗi tối bạn ăn tối lúc mấy giờ?
+A|7{時|じ}に{晩|ばん}ご{飯|はん}を{食|た}べます。|Tôi ăn tối lúc 7 giờ.
+
+Q|{今|いま}、{誰|だれ}と{会話|かいわ}をしますか。|Bây giờ bạn nói chuyện với ai?
+A|{先生|せんせい}と{会話|かいわ}をします。|Tôi nói chuyện với giáo viên.
+
+Q|{夜|よる}、{一人|ひとり}で{勉強|べんきょう}しますか。|Buổi tối bạn học một mình phải không?
+A|はい、{一人|ひとり}で{勉強|べんきょう}します。|Vâng, tôi học một mình.
+
+Q|{私|わたし}と{一緒|いっしょ}にコーヒーを{飲|の}みませんか。|Bạn uống cà phê cùng tôi nhé?
+A|ええ、いいですね。{飲|の}みましょう。|Vâng, hay đấy. Cùng uống nhé!
+
+Q|いっしょに{昼|ひる}ごはんを{食|た}べませんか。|Chúng ta cùng ăn trưa nhé?
+A|ええ、{食|た}べましょう。|Vâng, cùng ăn nhé!
+
+Q|{一緒|いっしょ}に{公園|こうえん}へ{行|い}きませんか。|Chúng ta cùng đi công viên nhé?
+A|ええ、{行|い}きましょう。|Vâng, cùng đi nhé!
+
+Q|カラオケへ{行|い}きませんか。|Chúng ta đi karaoke nhé?
+A|すみません、ちょっと…。|Xin lỗi, tôi hơi không tiện…
+
+Q|どこで{日本語|にほんご}を{勉強|べんきょう}しますか。|Bạn học tiếng Nhật ở đâu?
+A|{第|だい}1センターで{勉強|べんきょう}します。|Tôi học tại Trung tâm số 1.
+
+Q|ホーチミンの{誕生日|たんじょうび}はいつですか。|Ngày sinh Chủ tịch Hồ Chí Minh là khi nào?
+A|5{月|がつ}19{日|にち}です。|Là ngày 19 tháng 5.
+
+Q|{生年月日|せいねんがっぴ}はいつですか。|Ngày tháng năm sinh của bạn là khi nào?
+A|1995{年|ねん}8{月|がつ}28{日|にち}です。|Là ngày 28 tháng 8 năm 1995.
+
+## 7|Bằng gì, tặng – nhận, đã… chưa
+G|N({道具|どうぐ})でVます|Làm… bằng dụng cụ, phương tiện gì
+G|「～」は{日本語|にほんご}で{何|なん}ですか|"…" trong tiếng Nhật là gì?
+G|N({人|ひと})に{物|もの}をあげます・{貸|か}します・{書|か}きます|Tặng / cho mượn / viết cho ai
+G|N({人|ひと})に / からもらいます|Nhận từ ai (nơi như công ty, trường thì dùng から)
+G|もうVましたか|Đã làm… chưa? (rồi: はい、もう～ました; chưa: いいえ、まだです)
+
+Q|{日本人|にほんじん}は{何|なん}でご{飯|はん}を{食|た}べますか。|Người Nhật ăn cơm bằng gì?
+A|はしで{食|た}べます。|Họ ăn bằng đũa.
+
+Q|{何|なん}でレポートを{送|おく}りますか。|Bạn gửi báo cáo bằng gì?
+A|ファクスで{送|おく}ります。|Tôi gửi bằng máy fax.
+
+Q|{日本語|にほんご}で{日記|にっき}を{書|か}きますか。|Bạn viết nhật ký bằng tiếng Nhật phải không?
+A|はい、{日本語|にほんご}で{書|か}きます。|Vâng, tôi viết bằng tiếng Nhật.
+
+Q|{何|なん}で{紙|かみ}を{切|き}りますか。|Bạn cắt giấy bằng gì?
+A|はさみで{切|き}ります。|Tôi cắt bằng kéo.
+
+Q|{携帯電話|けいたいでんわ}で{日本語|にほんご}を{聞|き}きますか。|Bạn nghe tiếng Nhật bằng điện thoại phải không?
+A|はい、{携帯電話|けいたいでんわ}で{聞|き}きます。|Vâng, tôi nghe bằng điện thoại.
+
+Q|これは{日本語|にほんご}で{何|なん}ですか。|Cái này trong tiếng Nhật là gì?
+A|{日本語|にほんご}で「ホッチキス」です。|Trong tiếng Nhật là "ホッチキス" (cái dập ghim).
+
+Q|「Cảm ơn」は{日本語|にほんご}で{何|なん}ですか。|"Cảm ơn" trong tiếng Nhật là gì?
+A|「ありがとう」です。|Là "ありがとう".
+
+Q|{日本|にほん}で{家族|かぞく}に{手紙|てがみ}を{書|か}きますか。|Ở Nhật, bạn có viết thư cho gia đình không?
+A|はい、{家族|かぞく}に{手紙|てがみ}を{書|か}きます。|Vâng, tôi viết thư cho gia đình.
+
+Q|{去年|きょねん}の{誕生日|たんじょうび}にプレゼントをもらいましたか。|Sinh nhật năm ngoái bạn có nhận được quà không?
+A|はい、もらいました。|Vâng, tôi đã nhận được.
+
+Q|{誰|だれ}にもらいましたか。|Bạn nhận từ ai?
+A|{友達|ともだち}にもらいました。|Tôi nhận từ bạn.
+
+Q|3{月|がつ}{8日|ようか}、あなたは{花|はな}をもらいましたか。|Ngày 8 tháng 3, bạn có nhận được hoa không?
+A|はい、{友達|ともだち}に{花|はな}をもらいました。|Vâng, tôi nhận hoa từ bạn.
+
+Q|{友達|ともだち}の{誕生日|たんじょうび}に{何|なに}をあげましたか。|Sinh nhật bạn mình, bạn đã tặng gì?
+A|{本|ほん}をあげました。|Tôi đã tặng sách.
+
+Q|{毎日|まいにち}、{家族|かぞく}に{電話|でんわ}をかけますか。|Mỗi ngày bạn có gọi điện cho gia đình không?
+A|はい、{毎日|まいにち}かけます。|Vâng, ngày nào tôi cũng gọi.
+
+Q|{今|いま}、{誰|だれ}に{日本語|にほんご}を{習|なら}いますか。|Hiện giờ bạn học tiếng Nhật từ ai?
+A|{先生|せんせい}に{日本語|にほんご}を{習|なら}います。|Tôi học tiếng Nhật từ giáo viên.
+
+Q|{毎月|まいつき}、{誰|だれ}にお{金|かね}をもらいますか。|Mỗi tháng bạn nhận tiền từ ai?
+A|{家族|かぞく}にお{金|かね}をもらいます。|Tôi nhận tiền từ gia đình.
+
+Q|2{月|がつ}{14日|じゅうよっか}に{恋人|こいびと}に{何|なに}をあげましたか。|Ngày 14 tháng 2, bạn đã tặng gì cho người yêu?
+A|チョコレートをあげました。|Tôi đã tặng sô-cô-la.
+
+Q|あなたは{友達|ともだち}にお{金|かね}を{貸|か}しましたか。|Bạn đã cho bạn bè mượn tiền phải không?
+A|いいえ、{貸|か}しませんでした。|Không, tôi đã không cho mượn.
+
+Q|ABC{会社|かいしゃ}から{本|ほん}と{辞書|じしょ}をもらいましたか。|Bạn đã nhận sách và từ điển từ công ty ABC phải không?
+A|はい、もらいました。|Vâng, tôi đã nhận được.
+
+Q|もう{晩|ばん}ご{飯|はん}を{食|た}べましたか。|Bạn đã ăn tối chưa?
+A|はい、もう{食|た}べました。|Vâng, tôi đã ăn rồi.
+
+Q|もう{第|だい}7{課|か}の{宿題|しゅくだい}をしましたか。|Bạn đã làm bài tập Bài 7 chưa?
+A|いいえ、まだです。|Chưa, tôi vẫn chưa làm.
+
+## 8|Tính từ: khó, vui, đẹp, rẻ
+G|Nは Aい / Aな です|N thì… (câu khẳng định của tính từ)
+G|Aい → Aくないです / Aな → Aじゃありません|Không…
+G|とても～ / あまり～ない|Rất… / không… lắm
+G|どうですか|Thế nào?
+G|どんなNですか|N như thế nào? (trả lời: Aい + N, Aな + N)
+G|～が、～|…nhưng…
+
+Q|{日本語|にほんご}は{難|むずか}しいですか。|Tiếng Nhật có khó không?
+A|いいえ、あまり{難|むずか}しくないです。|Không, không khó lắm.
+
+Q|{日本|にほん}の{生活|せいかつ}はどうですか。|Cuộc sống ở Nhật thế nào?
+A|とても{楽|たの}しいです。|Rất vui.
+
+Q|ハノイはにぎやかですか。|Hà Nội có nhộn nhịp không?
+A|はい、とてもにぎやかです。|Vâng, rất nhộn nhịp.
+
+Q|あなたの{町|まち}は{静|しず}かですか。|Thị trấn của bạn có yên tĩnh không?
+A|はい、{静|しず}かです。|Vâng, yên tĩnh.
+
+Q|{富士山|ふじさん}は{高|たか}いですか。|Núi Phú Sĩ có cao không?
+A|はい、とても{高|たか}いです。|Vâng, rất cao.
+
+Q|このかばんは{新|あたら}しいですか。|Chiếc cặp này có mới không?
+A|いいえ、{新|あたら}しくないです。{古|ふる}いです。|Không, không mới. Nó cũ.
+
+Q|ベトナムの{食|た}べ{物|もの}はおいしいですか。|Món ăn Việt Nam có ngon không?
+A|はい、とてもおいしいです。|Vâng, rất ngon.
+
+Q|{日本|にほん}の{食|た}べ{物|もの}はどうですか。|Món ăn Nhật Bản thế nào?
+A|おいしいですが、{高|たか}いです。|Ngon nhưng đắt.
+
+Q|あなたの{先生|せんせい}はどんな{人|ひと}ですか。|Giáo viên của bạn là người thế nào?
+A|{親切|しんせつ}な{人|ひと}です。|Là người tốt bụng.
+
+Q|ダラットはどんな{町|まち}ですか。|Đà Lạt là thành phố như thế nào?
+A|きれいな{町|まち}です。|Là một thành phố đẹp.
+
+Q|この{辞書|じしょ}は{便利|べんり}ですか。|Cuốn từ điển này có tiện lợi không?
+A|はい、とても{便利|べんり}です。|Vâng, rất tiện lợi.
+
+Q|あなたの{部屋|へや}は{広|ひろ}いですか。|Phòng của bạn có rộng không?
+A|いいえ、あまり{広|ひろ}くないです。|Không, không rộng lắm.
+
+Q|{今日|きょう}は{暑|あつ}いですか。|Hôm nay có nóng không?
+A|はい、とても{暑|あつ}いです。|Vâng, rất nóng.
+
+Q|{日本|にほん}の{冬|ふゆ}は{寒|さむ}いですか。|Mùa đông Nhật Bản có lạnh không?
+A|はい、とても{寒|さむ}いです。|Vâng, rất lạnh.
+
+Q|この{映画|えいが}はおもしろいですか。|Bộ phim này có thú vị không?
+A|いいえ、あまりおもしろくないです。|Không, không thú vị lắm.
+
+Q|{仕事|しごと}は{忙|いそが}しいですか。|Công việc có bận không?
+A|はい、とても{忙|いそが}しいです。|Vâng, rất bận.
+
+Q|このカメラは{高|たか}いですか。|Chiếc máy ảnh này có đắt không?
+A|いいえ、{安|やす}いです。|Không, nó rẻ.
+
+Q|あの{建物|たてもの}は{大|おお}きいですか。|Tòa nhà kia có lớn không?
+A|はい、とても{大|おお}きいです。|Vâng, rất lớn.
+
+Q|この{花|はな}はきれいですか。|Bông hoa này có đẹp không?
+A|はい、とてもきれいです。|Vâng, rất đẹp.
+
+Q|あなたの{寮|りょう}はどうですか。|Ký túc xá của bạn thế nào?
+A|{古|ふる}いですが、{便利|べんり}です。|Cũ nhưng tiện lợi.
+
+## 9|Sở thích, giỏi – kém, lý do
+G|Nが{好|す}き / {嫌|きら}いです|Thích / ghét N
+G|Nが{上手|じょうず} / {下手|へた}です|Giỏi / kém N
+G|Nが{分|わ}かります|Hiểu N (だいたい đại khái, {少|すこ}し một chút, {全然|ぜんぜん}～ない hoàn toàn không)
+G|Nがあります|Có N (tiền, cuộc hẹn, thời gian…)
+G|どうして～か → ～から|Tại sao…? → Vì…
+
+Q|あなたは{魚|さかな}が{好|す}きですか。|Bạn có thích cá không?
+A|はい、{魚|さかな}が{好|す}きです。|Vâng, tôi thích cá.
+
+Q|{日本料理|にほんりょうり}が{好|す}きですか。|Bạn có thích món ăn Nhật không?
+A|はい、すしが{好|す}きです。|Vâng, tôi thích sushi.
+
+Q|どんな{食|た}べ{物|もの}が{好|す}きですか。|Bạn thích món ăn như thế nào?
+A|{甘|あま}い{食|た}べ{物|もの}が{好|す}きです。|Tôi thích đồ ăn ngọt.
+
+Q|どんな{人|ひと}が{好|す}きですか。|Bạn thích người như thế nào?
+A|{親切|しんせつ}な{人|ひと}が{好|す}きです。|Tôi thích người tốt bụng.
+
+Q|{料理|りょうり}が{上手|じょうず}ですか。|Bạn nấu ăn có giỏi không?
+A|いいえ、{料理|りょうり}はあまり{上手|じょうず}じゃありません。|Không, tôi nấu ăn không giỏi lắm.
+
+Q|どんなスポーツが{上手|じょうず}ですか。|Bạn giỏi môn thể thao nào?
+A|サッカーが{上手|じょうず}です。|Tôi giỏi bóng đá.
+N|Khi nói về chính mình, người Nhật thường dùng {得意|とくい}です thay cho {上手|じょうず}です để khỏi thành tự khen.
+
+Q|{嘘|うそ}をつく{人|ひと}が{嫌|きら}いですか。|Bạn có ghét người nói dối không?
+A|はい、{嘘|うそ}をつく{人|ひと}が{嫌|きら}いです。|Vâng, tôi ghét người nói dối.
+
+Q|カラオケが{好|す}きですか、{嫌|きら}いですか。|Bạn thích hay ghét karaoke?
+A|カラオケが{大好|だいす}きです。|Tôi rất thích karaoke.
+
+Q|あなたの{先生|せんせい}はどんな{人|ひと}ですか。|Giáo viên của bạn là người thế nào?
+A|{親切|しんせつ}でおもしろい{人|ひと}です。|Là người tốt bụng và thú vị.
+
+Q|{音楽|おんがく}が{好|す}きですか。|Bạn có thích âm nhạc không?
+A|はい、クラシックが{好|す}きです。|Vâng, tôi thích nhạc cổ điển.
+
+Q|{毎日|まいにち}、{音楽|おんがく}を{聞|き}きますか。どんな{音楽|おんがく}を{聞|き}きますか。|Bạn nghe nhạc mỗi ngày không? Bạn nghe loại nhạc nào?
+A|はい、{聞|き}きます。{日本|にほん}の{音楽|おんがく}を{聞|き}きます。|Có. Tôi nghe nhạc Nhật.
+
+Q|ビールが{好|す}きですか。|Bạn có thích bia không?
+A|いいえ、{好|す}きじゃありません。|Không, tôi không thích.
+
+Q|いつお{酒|さけ}を{飲|の}みますか。|Bạn uống rượu khi nào?
+A|{週末|しゅうまつ}に{飲|の}みます。|Tôi uống vào cuối tuần.
+
+Q|{英語|えいご}が{分|わ}かりますか。|Bạn có hiểu tiếng Anh không?
+A|はい、{少|すこ}し{分|わ}かります。|Vâng, tôi hiểu một chút.
+
+Q|{漢字|かんじ}が{全然|ぜんぜん}{分|わ}かりませんか。|Bạn hoàn toàn không hiểu Kanji sao?
+A|はい、{全然|ぜんぜん}{分|わ}かりません。|Vâng, tôi hoàn toàn không hiểu.
+
+Q|{第|だい}9{課|か}の{文法|ぶんぽう}が{分|わ}かりますか。|Bạn có hiểu ngữ pháp Bài 9 không?
+A|はい、だいたい{分|わ}かります。|Vâng, tôi hiểu đại khái.
+
+Q|{細|こま}かいお{金|かね}がありますか。|Bạn có tiền lẻ không?
+A|はい、{少|すこ}しあります。|Vâng, tôi có một ít.
+
+Q|{今晩|こんばん}、{約束|やくそく}がありますか。|Tối nay bạn có cuộc hẹn không?
+A|いいえ、{約束|やくそく}がありません。|Không, tôi không có cuộc hẹn.
+
+Q|どうして{日本語|にほんご}を{勉強|べんきょう}しますか。|Tại sao bạn học tiếng Nhật?
+A|{日本|にほん}で{働|はたら}きますから。|Vì tôi sẽ làm việc ở Nhật.
+
+Q|どうして{日本|にほん}へ{行|い}きますか。|Tại sao bạn đi Nhật?
+A|{日本料理|にほんりょうり}を{勉強|べんきょう}しますから。|Vì tôi học ẩm thực Nhật.
+
+## 10|Có ở đâu: người, vật, vị trí
+G|N({場所|ばしょ})に{物|もの}があります|Ở… có (đồ vật, cây cối)
+G|N({場所|ばしょ})に{人|ひと}・{動物|どうぶつ}がいます|Ở… có (người, con vật)
+G|Nは{場所|ばしょ}にあります / います|N ở…
+G|Nの{上|うえ}・{下|した}・{中|なか}・{前|まえ}・{後|うし}ろ・{隣|となり}・{近|ちか}く|Trên, dưới, trong, trước, sau, bên cạnh, gần N
+G|{何|なに}がありますか / {誰|だれ}がいますか|Có cái gì? / Có ai?
+
+Q|あなたの{家族|かぞく}はどこにいますか。|Gia đình bạn ở đâu?
+A|{家族|かぞく}はベトナムにいます。|Gia đình tôi ở Việt Nam.
+
+Q|うちに{何|なに}がありますか。|Trong nhà bạn có gì?
+A|テレビと{冷蔵庫|れいぞうこ}があります。|Có tivi và tủ lạnh.
+
+Q|ロッカーの{中|なか}に{何|なに}がありますか。|Trong tủ cá nhân có gì?
+A|かばんと{本|ほん}があります。|Có cặp và sách.
+
+Q|センターの{近|ちか}くにスーパーがありますか。|Gần trung tâm có siêu thị không?
+A|はい、{近|ちか}くにあります。|Vâng, có ở gần.
+
+Q|トゥ{先生|せんせい}は{今|いま}どこにいますか。|Thầy Tú bây giờ ở đâu?
+A|{教室|きょうしつ}にいます。|Thầy ở trong lớp học.
+
+Q|{第|だい}1センターに{日本人|にほんじん}が{何人|なんにん}いますか。|Ở Trung tâm số 1 có bao nhiêu người Nhật?
+A|{三人|さんにん}います。|Có ba người.
+
+Q|{机|つくえ}の{上|うえ}に{何|なに}がありますか。|Trên bàn có gì?
+A|{本|ほん}と{鉛筆|えんぴつ}があります。|Có sách và bút chì.
+
+Q|カラオケはどこにありますか。|Quán karaoke ở đâu?
+A|{駅|えき}の{近|ちか}くにあります。|Ở gần nhà ga.
+
+Q|あなたの{後|うし}ろに{何|なに}がありますか。|Phía sau bạn có gì?
+A|{後|うし}ろに{窓|まど}があります。|Phía sau có cửa sổ.
+
+Q|ハーさんの{前|まえ}に{誰|だれ}がいますか。どんな{人|ひと}ですか。|Trước bạn Hà có ai? Là người thế nào?
+A|リーさんがいます。{親切|しんせつ}な{人|ひと}です。|Có bạn Ly. Bạn ấy là người tốt bụng.
+
+Q|{家|いえ}にテレビがありますか。|Trong nhà có tivi không?
+A|はい、{居間|いま}にあります。|Vâng, có ở phòng khách.
+
+Q|{後|うし}ろに{誰|だれ}がいますか。|Phía sau có ai?
+A|{友達|ともだち}がいます。|Có bạn của tôi.
+
+Q|ニャンさんの{部屋|へや}に{何|なに}がありますか。|Trong phòng của bạn Nhàn có gì?
+A|ベッドと{机|つくえ}があります。|Có giường và bàn.
+
+Q|{毎日|まいにち}、{暇|ひま}な{時間|じかん}がありますか。{何|なに}をしますか。|Mỗi ngày bạn có thời gian rảnh không? Bạn làm gì?
+A|はい、あります。{日本語|にほんご}を{勉強|べんきょう}します。|Có. Tôi học tiếng Nhật.
+
+Q|{食堂|しょくどう}はどこにありますか。|Nhà ăn ở đâu?
+A|{二階|にかい}にあります。|Ở tầng hai.
+
+Q|ATMはどこにありますか。|Máy ATM ở đâu?
+A|{銀行|ぎんこう}の{中|なか}にあります。|Ở trong ngân hàng.
+
+Q|あなたのロッカーの{中|なか}に{薬|くすり}がありますか。|Trong tủ cá nhân của bạn có thuốc không?
+A|いいえ、ありません。|Không, không có.
+
+Q|センターの{近|ちか}くに{美味|おい}しいレストランがありますか。|Gần trung tâm có nhà hàng ngon không?
+A|はい、あります。|Vâng, có.
+
+Q|{犬|いぬ}はどこにいますか。|Con chó ở đâu?
+A|{木|き}の{下|した}にいます。|Ở dưới gốc cây.
+
+Q|トイレはどこにありますか。|Nhà vệ sinh ở đâu?
+A|{階段|かいだん}の{隣|となり}にあります。|Ở cạnh cầu thang.
+
+## 11|Số lượng, số lần, bao lâu
+G|{一|ひと}つ・{二|ふた}つ… / いくつ|Một cái, hai cái… / mấy cái
+G|～{人|にん}・～{台|だい}・～{枚|まい}・～{冊|さつ}・～{匹|ひき}・～{回|かい}|Từ đếm: người, máy móc – xe cộ, vật mỏng, sách vở, con vật nhỏ, số lần
+G|{期間|きかん}に～{回|かい}|Bao nhiêu lần trong (một tuần, một tháng…)
+G|どのくらい|Bao lâu?
+G|～ぐらい|Khoảng…
+
+Q|この{教室|きょうしつ}に{机|つくえ}がいくつありますか。|Trong lớp học này có bao nhiêu cái bàn?
+A|{机|つくえ}が{九|ここの}つあります。|Có chín cái bàn.
+
+Q|{教室|きょうしつ}に{実習生|じっしゅうせい}が{何人|なんにん}いますか。|Trong lớp có bao nhiêu thực tập sinh?
+A|{十人|じゅうにん}います。|Có mười người.
+
+Q|あなたの{家|いえ}にバイクが{何台|なんだい}ありますか。|Nhà bạn có bao nhiêu xe máy?
+A|{二台|にだい}あります。|Có hai chiếc.
+
+Q|{一週間|いっしゅうかん}に{何回|なんかい}{家族|かぞく}に{電話|でんわ}をかけますか。|Một tuần bạn gọi điện cho gia đình mấy lần?
+A|{週|しゅう}に{三回|さんかい}かけます。|Tôi gọi ba lần một tuần.
+
+Q|あなたはどのくらい{日本語|にほんご}を{勉強|べんきょう}しましたか。|Bạn đã học tiếng Nhật bao lâu?
+A|{一年|いちねん}{勉強|べんきょう}しました。|Tôi đã học một năm.
+
+Q|ベトナムから{日本|にほん}まで{飛行機|ひこうき}でどのくらいかかりますか。|Từ Việt Nam đến Nhật bằng máy bay mất bao lâu?
+A|{五時間|ごじかん}ぐらいかかります。|Mất khoảng năm tiếng.
+
+Q|{第|だい}1センターに{外国人|がいこくじん}の{先生|せんせい}が{何人|なんにん}いますか。|Ở Trung tâm số 1 có bao nhiêu giáo viên nước ngoài?
+A|{三人|さんにん}います。|Có ba người.
+
+Q|{一日|いちにち}に{何時間|なんじかん}{勉強|べんきょう}しますか。|Một ngày bạn học mấy tiếng?
+A|{二時間|にじかん}{勉強|べんきょう}します。|Tôi học hai tiếng.
+
+Q|{一|いっ}か{月|げつ}に{何回|なんかい}うちへ{帰|かえ}りますか。|Một tháng bạn về nhà mấy lần?
+A|{月|つき}に{二回|にかい}{帰|かえ}ります。|Tôi về hai lần một tháng.
+
+Q|{毎日|まいにち}、{何時間|なんじかん}ぐらい{寝|ね}ますか。|Mỗi ngày bạn ngủ khoảng mấy tiếng?
+A|{七時間|しちじかん}ぐらい{寝|ね}ます。|Tôi ngủ khoảng bảy tiếng.
+
+Q|センターから{家|うち}までバスでどのくらいかかりますか。|Từ trung tâm về nhà bằng xe buýt mất bao lâu?
+A|{三十分|さんじゅっぷん}ぐらいかかります。|Mất khoảng ba mươi phút.
+
+Q|{一週間|いっしゅうかん}に{何日|なんにち}{勉強|べんきょう}しますか。|Một tuần bạn học mấy ngày?
+A|{五日|いつか}{勉強|べんきょう}します。|Tôi học năm ngày.
+
+Q|{日本|にほん}でどのくらい{実習|じっしゅう}しますか。|Bạn thực tập ở Nhật bao lâu?
+A|{三年|さんねん}{実習|じっしゅう}します。|Tôi thực tập ba năm.
+
+Q|{日本|にほん}でどのくらい{働|はたら}きますか。|Bạn làm việc ở Nhật bao lâu?
+A|{五年|ごねん}{働|はたら}きます。|Tôi làm việc năm năm.
+
+Q|{日本|にほん}にどのくらいいますか。|Bạn ở Nhật bao lâu?
+A|{五年|ごねん}います。|Tôi ở Nhật năm năm.
+
+Q|{家|いえ}に{猫|ねこ}が{何匹|なんびき}いますか。|Nhà bạn có bao nhiêu con mèo?
+A|{二匹|にひき}います。|Có hai con.
+
+Q|あなたの{辞書|じしょ}は{何冊|なんさつ}ありますか。|Bạn có bao nhiêu quyển từ điển?
+A|{三冊|さんさつ}あります。|Có ba quyển.
+
+Q|フンさんのワイシャツは{何枚|なんまい}ありますか。|Bạn Hùng có bao nhiêu chiếc áo sơ mi?
+A|{六枚|ろくまい}あります。|Có sáu chiếc.
+
+Q|50{円|えん}{切手|きって}を2{枚|まい}と120{円|えん}{葉書|はがき}を5{枚|まい}{買|か}いました。{全部|ぜんぶ}でいくらですか。|Tôi mua 2 tem 50 yên và 5 bưu thiếp 120 yên. Tổng cộng bao nhiêu tiền?
+A|{700円|ななひゃくえん}です。|Là 700 yên.
+
+Q|82{円|えん}の{切手|きって}を10{枚|まい}{買|か}いました。{全部|ぜんぶ}でいくらですか。|Tôi mua 10 tem 82 yên. Tổng cộng bao nhiêu tiền?
+A|{820円|はっぴゃくにじゅうえん}です。|Là 820 yên.
+
+Q|{教室|きょうしつ}に{女|おんな}の{人|ひと}が6{人|にん}います。{男|おとこ}の{人|ひと}が5{人|にん}います。{全部|ぜんぶ}で{何人|なんにん}ですか。|Trong lớp có 6 nữ và 5 nam. Tổng cộng có bao nhiêu người?
+A|{十一人|じゅういちにん}です。|Có mười một người.
+
+## 12|Quá khứ của tính từ, so sánh hơn – nhất
+G|Nでした / Aかったです / Aなでした|Quá khứ khẳng định của danh từ, tính từ い, tính từ な
+G|N1はN2より～|N1… hơn N2
+G|N1とN2とどちらが～か → ～のほうが|N1 và N2, bên nào… hơn? → … hơn
+G|N({範囲|はんい})で{何|なに} / どこ / {誰|だれ} / いつが{一番|いちばん}～か|Trong…, cái gì / ở đâu / ai / khi nào… nhất?
+G|どうでしたか|(Đã) thế nào?
+
+Q|{昨日|きのう}、{雨|あめ}でしたか。|Hôm qua trời có mưa không?
+A|はい、{雨|あめ}でした。|Vâng, trời đã mưa.
+
+Q|{昨日|きのう}、{天気|てんき}は{良|よ}かったですか。|Hôm qua thời tiết có đẹp không?
+A|はい、{良|よ}かったです。|Vâng, thời tiết đẹp.
+
+Q|ベトナムでいつが{一番|いちばん}{寒|さむ}いですか。|Ở Việt Nam, khi nào lạnh nhất?
+A|{一月|いちがつ}が{一番|いちばん}{寒|さむ}いです。|Tháng một lạnh nhất.
+
+Q|ベトナムでいつが{一番|いちばん}{暑|あつ}いですか。|Ở Việt Nam, khi nào nóng nhất?
+A|{五月|ごがつ}が{一番|いちばん}{暑|あつ}いです。|Tháng năm nóng nhất.
+
+Q|ベトナムでどこが{一番|いちばん}{有名|ゆうめい}ですか。|Ở Việt Nam, nơi nào nổi tiếng nhất?
+A|ハロン{湾|わん}が{一番|いちばん}{有名|ゆうめい}です。|Vịnh Hạ Long nổi tiếng nhất.
+
+Q|{日本語|にほんご}で{何|なに}が{一番|いちばん}{難|むずか}しいですか。|Trong tiếng Nhật, phần nào khó nhất?
+A|{漢字|かんじ}が{一番|いちばん}{難|むずか}しいです。|Chữ Hán khó nhất.
+
+Q|クラスで{誰|だれ}が{一番|いちばん}{日本語|にほんご}が{上手|じょうず}ですか。|Trong lớp, ai giỏi tiếng Nhật nhất?
+A|ランさんが{一番|いちばん}{上手|じょうず}です。|Bạn Lan giỏi nhất.
+
+Q|スポーツで{何|なに}が{一番|いちばん}{上手|じょうず}ですか。|Bạn giỏi môn thể thao nào nhất?
+A|バドミントンが{一番|いちばん}{上手|じょうず}です。|Tôi giỏi cầu lông nhất.
+N|Khi nói về chính mình, nên dùng {一番|いちばん}{得意|とくい}です.
+
+Q|ベトナムの{料理|りょうり}で{何|なに}が{一番|いちばん}{美味|おい}しいですか。|Trong các món Việt Nam, món nào ngon nhất?
+A|フォーが{一番|いちばん}{美味|おい}しいです。|Phở ngon nhất.
+
+Q|アメリカと{日本|にほん}とどちらが{大|おお}きいですか。|Mỹ và Nhật, nước nào lớn hơn?
+A|アメリカのほうが{大|おお}きいです。|Mỹ lớn hơn.
+N|Tài liệu để trống câu trả lời này, JP-T viết thêm.
+
+Q|{会話|かいわ}のテストは{簡単|かんたん}ですか。|Bài kiểm tra hội thoại có dễ không?
+A|はい、{簡単|かんたん}です。|Vâng, bài kiểm tra dễ.
+
+Q|ハノイはホーチミンより{人|ひと}が{多|おお}いですか。|Hà Nội có đông người hơn Thành phố Hồ Chí Minh không?
+A|いいえ、ホーチミンのほうが{人|ひと}が{多|おお}いです。|Không, Thành phố Hồ Chí Minh đông người hơn.
+
+Q|ノイバイ{空港|くうこう}までタクシーとバスとどちらが{速|はや}いですか。|Đến sân bay Nội Bài, taxi và xe buýt, phương tiện nào nhanh hơn?
+A|タクシーのほうが{速|はや}いです。|Taxi nhanh hơn.
+N|Tài liệu viết {早|はや}い (sớm); nói về tốc độ thì viết {速|はや}い.
+
+Q|{一年|いちねん}でいつが{一番|いちばん}{好|す}きですか。|Trong một năm, bạn thích mùa nào nhất?
+A|{春|はる}が{一番|いちばん}{好|す}きです。|Tôi thích mùa xuân nhất.
+
+Q|クラスで{誰|だれ}が{一番|いちばん}{若|わか}いですか。|Trong lớp, ai trẻ nhất?
+A|リンさんが{一番|いちばん}{若|わか}いです。|Bạn Linh trẻ nhất.
+
+Q|{昨日|きのう}のテストは{難|むずか}しかったですか。|Bài kiểm tra hôm qua có khó không?
+A|はい、{難|むずか}しかったです。|Vâng, bài kiểm tra khó.
+
+Q|{日本|にほん}はベトナムより{寒|さむ}いですか。|Nhật Bản có lạnh hơn Việt Nam không?
+A|はい、{日本|にほん}のほうが{寒|さむ}いです。|Vâng, Nhật Bản lạnh hơn.
+
+Q|{日本|にほん}で{富士山|ふじさん}が{一番|いちばん}{綺麗|きれい}な{山|やま}ですか。|Ở Nhật, núi Phú Sĩ có phải là ngọn núi đẹp nhất không?
+A|はい、{富士山|ふじさん}が{一番|いちばん}{綺麗|きれい}です。|Vâng, núi Phú Sĩ đẹp nhất.
+
+Q|{健康|けんこう}とお{金|かね}とどちらが{大切|たいせつ}ですか。|Sức khỏe và tiền bạc, điều nào quan trọng hơn?
+A|{健康|けんこう}のほうが{大切|たいせつ}です。|Sức khỏe quan trọng hơn.
+
+Q|{先週|せんしゅう}のパーティーはどうでしたか。|Buổi tiệc tuần trước thế nào?
+A|とても{楽|たの}しかったです。|Buổi tiệc rất vui.
+
+## 13|Muốn có, muốn làm, đi để làm gì
+G|Nが{欲|ほ}しいです|Muốn có N
+G|Vたいです|Muốn làm…
+G|N({場所|ばしょ})へ V~~ます~~ / N に{行|い}きます・{来|き}ます|Đi / đến đâu để làm gì
+G|どこか|Đâu đó (どこかへ{行|い}きますか: có đi đâu không?)
+G|～ごろ|Khoảng (mấy giờ)
+
+Q|あなたは{今|いま}{何|なに}が{一番|いちばん}{欲|ほ}しいですか。|Bây giờ bạn muốn có thứ gì nhất?
+A|{新|あたら}しいパソコンが{一番|いちばん}{欲|ほ}しいです。|Tôi muốn nhất là một chiếc máy tính mới.
+
+Q|どんな{車|くるま}が{欲|ほ}しいですか。|Bạn muốn chiếc xe như thế nào?
+A|{小|ちい}さい{車|くるま}が{欲|ほ}しいです。|Tôi muốn một chiếc xe nhỏ.
+
+Q|お{金|かね}がたくさんあります。{何|なに}をしたいですか。|Nếu có nhiều tiền, bạn muốn làm gì?
+A|{世界|せかい}を{旅行|りょこう}したいです。|Tôi muốn đi du lịch vòng quanh thế giới.
+
+Q|{日本|にほん}でどこへ{遊|あそ}びに{行|い}きたいですか。|Ở Nhật, bạn muốn đi chơi ở đâu?
+A|{京都|きょうと}へ{遊|あそ}びに{行|い}きたいです。|Tôi muốn đi chơi ở Kyoto.
+
+Q|{今|いま}{誰|だれ}に{一番|いちばん}{会|あ}いたいですか。|Bây giờ bạn muốn gặp ai nhất?
+A|{家族|かぞく}に{一番|いちばん}{会|あ}いたいです。|Tôi muốn gặp gia đình nhất.
+
+Q|{今日|きょう}は{何時|なんじ}ごろスポーツの{練習|れんしゅう}がありますか。|Hôm nay khoảng mấy giờ có buổi luyện tập thể thao?
+A|{午後|ごご}{六時|ろくじ}ごろあります。|Khoảng sáu giờ chiều.
+
+Q|{週末|しゅうまつ}どこかへ{行|い}きますか。|Cuối tuần bạn có đi đâu không?
+A|はい、{公園|こうえん}へ{行|い}きます。|Có, tôi đi công viên.
+
+Q|{日本|にほん}へ{何|なに}をしに{行|い}きますか。|Bạn đi Nhật để làm gì?
+A|{日本語|にほんご}を{勉強|べんきょう}しに{行|い}きます。|Tôi đi để học tiếng Nhật.
+
+Q|{日本|にほん}でお{金|かね}があります。{何|なに}をしたいですか。|Nếu có tiền ở Nhật, bạn muốn làm gì?
+A|{新|あたら}しいカメラを{買|か}いたいです。|Tôi muốn mua một chiếc máy ảnh mới.
+
+Q|お{母|かあ}さんの{誕生日|たんじょうび}に{何|なに}をあげたいですか。|Bạn muốn tặng gì vào sinh nhật mẹ?
+A|{花|はな}をあげたいです。|Tôi muốn tặng hoa.
+
+Q|あなたは{今日|きょう}、{疲|つか}れました。{何|なに}をしたいですか。|Hôm nay bạn mệt. Bạn muốn làm gì?
+A|ゆっくり{休|やす}みたいです。|Tôi muốn nghỉ ngơi thong thả.
+
+Q|{日本料理|にほんりょうり}で{何|なに}を{食|た}べたいですか。|Trong các món Nhật, bạn muốn ăn món gì?
+A|てんぷらを{食|た}べたいです。|Tôi muốn ăn tempura.
+
+Q|{将来|しょうらい}どんな{人|ひと}と{結婚|けっこん}したいですか。|Trong tương lai bạn muốn kết hôn với người thế nào?
+A|{親切|しんせつ}な{人|ひと}と{結婚|けっこん}したいです。|Tôi muốn kết hôn với người tốt bụng.
+
+Q|どんな{友達|ともだち}が{欲|ほ}しいですか。|Bạn muốn có người bạn như thế nào?
+A|{明|あか}るい{友達|ともだち}が{欲|ほ}しいです。|Tôi muốn có người bạn vui vẻ.
+
+Q|ベトナムでどこへ{旅行|りょこう}に{行|い}きたいですか。|Ở Việt Nam, bạn muốn đi du lịch ở đâu?
+A|ダラットへ{旅行|りょこう}に{行|い}きたいです。|Tôi muốn đi du lịch Đà Lạt.
+
+Q|{日本|にほん}で{休|やす}みの{日|ひ}、{何|なに}をしたいですか。|Vào ngày nghỉ ở Nhật, bạn muốn làm gì?
+A|{温泉|おんせん}へ{行|い}きたいです。|Tôi muốn đi suối nước nóng.
+
+Q|{仕事中|しごとちゅう}、{日本人|にほんじん}の{言葉|ことば}が{分|わ}かりません。どうしますか。|Trong lúc làm việc, bạn không hiểu lời người Nhật. Bạn làm gì?
+A|{日本人|にほんじん}に{聞|き}きます。|Tôi hỏi người Nhật.
+
+Q|{毎日|まいにち}、{誰|だれ}とスポーツをしますか。{一人|ひとり}でしますか。|Mỗi ngày bạn chơi thể thao với ai? Bạn chơi một mình à?
+A|{友達|ともだち}とします。|Tôi chơi với bạn.
+
+Q|{第|だい}1センターに{何|なに}をしに{来|き}ましたか。|Bạn đến Trung tâm số 1 để làm gì?
+A|{日本語|にほんご}を{勉強|べんきょう}しに{来|き}ました。|Tôi đến để học tiếng Nhật.
+
+Q|センターの{庭|にわ}でどんな{運動|うんどう}をしますか。|Bạn tập môn vận động nào ở sân trung tâm?
+A|サッカーをします。|Tôi chơi bóng đá.
+
+## 14|Nhờ vả, đang làm, đề nghị giúp
+G|Vてください|Hãy làm…, làm ơn…
+G|Vています|Đang làm…; làm đều đặn
+G|Vましょうか|Để tôi làm… nhé?
+G|V + {方|かた}|Cách làm… ({読|よ}み{方|かた}: cách đọc)
+G|まず、～。{次|つぎ}に、～|Trước tiên… Tiếp theo…
+
+Q|すみません、この{漢字|かんじ}の{読|よ}み{方|かた}を{教|おし}えてください。|Xin lỗi, hãy chỉ cho tôi cách đọc chữ Hán này.
+A|はい、「{休|やす}み」と{読|よ}みます。|Vâng, đọc là やすみ.
+
+Q|すみませんが、そのネームカードを{見|み}せてください。|Xin lỗi, hãy cho tôi xem thẻ tên đó.
+A|はい、どうぞ。|Vâng, xin mời.
+
+Q|{右手|みぎて}をまっすぐ{上|あ}げてください。|Hãy giơ thẳng tay phải lên.
+A|はい、{分|わ}かりました。|Vâng, tôi hiểu rồi.
+
+Q|あなたは{今|いま}、{何|なに}をしていますか。|Bây giờ bạn đang làm gì?
+A|{日本語|にほんご}を{勉強|べんきょう}しています。|Tôi đang học tiếng Nhật.
+
+Q|ここにあなたの{名前|なまえ}をカタカナで{書|か}いてください。|Hãy viết tên của bạn bằng Katakana vào đây.
+A|はい、{書|か}きます。|Vâng, tôi sẽ viết.
+
+Q|{少|すこ}し{口|くち}を{開|あ}けてください。|Hãy mở miệng một chút.
+A|はい、{分|わ}かりました。|Vâng, tôi hiểu rồi.
+
+Q|{昨日|きのう}、{何|なに}を{勉強|べんきょう}しましたか。{二|ふた}つ{言|い}ってください。|Hôm qua bạn đã học gì? Hãy nói hai nội dung.
+A|{漢字|かんじ}と{文法|ぶんぽう}を{勉強|べんきょう}しました。|Tôi đã học Kanji và ngữ pháp.
+
+Q|{仕事中|しごとちゅう}、お{腹|なか}が{痛|いた}いです。{誰|だれ}に{連絡|れんらく}しますか。|Trong lúc làm việc, bạn bị đau bụng. Bạn liên lạc với ai?
+A|{会社|かいしゃ}の{人|ひと}に{連絡|れんらく}します。|Tôi liên lạc với người trong công ty.
+
+Q|ご{両親|りょうしん}は{何|なに}をしていますか。|Bố mẹ bạn đang làm gì?
+A|{父|ちち}は{働|はたら}いています。{母|はは}は{料理|りょうり}をしています。|Bố tôi đang làm việc. Mẹ tôi đang nấu ăn.
+
+Q|{毎日|まいにち}、タンさんは5Sをしていますか。|Mỗi ngày anh Tân có thực hiện 5S không?
+A|はい、{毎日|まいにち}しています。|Vâng, ngày nào anh ấy cũng thực hiện.
+
+Q|{春巻|はるま}きの{作|つく}り{方|かた}を{教|おし}えてください。|Hãy chỉ cho tôi cách làm chả giò.
+A|まず、{野菜|やさい}を{切|き}ってください。{次|つぎ}に、{皮|かわ}で{巻|ま}いてください。|Trước tiên, hãy cắt rau. Tiếp theo, hãy cuốn bằng bánh tráng.
+
+Q|もう{少|すこ}しゆっくり{話|はな}してください。|Hãy nói chậm hơn một chút.
+A|はい、ゆっくり{話|はな}します。|Vâng, tôi sẽ nói chậm.
+
+Q|{暑|あつ}いですね。{窓|まど}を{開|あ}けましょうか。|Nóng nhỉ. Tôi mở cửa sổ nhé?
+A|はい、お{願|ねが}いします。|Vâng, nhờ bạn.
+
+Q|すみません、{水|みず}を{取|と}ってください。|Xin lỗi, hãy lấy giúp tôi nước.
+A|はい、どうぞ。|Vâng, của bạn đây.
+
+Q|{今|いま}、{雨|あめ}が{降|ふ}っていますか。|Bây giờ trời đang mưa phải không?
+A|はい、{降|ふ}っています。|Vâng, trời đang mưa.
+
+Q|どのくらい{日本語|にほんご}を{勉強|べんきょう}していますか。|Bạn học tiếng Nhật khoảng bao lâu mỗi ngày?
+A|{毎日|まいにち}{二時間|にじかん}、{勉強|べんきょう}しています。|Mỗi ngày tôi học hai tiếng.
+
+Q|{今|いま}、アインさんはたばこを{吸|す}っていますか。|Bây giờ Ain đang hút thuốc phải không?
+A|いいえ、{吸|す}っていません。|Không, không hút.
+
+Q|{左手|ひだりて}を{出|だ}してください。|Hãy đưa tay trái ra.
+A|はい、{分|わ}かりました。|Vâng, tôi hiểu rồi.
+
+Q|{毎朝|まいあさ}、{教室|きょうしつ}を{掃除|そうじ}していますか。|Mỗi sáng bạn có quét dọn lớp học không?
+A|はい、{掃除|そうじ}しています。|Vâng, sáng nào tôi cũng quét dọn.
+
+Q|{今|いま}、{第何課|だいなんか}まで{勉強|べんきょう}していますか。|Bây giờ bạn đã học đến bài bao nhiêu?
+A|{今|いま}、{第|だい}14{課|か}まで{勉強|べんきょう}しています。|Bây giờ tôi đã học đến Bài 14.
+
+## 15|Xin phép, cấm đoán, trạng thái
+G|Vてもいいですか|Tôi làm… có được không?
+G|Vてはいけません|Không được làm…
+G|Vています|Trạng thái đang kéo dài, nghề nghiệp ({結婚|けっこん}しています, {持|も}っています, {働|はたら}いています)
+G|{知|し}っていますか → {知|し}りません|Có biết không? → Không biết (không nói {知|し}っていません)
+
+Q|{教室|きょうしつ}でたばこを{吸|す}ってもいいですか。|Tôi hút thuốc trong lớp học có được không?
+A|いいえ、{吸|す}ってはいけません。|Không, không được hút.
+
+Q|{日本|にほん}でホンさんの{寮|りょう}に{友達|ともだち}が{遊|あそ}びに{来|き}てもいいですか。|Ở Nhật, bạn bè đến ký túc xá của bạn Hồng chơi có được không?
+A|はい、{来|き}てもいいです。|Vâng, có thể đến.
+
+Q|{仕事中|しごとちゅう}、トイレへ{行|い}ってもいいですか。|Trong lúc làm việc, tôi đi vệ sinh có được không?
+A|はい、{行|い}ってもいいです。|Vâng, bạn có thể đi.
+
+Q|{授業中|じゅぎょうちゅう}、{携帯電話|けいたいでんわ}を{使|つか}ってもいいですか。|Trong giờ học, tôi dùng điện thoại di động có được không?
+A|いいえ、{使|つか}ってはいけません。|Không, không được sử dụng.
+
+Q|{寮|りょう}で{友達|ともだち}の{物|もの}を{使|つか}ってもいいですか。|Ở ký túc xá, tôi dùng đồ của bạn có được không?
+A|いいえ、{使|つか}ってはいけません。|Không, không được tự ý sử dụng.
+
+Q|タン{先生|せんせい}の{電話番号|でんわばんごう}を{知|し}っていますか。|Bạn có biết số điện thoại của thầy Tân không?
+A|いいえ、{知|し}りません。|Không, tôi không biết.
+
+Q|{日本|にほん}で{休|やす}みの{日|ひ}に{何|なに}をしますか。|Vào ngày nghỉ ở Nhật, bạn làm gì?
+A|{友達|ともだち}と{買|か}い{物|もの}をします。|Tôi đi mua sắm cùng bạn.
+
+Q|サムスンは{何|なに}を{作|つく}っていますか。|Samsung đang sản xuất gì?
+A|{携帯電話|けいたいでんわ}を{作|つく}っています。|Hãng đang sản xuất điện thoại di động.
+
+Q|トウ{先生|せんせい}は{今|いま}、{事務所|じむしょ}で{何|なに}をしていますか。|Bây giờ thầy Tô đang làm gì ở văn phòng?
+A|{電話|でんわ}をかけています。|Thầy đang gọi điện thoại.
+
+Q|{眠|ねむ}いですから、ちょっと{顔|かお}を{洗|あら}ってもいいですか。|Vì buồn ngủ nên tôi rửa mặt một chút có được không?
+A|はい、{洗|あら}ってもいいです。|Vâng, bạn có thể rửa.
+
+Q|ここで{遊|あそ}んではいけませんか。|Ở đây không được chơi phải không?
+A|はい、{遊|あそ}んではいけません。{危|あぶ}ないですから。|Đúng vậy, không được chơi vì nguy hiểm.
+
+Q|センターのどこでたばこを{吸|す}ってもいいですか。|Ở trung tâm, có thể hút thuốc ở đâu?
+A|{外|そと}の{喫煙所|きつえんじょ}で{吸|す}ってもいいです。|Có thể hút tại khu hút thuốc bên ngoài.
+
+Q|{教室|きょうしつ}で{喧嘩|けんか}してもいいですか。|Cãi nhau trong lớp học có được không?
+A|いいえ、{喧嘩|けんか}してはいけません。|Không, không được cãi nhau.
+
+Q|{子供|こども}はお{酒|さけ}を{飲|の}んでもいいですか。|Trẻ em uống rượu có được không?
+A|いいえ、{飲|の}んではいけません。|Không, trẻ em không được uống.
+
+Q|{日本|にほん}で{恋人|こいびと}ができました。{寮|りょう}に{遊|あそ}びに{来|き}てもいいですか。|Tôi có người yêu ở Nhật. Người ấy đến chơi ký túc xá có được không?
+A|はい、{来|き}てもいいです。|Vâng, người ấy có thể đến.
+
+Q|ベトナムで、お{酒|さけ}を{飲|の}んでから、{運転|うんてん}してもいいですか。|Ở Việt Nam, sau khi uống rượu có được lái xe không?
+A|いいえ、{運転|うんてん}してはいけません。|Không, không được lái xe.
+
+Q|{子供|こども}はたばこを{吸|す}ってはいけません。どうしてですか。|Trẻ em không được hút thuốc. Tại sao?
+A|{体|からだ}に{悪|わる}いですから。|Vì có hại cho cơ thể.
+
+Q|{日本|にほん}のパソコンを{持|も}っていますか。|Bạn có máy tính của Nhật không?
+A|はい、{持|も}っています。|Vâng, tôi có.
+
+Q|あなたは{結婚|けっこん}していますか。|Bạn đã kết hôn chưa?
+A|いいえ、{結婚|けっこん}していません。|Chưa, tôi chưa kết hôn.
+
+Q|{佐藤|さとう}さんのお{父|とう}さんはどんな{仕事|しごと}をしていますか。|Bố của anh Satō đang làm công việc gì?
+A|{銀行|ぎんこう}で{働|はたら}いています。|Ông ấy đang làm việc tại ngân hàng.
+
+## 16|Nối câu, sau khi làm, tính cách
+G|Vて、Vて、～|Làm… rồi làm… (theo thứ tự)
+G|Aくて、～ / Aなで、～|Vừa… vừa… (nối tính từ)
+G|Vてから、～|Sau khi làm…
+G|どうやって{行|い}きますか|Đi bằng cách nào?
+G|どんな{人|ひと}ですか|Là người như thế nào?
+
+Q|タン{先生|せんせい}はどんな{人|ひと}ですか。|Thầy Tân là người như thế nào?
+A|{親切|しんせつ}で、やさしい{人|ひと}です。|Thầy là người tốt bụng và hiền.
+
+Q|あなたの{故郷|ふるさと}までどうやって{行|い}きますか。|Bạn đi về quê bằng cách nào?
+A|バスで{駅|えき}まで{行|い}って、そこからタクシーに{乗|の}ります。|Tôi đi xe buýt đến ga rồi từ đó đi taxi.
+
+Q|3{年後|ねんご}、ベトナムに{帰|かえ}ってから、{何|なに}をしますか。|Ba năm sau, sau khi về Việt Nam bạn sẽ làm gì?
+A|{会社|かいしゃ}で{働|はたら}きます。|Tôi sẽ làm việc tại công ty.
+
+Q|{明日|あした}は{何|なに}をしますか。|Ngày mai bạn sẽ làm gì?
+A|{朝|あさ}、{勉強|べんきょう}して、{午後|ごご}、{買|か}い{物|もの}をします。|Buổi sáng tôi học rồi buổi chiều đi mua sắm.
+
+Q|ベトナムの{料理|りょうり}は{安|やす}いですか。|Món ăn Việt Nam có rẻ không?
+A|はい、{安|やす}くて、おいしいです。|Vâng, vừa rẻ vừa ngon.
+
+Q|{日本|にほん}へ{行|い}ってから、{日本語|にほんご}を{勉強|べんきょう}しますか。|Sau khi đến Nhật, bạn có học tiếng Nhật không?
+A|はい、{毎日|まいにち}{勉強|べんきょう}します。|Vâng, tôi học mỗi ngày.
+
+Q|{勉強|べんきょう}が{終|お}わってから、{何|なに}をしますか。|Sau khi học xong, bạn làm gì?
+A|{音楽|おんがく}を{聞|き}きます。|Tôi nghe nhạc.
+
+Q|{午後|ごご}、{授業|じゅぎょう}が{終|お}わってから、{運動|うんどう}しますか。|Buổi chiều, sau khi tan học bạn có vận động không?
+A|はい、{公園|こうえん}で{運動|うんどう}します。|Vâng, tôi vận động ở công viên.
+
+Q|トウセンター{長|ちょう}は{親切|しんせつ}で、やさしい{人|ひと}ですか。|Giám đốc trung tâm Tô là người tốt bụng và hiền phải không?
+A|はい、{親切|しんせつ}で、やさしい{人|ひと}です。|Vâng, thầy là người tốt bụng và hiền.
+
+Q|{国|くに}へ{帰|かえ}ってから、すぐ{結婚|けっこん}したいですか。|Sau khi về nước, bạn muốn kết hôn ngay không?
+A|いいえ、まず{仕事|しごと}をしたいです。|Không, trước tiên tôi muốn đi làm.
+
+Q|どんな{人|ひと}と{結婚|けっこん}したいですか。|Bạn muốn kết hôn với người như thế nào?
+A|まじめで、やさしい{人|ひと}と{結婚|けっこん}したいです。|Tôi muốn kết hôn với người nghiêm túc và hiền.
+
+Q|{今日|きょう}の{天気|てんき}は{涼|すず}しいですか。|Thời tiết hôm nay có mát không?
+A|はい、{涼|すず}しくて、{気持|きも}ちがいいです。|Vâng, trời mát và dễ chịu.
+
+Q|センターの{料理|りょうり}はおいしくて、{安|やす}いですか。|Món ăn ở trung tâm có ngon và rẻ không?
+A|はい、おいしくて、{安|やす}いです。|Vâng, vừa ngon vừa rẻ.
+
+Q|あなたの{部屋|へや}はどうですか。|Phòng của bạn thế nào?
+A|{広|ひろ}くて、きれいです。|Phòng rộng và sạch đẹp.
+
+Q|あなたの{出身地|しゅっしんち}はどんなところですか。|Quê bạn là nơi như thế nào?
+A|{静|しず}かで、{自然|しぜん}が{多|おお}いところです。|Đó là nơi yên tĩnh và có nhiều thiên nhiên.
+
+Q|どうやって{日本|にほん}へ{行|い}きますか。|Bạn đi Nhật bằng cách nào?
+A|{飛行機|ひこうき}で{行|い}きます。|Tôi đi bằng máy bay.
+
+Q|ここからノイバイ{空港|くうこう}までどうやって{行|い}きますか。|Từ đây đến sân bay Nội Bài đi bằng cách nào?
+A|バスで{行|い}って、{空港|くうこう}の{前|まえ}で{降|お}ります。|Tôi đi xe buýt rồi xuống trước sân bay.
+
+Q|{旅行|りょこう}はどうでしたか。|Chuyến du lịch thế nào?
+A|{楽|たの}しくて、よかったです。|Rất vui và tuyệt.
+
+Q|タム{先生|せんせい}はどんな{人|ひと}ですか。|Thầy Tâm là người như thế nào?
+A|{明|あか}るくて、{親切|しんせつ}な{人|ひと}です。|Thầy là người vui vẻ và tốt bụng.
+
+Q|{日本語|にほんご}の{勉強|べんきょう}はどうですか。|Việc học tiếng Nhật thế nào?
+A|{難|むずか}しいですが、おもしろいです。|Khó nhưng thú vị.
+
+## 17|Phải làm, không cần làm, đừng làm
+G|Vないでください|Xin đừng làm…
+G|Vなければなりません / Vないといけません|Phải làm…
+G|Vなくてもいいです|Không làm… cũng được
+G|～までに / ～まで|Trước (hạn chót) / cho đến
+G|Vないで、～|Không làm… mà…
+
+Q|{今日|きょう}の{夜|よる}、{何|なに}をしなければなりませんか。|Tối nay phải làm gì?
+A|お{風呂|ふろ}に{入|はい}らないで、ゆっくり{休|やす}まなければなりません。|Phải nghỉ ngơi thong thả, không tắm.
+
+Q|{薬|くすり}はいつ{飲|の}まなければなりませんか。|Khi nào phải uống thuốc?
+A|{朝|あさ}だけ{飲|の}まなければなりません。{夜|よる}は{飲|の}まなくてもいいです。|Chỉ phải uống vào buổi sáng. Buổi tối không uống cũng được.
+
+Q|{明日|あした}、{海|うみ}を{見|み}に{行|い}きませんか。|Ngày mai cùng đi ngắm biển nhé?
+A|はい、{行|い}きましょう。|Vâng, cùng đi nhé.
+
+Q|{市役所|しやくしょ}へ{外国人登録|がいこくじんとうろく}に{行|い}かなくてもいいですか。|Không đi đăng ký người nước ngoài ở tòa thị chính có được không?
+A|いいえ、{行|い}かなければなりません。|Không, phải đi.
+
+Q|{日本|にほん}へ{行|い}くまでに、{何|なに}を{準備|じゅんび}しなければなりませんか。|Trước khi đi Nhật phải chuẩn bị gì?
+A|パスポートと{荷物|にもつ}を{準備|じゅんび}しなければなりません。|Phải chuẩn bị hộ chiếu và hành lý.
+
+Q|どうして{日本語|にほんご}を{勉強|べんきょう}しないといけませんか。|Tại sao phải học tiếng Nhật?
+A|{日本|にほん}で{働|はたら}きたいですから。|Vì muốn làm việc ở Nhật.
+
+Q|3{年後|ねんご}、お{金|かね}がたくさんあります。{働|はたら}かなくてもいいですか。|Ba năm sau có nhiều tiền. Không làm việc cũng được chứ?
+A|はい、{働|はたら}かなくてもいいです。|Vâng, không làm việc cũng được.
+
+Q|{日曜日|にちようび}は{何時|なんじ}までにセンターへ{帰|かえ}らなければなりませんか。|Chủ nhật phải về trung tâm trước mấy giờ?
+A|{午後|ごご}{9時|くじ}までに{帰|かえ}らなければなりません。|Phải về trước 9 giờ tối.
+
+Q|{日本|にほん}へ{行|い}ってから、{日本語|にほんご}を{勉強|べんきょう}しなくてもいいですか。|Sau khi sang Nhật, không học tiếng Nhật cũng được chứ?
+A|いいえ、{毎日|まいにち}{勉強|べんきょう}しなければなりません。|Không, mỗi ngày phải học.
+
+Q|{日本|にほん}へ{行|い}きます。{何|なに}を{持|も}って{行|い}かなければなりませんか。|Đi Nhật thì phải mang theo gì?
+A|パスポートと{服|ふく}を{持|も}って{行|い}かなければなりません。|Phải mang hộ chiếu và quần áo.
+
+Q|{毎朝|まいあさ}、{何時|なんじ}までに{教室|きょうしつ}に{来|こ}なければなりませんか。|Mỗi sáng phải đến lớp trước mấy giờ?
+A|8{時半|じはん}までに{来|こ}なければなりません。|Phải đến trước 8 giờ rưỡi.
+
+Q|{何月|なんがつ}までセンターで{勉強|べんきょう}しなければなりませんか。|Phải học ở trung tâm đến tháng mấy?
+A|12{月|がつ}まで{勉強|べんきょう}しなければなりません。|Phải học đến tháng 12.
+
+Q|テストの{紙|かみ}に{名前|なまえ}を{書|か}かなくてもいいですか。|Không viết tên lên giấy kiểm tra có được không?
+A|いいえ、{書|か}かなければなりません。|Không, phải viết.
+
+Q|{日本|にほん}で{仕事|しごと}を{休|やす}みたいです。{誰|だれ}に{電話|でんわ}しなければなりませんか。|Muốn nghỉ làm ở Nhật thì phải gọi điện cho ai?
+A|{会社|かいしゃ}の{人|ひと}に{電話|でんわ}しなければなりません。|Phải gọi cho người của công ty.
+
+Q|{何年間|なんねんかん}、{日本|にほん}で{働|はたら}かなければなりませんか。|Phải làm việc ở Nhật trong bao nhiêu năm?
+A|3{年間|ねんかん}{働|はたら}かなければなりません。|Phải làm việc trong 3 năm.
+
+Q|{毎日|まいにち}、{何|なに}をしなければなりませんか。|Mỗi ngày phải làm gì?
+A|{日本語|にほんご}を{勉強|べんきょう}して、{部屋|へや}を{掃除|そうじ}しなければなりません。|Phải học tiếng Nhật và dọn phòng.
+
+Q|{日本人|にほんじん}の{家|いえ}で、くつを{脱|ぬ}がなくてもいいですか。|Ở nhà người Nhật, không cởi giày cũng được chứ?
+A|いいえ、{脱|ぬ}がなければなりません。|Không, phải cởi giày.
+
+Q|{空港|くうこう}でパスポートを{見|み}せなくてもいいですか。|Ở sân bay, không trình hộ chiếu cũng được chứ?
+A|いいえ、{見|み}せなければなりません。|Không, phải trình hộ chiếu.
+
+Q|ここでたばこを{吸|す}ってもいいですか。|Hút thuốc ở đây có được không?
+A|いいえ、ここで{吸|す}わないでください。|Không, xin đừng hút ở đây.
+
+Q|{何時|なんじ}まで{勉強|べんきょう}しなければなりませんか。|Phải học đến mấy giờ?
+A|{午後|ごご}{9時|くじ}まで{勉強|べんきょう}しなければなりません。|Phải học đến 9 giờ tối.
+
+## 18|Có thể làm, sở thích, trước khi
+G|Nができます / V{辞書形|じしょけい} + ことができます|Có thể (biết, được phép) làm…
+G|{趣味|しゅみ}は～ことです|Sở thích là…
+G|V{辞書形|じしょけい} + {前|まえ}に、～|Trước khi làm…
+G|～までに|Trước, muộn nhất là (mấy giờ)
+G|どのくらい / {何|なん}メートル|Bao lâu / bao nhiêu mét
+
+Q|{工場|こうじょう}で{仕事|しごと}をする{前|まえ}に、{機械|きかい}をチェックしないといけませんか。|Trước khi làm việc ở nhà máy có phải kiểm tra máy không?
+A|はい、{仕事|しごと}をする{前|まえ}に、{機械|きかい}をチェックしなければなりません。|Vâng, trước khi làm việc phải kiểm tra máy.
+
+Q|{日本|にほん}の{会社|かいしゃ}は8{時|じ}からです。{何時|なんじ}までに{会社|かいしゃ}へ{行|い}きますか。|Công ty ở Nhật bắt đầu từ 8 giờ. Bạn đến công ty trước mấy giờ?
+A|{7時|しちじ}{50分|ごじゅっぷん}までに{行|い}きます。|Tôi đến trước 7 giờ 50 phút.
+
+Q|{朝|あさ}{早|はや}く{来|き}ます。{何|なに}をしますか。|Bạn đến sớm vào buổi sáng để làm gì?
+A|{仕事|しごと}をする{前|まえ}に、{機械|きかい}をチェックします。|Trước khi làm việc, tôi kiểm tra máy.
+
+Q|{英語|えいご}を{話|はな}すことができますか。|Bạn có thể nói tiếng Anh không?
+A|はい、{少|すこ}し{話|はな}すことができます。|Vâng, tôi có thể nói một chút.
+
+Q|センターの{庭|にわ}でどんなスポーツをすることができますか。|Có thể chơi môn thể thao nào ở sân của trung tâm?
+A|サッカーやバドミントンをすることができます。|Có thể chơi bóng đá và cầu lông.
+
+Q|ベトナムで{何歳|なんさい}からたばこを{吸|す}うことができますか。|Ở Việt Nam, từ bao nhiêu tuổi có thể hút thuốc?
+A|18{歳|さい}から{吸|す}うことができます。|Có thể hút từ 18 tuổi.
+
+Q|{趣味|しゅみ}は{何|なん}ですか。|Sở thích của bạn là gì?
+A|{音楽|おんがく}を{聞|き}くことです。|Sở thích của tôi là nghe nhạc.
+
+Q|{車|くるま}の{運転|うんてん}ができますか。|Bạn có thể lái ô tô không?
+A|はい、{車|くるま}を{運転|うんてん}することができます。|Vâng, tôi có thể lái ô tô.
+
+Q|{日本語|にほんご}ができますか。|Bạn có biết tiếng Nhật không?
+A|はい、{少|すこ}し{日本語|にほんご}ができます。|Vâng, tôi biết một chút tiếng Nhật.
+
+Q|{漢字|かんじ}を{書|か}くことができますか。|Bạn có thể viết Hán tự không?
+A|はい、100{字|じ}ぐらい{書|か}くことができます。|Vâng, tôi có thể viết khoảng 100 chữ.
+
+Q|どんな{外国語|がいこくご}を{話|はな}すことができますか。|Bạn có thể nói ngoại ngữ nào?
+A|{日本語|にほんご}と{英語|えいご}を{話|はな}すことができます。|Tôi có thể nói tiếng Nhật và tiếng Anh.
+
+Q|ベトナムで{何歳|なんさい}から{運転|うんてん}できますか。|Ở Việt Nam, từ bao nhiêu tuổi có thể lái xe?
+A|18{歳|さい}から{車|くるま}を{運転|うんてん}することができます。|Có thể lái ô tô từ 18 tuổi.
+
+Q|ご{飯|はん}を{食|た}べる{前|まえ}に、{何|なに}をしますか。|Trước khi ăn cơm, bạn làm gì?
+A|{手|て}を{洗|あら}います。|Tôi rửa tay.
+
+Q|{寮|りょう}を{出|で}る{前|まえ}に、{何|なに}をしますか。|Trước khi rời ký túc xá, bạn làm gì?
+A|{窓|まど}を{閉|し}めて、{鍵|かぎ}をかけます。|Tôi đóng cửa sổ và khóa cửa.
+
+Q|{日本料理|にほんりょうり}を{作|つく}ることができますか。|Bạn có thể nấu món Nhật không?
+A|はい、カレーを{作|つく}ることができます。|Vâng, tôi có thể nấu cà ri.
+
+Q|ギターを{弾|ひ}くことができますか。|Bạn có thể chơi đàn ghi-ta không?
+A|はい、{少|すこ}し{弾|ひ}くことができます。|Vâng, tôi có thể chơi một chút.
+
+Q|{寝|ね}る{前|まえ}に、{何|なに}をしますか。|Trước khi ngủ, bạn làm gì?
+A|{本|ほん}を{読|よ}んで、{日本語|にほんご}を{勉強|べんきょう}します。|Tôi đọc sách và học tiếng Nhật.
+
+Q|どのくらい{本|ほん}を{借|か}りることができますか。|Có thể mượn sách trong bao lâu?
+A|2{週間|しゅうかん}{借|か}りることができます。|Có thể mượn trong 2 tuần.
+
+Q|{何|なん}メートルぐらい{泳|およ}ぐことができますか。|Bạn có thể bơi khoảng bao nhiêu mét?
+A|500メートルぐらい{泳|およ}ぐことができます。|Tôi có thể bơi khoảng 500 mét.
+
+Q|カードで{払|はら}うことができますか。|Có thể thanh toán bằng thẻ không?
+A|はい、カードで{払|はら}うことができます。|Vâng, có thể thanh toán bằng thẻ.
+
+## 19|Đã từng, làm cái này cái kia, trở nên
+G|Vたことがあります|Đã từng làm… ({一度|いちど}もVたことがありません: chưa từng lần nào)
+G|Vたり、Vたりします|Lúc thì làm… lúc thì làm…, làm những việc như…
+G|Aくなります / Aなになります / Nになります|Trở nên…, trở thành…
+G|Vたいです|Muốn làm…
+
+Q|{日本料理|にほんりょうり}を{食|た}べたことがありますか。|Bạn đã từng ăn món Nhật chưa?
+A|はい、すしと{天|てん}ぷらを{食|た}べたことがあります。|Vâng, tôi đã từng ăn sushi và tempura.
+
+Q|{相撲|すもう}を{見|み}たことがありますか。|Bạn đã từng xem sumo chưa?
+A|いいえ、{一度|いちど}も{見|み}たことがありません。|Chưa, tôi chưa từng xem lần nào.
+
+Q|{人|ひと}を{好|す}きになったことがありますか。|Bạn đã từng thích một người chưa?
+A|はい、{人|ひと}を{好|す}きになったことがあります。|Vâng, tôi đã từng thích một người.
+
+Q|{日本|にほん}へ{行|い}ったことがありますか。|Bạn đã từng đi Nhật chưa?
+A|はい、{東京|とうきょう}へ{行|い}ったことがあります。|Vâng, tôi đã từng đến Tokyo.
+
+Q|カラオケへ{行|い}ったことがありますか。|Bạn đã từng đi karaoke chưa?
+A|はい、{友達|ともだち}とカラオケへ{行|い}ったことがあります。|Vâng, tôi đã từng đi karaoke với bạn.
+
+Q|{日本料理|にほんりょうり}を{作|つく}ったことがありますか。|Bạn đã từng nấu món Nhật chưa?
+A|はい、お{好|この}み{焼|や}きを{作|つく}ったことがあります。|Vâng, tôi đã từng làm bánh xèo Nhật.
+
+Q|{日本|にほん}で{何|なに}をしたいですか。|Bạn muốn làm gì ở Nhật?
+A|{富士山|ふじさん}に{登|のぼ}ったり、{京都|きょうと}を{見物|けんぶつ}したりしたいです。|Tôi muốn leo núi Phú Sĩ và tham quan Kyoto.
+
+Q|ベトナムでどこへ{旅行|りょこう}に{行|い}ったことがありますか。|Ở Việt Nam, bạn đã từng du lịch đâu?
+A|ダラットとハロン{湾|わん}へ{行|い}ったことがあります。|Tôi đã từng đi Đà Lạt và vịnh Hạ Long.
+
+Q|{日本|にほん}の{社長|しゃちょう}に{会|あ}ったことがありますか。|Bạn đã từng gặp giám đốc người Nhật chưa?
+A|いいえ、まだ{会|あ}ったことがありません。|Chưa, tôi chưa từng gặp.
+
+Q|ハロン{湾|わん}へ{行|い}ったことがありますか。|Bạn đã từng đi vịnh Hạ Long chưa?
+A|はい、{去年|きょねん}{行|い}きました。|Rồi, năm ngoái tôi đã đi.
+N|Tài liệu viết {去年|きょねん}{行|い}ったことがあります. ～たことがあります nói về kinh nghiệm nên thường không đi với mốc thời gian gần, cụ thể; có {去年|きょねん} thì dùng {行|い}きました.
+
+Q|{飛行機|ひこうき}に{乗|の}ったことがありますか。|Bạn đã từng đi máy bay chưa?
+A|はい、{何回|なんかい}も{乗|の}ったことがあります。|Vâng, tôi đã đi nhiều lần.
+
+Q|ダイエットをしたことがありますか。|Bạn đã từng ăn kiêng chưa?
+A|はい、{一度|いちど}したことがあります。|Vâng, tôi đã từng ăn kiêng một lần.
+
+Q|お{酒|さけ}を{飲|の}んだことがありますか。|Bạn đã từng uống rượu chưa?
+A|いいえ、{一度|いちど}も{飲|の}んだことがありません。|Chưa, tôi chưa từng uống lần nào.
+
+Q|ベトナムで{働|はたら}いたことがありますか。|Bạn đã từng làm việc ở Việt Nam chưa?
+A|はい、3{年間|ねんかん}{働|はたら}いたことがあります。|Vâng, tôi đã từng làm việc trong 3 năm.
+
+Q|あなたの{社長|しゃちょう}はベトナムに{来|き}ましたか。|Giám đốc của bạn đã đến Việt Nam chưa?
+A|いいえ、まだ{来|き}たことがありません。|Chưa, ông ấy chưa từng đến.
+
+Q|ベトナムに{帰|かえ}ってから、{日本語|にほんご}の{先生|せんせい}になりたいですか。|Sau khi về Việt Nam, bạn muốn trở thành giáo viên tiếng Nhật không?
+A|はい、{日本語|にほんご}の{先生|せんせい}になりたいです。|Vâng, tôi muốn trở thành giáo viên tiếng Nhật.
+
+Q|{授業|じゅぎょう}が{終|お}わってから、{何|なに}をしますか。|Sau khi tan học, bạn làm gì?
+A|{家|いえ}へ{帰|かえ}って、ご{飯|はん}を{食|た}べたり、テレビを{見|み}たりします。|Tôi về nhà, ăn cơm và xem tivi.
+
+Q|{次|つぎ}の{誕生日|たんじょうび}で{何歳|なんさい}になりますか。|Đến sinh nhật tới bạn sẽ bao nhiêu tuổi?
+A|25{歳|さい}になります。|Tôi sẽ tròn 25 tuổi.
+
+Q|{日本語|にほんご}が{上手|じょうず}になりたいですか。|Bạn có muốn giỏi tiếng Nhật không?
+A|はい、{上手|じょうず}になりたいです。{毎日|まいにち}{勉強|べんきょう}します。|Vâng, tôi muốn giỏi hơn. Tôi học mỗi ngày.
+
+Q|{服|ふく}が{安|やす}くなりました。{買|か}いたいですか。|Quần áo đã rẻ hơn. Bạn có muốn mua không?
+A|はい、{安|やす}くなりましたから、{買|か}いたいです。|Vâng, vì đã rẻ hơn nên tôi muốn mua.
+
+## 20|Thể thường: nói chuyện với bạn bè
+G|Vます → Vる / Vません → Vない|Hiện tại, tương lai: làm / không làm
+G|Vました → Vた / Vませんでした → Vなかった|Quá khứ: đã làm / đã không làm
+G|N・Aなです → だ / でした → だった|Danh từ, tính từ な ở thể thường
+G|{普通形|ふつうけい} + から|Vì…
+G|うん / ううん|Ừ / không (thân mật)
+
+Q|5Sを{知|し}っている？|Bạn có biết 5S không?
+A|うん、{知|し}っているよ。|Ừ, mình biết.
+
+Q|{毎日|まいにち}、{何時|なんじ}から5Sをする？|Hằng ngày bạn làm 5S từ mấy giờ?
+A|8{時|じ}からするよ。|Mình làm từ 8 giờ.
+
+Q|{出身地|しゅっしんち}はどこ？|Quê bạn ở đâu?
+A|ダナンだよ。|Quê mình ở Đà Nẵng.
+
+Q|どうして{日本|にほん}へ{行|い}く？|Tại sao bạn đi Nhật?
+A|{日本語|にほんご}を{勉強|べんきょう}したいから。|Vì mình muốn học tiếng Nhật.
+
+Q|{日本|にほん}のどこで{働|はたら}く？|Bạn làm việc ở đâu tại Nhật?
+A|{大阪|おおさか}の{会社|かいしゃ}で{働|はたら}くよ。|Mình sẽ làm việc tại một công ty ở Osaka.
+
+Q|あなたの{専門|せんもん}は{何|なに}？|Chuyên môn của bạn là gì?
+A|コンピューターだよ。|Chuyên môn của mình là máy tính.
+
+Q|{日本|にほん}で3{年間|ねんかん}、お{金|かね}をいくら{貯|た}めたい？|Trong 3 năm ở Nhật, bạn muốn tiết kiệm bao nhiêu tiền?
+A|300{万円|まんえん}ぐらい{貯|た}めたい。|Mình muốn tiết kiệm khoảng 3 triệu yên.
+
+Q|ベトナムでどんな{仕事|しごと}をしていた？|Trước đây bạn đã làm công việc gì ở Việt Nam?
+A|{日本語|にほんご}を{教|おし}えていたよ。|Mình đã dạy tiếng Nhật.
+
+Q|ABCに{入|はい}る{前|まえ}、{学生|がくせい}だった？|Trước khi vào công ty ABC, bạn là sinh viên à?
+A|うん、{大学生|だいがくせい}だったよ。|Ừ, mình từng là sinh viên đại học.
+
+Q|{夢|ゆめ}は{何|なに}？|Ước mơ của bạn là gì?
+A|{日本語|にほんご}の{先生|せんせい}になることだよ。|Ước mơ của mình là trở thành giáo viên tiếng Nhật.
+
+Q|{兄弟|きょうだい}は{何人|なんにん}？|Bạn có mấy anh chị em?
+A|{二人|ふたり}だよ。|Mình có hai anh chị em.
+
+Q|{日本語|にほんご}を{聞|き}くのは{難|むずか}しい？|Nghe tiếng Nhật có khó không?
+N|Tài liệu viết {聞|き}くのが; hỏi nhận xét về một việc thì dùng ～のは, như trong câu trả lời.
+A|うん、{速|はや}い{日本語|にほんご}を{聞|き}くのは{難|むずか}しいよ。|Ừ, nghe tiếng Nhật nhanh thì khó.
+
+Q|ベトナムで{有名|ゆうめい}なところはどこ？|Nơi nào nổi tiếng ở Việt Nam?
+A|ハロン{湾|わん}だよ。|Vịnh Hạ Long.
+
+Q|コーヒー、{飲|の}まない？|Bạn uống cà phê nhé?
+A|うん、{飲|の}むよ。|Ừ, mình uống.
+
+Q|{明日|あした}、{暇|ひま}？|Ngày mai bạn rảnh không?
+A|ううん、{暇|ひま}じゃない。{日本語|にほんご}を{勉強|べんきょう}する。|Không, mình không rảnh. Mình sẽ học tiếng Nhật.
+
+## 20.2|Thể thường (phần 2): rủ rê, cảm tưởng
+G|Vない？|Cùng làm… không? (rủ thân mật)
+G|Aい → ～かった / ～くなかった|Tính từ い ở quá khứ: đã… / đã không…
+G|～けど、～|…nhưng… (thân mật, thay cho ～が)
+G|AとBとどっちが～？ → ～のほうが|A và B, cái nào… hơn? → … hơn
+G|Vて！|Làm… đi! (nhờ thân mật, bỏ ください)
+
+Q|{日曜日|にちようび}、どこか{行|い}く？|Chủ nhật bạn có đi đâu không?
+A|うん、{友達|ともだち}と{公園|こうえん}へ{行|い}くよ。|Có, mình sẽ đi công viên cùng bạn.
+
+Q|{今朝|けさ}、{頭|あたま}が{痛|いた}かった？|Sáng nay bạn bị đau đầu à?
+A|ううん、{痛|いた}くなかったよ。|Không, mình không bị đau.
+
+Q|{今日|きょう}のテストは{難|むずか}しかった？|Bài kiểm tra hôm nay có khó không?
+A|うん、ちょっと{難|むずか}しかったよ。|Có, hơi khó một chút.
+
+Q|{日本語|にほんご}、{面白|おもしろ}い？|Tiếng Nhật có thú vị không?
+A|うん、とても{面白|おもしろ}いよ。|Có, rất thú vị.
+
+Q|{相撲|すもう}のチケットがあるけど、{一緒|いっしょ}に{行|い}かない？|Mình có vé xem sumo, bạn đi cùng không?
+A|いいね。うん、{一緒|いっしょ}に{行|い}くよ。|Hay đấy. Ừ, mình đi cùng.
+
+Q|{犬|いぬ}と{猫|ねこ}とどっちが{好|す}き？|Bạn thích chó hay mèo hơn?
+A|{猫|ねこ}のほうが{好|す}きだよ。|Mình thích mèo hơn.
+
+Q|{日本語|にほんご}で{何|なに}が{好|す}き？|Trong tiếng Nhật, bạn thích phần nào?
+A|{漢字|かんじ}が{好|す}きだよ。|Mình thích Kanji.
+
+Q|{日本語|にほんご}の{勉強|べんきょう}はどう？|Việc học tiếng Nhật thế nào?
+A|{難|むずか}しいけど、{面白|おもしろ}いよ。|Khó nhưng thú vị.
+
+Q|{今週末|こんしゅうまつ}は{休|やす}み？|Cuối tuần này bạn được nghỉ à?
+A|うん、{休|やす}みだよ。|Ừ, mình được nghỉ.
+
+Q|{明日|あした}、{京都|きょうと}へ{行|い}かない？|Ngày mai bạn đi Kyoto cùng mình không?
+A|うん、{行|い}くよ。|Ừ, mình đi.
+
+Q|{細|こま}かいお{金|かね}を{持|も}っている？ちょっと{貸|か}して！|Bạn có tiền lẻ không? Cho mình mượn một chút nhé!
+A|うん、{持|も}っているよ。100{円|えん}{貸|か}すよ。|Có, mình có. Mình cho bạn mượn 100 yên.
+
+Q|{将来|しょうらい}、どんな{人|ひと}と{結婚|けっこん}したい？|Sau này bạn muốn kết hôn với người như thế nào?
+A|{親切|しんせつ}で{面白|おもしろ}い{人|ひと}と{結婚|けっこん}したい。|Mình muốn kết hôn với người tốt bụng và thú vị.
+
+Q|{今朝|けさ}、{何|なに}を{食|た}べた？|Sáng nay bạn đã ăn gì?
+A|パンと{卵|たまご}を{食|た}べたよ。|Mình đã ăn bánh mì và trứng.
+
+Q|{料理|りょうり}ができる？|Bạn có biết nấu ăn không?
+A|うん、{簡単|かんたん}な{料理|りょうり}ができるよ。|Có, mình có thể nấu những món đơn giản.
+
+Q|{今|いま}までどのくらい{日本語|にほんご}を{勉強|べんきょう}した？|Đến bây giờ bạn đã học tiếng Nhật bao lâu?
+A|{6|ろっ}か{月|げつ}ぐらい{勉強|べんきょう}したよ。|Mình đã học khoảng sáu tháng.
+
+## 21|Ý kiến, dự đoán, trích lời nói
+G|{普通形|ふつうけい} + と{思|おも}います|Tôi nghĩ rằng…
+G|「～」と{言|い}います|Nói là "…"
+G|～でしょう|Chắc là… / …nhỉ?
+G|Nについて、どう{思|おも}いますか|Bạn nghĩ thế nào về N?
+G|N1とN2とどちらが～と{思|おも}いますか|Bạn nghĩ N1 và N2, bên nào… hơn?
+
+Q|トウ{先生|せんせい}はどこにいると{思|おも}いますか。|Bạn nghĩ thầy Tô đang ở đâu?
+A|{事務所|じむしょ}にいると{思|おも}います。|Mình nghĩ thầy đang ở văn phòng.
+
+Q|ベトナムと{日本|にほん}とどちらが{寒|さむ}いと{思|おも}いますか。|Bạn nghĩ Việt Nam và Nhật Bản, nơi nào lạnh hơn?
+A|{日本|にほん}のほうが{寒|さむ}いと{思|おも}います。|Mình nghĩ Nhật Bản lạnh hơn.
+
+Q|{明日|あした}は{雨|あめ}が{降|ふ}ると{思|おも}いますか。|Bạn nghĩ ngày mai trời sẽ mưa không?
+A|はい、{降|ふ}ると{思|おも}います。|Có, mình nghĩ trời sẽ mưa.
+
+Q|{佐藤先生|さとうせんせい}は{事務所|じむしょ}で{何|なに}をしていると{思|おも}いますか。|Bạn nghĩ thầy Satō đang làm gì ở văn phòng?
+A|レポートを{書|か}いていると{思|おも}います。|Mình nghĩ thầy đang viết báo cáo.
+
+Q|ダナンとニャチャンとどちらがきれいだと{思|おも}いますか。|Bạn nghĩ Đà Nẵng và Nha Trang, nơi nào đẹp hơn?
+A|ダナンのほうがきれいだと{思|おも}います。|Mình nghĩ Đà Nẵng đẹp hơn.
+
+Q|ベトナムの{仕事|しごと}と{日本|にほん}の{仕事|しごと}とどちらが{大変|たいへん}だと{思|おも}いますか。|Bạn nghĩ công việc ở Việt Nam và Nhật Bản, bên nào vất vả hơn?
+A|{日本|にほん}の{仕事|しごと}のほうが{大変|たいへん}だと{思|おも}います。|Mình nghĩ công việc ở Nhật vất vả hơn.
+
+Q|{北海道|ほっかいどう}とハノイとどちらが{寒|さむ}いと{思|おも}いますか。|Bạn nghĩ Hokkaido và Hà Nội, nơi nào lạnh hơn?
+A|{北海道|ほっかいどう}のほうが{寒|さむ}いと{思|おも}います。|Mình nghĩ Hokkaido lạnh hơn.
+
+Q|{日本語|にほんご}を{勉強|べんきょう}していて、どう{思|おも}いますか。|Bạn cảm thấy thế nào khi học tiếng Nhật?
+A|{難|むずか}しいですが、{面白|おもしろ}いと{思|おも}います。|Mình thấy khó nhưng thú vị.
+
+Q|{日本|にほん}の{製品|せいひん}について、どう{思|おも}いますか。|Bạn nghĩ thế nào về sản phẩm của Nhật?
+A|{品質|ひんしつ}がいいと{思|おも}います。|Mình nghĩ chất lượng tốt.
+
+Q|{日本|にほん}の{仕事|しごと}について、どう{思|おも}いますか。|Bạn nghĩ thế nào về công việc ở Nhật?
+A|{忙|いそが}しいですが、{勉強|べんきょう}になると{思|おも}います。|Mình nghĩ tuy bận nhưng học hỏi được nhiều.
+
+Q|{日本|にほん}の{交通|こうつう}について、どう{思|おも}いますか。|Bạn nghĩ thế nào về giao thông Nhật Bản?
+A|{便利|べんり}で、{時間|じかん}どおりだと{思|おも}います。|Mình nghĩ tiện lợi và đúng giờ.
+
+Q|{健康|けんこう}とお{金|かね}とどちらが{大切|たいせつ}だと{思|おも}いますか。|Bạn nghĩ sức khỏe và tiền bạc, điều nào quan trọng hơn?
+A|{健康|けんこう}のほうが{大切|たいせつ}だと{思|おも}います。|Mình nghĩ sức khỏe quan trọng hơn.
+
+Q|ハー{先生|せんせい}は{今|いま}どこにいると{思|おも}いますか。|Bạn nghĩ bây giờ cô Hà đang ở đâu?
+A|{教室|きょうしつ}にいると{思|おも}います。|Mình nghĩ cô đang ở lớp học.
+
+Q|{日本|にほん}の{物価|ぶっか}が{高|たか}いでしょう。|Vật giá ở Nhật cao nhỉ?
+A|はい、{高|たか}いでしょう。|Vâng, chắc là cao.
+
+Q|{日本語|にほんご}が{難|むずか}しいでしょう。|Tiếng Nhật khó nhỉ?
+A|はい、{少|すこ}し{難|むずか}しいでしょう。|Vâng, chắc là hơi khó.
+
+Q|{寝|ね}る{前|まえ}、{何|なん}と{言|い}いますか。|Trước khi ngủ, bạn nói gì?
+A|「おやすみなさい」と{言|い}います。|Mình nói: "Chúc ngủ ngon".
+
+Q|あなたは{日本|にほん}に{行|い}きます。{家族|かぞく}は{何|なん}と{言|い}いますか。|Bạn sẽ đi Nhật. Gia đình nói gì?
+A|{家族|かぞく}は「{気|き}をつけて」と{言|い}います。|Gia đình nói: "Hãy cẩn thận nhé".
+
+Q|{日本|にほん}で{仕事|しごと}が{終|お}わってから、{日本人|にほんじん}に{何|なん}と{言|い}いますか。|Sau khi kết thúc công việc ở Nhật, bạn nói gì với người Nhật?
+A|「お{先|さき}に{失礼|しつれい}します」と{言|い}います。|Mình nói: "Tôi xin phép về trước".
+
+Q|{友達|ともだち}にプレゼントをもらいました。{何|なん}と{言|い}いますか。|Bạn được bạn bè tặng quà. Bạn nói gì?
+A|「ありがとうございます」と{言|い}います。|Mình nói: "Cảm ơn bạn".
+
+Q|{家族|かぞく}はあなたが{日本|にほん}へ{行|い}くことについて、どう{思|おも}いますか。|Gia đình nghĩ thế nào về việc bạn đi Nhật?
+A|{家族|かぞく}は「いい{経験|けいけん}になる」と{思|おも}っています。|Gia đình nghĩ đó sẽ là một trải nghiệm tốt.
+
+## 22|Mệnh đề bổ nghĩa cho danh từ
+G|V{普通形|ふつうけい} + N|N mà…: Vる + N (làm, sẽ làm), Vない + N (không làm)
+G|Vた + N|N đã… ({習|なら}った{日本語|にほんご}: tiếng Nhật đã học)
+G|Vている + N|N đang… ({眼鏡|めがね}をかけている{人|ひと}: người đeo kính)
+G|Vなければならないもの|Thứ phải (chuẩn bị, mang theo…)
+G|Nが (trong mệnh đề)|Chủ ngữ trong mệnh đề bổ nghĩa đi với が: あなたが{知|し}っている～
+
+Q|{昨日|きのう}、{習|なら}った{日本語|にほんご}を{二|ふた}つ{言|い}ってください。|Hãy nói hai từ tiếng Nhật bạn đã học hôm qua.
+A|「おはよう」と「ありがとう」を{習|なら}いました。|Mình đã học "chào buổi sáng" và "cảm ơn".
+
+Q|{日本|にほん}に{行|い}く{前|まえ}に{準備|じゅんび}しなければならないものは{何|なん}ですか。|Trước khi đi Nhật, thứ phải chuẩn bị là gì?
+A|パスポートとビザです。|Là hộ chiếu và visa.
+
+Q|{日本|にほん}でしてはいけないことは{何|なん}ですか。|Điều không được làm ở Nhật là gì?
+A|{電車|でんしゃ}の{中|なか}で{大|おお}きい{声|こえ}で{話|はな}してはいけません。|Không được nói lớn tiếng trên tàu điện.
+
+Q|{日本|にほん}へ{働|はたら}きに{行|い}くところはどこですか。|Nơi bạn đến làm việc ở Nhật là đâu?
+N|Tài liệu viết {日本|にほん}で{働|はたら}きに{行|い}く; đi đến nơi nào để làm gì thì dùng へ (hoặc に).
+A|{大阪|おおさか}にある{会社|かいしゃ}です。|Là một công ty ở Osaka.
+
+Q|あなたが{知|し}っている{日本料理|にほんりょうり}を{二|ふた}つ{言|い}ってください。|Hãy nói hai món Nhật mà bạn biết.
+A|すしと{天|てん}ぷらを{知|し}っています。|Mình biết sushi và tempura.
+
+Q|{日本|にほん}でする{仕事|しごと}を{教|おし}えてください。|Hãy cho biết công việc bạn sẽ làm ở Nhật.
+A|{自動車|じどうしゃ}の{部品|ぶひん}を{作|つく}る{仕事|しごと}です。|Là công việc sản xuất linh kiện ô tô.
+
+Q|あなたがよく{食|た}べる{果物|くだもの}を{二|ふた}つ{言|い}ってください。|Hãy nói hai loại trái cây bạn thường ăn.
+A|バナナとりんごをよく{食|た}べます。|Mình thường ăn chuối và táo.
+
+Q|センターで{毎日|まいにち}ご{飯|はん}を{食|た}べるところはどこですか。|Nơi bạn ăn cơm hằng ngày tại trung tâm là đâu?
+A|みんなが{使|つか}う{食堂|しょくどう}です。|Là nhà ăn mọi người cùng sử dụng.
+
+Q|センターのどこでたばこを{吸|す}うことができますか。|Có thể hút thuốc ở đâu trong trung tâm?
+A|{庭|にわ}にある{喫煙所|きつえんじょ}で{吸|す}うことができます。|Có thể hút tại khu vực hút thuốc ở trong sân.
+
+Q|あなたより{背|せ}が{高|たか}い{人|ひと}と{結婚|けっこん}したいですか。|Bạn muốn kết hôn với người cao hơn mình không?
+A|はい、{私|わたし}より{背|せ}が{高|たか}い{人|ひと}と{結婚|けっこん}したいです。|Có, mình muốn kết hôn với người cao hơn mình.
+
+Q|あなたのクラスに{眼鏡|めがね}をかけている{人|ひと}は{何人|なんにん}いますか。|Trong lớp bạn có bao nhiêu người đeo kính?
+A|{三人|さんにん}います。|Có ba người.
+
+Q|あなたのクラスに{携帯電話|けいたいでんわ}を{持|も}っている{人|ひと}は{何人|なんにん}いますか。|Trong lớp bạn có bao nhiêu người có điện thoại di động?
+A|{十人|じゅうにん}います。|Có mười người.
+
+Q|{日本|にほん}に{持|も}って{行|い}かなければならないものは{何|なん}ですか。|Thứ phải mang sang Nhật là gì?
+A|パスポートとお{金|かね}です。|Là hộ chiếu và tiền.
+
+Q|ここからあなたの{家|いえ}まで{何時間|なんじかん}ぐらいで{帰|かえ}ることができますか。|Từ đây về nhà bạn mất khoảng bao nhiêu giờ?
+A|{二時間|にじかん}ぐらいで{帰|かえ}ることができます。|Có thể về trong khoảng hai giờ.
+
+Q|{規則|きそく}を{守|まも}らない{実習生|じっしゅうせい}について、どう{思|おも}いますか。|Bạn nghĩ thế nào về thực tập sinh không tuân thủ quy định?
+A|よくないと{思|おも}います。|Mình nghĩ như vậy không tốt.
+
+Q|{去年|きょねん}の{誕生日|たんじょうび}にもらったプレゼントはどうでしたか。|Món quà nhận được vào sinh nhật năm ngoái thế nào?
+A|{友達|ともだち}にもらったかばんは、きれいでうれしかったです。|Chiếc túi bạn tặng rất đẹp và mình đã rất vui.
+
+Q|あなたが{座|すわ}っている{椅子|いす}はどれですか。|Chiếc ghế bạn đang ngồi là chiếc nào?
+A|{窓|まど}の{近|ちか}くにある{椅子|いす}です。|Là chiếc ghế ở gần cửa sổ.
+
+Q|あなたがいつも{買|か}い{物|もの}をしているスーパーは、{野菜|やさい}が{安|やす}いですか。|Siêu thị bạn thường mua sắm có rau rẻ không?
+A|はい、{野菜|やさい}が{安|やす}いスーパーです。|Có, đó là siêu thị có rau rẻ.
+
+Q|あなたの{前|まえ}にいる{人|ひと}は{誰|だれ}ですか。|Người đang ở phía trước bạn là ai?
+A|{私|わたし}の{前|まえ}にいる{人|ひと}はランさんです。|Người ở trước mình là bạn Lan.
+
+Q|あなたの{後|うし}ろにいる{人|ひと}は{誰|だれ}ですか。|Người đang ở phía sau bạn là ai?
+A|{私|わたし}の{後|うし}ろにいる{人|ひと}はフンさんです。|Người ở sau mình là bạn Hùng.
+
+Q|あなたは{今|いま}、{住|す}んでいる{国|くに}は{日本|にほん}ですか。|Quốc gia bạn đang sống hiện nay có phải là Nhật Bản không?
+A|いいえ、{今|いま}{住|す}んでいる{国|くに}はベトナムです。|Không, quốc gia mình đang sống hiện nay là Việt Nam.
+
+Q|お{母|かあ}さんが{作|つく}る{料理|りょうり}の{中|なか}で、{何|なに}が{一番|いちばん}おいしいですか。|Trong những món mẹ nấu, món nào ngon nhất?
+A|{母|はは}が{作|つく}る{料理|りょうり}の{中|なか}で、フォーが{一番|いちばん}おいしいです。|Trong những món mẹ nấu, phở là ngon nhất.
+
+## 23|Khi…, hễ… thì…
+G|Vる / Vない + とき、～|Khi (sắp, đang) làm… / khi không…
+G|Vた + とき、～|Khi đã làm… (việc trước đã xong)
+G|Aい + とき / Aな + とき / Nの + とき|Khi (tính từ, danh từ)…
+G|Vる + と、～|Hễ… thì… (kết quả tất yếu)
+G|～になります|Trở nên…, thành ra…
+
+Q|{日本人|にほんじん}はお{酒|さけ}を{飲|の}むとき、「{乾杯|かんぱい}」と{言|い}いますが、ベトナムでは{何|なん}と{言|い}いますか。|Khi người Nhật uống rượu thì nói "Kanpai", còn ở Việt Nam nói gì?
+A|ベトナムでは「モッ・ハイ・バー・ヨー」と{言|い}います。|Ở Việt Nam nói "Một, hai, ba, dô".
+
+Q|{頭|あたま}が{痛|いた}いとき、どうしますか。|Khi đau đầu, bạn làm gì?
+A|{薬|くすり}を{飲|の}んで、{少|すこ}し{休|やす}みます。|Mình uống thuốc và nghỉ một chút.
+
+Q|{学生|がくせい}のとき、{旅行|りょこう}をしましたか。|Khi còn là học sinh, bạn đã đi du lịch chưa?
+A|はい、{学生|がくせい}のとき、ダナンへ{旅行|りょこう}しました。|Rồi, khi còn là học sinh mình đã đi du lịch Đà Nẵng.
+
+Q|{日本人|にほんじん}は{出|で}かけるとき、{何|なん}と{言|い}いますか。|Khi ra ngoài, người Nhật nói gì?
+A|「{行|い}ってきます」と{言|い}います。|Họ nói "Tôi đi rồi sẽ về".
+
+Q|{週末|しゅうまつ}うちへ{帰|かえ}ったとき、{何|なに}をしますか。|Khi về nhà vào cuối tuần, bạn làm gì?
+A|{家族|かぞく}とご{飯|はん}を{食|た}べます。|Mình ăn cơm cùng gia đình.
+
+Q|{新聞|しんぶん}を{読|よ}むとき、{眼鏡|めがね}をかけますか。|Khi đọc báo, bạn có đeo kính không?
+A|はい、{小|ちい}さい{字|じ}を{読|よ}むとき、{眼鏡|めがね}をかけます。|Có, khi đọc chữ nhỏ mình đeo kính.
+
+Q|{友達|ともだち}が{病気|びょうき}になったとき、{何|なに}をしてあげますか。|Khi bạn bị ốm, bạn sẽ làm gì cho bạn ấy?
+A|{果物|くだもの}を{買|か}って、お{見舞|みま}いに{行|い}きます。|Mình mua trái cây và đi thăm bệnh.
+
+Q|{時間|じかん}があるとき、うちへ{遊|あそ}びに{来|き}てください。|Khi có thời gian, hãy đến nhà mình chơi nhé.
+A|はい、{時間|じかん}があるとき、{遊|あそ}びに{行|い}きます。|Được, khi có thời gian mình sẽ đến chơi.
+
+Q|{初|はじ}めて{日本語|にほんご}を{勉強|べんきょう}したとき、どう{思|おも}いましたか。|Khi mới học tiếng Nhật lần đầu, bạn đã nghĩ thế nào?
+A|{難|むずか}しいですが、おもしろいと{思|おも}いました。|Mình thấy khó nhưng thú vị.
+
+Q|あなたはいつも{事務所|じむしょ}に{入|はい}るとき、{何|なん}と{言|い}いますか。|Khi vào văn phòng, bạn thường nói gì?
+A|「{失礼|しつれい}します」と{言|い}います。|Mình nói "Xin phép làm phiền".
+
+Q|{初|はじ}めてセンターへ{来|き}たとき、どう{思|おも}いましたか。|Khi lần đầu đến trung tâm, bạn cảm thấy thế nào?
+A|きれいで、いいところだと{思|おも}いました。|Mình thấy đó là một nơi đẹp và tốt.
+
+Q|{授業中|じゅぎょうちゅう}、{日本語|にほんご}が{分|わ}からないとき、どうしますか。|Trong giờ học, khi không hiểu tiếng Nhật, bạn làm gì?
+A|{手|て}を{上|あ}げて、{先生|せんせい}に{聞|き}きます。|Mình giơ tay và hỏi giáo viên.
+
+Q|{日本人|にほんじん}は{仕事|しごと}が{終|お}わったとき、{何|なん}と{言|い}いますか。|Khi xong việc, người Nhật nói gì?
+A|「お{先|さき}に{失礼|しつれい}します」と{言|い}います。|Họ nói "Tôi xin phép về trước".
+
+Q|{日本語|にほんご}を{勉強|べんきょう}するとき、{何|なに}が{一番|いちばん}{難|むずか}しいですか。|Khi học tiếng Nhật, điều gì khó nhất?
+A|{漢字|かんじ}を{覚|おぼ}えることが{一番|いちばん}{難|むずか}しいです。|Nhớ Hán tự là khó nhất.
+
+Q|{日本人|にほんじん}は{社長室|しゃちょうしつ}に{入|はい}るとき、{何|なん}と{言|い}いますか。|Khi vào phòng giám đốc, người Nhật nói gì?
+A|「{失礼|しつれい}します」と{言|い}います。|Họ nói "Xin phép làm phiền".
+
+Q|{授業中|じゅぎょうちゅう}、トイレに{行|い}きたいとき、{先生|せんせい}に{何|なん}と{言|い}いますか。|Trong giờ học, khi muốn đi vệ sinh, bạn nói gì với giáo viên?
+A|「{先生|せんせい}、トイレへ{行|い}ってもいいですか」と{言|い}います。|Mình nói "Thưa cô, em đi vệ sinh được không ạ?".
+
+Q|{人|ひと}の{鉛筆|えんぴつ}を{折|お}ってしまったとき、どうしますか。|Khi lỡ làm gãy bút chì của người khác, bạn làm gì?
+A|{新|あたら}しい{鉛筆|えんぴつ}を{買|か}って、「すみません」と{言|い}います。|Mình mua bút chì mới và nói "Xin lỗi".
+
+Q|{冷蔵庫|れいぞうこ}に{何|なに}もないとき、どうしますか。|Khi trong tủ lạnh không có gì, bạn làm gì?
+A|スーパーへ{食|た}べ{物|もの}を{買|か}いに{行|い}きます。|Mình đi siêu thị mua thức ăn.
+
+Q|{工場|こうじょう}で{社長|しゃちょう}の{指示|しじ}が{分|わ}からないとき、どうしますか。|Khi không hiểu chỉ thị của giám đốc ở nhà máy, bạn làm gì?
+A|「すみません、もう{一度|いちど}お{願|ねが}いします」と{言|い}います。|Mình nói "Xin lỗi, xin hãy nói lại một lần nữa".
+
+Q|{日本|にほん}で{残業|ざんぎょう}が{少|すく}ないとき、どうしますか。|Khi ở Nhật ít phải tăng ca, bạn làm gì?
+A|{日本語|にほんご}を{勉強|べんきょう}したり、{友達|ともだち}と{遊|あそ}んだりします。|Mình học tiếng Nhật, đi chơi với bạn bè và làm những việc khác.
+
+Q|{日本|にほん}に{行|い}くとき、{何|なに}を{持|も}って{行|い}かなければなりませんか。その{中|なか}で{何|なに}が{一番|いちばん}{大切|たいせつ}ですか。|Khi đi Nhật, bạn phải mang theo gì? Trong đó, thứ gì quan trọng nhất?
+A|パスポートとお{金|かね}を{持|も}って{行|い}かなければなりません。パスポートが{一番|いちばん}{大切|たいせつ}です。|Mình phải mang hộ chiếu và tiền. Hộ chiếu là quan trọng nhất.
+
+Q|{日本|にほん}で{日本語|にほんご}を{話|はな}すことができないと、どうなりますか。|Nếu ở Nhật mà không nói được tiếng Nhật thì sẽ thế nào?
+A|{生活|せいかつ}が{不便|ふべん}になります。|Cuộc sống sẽ trở nên bất tiện.
+
+Q|{日本|にほん}で{喧嘩|けんか}すると、どうなりますか。|Nếu cãi nhau ở Nhật thì sẽ thế nào?
+A|{警察|けいさつ}が{来|き}ます。{周|まわ}りの{人|ひと}が{困|こま}ります。|Cảnh sát sẽ đến và những người xung quanh sẽ gặp phiền phức.
+
+Q|{日本語|にほんご}が{上手|じょうず}になると、ベトナムでどんな{仕事|しごと}ができますか。|Khi giỏi tiếng Nhật, bạn có thể làm công việc gì ở Việt Nam?
+A|{日本|にほん}の{会社|かいしゃ}で{働|はたら}くことができます。|Mình có thể làm việc tại công ty Nhật.
+
+## 24|Cho và nhận hành động
+G|{人|ひと}が{私|わたし}にVてくれます|Ai đó làm… cho tôi
+G|{私|わたし}は{人|ひと}にVてもらいます|Tôi được (nhờ) ai làm… cho
+G|{私|わたし}は{人|ひと}にVてあげます|Tôi làm… cho ai (tránh nói với người trên)
+G|Vてくれませんか|Làm… giúp mình được không?
+G|{連|つ}れて{行|い}きます|Dẫn, đưa (ai) đi
+
+Q|このスピーカーの{音|おと}を{小|ちい}さくしてくれませんか。|Bạn có thể vặn nhỏ âm thanh của chiếc loa này giúp mình không?
+A|はい、{少|すこ}し{小|ちい}さくします。|Được, mình sẽ vặn nhỏ một chút.
+
+Q|{私|わたし}にこの{言葉|ことば}の{意味|いみ}を{説明|せつめい}してくれませんか。|Bạn có thể giải thích ý nghĩa của từ này cho mình không?
+A|はい、{辞書|じしょ}を{見|み}て、{説明|せつめい}します。|Được, mình sẽ xem từ điển rồi giải thích.
+
+Q|{私|わたし}に{歌|うた}を{歌|うた}ってくれませんか。|Bạn có thể hát cho mình nghe một bài không?
+A|はい、{日本|にほん}の{歌|うた}を{歌|うた}います。|Được, mình sẽ hát một bài hát Nhật Bản.
+
+Q|あなたは{母|はは}の{日|ひ}にお{母|かあ}さんに{何|なに}をしてあげますか。|Vào Ngày của Mẹ, bạn sẽ làm gì cho mẹ?
+A|{花|はな}を{買|か}ってあげます。|Mình sẽ mua hoa tặng mẹ.
+
+Q|{週末|しゅうまつ}、{日本料理|にほんりょうり}のお{店|みせ}へ{連|つ}れて{行|い}ってくれませんか。|Cuối tuần, bạn có thể đưa mình đến quán ăn Nhật được không?
+A|はい、おいしい{店|みせ}へ{連|つ}れて{行|い}きます。|Được, mình sẽ đưa bạn đến một quán ngon.
+
+Q|{今度|こんど}、ハロン{湾|わん}へ{連|つ}れて{行|い}ってくれませんか。|Lần tới, bạn có thể đưa mình đến Vịnh Hạ Long không?
+A|はい、いいですよ。{一緒|いっしょ}に{行|い}きましょう。|Được chứ. Chúng ta cùng đi nhé.
+
+Q|あなたの{誕生日|たんじょうび}に{家族|かぞく}はどんなプレゼントをくれると{思|おも}いますか。|Bạn nghĩ gia đình sẽ tặng quà gì vào sinh nhật của bạn?
+A|{新|あたら}しいかばんをくれると{思|おも}います。|Mình nghĩ gia đình sẽ tặng một chiếc cặp mới.
+
+Q|{誰|だれ}に{日本語|にほんご}を{教|おし}えてもらいましたか。|Bạn đã được ai dạy tiếng Nhật?
+A|ダン{先生|せんせい}に{教|おし}えてもらいました。|Mình đã được cô Dung dạy tiếng Nhật.
+
+Q|{今|いま}までにベトナムのどこへ{旅行|りょこう}に{行|い}ったことがありますか。{今度|こんど}、{先生|せんせい}をそこに{連|つ}れて{行|い}ってくれませんか。|Đến nay bạn đã đi du lịch nơi nào ở Việt Nam? Lần tới bạn có thể đưa cô đến đó không?
+A|ダナンへ{行|い}ったことがあります。{今度|こんど}、{先生|せんせい}をそこへ{連|つ}れて{行|い}きます。|Mình đã từng đến Đà Nẵng. Lần tới mình sẽ đưa cô đến đó.
+
+Q|{日本|にほん}へ{行|い}く{前|まえ}に、{家族|かぞく}に{何|なに}をしてあげたいですか。|Trước khi đi Nhật, bạn muốn làm gì cho gia đình?
+A|{家族|かぞく}に{日本料理|にほんりょうり}を{作|つく}ってあげたいです。|Mình muốn nấu món Nhật cho gia đình.
+
+Q|{誰|だれ}にセンターのお{金|かね}を{払|はら}ってもらいましたか。|Bạn đã được ai trả tiền học ở trung tâm?
+A|{母|はは}に{払|はら}ってもらいました。|Mình đã được mẹ trả giúp.
+
+Q|{今年|ことし}のクリスマスに{誰|だれ}にプレゼントを{買|か}ってあげますか。|Giáng sinh năm nay, bạn sẽ mua quà cho ai?
+A|{妹|いもうと}に{本|ほん}を{買|か}ってあげます。|Mình sẽ mua sách tặng em gái.
+
+Q|お{正月|しょうがつ}にお{母|かあ}さんはどんな{料理|りょうり}を{作|つく}ってくれますか。|Vào dịp năm mới, mẹ thường nấu món gì cho bạn?
+A|お{雑煮|ぞうに}を{作|つく}ってくれます。|Mẹ nấu canh bánh gạo cho mình.
+
+Q|{初|はじ}めてセンターへ{来|き}たとき、{誰|だれ}に{案内|あんない}してもらいましたか。|Khi lần đầu đến trung tâm, bạn đã được ai hướng dẫn?
+A|{先輩|せんぱい}に{案内|あんない}してもらいました。|Mình đã được anh chị khóa trước hướng dẫn.
+
+Q|あなたは{毎日|まいにち}、{誰|だれ}に{料理|りょうり}を{作|つく}ってもらいますか。|Mỗi ngày, bạn được ai nấu ăn cho?
+A|{母|はは}に{料理|りょうり}を{作|つく}ってもらいます。|Mỗi ngày mình được mẹ nấu ăn cho.
+
+Q|{病気|びょうき}のとき、{誰|だれ}が{手伝|てつだ}ってくれますか。|Khi bị ốm, ai giúp đỡ bạn?
+A|{家族|かぞく}が{手伝|てつだ}ってくれます。|Gia đình giúp đỡ mình.
+
+Q|{旅行|りょこう}の{写真|しゃしん}を{見|み}せてくれませんか。|Bạn có thể cho mình xem ảnh du lịch không?
+A|はい、いいですよ。{見|み}せます。|Được chứ. Mình sẽ cho bạn xem.
+
+Q|{三年後|さんねんご}、ベトナムへ{帰|かえ}ってから{家族|かぞく}に{何|なに}をしてあげたいですか。|Ba năm sau, khi về Việt Nam, bạn muốn làm gì cho gia đình?
+A|{家族|かぞく}に{日本料理|にほんりょうり}を{作|つく}ってあげたいです。|Mình muốn nấu món Nhật cho gia đình.
+
+Q|{子|こ}どものとき、{誰|だれ}に{勉強|べんきょう}を{教|おし}えてもらいましたか。|Khi còn nhỏ, bạn đã được ai dạy học?
+A|{姉|あね}に{勉強|べんきょう}を{教|おし}えてもらいました。|Mình đã được chị gái dạy học.
+
+Q|{日本|にほん}へ{行|い}く{前|まえ}、{友達|ともだち}は{何|なに}をしてくれると{思|おも}いますか。|Trước khi bạn đi Nhật, bạn nghĩ bạn bè sẽ làm gì cho bạn?
+A|{空港|くうこう}まで{送|おく}ってくれると{思|おも}います。|Mình nghĩ bạn bè sẽ tiễn mình đến sân bay.
+
+## 25|Nếu…, dù… cũng
+N|File PDF chỉ có 6 trên 7 trang của bài này, dừng ở câu 22; các câu ở trang 7 chưa có.
+G|～たら、～|Nếu…; khi (việc đó xong) thì…
+G|～ても / ～くても / ～でも、～|Dù… cũng…
+G|どうしたら～か|Làm thế nào thì…?
+G|どうしますか / どうなりますか|Bạn sẽ làm gì? / Sẽ thế nào?
+G|Vてもいいですか / Vてはいけません|Có được không? / Không được…
+
+Q|ベトナムへ{帰|かえ}って{来|き}たら、すぐ{働|はたら}きますか。|Khi trở về Việt Nam, bạn có đi làm ngay không?
+A|いいえ、{一週間|いっしゅうかん}{休|やす}んでから、{働|はたら}きます。|Không, mình sẽ nghỉ một tuần rồi đi làm.
+
+Q|{日本|にほん}へ{行|い}ったら、{家族|かぞく}にお{金|かね}を{送|おく}りますか。|Khi sang Nhật, bạn có gửi tiền cho gia đình không?
+A|はい、{毎月|まいつき}{家族|かぞく}にお{金|かね}を{送|おく}ります。|Có, mỗi tháng mình sẽ gửi tiền cho gia đình.
+
+Q|{日本|にほん}へ{行|い}って{雪|ゆき}が{降|ふ}ったら、どうしますか。|Nếu sang Nhật và trời có tuyết rơi, bạn sẽ làm gì?
+A|{雪|ゆき}の{写真|しゃしん}を{撮|と}ります。|Mình sẽ chụp ảnh tuyết.
+
+Q|{今|いま}、お{金|かね}があったら、{家族|かぞく}をどこへ{連|つ}れて{行|い}ってあげたいですか。|Nếu bây giờ có tiền, bạn muốn đưa gia đình đi đâu?
+A|{家族|かぞく}をダナンへ{連|つ}れて{行|い}ってあげたいです。|Mình muốn đưa gia đình đến Đà Nẵng.
+
+Q|{仕事中|しごとちゅう}、{日本人|にほんじん}の{言葉|ことば}が{分|わ}からなかったら、どうしますか。|Trong lúc làm việc, nếu không hiểu lời người Nhật nói, bạn sẽ làm gì?
+A|もう{一度|いちど}、ゆっくり{話|はな}してもらいます。|Mình sẽ nhờ họ nói lại một lần nữa, chậm hơn.
+
+Q|{友達|ともだち}が{病気|びょうき}になったら、{何|なに}をしてあげますか。|Nếu bạn bị ốm, bạn sẽ làm gì cho bạn ấy?
+A|{料理|りょうり}を{作|つく}ってあげます。|Mình sẽ nấu ăn cho bạn ấy.
+
+Q|{三年後|さんねんご}、お{金|かね}がたくさんあったら、{働|はたら}かなくてもいいですか。|Ba năm sau, nếu có nhiều tiền thì không đi làm cũng được chứ?
+A|{私|わたし}はお{金|かね}がたくさんあっても、{働|はたら}きたいです。|Dù có nhiều tiền, mình vẫn muốn làm việc.
+
+Q|{日本|にほん}でお{金|かね}があったら、{何|なに}をしたいですか。|Nếu có tiền khi ở Nhật, bạn muốn làm gì?
+A|{日本|にほん}を{旅行|りょこう}したいです。|Mình muốn đi du lịch khắp Nhật Bản.
+
+Q|お{金|かね}がたくさんあったら、どこへ{旅行|りょこう}に{行|い}きたいですか。|Nếu có nhiều tiền, bạn muốn đi du lịch ở đâu?
+A|{京都|きょうと}へ{旅行|りょこう}に{行|い}きたいです。|Mình muốn đi du lịch Kyoto.
+
+Q|{日曜日|にちようび}、{暇|ひま}だったら、どこへ{行|い}きたいですか。|Nếu Chủ nhật rảnh, bạn muốn đi đâu?
+A|{友達|ともだち}と{公園|こうえん}へ{行|い}きたいです。|Mình muốn đến công viên cùng bạn.
+
+Q|{日本|にほん}で{友達|ともだち}と{喧嘩|けんか}したら、どうなりますか。|Nếu cãi nhau với bạn ở Nhật thì sẽ thế nào?
+A|{友達|ともだち}も{私|わたし}も{困|こま}ると{思|おも}います。|Mình nghĩ cả mình và bạn đều sẽ gặp rắc rối.
+
+Q|どうしたら、{日本語|にほんご}が{上手|じょうず}になりますか。|Làm thế nào để giỏi tiếng Nhật?
+A|{毎日|まいにち}{日本語|にほんご}を{話|はな}したら、{上手|じょうず}になると{思|おも}います。|Mình nghĩ nếu nói tiếng Nhật mỗi ngày thì sẽ tiến bộ.
+
+Q|{仕事|しごと}のとき、{問題|もんだい}が{起|お}きたら、どうしますか。|Khi làm việc, nếu có vấn đề xảy ra, bạn sẽ làm gì?
+A|すぐ{会社|かいしゃ}の{人|ひと}に{聞|き}きます。|Mình sẽ hỏi người ở công ty ngay.
+
+Q|{日本|にほん}で{道|みち}が{分|わ}からなかったら、どうしますか。|Nếu không biết đường ở Nhật, bạn sẽ làm gì?
+A|{近|ちか}くの{人|ひと}に{道|みち}を{聞|き}きます。|Mình sẽ hỏi đường người ở gần đó.
+
+Q|パスポートをなくしたら、どうしますか。|Nếu làm mất hộ chiếu, bạn sẽ làm gì?
+A|{会社|かいしゃ}の{人|ひと}に{連絡|れんらく}して、{手伝|てつだ}ってもらいます。|Mình sẽ liên lạc với người ở công ty và nhờ giúp đỡ.
+
+Q|{日本|にほん}へ{行|い}って{忙|いそが}しくても、{日本語|にほんご}を{勉強|べんきょう}したいですか。|Khi sang Nhật, dù bận rộn, bạn vẫn muốn học tiếng Nhật chứ?
+A|はい、{忙|いそが}しくても、{毎日|まいにち}{少|すこ}し{勉強|べんきょう}したいです。|Có, dù bận mình vẫn muốn học một chút mỗi ngày.
+
+Q|お{金|かね}がなくても、{毎日|まいにち}{楽|たの}しいですか。|Dù không có tiền, mỗi ngày bạn vẫn vui chứ?
+A|はい、{友達|ともだち}がいますから、お{金|かね}がなくても{楽|たの}しいです。|Có, vì có bạn bè nên dù không có tiền mình vẫn vui.
+
+Q|{雨|あめ}が{降|ふ}っても、{散歩|さんぽ}しますか。|Dù trời mưa, bạn vẫn đi dạo chứ?
+A|いいえ、{雨|あめ}が{降|ふ}ったら、うちで{本|ほん}を{読|よ}みます。|Không, nếu trời mưa mình sẽ đọc sách ở nhà.
+
+Q|{病気|びょうき}で{休|やす}みたいとき、{誰|だれ}に{連絡|れんらく}しなければなりませんか。|Khi muốn xin nghỉ vì bị ốm, bạn phải liên lạc với ai?
+A|{会社|かいしゃ}の{人|ひと}に{連絡|れんらく}しなければなりません。|Mình phải liên lạc với người ở công ty.
+
+Q|{授業中|じゅぎょうちゅう}、{眠|ねむ}くても{勉強|べんきょう}しなければなりませんか。|Trong giờ học, dù buồn ngủ vẫn phải học chứ?
+A|はい、{眠|ねむ}くても{勉強|べんきょう}しなければなりません。|Vâng, dù buồn ngủ vẫn phải học.
+
+Q|{授業中|じゅぎょうちゅう}、{先生|せんせい}に{聞|き}いても{分|わ}からないとき、どうしますか。|Trong giờ học, nếu hỏi giáo viên mà vẫn không hiểu, bạn sẽ làm gì?
+A|もう{一度|いちど}{説明|せつめい}してもらいます。|Mình sẽ nhờ giáo viên giải thích lại lần nữa.
+
+Q|{日本|にほん}へ{行|い}ったら、センターで{勉強|べんきょう}したことを{忘|わす}れてもいいですか。|Khi sang Nhật, quên những điều đã học ở trung tâm cũng được chứ?
+A|いいえ、{忘|わす}れてはいけません。{日本|にほん}でも{使|つか}います。|Không, không được quên. Mình sẽ dùng cả khi ở Nhật.

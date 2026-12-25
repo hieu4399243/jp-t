@@ -700,7 +700,7 @@ describe('định tuyến', () => {
 });
 
 describe('cấp độ', () => {
-  const empty: Level = { ...n5, id: 'x', vocabSets: [], words: [], radicals: [], kanji: [], kanjiSets: [], grammarSections: [], analyses: [] };
+  const empty: Level = { ...n5, id: 'x', vocabSets: [], words: [], radicals: [], kanji: [], kanjiSets: [], grammarSections: [], analyses: [], kaiwa: undefined };
 
   it('chỉ hiện mục có nội dung; mở đầu bằng Từ vựng nếu có', () => {
     expect(defaultTab(n5)).toBe('tu-vung');

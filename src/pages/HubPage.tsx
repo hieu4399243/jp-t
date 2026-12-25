@@ -333,7 +333,7 @@ function VocabHub({ level }: { level: Level }) {
   const [query, setQuery] = useState('');
   const results = useMemo(() => (query.trim() ? matches(level, query) : []), [level, query]);
   const words = level.words;
-  // Cấp chia từ theo bài (N4): các bộ theo chủ đề, loại từ là bộ gom lại từ các bài.
+  // Cấp chia từ theo bài (N4, N3, N2): các bộ theo chủ đề, loại từ là bộ gom lại từ các bài.
   const byLesson = setsOf(level, 'bai-hoc').length > 0;
   const totalKnown = countKnown(
     progress,

@@ -35,7 +35,7 @@ export interface Word {
   moreExamples?: Example[];
 }
 
-/** Phần trong sách: Kiến thức cơ bản, Từ vựng theo chủ đề, theo từ loại, số đếm, thời gian, theo bài (N4) */
+/** Phần trong sách: Kiến thức cơ bản, Từ vựng theo chủ đề, theo từ loại, số đếm, thời gian, theo bài (N4, N3, N2) */
 export type VocabPart = 'co-ban' | 'chu-de' | 'tu-loai' | 'so-dem' | 'thoi-gian' | 'bai-hoc';
 
 export interface VocabSet {
@@ -275,6 +275,6 @@ export interface Level {
   analyses: Analysis[];
   /** Đọc hiểu theo chương (N3, N2); cấp không có thì bỏ trống */
   reading?: ReadingChapter[];
-  /** Hội thoại theo bài (N4); cấp không có thì bỏ trống */
+  /** Hội thoại theo bài (N5, N4); cấp không có thì bỏ trống */
   kaiwa?: KaiwaLesson[];
 }
