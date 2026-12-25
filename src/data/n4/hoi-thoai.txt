@@ -7,10 +7,19 @@
 #   Q|<câu hỏi tiếng Nhật>|<dịch>         một câu hỏi; các dòng A sau nó là câu trả lời mẫu
 #   A|<câu trả lời tiếng Nhật>|<dịch>
 #   N|<ghi chú>                           ghi chú cho dòng Q hoặc A ngay trên (chưa có câu nào thì là ghi chú của bài)
+#   M|<audio, video>|<nhãn>|<mã file Google Drive>|<nhóm, có thể bỏ>   bài nghe, video của giáo trình, phát ngay trong bài; đặt ngay dưới dòng ##
 # Furigana viết {漢字|かな}; dấu | bên trong {} không phải dấu ngăn cột.
 # Câu trả lời là câu mẫu của tài liệu; chỗ JP-T sửa so với tài liệu có ghi chú N ngay dưới.
 
 ## 26|Hỏi lý do, nhờ vả lịch sự
+M|video|Video 会話 bài 26|1BEmOZLorh4BXb3FG2Lp6Vuw7n8wa_hrk
+M|audio|会話 (hội thoại)|1EoGHvT3hjXeFuoVRiaZeCDW5f7TUiUKm
+M|audio|問題 1|1bgpXZuwSOYaX6LvTF3cpNhdx_1O9hKPu
+M|audio|問題 2|1GW4MjYydh60ZTvZrdf2O63vZ8dP34n0X
+M|audio|Bài nghe 1|1Xj3d7UcM-duzlEUWL0l7aQ09qHhkARRk|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|1VGahXn8v3tp0lNJEwwgaiaxojMoWJEbY|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|14Q8N_KMXBmu_KIzyGRtz7uZJy__XZGHj|Luyện nghe 聴解タスク
+M|audio|Bài nghe 4|1Pcv5H7Fstb_lAi4gpxJMgho2NO02OrjC|Luyện nghe 聴解タスク
 G|{普通形|ふつうけい} + んです|Giải thích lý do, hỏi lý do hoặc xác nhận điều mình thấy (văn nói)
 G|～んですが、～ていただけませんか|Nêu hoàn cảnh rồi nhờ lịch sự: "…, anh/chị làm… giúp tôi được không?"
 G|Vたらいいですか|Nên làm… thì được? (xin lời khuyên)
@@ -66,6 +75,14 @@ Q|{来週|らいしゅう}の{日曜日|にちようび}は{用事|ようじ}が
 A|はい、わかりました。{前|まえ}の{日|ひ}までに{仕事|しごと}を{終|お}わらせてください。|Vâng, tôi hiểu rồi. Hãy hoàn thành công việc trước ngày hôm đó nhé.
 
 ## 27|Thể khả năng, nhìn thấy, nghe thấy
+M|video|Video 会話 bài 27|1OkggYyIlRygtUm6Qu9HkrZrK2L-G3xIA
+M|audio|会話 (hội thoại)|1_MTTlVAsTf6mP9jEjX-ZsWnXg-YzXnLF
+M|audio|問題 1|1d6DKc5JWwTirOsdjuTyPSVyzygUmP0VO
+M|audio|問題 2|1jLnmca3QdUFJQV9fPiGmPSEFwQj_zdCO
+M|audio|Bài nghe 1|1NMq0IW2PkP_xw7fe9ALFesIlhgrd5a62|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|1dAqFgMYShdhEcPs9HDC9hOiFR5PmbRvd|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|1YNTkxtJKjkI_gTUhO5_0AwMjmGfSAT_3|Luyện nghe 聴解タスク
+M|audio|Bài nghe 4|1iriKi4FTbOPohMJEqzTi7JJVvuTpCRbl|Luyện nghe 聴解タスク
 G|{可能形|かのうけい}: {読|よ}めます、{作|つく}れます、{乗|の}れます|Thể khả năng: có thể (làm được)…
 G|Nが{見|み}えます / Nが{聞|き}こえます|Nhìn thấy / nghe thấy N (tự nhiên lọt vào mắt, tai)
 G|できます|Làm được; (công trình, cửa hàng) được xây xong, mở ra (いつできましたか)
@@ -120,6 +137,14 @@ Q|{何|なん}メートルぐらい{泳|およ}げますか。|Bạn có thể b
 A|100メートルぐらい{泳|およ}げます。でも、{長|なが}い{時間|じかん}は{泳|およ}げません。|Mình có thể bơi khoảng 100 mét. Nhưng mình không bơi được trong thời gian dài.
 
 ## 28|Vừa… vừa…, liệt kê lý do
+M|video|Video 会話 bài 28|1ViVGQh2b1RjQt6SWA7yZ5wW_si6-9Zun
+M|audio|会話 (hội thoại)|1DYG7eYLIkkeyt_iD_IgiNT65O-f-sjpy
+M|audio|問題 1|1NuUwxaTMSL6k2_iS9aghsjsZCaeDO3sV
+M|audio|問題 2|17630TuzsIgisW5zmOyJlXspvahvNMvhT
+M|audio|Bài nghe 1|1BLH_opmbD4ytkpEge4l0RJ8JfsKAjAKQ|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|17pNxIMtzkYTx29Zzve9UbWDTDHdUlNA5|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|1wEvaOTIhAy3BPYlBBeR0Rt24qlbgEJB1|Luyện nghe 聴解タスク
+M|audio|Bài nghe 4|1kK-F0fjKVnYaONyxy3zQOC-a7s_OPoJP|Luyện nghe 聴解タスク
 G|Vます + ながら|Vừa làm… vừa làm… (hai hành động cùng lúc)
 G|～し、～し|Vừa… vừa…, lại còn… (liệt kê lý do, đặc điểm)
 G|～てもいいですか / ～てはいけません|Làm… có được không? / Không được làm…
@@ -174,6 +199,15 @@ Q|ハノイの{生活|せいかつ}はどうですか。|Cuộc sống ở Hà N
 A|ハノイの{生活|せいかつ}はにぎやかだし、{食|た}べ{物|もの}もおいしいし、とても{楽|たの}しいです。でも、{朝|あさ}と{夕方|ゆうがた}は{道|みち}が{込|こ}んでいます。|Cuộc sống ở Hà Nội thì nhộn nhịp, đồ ăn cũng ngon và rất vui. Nhưng buổi sáng và chiều tối thì đường đông.
 
 ## 29|Lỡ làm, chuẩn bị sẵn, trạng thái
+M|video|Video 会話 bài 29|1jtCkdvfG05mMyEmA0-AiRBF3b3kOO79y
+M|audio|会話 (hội thoại)|1xzVEGnum0zluTxYrHNRQ4UOWapSbzHVB
+M|audio|問題 1|1I1A7DZSJVnhM7vOd_rPq3OM-ANZPpOdy
+M|audio|問題 2|11jfuRm13XkMSWWmXWFebDx4zgIuGnCBa
+M|audio|Bài nghe 1|1-zKXSUe49qhjSIImSTa1JHk-dIAwqmOE|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|1Ho5hTUxCrSc-LwldHIGYhmlpekXmvTpf|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|1MfVndXC-TvZLwbgdfEzTQGlD4iQEtWvH|Luyện nghe 聴解タスク
+M|audio|Bài nghe 4|1DTM0SXHCP21CPLN3wwOONZ8l432l1ZMc|Luyện nghe 聴解タスク
+M|audio|Bài nghe 5|1lUxwzaxazPKIbeBaSDp9kCgWbk5QXejw|Luyện nghe 聴解タスク
 G|Vてしまいました / Vてしまったら|Lỡ… mất rồi, đã… xong hết / Nếu lỡ… thì
 G|Vておきます|Làm sẵn, làm trước để chuẩn bị
 G|Vてあります|Đã được (ai đó) làm sẵn, đồ vật đang ở trạng thái đó
@@ -227,6 +261,14 @@ Q|{第|だい}29{課|か}の{文法|ぶんぽう}を{覚|おぼ}えましたか�
 A|はい、だいたい{覚|おぼ}えました。{自動詞|じどうし}と{他動詞|たどうし}の{使|つか}い{方|かた}や、Vてあります・Vておきます・Vてしまいましたが{少|すこ}しずつわかってきました。|Rồi, mình đã nhớ được tương đối. Cách dùng nội động từ, ngoại động từ và các mẫu Vてあります, Vておきます, Vてしまいました cũng dần dần rõ hơn rồi.
 
 ## 30|Vてあります, Vておきます
+M|video|Video 会話 bài 30|1gJRSqYD2dZglQ7yLFP2DtWgKYX9i9Prp
+M|audio|会話 (hội thoại)|1cdzLzIZrHEcV6FsWrwQZZ0lSGrn3d9QU
+M|audio|問題 1|1UVsl-FLkBgJB7dcBlXVfXPtMNX_92A6w
+M|audio|問題 2|1oEJYDx-E1Rc5EY0GsIk84WtcinKPpamJ
+M|audio|Bài nghe 1|1phBXikG_nrKiOdhy6R5zXMMCt1x8ry9r|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|1FwZz5fl4U__Aapdlv9riENzJnBZ1-445|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|1epGWlHDN8OZN3qnt9ojjrfOnH5emh5KE|Luyện nghe 聴解タスク
+M|audio|Bài nghe 4|1MQPD510sJ8qL9enWmPJJKr3nQmNJ7-0H|Luyện nghe 聴解タスク
 G|Vてあります|Đã được làm sẵn (trạng thái do ai đó chủ ý tạo ra)
 G|Vておきます|Làm sẵn, làm trước để chuẩn bị
 G|～ように|Để… (mục đích, hướng tới một trạng thái)
@@ -281,6 +323,14 @@ Q|{山田|やまだ}さんのロッカーに{何|なに}がしまってありま
 A|{山田|やまだ}さんのロッカーには、{書類|しょるい}やノートや{辞書|じしょ}がしまってあります。すぐ{使|つか}えるように、よく{使|つか}う{物|もの}は{分|わ}かりやすく{入|い}れてあります。|Trong tủ locker của anh/chị Yamada có cất tài liệu, vở và từ điển. Để có thể dùng ngay, những đồ thường dùng được sắp xếp dễ thấy.
 
 ## 31|Dự định: Vようと思っています, つもり, 予定
+M|video|Video 会話 bài 31|15fYGSf0Vku7NfBqis8CEH6Hco-uwBSc_
+M|audio|会話 (hội thoại)|1VEAeNEId9ankKGNS7YSUVjpRSlUUIycs
+M|audio|問題 1|1YwK0bAk8TqsdAey80E4Dbvb-ksQ-TqDV
+M|audio|問題 2|1xuVhFzY35r9Jxql32gJtHaXtP1uoI9vK
+M|audio|Bài nghe 1|1v6VvVYlhXlIWlD5PLLBBwfqzA_-KHKZw|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|1CDWNa60sBWlSzsdO-Rly-ZB3qNaM9smr|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|18gK58nmyVdGHxDhxEmo-cNDwyanvSP_l|Luyện nghe 聴解タスク
+M|audio|Bài nghe 4|1QIRpGVKwV7gJheKN3-6Tg-dC6Dv2avnX|Luyện nghe 聴解タスク
 G|Vようと{思|おも}っています / {思|おも}いました|Định làm… (ý định có từ trước) / Đã định làm…
 G|V{辞書形|じしょけい}・Vない + つもりです|Định làm / định không làm… (ý định chắc chắn)
 G|N・V{辞書形|じしょけい} + {予定|よてい}です|Dự định, theo kế hoạch là… (lịch đã định sẵn)
@@ -334,6 +384,22 @@ Q|{日本|にほん}でN2の{試験|しけん}を{受|う}けようと{思|お�
 A|はい、{受|う}けようと{思|おも}っています。{来年|らいねん}の{七月|しちがつ}にN2の{試験|しけん}を{受|う}ける{予定|よてい}です。そのために、{今|いま}から{毎日|まいにち}{勉強|べんきょう}しています。|Vâng, tôi có dự định thi. Tôi dự định sẽ thi N2 vào tháng 7 năm sau. Vì mục tiêu đó, từ bây giờ tôi đang học mỗi ngày.
 
 ## 33|Thể mệnh lệnh, cấm chỉ, "nghĩa là gì?"
+M|video|Video 会話 bài 33|1hnxHDOc-E087Ls_zC3FMfifqovuOpcmu
+M|audio|会話 (hội thoại)|1sbiJkYlQ_6mtriSwEmZttA5OcWAO_C7N
+M|audio|問題 1|1Qyi5RRTwtVnhHlrp6K_Cig4pXfNQROAc
+M|audio|問題 2|1m0iaFe6u9GiD-c0suKFLip4k9rBYh4kH
+M|audio|Bài nghe 1|1qq55h1VC8TxOTx6hC2NH6MkLLg-uN2em|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|1kDP4SMssWcobs5chjfcLPfsub04tDEd9|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|152iyH8iBzCzV3Sg57zNB2yAJHLBpS5fU|Luyện nghe 聴解タスク
+M|audio|Bài nghe 4|1gf4lfyxdvIQcis8CAWmqn3u3dzv3YI4-|Luyện nghe 聴解タスク
+M|video|Bài 32 · Video 会話|1pzFhFSJC1MlX7GXpj5q9lt9zg_aS3UyZ
+M|audio|Bài 32 · 会話 (hội thoại)|1I3QkGdRUyBuI29JNdYRG0WfyYsMB-I2M
+M|audio|Bài 32 · 問題 1|16bCWMJQ3YcT94gbGhrdiIT-geS0LmqDH
+M|audio|Bài 32 · 問題 2|1I-CxYqKCw6L0FZrkEzXxUsB1ugBQCmiM
+M|audio|Bài 32 · Bài nghe 1|1ulgRfhFLVWVrruRHsWlCJGTLi1DSZc6s|Luyện nghe 聴解タスク
+M|audio|Bài 32 · Bài nghe 2|1EMXCIx-iW4mGQaSGDvCGM35RweWQ07Yx|Luyện nghe 聴解タスク
+M|audio|Bài 32 · Bài nghe 3|1XHOLDhklPn-xNL5NznDloZ35y9THOFsa|Luyện nghe 聴解タスク
+M|audio|Bài 32 · Bài nghe 4|14bGYzQbhOzR7JT2cAjXYbEm7ufPkstgl|Luyện nghe 聴解タスク
 G|～はどういう{意味|いみ}ですか / {普通形|ふつうけい} + という{意味|いみ}です|… nghĩa là gì? / Có nghĩa là…
 G|V{辞書形|じしょけい} + な|Cấm chỉ, không được…! ({押|お}すな、{来|く}るな)
 G|{命令形|めいれいけい}|Thể mệnh lệnh, hãy…! ({早|はや}くしろ)
@@ -389,6 +455,14 @@ Q|{仕事中|しごとちゅう}、「{早|はや}くしろ」と{言|い}われ
 A|はい、わかりましたと{言|い}って、{急|いそ}いでします。でも、{安全|あんぜん}を{確認|かくにん}しながらします。|Mình sẽ nói "Vâng, tôi hiểu rồi" và làm nhanh lên. Nhưng vẫn làm trong khi kiểm tra an toàn.
 
 ## 34|Làm theo đúng như, sau khi, không làm… mà làm…
+M|video|Video 会話 bài 34|1MxE_x0qVEX1ON0rEP3WVasFKBzoHCKQ-
+M|audio|会話 (hội thoại)|13nzP-JX6YA-6d9_J7cYYlK3KLCfqpwZM
+M|audio|問題 1|1rXdJZerj_4AQcxs1dfGbfaVYHlsHxPyd
+M|audio|問題 2|1HwJui2PeEloT6GCqmnItPAsA6hwkqPup
+M|audio|Bài nghe 1|1oRW5CV7gEAmawpeOwayt9pzom-Ar2EVw|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|1rG1MrgER3stPwXr8tNAM3noSAcL618BX|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|1lq4KnA6RvKn-N2qVElPuAx5QhfXM2eqq|Luyện nghe 聴解タスク
+M|audio|Bài nghe 4|12VVHfNdiZVuuSTYB0gBYqRkGRmL4EomQ|Luyện nghe 聴解タスク
 G|V{辞書形|じしょけい}・Vた + とおりに / Nのとおりに|Làm theo đúng như…
 G|Vた{後|あと}で / Nの{後|あと}で|Sau khi…
 G|Vて / Vないで|Làm A rồi làm B (giữ trạng thái A) / Không làm A mà làm B
@@ -443,6 +517,14 @@ Q|{授業|じゅぎょう}の{後|あと}で、{何|なに}をしますか。|Sa
 A|{授業|じゅぎょう}の{後|あと}で、{友|とも}だちと{少|すこ}し{話|はな}してから、うちへ{帰|かえ}って{宿題|しゅくだい}をします。|Sau giờ học, mình nói chuyện với bạn một chút rồi về nhà làm bài tập.
 
 ## 35|Thể điều kiện ～ば, ～なら
+M|video|Video 会話 bài 35|1eneyo0SUZojm5Ii65MC_1jo_AM3Qmyic
+M|audio|会話 (hội thoại)|1OxYQc2BwrCm8JBM35wX_3NP-wHa0Y_hY
+M|audio|問題 1|1U_0LMvX8KVnlIu8CIKSRL84NF47HF3wq
+M|audio|問題 2|1i85jhEU0-211YRb28Xpjv9GRSyjqBsl7
+M|audio|Bài nghe 1|1y3205D9Os3gsP0hq1L_6Fq69o_-vMHgR|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|1hxH6InlE5-YQgVdxT6L8yqgYhmAFNpEd|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|1_Krl-K_z7o7obGAoVQL0duS0mtJgicRY|Luyện nghe 聴解タスク
+M|audio|Bài nghe 4|1EcGk0WZyFW7dT9nWpbDBuQw0ClmNqgpW|Luyện nghe 聴解タスク
 G|～ば|Nếu… thì… (điều kiện chung)
 G|～たら|Nếu… (giả định, khi điều kiện đó xảy ra)
 G|～なら|Nếu (là chuyện)… thì… (nhấn mạnh lựa chọn, dựa vào điều người kia vừa nói)
@@ -518,6 +600,14 @@ Q|{会|あ}ってみて、きれいな{人|ひと}なら、{結婚|けっこん}
 A|いいえ、きれいなだけでは{決|き}めません。やさしくて、{話|はな}しやすい{人|ひと}なら、{考|かんが}えます。|Không, mình sẽ không quyết định chỉ vì đẹp. Nếu là người dịu dàng và dễ nói chuyện thì mình sẽ cân nhắc.
 
 ## 36|Để…: ～ように, ～ために
+M|video|Video 会話 bài 36|1XnXkySyMZWye6XIW_85VLQMALiJTQVS1
+M|audio|会話 (hội thoại)|10gYQUvHcF6qHv1m0_gNcLfcEaXX8ugi4
+M|audio|問題 1|1XvDEK2VdiO3RBroK0p1dtEI1UVj7x-AB
+M|audio|問題 2|1DWJ2iVRjuimS7eln_7ZO7vGakSMA6lmY
+M|audio|Bài nghe 1|1xw_lmJh4gl6p4IQ-Sr8ACzJjp7sOjEfu|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|1WtKLidoVkpT9KidtRcCq_BNi-2hrz7NH|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|1CUGKmXuYwAGjRqiabrLBw-zzzg0chgjg|Luyện nghe 聴解タスク
+M|audio|Bài nghe 4|1D304CMTuih-m3jW_VIcmtXXia6frW1tY|Luyện nghe 聴解タスク
 G|～ように|Để (có thể)… (mục đích, đi với thể khả năng, tự động từ)
 G|～ないように|Để không…
 G|～ようにしています|Cố gắng (tạo thói quen) làm…
@@ -634,6 +724,14 @@ Q|{将来|しょうらい}のために{貯金|ちょきん}するようにして
 A|はい、{将来|しょうらい}のために{毎月|まいつき}{少|すこ}しずつ{貯金|ちょきん}するようにしています。むだづかいしないように、{家計簿|かけいぼ}もつけています。|Vâng, để lo cho tương lai tôi cố gắng tiết kiệm từng chút mỗi tháng. Để không tiêu xài lãng phí, tôi còn ghi chép chi tiêu nữa.
 
 ## 37|Thể bị động
+M|video|Video 会話 bài 37|1SpRRB5et3eIukHHZsG9VqByWTchsjzpy
+M|audio|会話 (hội thoại)|13Vip_BnY3f0PmyiRvnXM0A-bf929zsFx
+M|audio|問題 1|1JIH4MHEllplMQ2CCotZCD1XErVSWJcBp
+M|audio|問題 2|11-iHo-DA6bJJFyZcwiGehPxtO7AFHtHx
+M|audio|Bài nghe 1|1L_jN9JhKGuOr539c6Nrw0gkyOLI5lHF1|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|1kTzlhtyTVm5J3aMUz8fkfXaPkicpB9IM|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|1LI2__BSK_4XBe5MPtv2BaYFcrcx7v51o|Luyện nghe 聴解タスク
+M|audio|Bài nghe 4|1Mbk6-uvX7c1nisxT_7foRmRsYDeEs1nx|Luyện nghe 聴解タスク
 G|N1はN2にVられます|N1 bị / được N2 làm gì
 G|N1はN2にN3をVられます|N1 bị N2 làm gì đó với N3 (đồ vật của N1)
 G|N1はN2によってVられました|N1 được N2 tạo ra, phát minh, viết… (によって chỉ người làm)
@@ -702,6 +800,15 @@ Q|ロッテタワーはいつごろ{建|た}てられましたか。|Lotte Tower
 A|ロッテタワーは{二〇一〇年代|にせんじゅうねんだい}に{建|た}てられました。{今|いま}は{有名|ゆうめい}な{建物|たてもの}の{一|ひと}つになっています。|Lotte Tower được xây vào khoảng thập niên 2010. Hiện nay nó đã trở thành một trong những tòa nhà nổi tiếng.
 
 ## 38|Danh từ hóa động từ: ～の
+M|video|Video 会話 bài 38|1Zvyo0DVaRFBdZttHHnBrQjsnomKRchQC
+M|audio|会話 (hội thoại)|1CoJsHUGjMJKk9x-hmTUxNLMA8RPBWooZ
+M|audio|問題 1|1lH7EYPv6ttRFHnNE5vc3lB5XP_dvqzbO
+M|audio|問題 2|1mGNflM5yo2a8DfVNSGc8XKIdwwiN9-_O
+M|audio|Bài nghe 1|1I47a0jRKFwJysiPiNuzo2fOt4QxPj2TZ|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|149bFfK0WT7VkqDcLb0Gyi4Xm-U32Ab8_|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|1TGOQzimXsAqIUZJnaYU7aqzaZeHzXGky|Luyện nghe 聴解タスク
+M|audio|Bài nghe 4|1NQNtMJnYWFljBt3NBFJuyHxFUAW2Wt-M|Luyện nghe 聴解タスク
+M|audio|Bài nghe 5|1QkovzuUlv-WtYyURQNf6QjaM-EU-CdNX|Luyện nghe 聴解タスク
 G|V{辞書形|じしょけい} + のは + {難|むずか}しい・{楽|たの}しい・{簡単|かんたん}です|Việc làm… thì khó / vui / đơn giản
 G|V{辞書形|じしょけい} + のが + {好|す}き・{嫌|きら}い・{上手|じょうず}・{下手|へた}・{速|はや}い・{遅|おそ}い|Thích / ghét / giỏi / kém / nhanh / chậm (trong việc) làm…
 G|V{辞書形|じしょけい} + のを{忘|わす}れました|Đã quên làm…
@@ -784,6 +891,14 @@ Q|パスポートを{持|も}ってくるのを{忘|わす}れましたか。|B�
 A|いいえ、かばんに{入|い}れてあります。|Không, tôi đã để sẵn trong cặp.
 
 ## 39|Nguyên nhân, lý do: ～て/～くて/～で, ～ので
+M|video|Video 会話 bài 39|1lZYUC3kfv2S5uTr3HtgNcHQVsh8w3k34
+M|audio|会話 (hội thoại)|1fLY_XCCr9pC6phZotU6Lh9BHMdNjLQGB
+M|audio|問題 1|1f5G-uuHUYhvnRO5PEzT4-SA5koFA1qaq
+M|audio|問題 2|1wZa-hIZHMyILzdzVeKEqzwKY3Y8yW_mL
+M|audio|Bài nghe 1|1e2FpWH43AtewjLKRLOOAYPgDbD3je3Ba|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|1ywzEUi_W5y3dZGRJb_3k_k46vqBHWKx1|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|1vx4uKZZGLZpUHkUNvd1Wsx2rnN-lxiE2|Luyện nghe 聴解タスク
+M|audio|Bài nghe 4|105VO_95vU7SN1_PEjs4HKhzT4Ndyl1Ea|Luyện nghe 聴解タスク
 G|～て / ～くて / ～で|Vì… nên (nguyên nhân dẫn tới cảm xúc, trạng thái)
 G|～なくて|Vì không… nên…
 G|～ので|Vì… nên… (lý do khách quan, nói lịch sự)
@@ -847,6 +962,14 @@ Q|{今日|きょう}は{調子|ちょうし}が{悪|わる}いので、{早|は�
 A|はい、どうぞ。{無理|むり}をしないで、{家|いえ}でゆっくり{休|やす}んでください。|Vâng, bạn cứ về đi. Đừng cố quá, hãy về nhà nghỉ ngơi thong thả nhé.
 
 ## 40|Câu hỏi gián tiếp: ～か, ～かどうか
+M|video|Video 会話 bài 40|1SuFHugNrsLhyk2YyYB8Oy7au4DKtKbLt
+M|audio|会話 (hội thoại)|1poEZFrE536EqKff-_k3I0P_0ad5Dxs0v
+M|audio|問題 1|1Cps77Hg_2eoIGcclcE4EHSmQyZcUvVDW
+M|audio|問題 2|1z8naBtb4X-HfwZv5iQqoj4F_rPAHWxnW
+M|audio|Bài nghe 1|1a5xYWuNt_HMxy7t6A2ocMUgMsSe2n2Tj|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|1E63dUnmgEP51iiA4I8R3bSsb05NDh7tz|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|1XNFMta4_6a4vy6Pwt6sBT4ZTVwW83qLC|Luyện nghe 聴解タスク
+M|audio|Bài nghe 4|1raQamW0Y-mEVDyZYCUXULCIrEh6fIJWR|Luyện nghe 聴解タスク
 G|{疑問詞|ぎもんし} + {普通形|ふつうけい} + か|Câu hỏi lồng có từ để hỏi (いつ、どこ、{何|なに}…): … gì, ở đâu, khi nào
 G|{普通形|ふつうけい} + かどうか|Có… hay không (câu hỏi lồng không có từ để hỏi)
 G|～てみます|Thử làm…
@@ -920,6 +1043,14 @@ Q|この{紙|かみ}はどちらが{表|おもて}か{裏|うら}か{分|わ}か
 A|いいえ、{分|わ}かります。{字|じ}があるほうが{表|おもて}です。|Biết chứ, phía có chữ là mặt trước.
 
 ## 41|Cho, nhận (kính ngữ): いただきます, くださいます, やります
+M|video|Video 会話 bài 41|1OFyX3DDptxat-jdNWXm_xFpbCjJzrp46
+M|audio|会話 (hội thoại)|15CCotlBytXpjOAvlsReTW5QowP1DkcSi
+M|audio|問題 1|1zvnnxA9FexBYgtBOMPbHw03bABXdfvZ5
+M|audio|問題 2|1CDvlqaX0NzkDvkCAlLjcsNXe-tpKUUbZ
+M|audio|Bài nghe 1|18mn2jcl4CxvuY0RDoUs5LNRr1ohGBVF1|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|11QagccvLP4pMileczLoxTlmrqueKgpsT|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|1ZbOekUI73a1J4bgwv7ZBDb49qwR-iqDl|Luyện nghe 聴解タスク
+M|audio|Bài nghe 4|1DsvRsaIp5NYrmiWuJccnOWh-zQphZN2M|Luyện nghe 聴解タスク
 G|いただきます|Nhận (từ người trên), khiêm nhường của もらいます
 G|～ていただきます|Được (người trên) làm cho
 G|くださいます / ～てくださいます|(Người trên) cho tôi / làm cho tôi, tôn kính của くれます
@@ -981,6 +1112,13 @@ Q|{駅|えき}へ{行|い}きたいんですが、{道|みち}を{教|おし}え
 A|はい、この{道|みち}をまっすぐ{行|い}って、{二|ふた}つ{目|め}の{信号|しんごう}を{右|みぎ}へ{曲|ま}がってください。{駅|えき}はその{先|さき}の{左側|ひだりがわ}です。|Vâng, bạn cứ đi thẳng con đường này, đến đèn giao thông thứ hai thì rẽ phải. Nhà ga ở phía bên trái ngay phía trước.
 
 ## 42|Mục đích: ～ために, ～のに
+M|video|Video 会話 bài 42|1MAI32D5jJduqbhcLP4lfZFTpBVvUXIf0
+M|audio|会話 (hội thoại)|1AjrRLzHrOda9ltKtJ4kiE0cf94I2In1O
+M|audio|問題 1|1ql4VrdLeLWATymP7nu-4RJdFpDA39Vj6
+M|audio|問題 2|15hr0hsgxtcGbW5NIAXwNCbgxGa6wKcbN
+M|audio|Bài nghe 1|1TkjRsqlYhfG2TdTTd5scXoErwY50XdBp|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|1sHSw8Ru0-nlj42XN54xlE-n9sqT_ufKG|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|1upQJTQax8pcQl5YO3S7DMxnEgwddZjCe|Luyện nghe 聴解タスク
 G|V{辞書形|じしょけい}・Nの + ために|Để…, vì… (mục đích)
 G|V{辞書形|じしょけい} + のに + {使|つか}います・かかります・{必要|ひつよう}です|Dùng để… / mất (bao lâu, bao nhiêu) để… / cần để…
 G|～と{助|たす}かります|Nếu… thì đỡ quá (nói khi được giúp)
@@ -1045,6 +1183,10 @@ Q|{車|くるま}を{修理|しゅうり}するのにふつうどのくらいか
 A|{故障|こしょう}の{内容|ないよう}によりますが、{簡単|かんたん}な{修理|しゅうり}なら{一日|いちにち}、{難|むずか}しい{修理|しゅうり}なら{数日|すうじつ}かかります。|Tùy nội dung hỏng hóc, nếu sửa đơn giản thì mất một ngày, còn sửa khó thì mất vài ngày.
 
 ## 43|Có vẻ, trông như: ～そうです; đi rồi về: ～てきます
+M|video|Video 会話 bài 43|1PvHhbhU6I1Q1Pd7F5krqfToLRYfaO6_D
+M|audio|会話 (hội thoại)|1QTnRB6eaP5-X_gtQyv1nIRkhoBkll4p1
+M|audio|問題 1|1FcEu7Dwi5ZUr0LtccRQBLVK76T4V0Mcg
+M|audio|問題 2|1aJ-eBfsJ2ox_8TSfDNcfC1rMsPzY2gbp
 G|Vます・Aい・Aな + そうです|Trông có vẻ…, sắp… (nhận xét từ những gì nhìn thấy)
 G|Vてきます|Đi làm gì rồi quay lại
 G|～んですか|Hỏi lý do, xác nhận
@@ -1111,6 +1253,10 @@ Q|{車|くるま}を{駐車場|ちゅうしゃじょう}に{止|と}めて{来|�
 A|はい、{入口|いりぐち}の{前|まえ}で{待|ま}っています。|Vâng, tôi sẽ đợi ở trước lối vào.
 
 ## 44|Quá…, dễ/khó…, chọn: ～すぎます, ～やすい/～にくい, ～にします
+M|video|Video 会話 bài 44|1F4rguLjkfLR8cfUDrFyS38In-VTruUNh
+M|audio|会話 (hội thoại)|10nYz2xDJzpLh1ht4SugGbVIc89dhF3Q0
+M|audio|問題 1|1L6aU78dgpEKukEIEM4RBqFw3fMY1FAM1
+M|audio|問題 2|1fvNYePynTKkN1mdU-SQRkW8Gv9piDxXp
 G|Vます・Aい・Aな + すぎます|Quá…
 G|Vます + やすい / にくい|Dễ… / khó…
 G|Aい→～く / Aな・N→～に + します|Làm cho (trở nên)…
@@ -1179,6 +1325,10 @@ Q|ここの{交差点|こうさてん}では{事故|じこ}が{起|お}きやす
 A|はい、{気|き}をつけます。{車|くるま}が{多|おお}いので、{注意|ちゅうい}します。|Vâng, tôi sẽ cẩn thận. Vì xe cộ nhiều nên tôi sẽ chú ý.
 
 ## 45|Trường hợp: ～場合は, mặc dù: ～のに
+M|video|Video 会話 bài 45|1beU6survdweUhTS7DkHVzb7SJ_G6KH7u
+M|audio|会話 (hội thoại)|1tfzl6NDgTB5u7bQrRIV_VKKAm5K30sod
+M|audio|問題 1|1NB2-T1Tb9uTV6DbV6j31tA6AMe6Usm6v
+M|audio|問題 2|1ud-9nDipV2SLanZzU-Ze39TliZx8tLf7
 G|～{場合|ばあい}は|Trong trường hợp…
 G|～のに|Mặc dù…, vậy mà… (bất mãn, ngạc nhiên)
 G|～ればいいですか / ～たらいいですか|Nên làm… thì được?
@@ -1247,6 +1397,10 @@ Q|やけどした{場合|ばあい}は、すぐ{水|みず}で{冷|ひ}やして
 A|はい、わかりました。ひどいやけどなら、すぐ{病院|びょういん}へ{行|い}きます。|Vâng, tôi hiểu rồi. Nếu bị bỏng nặng thì tôi sẽ đến bệnh viện ngay.
 
 ## 46|Đúng lúc: ～ところです, vừa mới: ～たばかりです
+M|video|Video 会話 bài 46|1ANyoMZgmNQmRk3-oDu1NdsP-cz7X_Fo7
+M|audio|会話 (hội thoại)|10tGuaA7ceHdUtwBcyNPIxFxhiQSMhgUg
+M|audio|問題 1|1zshau-zmLa2YrgYg7XI3JqGoYgvaPXHk
+M|audio|問題 2|1Jtzsn6ZLc_TuSFXxB4qumbS_Sc4ERUW_
 G|V{辞書形|じしょけい} + ところです|Sắp sửa làm…
 G|Vている + ところです|Đang làm… (ngay lúc này)
 G|Vた + ところです|Vừa mới làm xong (たった{今|いま}: vừa mới đây)
@@ -1315,6 +1469,10 @@ Q|たった{今|いま}、{仕事|しごと}が{終|お}わったところです
 A|いいですね。{行|い}きましょう。|Hay đấy. Đi thôi.
 
 ## 47|Nghe nói: ～そうです, hình như: ～ようです
+M|video|Video 会話 bài 47|103ZzQtTPlcJQdGqgwkYAUeU-utlBfQPp
+M|audio|会話 (hội thoại)|1yPtkQMdecye-bpYk8ENJoz-hBCDVcX9j
+M|audio|問題 1|1-SSjjN3PQsJzTXblqpK37UOc071s7UgO
+M|audio|問題 2|1wg0X8R13dGPvk_zQBCrBCPHq5VEy1F3k
 G|{普通形|ふつうけい} + そうです|Nghe nói… (truyền đạt lại thông tin)
 G|Nによると|Theo N (nguồn tin)…
 G|{普通形|ふつうけい} + ようです|Hình như, có vẻ… (phán đoán từ tình huống)
@@ -1384,6 +1542,10 @@ Q|{財布|さいふ}が{落|お}ちていますから、{交番|こうばん}へ
 A|そうですね。{落|お}とした{人|ひと}が{困|こま}るでしょうから、すぐ{交番|こうばん}へ{持|も}って{行|い}きましょう。|Đúng vậy. Vì người đánh rơi chắc sẽ rất khó khăn nên chúng ta mang ngay đến đồn cảnh sát nhé.
 
 ## 48|Thể sai khiến: ～させます
+M|video|Video 会話 bài 48|1Eco5za5Q0hGbEFA2uzbRuLlWDe-pn9KM
+M|audio|会話 (hội thoại)|1JfNSswYW50sHGk1Cj2SyjIqg5zKXOLyG
+M|audio|問題 1|1F9hHNpDmbpmP05jE7PLHI-sQYw2I632E
+M|audio|問題 2|1ex88jTNAqktAyLnUWI6E781_WTmwxDLI
 G|{使役形|しえきけい}: NにVさせます / NをVさせます|Thể sai khiến: bắt, cho (ai) làm gì
 G|～させたいです|Muốn cho (ai) làm gì
 G|～させていただけませんか|Xin cho phép tôi được làm…
@@ -1436,6 +1598,10 @@ Q|すみませんが、この{機械|きかい}の{使|つか}い{方|かた}を
 A|はい、わかりました。まず、このボタンを{押|お}してください。|Vâng, được chứ. Trước hết, hãy nhấn nút này nhé.
 
 ## 49|Tôn kính ngữ: 尊敬語
+M|video|Video 会話 bài 49|1aiMEJGT17oqweuLDJKW4q3PeP3xF0moU
+M|audio|会話 (hội thoại)|1aRlo4GmBN2op62d2SSN33ukMsV1-BhDH
+M|audio|問題 1|1_wuJ_hb4QuOGqqgXMfPMKm76KZcQ339G
+M|audio|問題 2|13Wk5ZlM7PoMG00bEDx8MTeC9Y2uAlblj
 G|{尊敬語|そんけいご}: いらっしゃいます、おっしゃいます、{召|め}し{上|あ}がります、ご{存|ぞん}じです|Tôn kính ngữ đặc biệt: có ở / đi / đến, nói, ăn uống, biết
 G|お Vます + になります|Tôn kính ngữ, (người trên) làm… (お{帰|かえ}りになります、お{吸|す}いになります)
 G|Vられます|Tôn kính ngữ, chia giống thể bị động ({来|こ}られます、{帰|かえ}られます)
@@ -1506,6 +1672,10 @@ A|{妻|つま}は{野菜料理|やさいりょうり}と{魚|さかな}をよく
 N|Tài liệu gốc trả lời 召し上がります; nói về vợ mình (người nhà) thì dùng 食べます.
 
 ## 50|Khiêm nhường ngữ: 謙譲語
+M|video|Video 会話 bài 50|1V6bn8PgWn5P0E62OTMUdAFpjmcgt3DnB
+M|audio|会話 (hội thoại)|12cXaODOy46NsB_scYfEfsdCNTOvukHFn
+M|audio|問題 1|1FCV5kSRtcPkVBu44Rtj1EMJhfiov7ahu
+M|audio|問題 2|13RaxfRLHS6tBVWe9vWvxc_r3mqL82dbb
 G|{謙譲語|けんじょうご}: {参|まい}ります、おります、いたします、{伺|うかが}います、{申|もう}します|Khiêm nhường ngữ: đi / đến, có ở, làm, đến thăm / hỏi, nói
 G|お Vます + します / ご N + します|Khiêm nhường ngữ, (tôi) làm… cho người khác (お{持|も}ちします、ご{説明|せつめい}します)
 G|～てもよろしいでしょうか|Tôi … có được không ạ? (xin phép trang trọng)

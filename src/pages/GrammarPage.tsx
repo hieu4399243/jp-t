@@ -9,7 +9,7 @@ import { VoiceNotice } from '../components/VoiceNotice';
 import { findSection, sectionsOf } from '../data/level';
 import type { Example, GrammarPattern, GrammarPoint, GrammarSection, Level, Table } from '../data/types';
 import { recordScore, scoreKey, useProgress } from '../lib/progress';
-import { buildGrammarQuestions, grammarModesFor, grammarSentences, type ChoiceQuestion, type GrammarQuizMode } from '../lib/quiz';
+import { buildGrammarQuestions, grammarModesFor, type ChoiceQuestion, type GrammarQuizMode } from '../lib/quiz';
 import { dialogLines } from '../lib/text';
 import { NotFound } from './NotFound';
 
@@ -23,11 +23,13 @@ export function GrammarPage({ level, id }: { level: Level; id: string }) {
 function Section({ level, section }: { level: Level; section: GrammarSection }) {
   const progress = useProgress();
   const best = progress.best[scoreKey(level.id, 'np', section.id)];
-  const part = level.grammarParts.find((p) => p.id === section.part);
-  const idx = level.grammarSections.indexOf(section);
-  const prev = level.grammarSections[idx - 1];
-  const next = level.grammarSections[idx + 1];
-  const hasExamples = section.patterns.some((p) => grammarSentences(p).length > 0);
+  const review = level.grammarReview?.sections.includes(section) ? level.grammarReview : undefined;
+  const part = review ?? level.grammarParts.find((p) => p.id === section.part);
+  const list = review?.sections ?? level.grammarSections;
+  const idx = list.indexOf(section);
+  const prev = list[idx - 1];
+  const next = list[idx + 1];
+  const hasQuiz = grammarModesFor(section).length > 0;
   const sc = useSelfCheck(`${level.id}-np-${section.id}`);
 
   return (
@@ -102,7 +104,7 @@ function Section({ level, section }: { level: Level; section: GrammarSection }) 
         </>
       )}
 
-      {hasExamples && (
+      {hasQuiz && (
         <section className="card">
           <h2>Luyện tập</h2>
           <GrammarQuiz level={level} section={section} />
@@ -346,7 +348,8 @@ function GrammarQuiz({ level, section }: { level: Level; section: GrammarSection
   const modes = grammarModesFor(section);
   const [mode, setMode] = useState<GrammarQuizMode>(modes[0].id);
   const [run, setRun] = useState<{ id: number; mode: GrammarQuizMode; full: boolean; questions: ChoiceQuestion[] } | null>(null);
-  const partSections = sectionsOf(level, section.part);
+  const review = level.grammarReview?.sections;
+  const partSections = review?.includes(section) ? review : sectionsOf(level, section.part);
 
   function start(m: GrammarQuizMode, keys: string[] | null) {
     const all = buildGrammarQuestions(section, partSections, m, 1000);

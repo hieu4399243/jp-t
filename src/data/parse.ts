@@ -12,6 +12,7 @@ import type {
   GrammarPart,
   GrammarSection,
   KaiwaLesson,
+  KaiwaMedia,
   Kanji,
   KanjiSet,
   Radical,
@@ -207,6 +208,55 @@ export function parseVocabGroups(text: string, words: Word[], part: VocabPart): 
       const found = byKey.get(key) ?? fail('nhóm từ (không có từ này)', item);
       set.words.push(...(nth ? [found[Number(nth) - 1] ?? fail('nhóm từ (không có mục này)', item)] : found));
     }
+  }
+  return sets;
+}
+
+/** Các cặp "chữ|cách đọc" của một từ, để nhận ra cùng một từ ở hai nguồn: bỏ phần trong ngoặc và する ở cuối. */
+function matchKeys(word: string, kana: string): string[] {
+  const parts = (s: string) => wordKey(s).split('/').map((x) => x.trim().replace(/(?<=.)する$/, ''));
+  return parts(word).flatMap((w) => parts(kana).map((k) => `${w}|${k}`));
+}
+
+/**
+ * Bộ từ trọng tâm (định dạng ghi ở đầu file trong-tam.txt): `## slug|tên|tên tiếng Nhật|biểu tượng|loại từ`,
+ * dòng từ `từ|kana|nghĩa|âm Hán Việt hoặc từ gốc`. Từ đã có trong `known` (cấp này trước, rồi các cấp dưới)
+ * giữ mã và câu ví dụ của từ đó nên chung tiến độ, chỉ thay nghĩa; từ chưa có thì nằm thêm trong `extra` của bộ.
+ */
+export function parseKeyVocab(text: string, known: Word[], opts: VocabParseOptions = {}): VocabSet[] {
+  const byKey = new Map<string, Word>();
+  for (const w of known) for (const k of matchKeys(w.word, w.kana)) if (!byKey.has(k)) byKey.set(k, w);
+  const sets: (VocabSet & { extra: Word[] })[] = [];
+  let pos = '';
+  for (const line of contentLines(text)) {
+    if (line.startsWith('## ')) {
+      const [slug, title, titleJp, icon, p] = cells(line.slice(3));
+      if (!slug || !title || !p) fail('tiêu đề bộ từ trọng tâm', line);
+      pos = p;
+      sets.push({ ...groupSet(slug, title, titleJp, icon, 'trong-tam'), extra: [] });
+      continue;
+    }
+    const set = sets.at(-1) ?? fail('từ trọng tâm (chưa có tiêu đề bộ)', line);
+    const [word, k, meaning, last, ...rest] = cells(line);
+    if (!word || !meaning || last === undefined || rest.length > 0) fail('từ trọng tâm', line);
+    const kana = k || word;
+    const base = { word, kana, romaji: toRomaji(kana), meaning };
+    const same = matchKeys(word, kana).map((x) => byKey.get(x)).find(Boolean);
+    if (same) {
+      set.words.push({ ...same, ...base, pos: same.pos ?? pos });
+      continue;
+    }
+    const latin = /^[a-z]/.test(last);
+    const w: Word = {
+      ...base,
+      // Mã theo vị trí trong bộ, tính cả từ dùng chung.
+      id: idOf(opts, `${set.slug}-${String(set.words.length + 1).padStart(2, '0')}`),
+      hanviet: latin ? undefined : last || opts.hanviet?.(word),
+      origin: latin ? last : undefined,
+      pos,
+    };
+    set.words.push(w);
+    set.extra.push(w);
   }
   return sets;
 }
@@ -534,9 +584,12 @@ export function parseReading(text: string): ReadingChapter[] {
 
 // ─── Hội thoại ──────────────────────────────────────────────────────────────
 
+const mediaKinds: KaiwaMedia['kind'][] = ['audio', 'video'];
+
 /**
  * Hội thoại theo bài (định dạng ghi ở đầu file hoi-thoai.txt): `## số bài|tiêu đề`, `G|mẫu ngữ pháp|nghĩa`,
- * `Q|câu tiếng Nhật|dịch` rồi một hay nhiều `A|câu trả lời mẫu|dịch`, `N|ghi chú` (của dòng Q hoặc A ngay trên, chưa có câu nào thì của bài).
+ * `Q|câu tiếng Nhật|dịch` rồi một hay nhiều `A|câu trả lời mẫu|dịch`, `N|ghi chú` (của dòng Q hoặc A ngay trên, chưa có câu nào thì của bài),
+ * `M|audio hoặc video|nhãn|mã file Google Drive|nhóm` (nhóm có thể bỏ; bài nghe, video của giáo trình).
  */
 export function parseKaiwa(text: string): KaiwaLesson[] {
   const lessons: KaiwaLesson[] = [];
@@ -545,7 +598,7 @@ export function parseKaiwa(text: string): KaiwaLesson[] {
       const [id, title, ...rest] = rubyCells(line.slice(3));
       if (!id || !title || rest.length > 0) fail('hội thoại (bài)', line);
       if (lessons.some((l) => l.id === id)) fail('hội thoại (trùng số bài)', line);
-      lessons.push({ id, title, grammar: [], notes: [], items: [] });
+      lessons.push({ id, title, grammar: [], notes: [], items: [], media: [] });
       continue;
     }
     const lesson = lessons.at(-1) ?? fail('hội thoại (chưa có bài)', line);
@@ -556,6 +609,11 @@ export function parseKaiwa(text: string): KaiwaLesson[] {
       const answer = item?.answers.at(-1);
       if (answer) answer.note = answer.note ? `${answer.note} ${cols[0]}` : cols[0];
       else (item?.notes ?? lesson.notes).push(cols[0]);
+    } else if (tag === 'M') {
+      const kind = mediaKinds.find((k) => k === cols[0]);
+      const [, label, drive, group] = cols;
+      if (cols.length < 3 || cols.length > 4 || !kind || !label || !/^[\w-]{20,}$/.test(drive)) fail('hội thoại (bài nghe)', line);
+      lesson.media.push({ kind, label, drive, ...(group && { group }) });
     } else if (tag === 'G' || tag === 'Q' || tag === 'A') {
       const [jp, vi] = cols;
       if (cols.length !== 2 || !jp || !vi) fail('hội thoại', line);

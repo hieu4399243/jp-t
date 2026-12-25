@@ -1,6 +1,7 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { Flashcards, type FlashCard } from '../components/Flashcards';
+import { LessonMedia } from '../components/LessonMedia';
 import { Link } from '../components/Link';
 import { ProgressBar } from '../components/ProgressBar';
 import { plainText, RichText } from '../components/RichText';
@@ -70,6 +71,8 @@ export function KaiwaPage({ level, id, mode }: { level: Level; id: string; mode:
       </TabBar>
 
       <div className={`reading kaiwa${furigana ? '' : ' no-furigana'}${showVi ? '' : ' hide-vi'}`}>
+        {/* key: sang bài khác thì tắt trình phát của bài cũ; đổi chế độ học vẫn nghe tiếp. */}
+        {lesson.media.length > 0 && <LessonMedia key={lesson.id} media={lesson.media} />}
         {mode !== 'flashcard' && <Grammar lesson={lesson} />}
 
         <div className="toolbar reading-toolbar kaiwa-toolbar">

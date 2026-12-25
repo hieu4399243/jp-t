@@ -21,7 +21,7 @@ interface Group {
 
 const tableGroups: Partial<Record<VocabPart, string>> = { 'so-dem': '🔢 Số đếm', 'thoi-gian': '📅 Thời gian' };
 /** Thứ tự như trên trang Từ vựng: Phần 1 (số đếm, thời gian, chủ đề) rồi Phần 2 (từ loại). */
-const partOrder: VocabPart[] = ['co-ban', 'bai-hoc', 'so-dem', 'thoi-gian', 'chu-de', 'tu-loai'];
+const partOrder: VocabPart[] = ['co-ban', 'bai-hoc', 'trong-tam', 'so-dem', 'thoi-gian', 'chu-de', 'tu-loai'];
 
 function groupsOf(level: Level, ids: Set<string>): Group[] {
   const groups: Group[] = [];

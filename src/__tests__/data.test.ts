@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { allKana, kanaTables, toKatakana } from '../data/kana';
-import { findKaiwa, findKanjiSet, findSet, kanjiSetOf, levelTabs, ownSets, setOfWord } from '../data/level';
+import { findKaiwa, findKanjiSet, findSection, findSet, kanjiSetOf, levelTabs, ownSets, setOfWord } from '../data/level';
 import { kanjiMeanings } from '../data/kanji-meanings';
 import { partsOf, strokeCount } from '../lib/strokes';
 import { levels, roadmap } from '../data/levels';
@@ -268,15 +268,17 @@ describe('N3 theo giáo trình Gungun Joutatsu', () => {
     Array.from({ length: c < 9 ? 3 : 2 }, (_, j) => `c${c}-bai-${j + 1}`),
   );
 
+  const lessonSets = n3.vocabSets.filter((s) => s.part === 'bai-hoc');
+
   it('bốn mục, mỗi bài một bộ từ, một bộ chữ Hán, một bài ngữ pháp', () => {
     expect(levelTabs(n3)).toEqual(['chu-han', 'tu-vung', 'ngu-phap', 'doc-hieu']);
-    expect(ownSets(n3).map((s) => s.slug)).toEqual(lessons);
+    expect(lessonSets.map((s) => s.slug)).toEqual(lessons);
     expect(n3.kanjiSets.map((s) => s.slug)).toEqual(lessons);
     expect(n3.grammarSections.map((s) => s.id)).toEqual(lessons);
-    expect(ownSets(n3).map((s) => s.words.length)).toEqual([
+    expect(lessonSets.map((s) => s.words.length)).toEqual([
       87, 75, 84, 78, 73, 76, 74, 77, 73, 73, 68, 71, 73, 76, 79, 83, 71, 80, 79, 77, 87, 88, 82, 87, 79, 73,
     ]);
-    expect(n3.words).toHaveLength(2023);
+    expect(lessonSets.flatMap((s) => s.words)).toHaveLength(2023);
     expect(n3.kanjiSets.map((s) => s.kanji.length)).toEqual([
       12, 13, 12, 13, 14, 13, 14, 13, 14, 14, 14, 14, 13, 13, 14, 14, 14, 14, 12, 13, 12, 12, 12, 12, 11, 11,
     ]);
@@ -358,6 +360,62 @@ describe('N3 theo giáo trình Gungun Joutatsu', () => {
     // Đáp án bài 2 trong sách bị đổi chỗ giữa mẫu ❷ và ❸: đã ghép lại theo nội dung.
     const tte2 = n3.grammarSections[1].patterns[1];
     expect(tte2.practice![0]).toMatchObject({ label: '①', jp: 'あの二人は付き合ってるって。' });
+  });
+});
+
+describe('N3: từ trọng tâm và bảng ôn 110 ngữ pháp', () => {
+  const keySets = n3.vocabSets.filter((s) => s.part === 'trong-tam');
+  const known = [...n3.vocabSets.filter((s) => s.part === 'bai-hoc').flatMap((s) => s.words), ...n4.words, ...n5.words];
+
+  it('đủ số từ của tài liệu; mỗi bộ không có mã trùng', () => {
+    expect(keySets.map((s) => [s.slug, s.words.length])).toEqual([
+      ['tt-dong-tu-1', 63],
+      ['tt-dong-tu-2', 64],
+      ['tt-dong-tu-3', 62],
+      ['tt-dong-tu-4', 58],
+      ['tt-dong-tu-5', 52],
+      ['tt-danh-tu-1', 64],
+      ['tt-danh-tu-2', 64],
+      ['tt-danh-tu-3', 64],
+      ['tt-danh-tu-4', 64],
+      ['tt-danh-tu-5', 41],
+      ['tt-tinh-tu-i', 25],
+      ['tt-tinh-tu-na', 50],
+      ['tt-pho-tu-1', 32],
+      ['tt-pho-tu-2', 61],
+      ['tt-katakana-1', 40],
+      ['tt-katakana-2', 39],
+    ]);
+    for (const s of keySets) expect(new Set(s.words.map((w) => w.id)).size, s.slug).toBe(s.words.length);
+  });
+
+  it('từ đã có dùng chung mã và câu ví dụ; từ mới nằm trong n3.words đúng một lần', () => {
+    const byId = new Map(known.map((w) => [w.id, w]));
+    for (const s of keySets) {
+      const extra = new Set(s.extra!.map((w) => w.id));
+      for (const w of s.words) {
+        if (extra.has(w.id)) expect(byId.has(w.id), w.word).toBe(false);
+        else expect(w.example, w.word).toEqual(byId.get(w.id)!.example);
+      }
+    }
+    expect(n3.words).toEqual(ownSets(n3).flatMap((s) => s.words));
+    expect(new Set(n3.words.map((w) => w.id)).size).toBe(n3.words.length);
+    const find = (slug: string, word: string) => findSet(n3, slug)!.words.find((w) => w.word === word)!;
+    expect(find('tt-danh-tu-2', '原因').id).toBe(known.find((w) => w.word === '原因')!.id);
+    expect(find('tt-dong-tu-1', '折れる').meaning).toBe('bị gãy');
+    const speed = find('tt-katakana-1', 'スピード');
+    expect(speed).toMatchObject({ origin: 'speed', pos: 'N', romaji: 'supiido' });
+    expect(setOfWord(n3, speed.id)?.slug).toBe('tt-katakana-1');
+  });
+
+  it('bảng ôn: 110 mẫu liên tiếp trong 10 bài, tách khỏi 157 mẫu của sách', () => {
+    const { sections } = n3.grammarReview!;
+    expect(sections).toHaveLength(10);
+    expect(sections.flatMap((s) => s.patterns.map((p) => p.no))).toEqual(Array.from({ length: 110 }, (_, i) => String(i + 1)));
+    for (const s of sections) {
+      expect(findSection(n3, s.id)).toBe(s);
+      expect(n3.grammarSections).not.toContain(s);
+    }
   });
 });
 
@@ -538,7 +596,8 @@ describe('đọc hiểu N3, N2', () => {
 
 describe('từ N3, N2 gom theo chủ đề và loại từ', () => {
   it.each([n3, n2])('$label: mỗi từ nằm đúng một nhóm mỗi cách gom, dùng chung từ với bài', (level) => {
-    const ids = level.words.map((w) => w.id).sort();
+    const lessonWords = level.vocabSets.filter((s) => s.part === 'bai-hoc').flatMap((s) => s.words);
+    const ids = lessonWords.map((w) => w.id).sort();
     for (const [part, count] of [
       ['chu-de', 27],
       ['tu-loai', 8],
@@ -610,6 +669,20 @@ describe('hội thoại N5, N4', () => {
           if (line !== item && 'note' in line && line.note) expectRuby(line.note, where);
         }
       });
+    }
+  });
+
+  it('bài nghe, video của giáo trình: N5 mỗi bài một video, N4 mỗi bài ba file nghe (bài 32 nằm ở bài 33)', () => {
+    const media = [...n5.kaiwa!, ...lessons].flatMap((l) => l.media);
+    expect(media).toHaveLength(25 + 25 + 87 + 100 + 25 + 75 + 69);
+    expect(new Set(media.map((m) => m.drive)).size).toBe(media.length);
+    // Mỗi bài: một video, giáo trình chính rồi tới sách luyện nghe (N4 chỉ có đến bài 42).
+    for (const l of [...n5.kaiwa!, ...lessons]) {
+      const main = l.media.filter((m) => !m.group).map((m) => m.label);
+      if (l.id.includes('.')) expect(l.media, l.id).toEqual([]);
+      else if (Number(l.id) <= 25) expect(main.slice(0, 4), l.id).toEqual([`Video 会話 bài ${l.id}`, 'Từ vựng', '会話 (hội thoại)', '問題 1']);
+      else expect(main.slice(0, 4), l.id).toEqual([`Video 会話 bài ${l.id}`, '会話 (hội thoại)', '問題 1', '問題 2'].map((x) => (l.id === '33' ? expect.any(String) : x)));
+      if (!l.id.includes('.')) expect(l.media.some((m) => m.group), l.id).toBe(Number(l.id) <= 42);
     }
   });
 

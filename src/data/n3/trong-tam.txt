@@ -1,0 +1,888 @@
+# Từ trọng tâm JLPT N3: chép từ 4 tài liệu của Phương Dung (Học từ Gốc): 300 động từ, 298 danh từ,
+# 175 tính từ - phó từ - từ láy - từ nối, 79 katakana. Tài liệu chỉ có từ, cách đọc, âm Hán Việt và nghĩa.
+# Tiêu đề bộ:  ## slug|tên|tên tiếng Nhật|biểu tượng|loại từ (ký hiệu như tu-vung.txt)
+# Dòng từ:     từ|kana|nghĩa|âm Hán Việt (bộ katakana: từ gốc)
+# Cột kana để trống nếu giống cột từ. Nhiều cách viết/đọc ngăn bằng "/".
+# Từ đã có trong N3, N4, N5 (cùng chữ và cùng cách đọc) tự dùng chung mã với từ đó: chung tiến độ, lấy luôn câu ví dụ.
+# Từ chưa có thì mã sinh theo thứ tự trong bộ: chỉ thêm từ vào cuối bộ, đừng chèn giữa.
+# Đã sửa so với tài liệu:
+#  - 出来事 in nhầm cách đọc "ばめん" → できごと; 一体 in nhầm "かなら" → いったい.
+#  - Hàng 代わる・替わる・換わる in hai lần: hàng thứ hai (nghĩa "thay thế") là 代える・替える・換える.
+#  - Nghĩa in chưa đúng: 切れる/切らす (đổi chỗ), 亡くす, 現す, 就職. Âm Hán Việt: 洗剤 (Tẩy Tễ), お詫び (Sá), 重なる/重ねる (Trùng).
+#  - Từ tài liệu viết kana mà web đã có dạng chữ Hán (むく → 剥く, つかむ → 掴む...) thì ghi chữ Hán để dùng chung.
+#  - ついに, つまり in hai lần: chỉ giữ một. 済む, 移る... in chung ô thì tách mỗi từ một dòng.
+
+## tt-dong-tu-1|Động từ N3 · Phần 1|動詞 ①|🏃|V
+折れる|おれる|bị gãy|Chiết
+折る|おる|làm gãy, bẻ|Chiết
+倒れる|たおれる|ngã, đổ; đổ bệnh|Đảo
+倒す|たおす|làm đổ, ném đổ; quật ngã|Đảo
+破れる|やぶれる|bị rách|Phá
+破る|やぶる|xé rách|Phá
+曲がる|まがる|rẽ; cong|Khúc
+曲げる|まげる|gập, bẻ; uốn|Khúc
+外れる|はずれる|bị tuột, bung ra; trượt, sai lệch|Ngoại
+外す|はずす|tháo, bỏ ra|Ngoại
+建つ|たつ|được xây dựng|Kiến
+建てる|たてる|xây dựng|Kiến
+育つ|そだつ|phát triển, lớn lên|Dục
+育てる|そだてる|nuôi, trồng, nuôi dạy|Dục
+飛ぶ|とぶ|bay, tung bay; bị bắn ra, phi tới|Phi
+飛ばす|とばす|phóng, thả, phi; bỏ qua|Phi
+開く|ひらく|mở, nới rộng; (hoa) nở|Khai
+閉じる|とじる|đóng, đậy; nhắm (mắt)|Bế
+隠れる|かくれる|ẩn náu, trốn|Ẩn
+隠す|かくす|giấu, che|Ẩn
+こぼれる||bị đổ, tràn ra|
+こぼす||làm đổ, vãi; rơi (nước mắt)|
+立つ|たつ|đứng; được dựng, xây lên|Lập
+立てる|たてる|dựng lên, cắm lên|Lập
+汚れる|よごれる|bị bẩn|Ô
+汚す|よごす|làm bẩn|Ô
+壊れる|こわれる|bị hỏng|Hoại
+壊す|こわす|làm hỏng, phá; ốm, bị đau|Hoại
+割れる|われる|bị vỡ|Cát
+割る|わる|làm vỡ, đập; chia; xen vào, chen vào|Cát
+起きる|おきる|thức dậy; xảy ra|Khởi
+起こす|おこす|đánh thức, dựng; gây ra|Khởi
+呼ぶ|よぶ|gọi|Hô
+叫ぶ|さけぶ|hét, gào|Khiếu
+乾く|かわく|khô|Can
+乾かす|かわかす|làm khô|Can
+直る|なおる|được sửa|Trực
+直す|なおす|sửa|Trực
+治る|なおる|hồi phục, khỏi|Trị
+治す|なおす|cứu chữa|Trị
+片付く|かたづく|được giải quyết; được dọn dẹp|Phiến Phó
+片付ける|かたづける|dọn dẹp|Phiến Phó
+役立つ|やくだつ|hữu ích|Dịch Lập
+役立てる|やくだてる|sử dụng, áp dụng|Dịch Lập
+燃える|もえる|cháy|Nhiên
+燃やす|もやす|đốt|Nhiên
+ぶつかる||va chạm, xung đột|
+ぶつける||đâm, va vào|
+乗る|のる|lái (xe), đi (xe), lên xe|Thừa
+乗せる|のせる|đèo, cho lên xe|Thừa
+降りる|おりる|xuống|Giáng
+降ろす|おろす|cho xuống|Giáng
+助かる|たすかる|được giúp|Trợ
+助ける|たすける|cứu, giúp|Trợ
+できる/出来る|できる|có thể; được làm, được xây dựng; (cơm) chín; (cửa hàng) mở, khai trương|Xuất Lai
+切れる|きれる|bị đứt; hết, hết hạn; (dao) sắc|Thiết
+切らす|きらす|dùng hết, để hết|Thiết
+伝わる|つたわる|được lan truyền; truyền bá, truyền tải; dẫn truyền|Truyền
+伝える|つたえる|truyền đạt; kể|Truyền
+連れる|つれる|dẫn đi|Liên
+冷える|ひえる|lạnh|Lãnh
+冷やす|ひやす|làm lạnh|Lãnh
+冷める|さめる|nguội|Lãnh
+
+## tt-dong-tu-2|Động từ N3 · Phần 2|動詞 ②|🏃|V
+冷ます|さます|làm nguội|Lãnh
+残る|のこる|còn lại, sót lại|Tàn
+残す|のこす|để thừa, để lại|Tàn
+なくなる/無くなる|なくなる|bị mất|Vô
+無くす|なくす|làm mất, đánh mất|Vô
+沸く|わく|sôi; sôi động|Phí
+沸かす|わかす|đun sôi|Phí
+鳴る|なる|kêu; reo, vang|Minh
+鳴らす|ならす|bấm còi; gọi điện thoại|Minh
+動く|うごく|hoạt động, cử động|Động
+動かす|うごかす|cử động; làm cho chuyển động|Động
+離れる|はなれる|tránh xa, rời xa; cách biệt (tuổi tác)|Ly
+離す|はなす|tách ra; buông tay|Ly
+空く|あく|bị thủng; trống, rảnh rỗi|Không
+空ける|あける|đục lỗ; mở, tránh (đường); để trống (thời gian)|Không
+下がる|さがる|hạ, giảm; lùi lại|Hạ
+下げる|さげる|giảm; thu dọn (bát đũa)|Hạ
+剥ける|むける|bị trầy xước; bị lột|
+剥く|むく|gọt, bóc, lột|
+積もる|つもる|tích tụ, chất đống|Tích
+積む|つむ|chất (đồ); tích lũy|Tích
+生まれる|うまれる|được sinh ra, chào đời|Sinh
+生む/産む|うむ|生む: tạo ra (kiệt tác), tạo kỷ lục; 産む: sinh con, đẻ trứng|Sinh / Sản
+生える|はえる|mọc|Sinh
+生やす|はやす|nuôi, để mọc (râu)|Sinh
+埋まる|うまる|được chôn, được lấp|Mai
+埋める|うめる|chôn; điền, tô|Mai
+かわく/渇く|かわく|khát|Khát
+嗅ぐ|かぐ|ngửi|Khứu
+叩く|たたく|vỗ, gõ, đập; đánh|Khấu
+殴る|なぐる|đấm|Ẩu
+蹴る|ける|đá|
+抱く|だく|ôm|Bão
+拭く|ふく|lau|
+包む|つつむ|bọc, gói|Bao
+貼る|はる|dán|Thiếp
+足りる|たりる|đủ|Túc
+腐る|くさる|thối|Hủ
+滑る|すべる|trượt|Hoạt
+出会う|であう|gặp (tình cờ, ngẫu nhiên)|Xuất Hội
+訪ねる|たずねる|đến thăm, ghé thăm|Phỏng
+付き合う|つきあう|hẹn hò; đi ăn, chơi, mua sắm cùng|Phó Hợp
+効く|きく|có hiệu quả|Hiệu
+はやる||phổ biến, thịnh hành; bùng phát, lây lan (dịch bệnh)|
+経つ|たつ|đã qua, trải qua (thời gian)|Kinh
+尋ねる|たずねる|hỏi|Tầm
+黙る|だまる|im lặng|Mặc
+畳む|たたむ|gấp|Điệp
+誘う|さそう|mời, rủ (誘い: lời mời)|Dụ
+亡くなる|なくなる|chết, mất, hy sinh|Vong
+亡くす|なくす|mất (người thân)|Vong
+捕まる|つかまる|bị bắt; nắm vào|Bổ
+捕まえる|つかまえる|bắt|Bổ
+見つかる|みつかる|được tìm thấy|Kiến
+見つける|みつける|tìm thấy|Kiến
+ご馳走する|ごちそうする|chiêu đãi (ごちそう: tiệc)|
+おごる||bao, khao|
+預かる|あずかる|giữ hộ, trông hộ|Dự
+預ける|あずける|gửi; nhờ trông hộ|Dự
+決まる|きまる|được quyết định; cố định|Quyết
+決める|きめる|quyết định; ghi bàn (thể thao)|Quyết
+写る|うつる|được chụp lại, ghi hình lại|Tả
+写す|うつす|chụp (ảnh), ghi hình; chép lại|Tả
+思い出す|おもいだす|nhớ lại (思い出: kỷ niệm)|Tư Xuất
+
+## tt-dong-tu-3|Động từ N3 · Phần 3|動詞 ③|🏃|V
+教わる|おそわる|được dạy dỗ|Giáo
+断る|ことわる|từ chối; xin phép|Đoạn
+間に合う|まにあう|kịp (giờ, thời gian)|Gian Hợp
+間に合わせる|まにあわせる|làm cho kịp giờ|Gian Hợp
+通う|かよう|đi làm, đi học|Thông
+込む|こむ|đông|
+すれ違う|すれちがう|tránh; lướt qua|Vi
+かかる/掛かる|かかる|được bao phủ; bị/mắc (bệnh)|Quải
+掛ける|かける|rưới; đắp (chăn); dành, tốn (thời gian); nhân|Quải
+増える|ふえる|tăng lên|Tăng
+増やす|ふやす|làm tăng lên|Tăng
+減らす|へらす|làm giảm xuống|Giảm
+減る|へる|giảm xuống|Giảm
+比べる|くらべる|so sánh|Tỉ
+似合う|にあう|hợp|Tự Hợp
+似る|にる|giống|Tự
+似せる|にせる|làm cho giống, bắt chước|Tự
+分かれる|わかれる|được chia ra, phân riêng|Phân
+分ける|わける|chia|Phân
+足す|たす|thêm vào, cho thêm; cộng|Túc
+引く|ひく|kéo; gạch chân; trừ|Dẫn
+囲む|かこむ|bao quanh, vây quanh|Vi
+詰める|つめる|nhồi, nhét, đóng gói; chôn lấp|Cật
+詰まる|つまる|(lịch trình) kín; chất đầy; tắc|Cật
+慣れる|なれる|quen|Quán
+慣らす|ならす|khởi động; làm quen|Quán
+変わる|かわる|thay đổi|Biến
+変える|かえる|làm thay đổi|Biến
+代わる/替わる/換わる|かわる|thay, thay đổi|Đại / Thế / Hoán
+代える/替える/換える|かえる|代える: thay thế; 替える: đổi cái cũ sang cái mới; 換える: trao đổi A với B|Đại / Thế / Hoán
+返る|かえる|được trả lại, đáp lại|Phản
+返す|かえす|trả lại|Phản
+間違う|まちがう|sai, làm sai|Gian Vi
+間違える|まちがえる|nhầm|Gian Vi
+含む|ふくむ|chứa|Hàm
+含める|ふくめる|bao gồm|Hàm
+抜ける|ぬける|rụng, tuột; bị xì hơi|Bạt
+抜く|ぬく|lấy ra, bỏ ra; mở ra|Bạt
+現れる|あらわれる|xuất hiện; có (tác dụng)|Hiện
+現す|あらわす|cho thấy, để lộ ra|Hiện
+表れる|あらわれる|biểu hiện (trên mặt)|Biểu
+散る|ちる|rơi rụng; bị tàn|Tán
+散らす|ちらす|rắc|Tán
+続く|つづく|tiếp diễn, nối tiếp; lặp lại|Tục
+続ける|つづける|duy trì|Tục
+伸びる|のびる|dài ra; được tăng thêm, nới rộng|Thân
+伸ばす|のばす|nuôi (tóc) dài; làm phẳng; phát triển|Thân
+延びる|のびる|được gia hạn; kéo dài; bị trì hoãn|Diên
+延ばす|のばす|trì hoãn, kéo dài|Diên
+重なる|かさなる|trùng; xếp chồng|Trùng
+重ねる|かさねる|lồng vào, chồng lên; liên tục|Trùng
+貯まる|たまる|tiết kiệm, tích lũy|
+貯める|ためる|đựng; tích lũy|
+載る|のる|được đăng (báo); cho lên|Tải
+載せる|のせる|đăng, công bố; chất lên, cho lên|Tải
+揃う|そろう|tập trung; đồng đều|
+揃える|そろえる|chuẩn bị, sắp xếp; đồng bộ|
+刺さる|ささる|bị đâm|Thứ
+刺す|さす|đâm|Thứ
+殺す|ころす|giết|Sát
+近づく|ちかづく|lại gần, đến gần|Cận
+近づける|ちかづける|đưa lại gần, tiến sát gần|Cận
+
+## tt-dong-tu-4|Động từ N3 · Phần 4|動詞 ④|🏃|V
+合う|あう|bắt gặp, chạm mặt; hợp (tính/khẩu vị); thống nhất (ý kiến)|Hợp
+合わせる|あわせる|cùng ~, cùng nhau; phù hợp; so, kiểm tra (đáp án)|Hợp
+当たる|あたる|trúng, đập trúng; gặp, đối (gió); chiếu (ánh sáng, ánh nắng)|Đương
+当てる|あてる|đánh trúng, ném trúng, đoán trúng; đặt (tay); chống (tay, nạnh)|Đương
+まとまる||được thống nhất; được tổ chức, sắp xếp|
+まとめる||sàng lọc, lọc; tổng hợp, tổng kết|
+付く|つく|bị dính vào; tự tin|Phó
+付ける|つける|xịt (nước hoa); trau dồi (kiến thức); nêm nếm (gia vị)|Phó
+交じる/混じる|まじる|giao vào, lẫn vào|Giao / Hỗn
+交ざる/混ざる|まざる|được trộn lẫn|Giao / Hỗn
+交ぜる/混ぜる|まぜる|lẫn; trộn, khuấy|Giao / Hỗn
+解ける/溶ける|とける|được giải quyết; tan chảy|Giải / Dung
+解く/溶く|とく|giải, giải quyết; hòa tan|Giải / Dung
+溶かす|とかす|hòa tan, làm nóng chảy|Dung
+勧める|すすめる|giới thiệu, mời rủ (勧め: lời khuyên, lời mời)|Khuyến
+薦める|すすめる|đề cử (お薦め: sự đề xuất)|Tiến
+届く|とどく|được gửi đến, chuyển đến|Giới
+届ける|とどける|giao đến, gửi đến|Giới
+向く|むく|hướng về, hướng tới|Hướng
+向ける|むける|hướng, quay sang|Hướng
+通る|とおる|ngang qua, chạy qua; vượt qua, đỗ (kỳ thi); (dự án) được thông qua; (đồ ăn) chín|Thông
+通す|とおす|nhìn qua, xuyên qua; luồn qua; cho phép, thông qua|Thông
+移る|うつる|chuyển đến, chuyển sang|Di
+移す|うつす|dịch chuyển, biến chuyển|Di
+揺れる|ゆれる|rung lắc, nhấp nhô; phân vân, lưỡng lự|Dao
+揺らす|ゆらす|rung lắc; lay|Dao
+流れる|ながれる|chảy qua, chảy ra; đổ ra; (nhạc) được mở, phát; (nước mắt) rơi|Lưu
+流す|ながす|xả vào, xả ra; bị cuốn trôi; mở (nhạc)|Lưu
+上る|のぼる|trở thành; tăng lên, leo lên|Thượng
+下る|くだる|đi xuống|Hạ
+進む|すすむ|tiến lên, tiến triển; (đồng hồ) chạy nhanh|Tiến
+進める|すすめる|tiến lên, dịch lên; xúc tiến|Tiến
+覚める|さめる|tỉnh giấc, thức dậy|Giác
+覚ます|さます|làm tỉnh; tỉnh (rượu)|Giác
+過ぎる|すぎる|đi qua, đi quá|Quá
+過ごす|すごす|trải qua; tận hưởng (thời gian)|Quá
+思いつく|おもいつく|nghĩ ra|Tư
+思いやる|おもいやる|quan tâm, lo lắng; cảm thông, đồng cảm|Tư
+済む|すむ|kết thúc; được hoàn tất|Tế
+済ませる/済ます|すませる/すます|hoàn thành|Tế
+寄る|よる|sát lại, gần lại; ghé qua|Ký
+寄せる|よせる|ghé vào; quan tâm, yêu thích|Ký
+与える|あたえる|trao, cho; tạo (ấn tượng); gây (ảnh hưởng)|Dữ
+得る|える|nhận được, đạt được|Đắc
+濡れる|ぬれる|bị ướt|Nhu
+濡らす|ぬらす|làm ướt|Nhu
+繋がる|つながる|được nối, liên kết; liên hệ|
+繋ぐ|つなぐ|kết nối; nắm (tay)|
+繋げる|つなげる|nắm bắt; kết nối|
+許す|ゆるす|tha thứ; cho phép|Hứa
+広まる|ひろまる|lan truyền; phổ biến|Quảng
+広める|ひろめる|mở rộng, làm rộng|Quảng
+広がる|ひろがる|mở rộng, trải dài; lan tràn, bùng phát|Quảng
+広げる|ひろげる|mở rộng, nới rộng|Quảng
+弱まる|よわまる|suy yếu, yếu đi|Nhược
+弱める|よわめる|làm yếu đi|Nhược
+強まる|つよまる|mạnh lên, được tăng cường|Cường
+強める|つよめる|làm mạnh lên, tăng lên|Cường
+
+## tt-dong-tu-5|Động từ N3 · Phần 5|動詞 ⑤|🏃|V
+高まる|たかまる|tăng thêm; trở nên ~ hơn|Cao
+高める|たかめる|nâng cao|Cao
+深まる|ふかまる|sâu hơn; (hiểu) rõ hơn|Thâm
+深める|ふかめる|thắt chặt; làm sâu thêm|Thâm
+温まる|あたたまる|trở nên ấm hơn, ấm lên|Ôn
+暖める|あたためる|làm ấm, làm nóng|Noãn
+焼ける|やける|được nướng, rán; bị cháy (nắng)|Thiêu
+焼く|やく|rán, nướng|Thiêu
+炊ける|たける|được nấu chín|Xuy
+炊く|たく|nấu, thổi (cơm)|Xuy
+煮える|にえる|được nấu, được ninh|Chử
+煮る|にる|nấu, ninh|Chử
+炒める|いためる|xào|Sao
+ゆでる||luộc|
+揚げる|あげる|rán, chiên|Dương
+蒸す|むす|hấp|Chưng
+かく||gãi|
+掴む|つかむ|tóm; nắm chặt, nắm lấy|
+握る|にぎる|cầm, nắm|Ác
+抑える|おさえる|giữ; kiềm chế|Ức
+いじめる||bắt nạt|
+騙す|だます|lừa|
+振る|ふる|vẩy, rắc; bị (người yêu) đá|Chấn
+めくる||lật; bóc|
+見かける|みかける|bắt gặp|Kiến
+確かめる|たしかめる|xác minh, xác nhận|Xác
+試す|ためす|thử|Thí
+繰り返す|くりかえす|lặp đi lặp lại|Sào Phản
+訳す|やくす|dịch|Dịch
+行う|おこなう|tổ chức|Hành
+熱中する|ねっちゅうする|đam mê, mải mê|Nhiệt Trung
+暮らす|くらす|sống (暮らし: cuộc sống)|Mộ
+巻く|まく|quàng, quấn; cuộn|Quyển
+結ぶ|むすぶ|buộc, cột, nối; kí kết (hợp đồng)|Kết
+任せる|まかせる|giao phó|Nhậm
+守る|まもる|bảo vệ, giữ gìn; tuân thủ|Thủ
+争う|あらそう|gây gổ, tranh giành|Tranh
+望む|のぞむ|mong muốn, hy vọng (望み: niềm hy vọng, mong muốn)|Vọng
+信じる|しんじる|tin tưởng|Tín
+通じる|つうじる|dẫn ra, thông qua; hiểu|Thông
+飽きる|あきる|chán, ngấy|Bão
+譲る|ゆずる|nhường, nhượng lại|Nhượng
+超える/越える|こえる|超える: vượt về số lượng, vượt ngoài dự kiến (定員・能力・予想); 越える: vượt qua núi, quyền hạn, trở ngại (山・権限・障害)|Siêu / Việt
+眠る|ねむる|ngủ|Miên
+祈る|いのる|cầu nguyện|Kỳ
+祝う|いわう|ăn mừng, chúc mừng|Chúc
+感じる|かんじる|cảm thấy|Cảm
+迷う|まよう|lạc đường; phân vân|Mê
+悩む|なやむ|trăn trở, lo lắng|Não
+慌てる|あわてる|vội vàng, hấp tấp|Hoảng
+明ける|あける|(mùa mưa) kết thúc; (năm mới) bắt đầu; (đêm) kết thúc, trời sáng|Minh
+差す|さす|(mặt trời) chiếu sáng; mở, bật ô; nhỏ (thuốc mắt)|Sai
+
+## tt-danh-tu-1|Danh từ N3 · Phần 1|名詞 ①|📦|N
+交換|こうかん|trao đổi|Giao Hoán
+流行|りゅうこう|thịnh hành, phổ biến; bùng phát, lây lan (dịch bệnh)|Lưu Hành
+報告|ほうこく|thông báo, báo cáo|Báo Cáo
+録画|ろくが|ghi hình|Lục Họa
+混雑|こんざつ|đông đúc|Hỗn Tạp
+渋滞|じゅうたい|tắc đường|Sáp Trệ
+衝突|しょうとつ|va chạm, xung đột|Xung Đột
+緊張|きんちょう|lo lắng, căng thẳng|Khẩn Trương
+感心|かんしん|khâm phục|Cảm Tâm
+感動|かんどう|cảm động; thán phục|Cảm Động
+興奮|こうふん|hưng phấn, phấn khích|Hưng Phấn
+解決|かいけつ|giải quyết|Giải Quyết
+確認|かくにん|xác nhận|Xác Nhận
+利用|りよう|sử dụng|Lợi Dụng
+理解|りかい|lý giải, hiểu|Lý Giải
+発見|はっけん|phát hiện|Phát Kiến
+発明|はつめい|phát minh|Phát Minh
+停電|ていでん|mất điện, cúp điện|Đình Điện
+翻訳|ほんやく|biên dịch|Phiên Dịch
+経営|けいえい|kinh doanh, điều hành|Kinh Doanh
+反省|はんせい|kiểm điểm, xem xét lại|Phản Tỉnh
+節約|せつやく|tiết kiệm|Tiết Ước
+実行|じっこう|tiến hành, thực hiện|Thực Hành
+進歩|しんぽ|tiến bộ, phát triển|Tiến Bộ
+変化|へんか|thay đổi|Biến Hóa
+発達|はったつ|phát triển|Phát Đạt
+活躍|かつやく|hoạt động tích cực, năng nổ|Hoạt Dược
+競争|きょうそう|cạnh tranh|Cạnh Tranh
+応援|おうえん|cổ vũ, ủng hộ|Ứng Viện
+自慢|じまん|tự hào, tự mãn|Tự Mãn
+仲|なか|mối quan hệ|Trọng
+皮|かわ|da, vỏ|Bì
+缶|かん|thùng, can, lon; hộp|Phẫu
+底|そこ|đáy|Để
+坂|さか|dốc|Phản
+煙|けむり|khói|Yên
+灰|はい|tàn, tro|Hôi
+判|はん|con dấu|Phán
+番|ばん|lượt (番をする: trông, coi)|Phiên
+生|なま|sống; tươi|Sinh
+倍|ばい|gấp đôi; lần|Bội
+穴|あな|lỗ, hố|Huyệt
+列|れつ|hàng|Liệt
+幅|はば|khoảng cách; bề ngang|Phúc
+偽|にせ|giả, giả mạo|Ngụy
+別|べつ|khác; riêng biệt|Biệt
+愛|あい|tình yêu|Ái
+命|いのち|sinh mạng|Mệnh
+訳|わけ|lý do|Dịch
+癖|くせ|thói quen; tật|Phích
+印|しるし|dấu, dấu hiệu|Ấn
+質|しつ|chất lượng|Chất
+型|かた|mẫu, kiểu dáng, cỡ|Hình
+くじ||xổ số, lá thăm|
+多く|おおく|nhiều|Đa
+いじわる||xấu tính|
+いたずら||nghịch ngợm|
+やり取り|やりとり|trao đổi, liên lạc|Thủ
+お礼|おれい|lời cảm ơn|Lễ
+年上|としうえ|hơn tuổi, lớn tuổi|Niên Thượng
+目上|めうえ|bề trên, người hơn tuổi|Mục Thượng
+上司|じょうし|cấp trên, ông chủ|Thượng Ti
+相手|あいて|đối phương, đối thủ|Tương Thủ
+範囲|はんい|phạm vi|Phạm Vi
+
+## tt-danh-tu-2|Danh từ N3 · Phần 2|名詞 ②|📦|N
+内容|ないよう|nội dung|Nội Dung
+中身|なかみ|bên trong; nội dung|Trung Thân
+特徴|とくちょう|đặc trưng|Đặc Trưng
+普通|ふつう|bình thường|Phổ Thông
+近道|ちかみち|đường tắt|Cận Đạo
+中心|ちゅうしん|trung tâm|Trung Tâm
+辺り|あたり|gần, lân cận|Biên
+周り|まわり|xung quanh, vòng quanh|Chu
+前半|ぜんはん|nửa trước, nửa đầu|Tiền Bán
+後半|こうはん|nửa sau|Hậu Bán
+最高|さいこう|cao nhất; tuyệt vời nhất|Tối Cao
+最低|さいてい|thấp nhất; tệ nhất|Tối Đê
+最初|さいしょ|đầu tiên; ban đầu|Tối Sơ
+最後|さいご|cuối cùng|Tối Hậu
+自動|じどう|tự động|Tự Động
+種類|しゅるい|loại, chủng loại|Chủng Loại
+性格|せいかく|tính cách|Tính Cách
+性質|せいしつ|đặc điểm, tính chất|Tính Chất
+順番|じゅんばん|thứ tự, lượt|Thuận Phiên
+作者|さくしゃ|tác giả|Tác Giả
+作品|さくひん|tác phẩm|Tác Phẩm
+制服|せいふく|đồng phục|Chế Phục
+洗剤|せんざい|bột giặt, chất tẩy rửa|Tẩy Tễ
+携帯|けいたい|điện thoại di động, đồ cầm tay|Huề Đới
+自信|じしん|tự tin|Tự Tin
+感想|かんそう|cảm nhận, cảm tưởng|Cảm Tưởng
+予想|よそう|dự đoán|Dự Tưởng
+調査|ちょうさ|điều tra, tìm hiểu, khảo sát|Điều Tra
+題名|だいめい|tiêu đề|Đề Danh
+条件|じょうけん|điều kiện|Điều Kiện
+締め切り|しめきり|hạn cuối, deadline, thời hạn|Đế Thiết
+期間|きかん|thời hạn, kỳ hạn, thời gian|Kỳ Gian
+原因|げんいん|nguyên nhân|Nguyên Nhân
+結果|けっか|kết quả|Kết Quả
+関係|かんけい|mối quan hệ, sự liên quan|Quan Hệ
+責任|せきにん|trách nhiệm|Trách Nhậm
+書類|しょるい|tài liệu|Thư Loại
+被害|ひがい|thiệt hại|Bị Hại
+事件|じけん|vụ án, vụ việc|Sự Kiện
+調子|ちょうし|tình trạng, trạng thái|Điều Tử
+団体|だんたい|đoàn thể, tập thể|Đoàn Thể
+選挙|せんきょ|bầu cử|Tuyển Cử
+税金|ぜいきん|thuế|Thuế Kim
+成長|せいちょう|trưởng thành; tăng trưởng (kinh tế)|Thành Trưởng
+成人|せいじん|người trưởng thành|Thành Nhân
+合格|ごうかく|đỗ (đại học, kỳ thi…)|Hợp Cách
+進学|しんがく|học lên|Tiến Học
+退学|たいがく|bỏ học, bị đuổi học|Thoái Học
+就職|しゅうしょく|tìm được việc làm, đi làm|Tựu Chức
+退職|たいしょく|nghỉ việc, thôi việc|Thoái Chức
+賛成|さんせい|đồng ý, tán thành|Tán Thành
+反対|はんたい|phản đối|Phản Đối
+想像|そうぞう|tưởng tượng|Tưởng Tượng
+努力|どりょく|nỗ lực|Nỗ Lực
+製品|せいひん|sản phẩm|Chế Phẩm
+値上がり|ねあがり|tăng giá|Trị Thượng
+世話|せわ|giúp đỡ, chăm sóc|Thế Thoại
+家庭|かてい|gia đình|Gia Đình
+協力|きょうりょく|sự giúp sức, hiệp lực|Hiệp Lực
+感謝|かんしゃ|biết ơn, cảm tạ|Cảm Tạ
+男性|だんせい|đàn ông|Nam Tính
+女性|じょせい|phụ nữ|Nữ Tính
+高齢|こうれい|cao tuổi|Cao Linh
+知り合い|しりあい|người quen|Tri Hợp
+
+## tt-danh-tu-3|Danh từ N3 · Phần 3|名詞 ③|📦|N
+出席|しゅっせき|tham dự|Xuất Tịch
+欠席|けっせき|vắng mặt|Khiếm Tịch
+興味|きょうみ|hứng thú|Hứng Vị
+思い出|おもいで|kỷ niệm, hồi tưởng|Tư Xuất
+冗談|じょうだん|đùa, chuyện đùa|Nhũng Đàm
+画面|がめん|màn hình|Họa Diện
+記事|きじ|mẩu tin, bài báo|Ký Sự
+近所|きんじょ|hàng xóm, gần nhà|Cận Sở
+犯人|はんにん|tội phạm|Phạm Nhân
+小銭|こぜに|tiền lẻ, tiền xu|Tiểu Tiền
+お詫び|おわび|xin lỗi|Sá
+お辞儀|おじぎ|cúi chào|
+握手|あくしゅ|bắt tay|Ác Thủ
+太陽|たいよう|mặt trời|Thái Dương
+温度|おんど|nhiệt độ|Ôn Độ
+湿度|しつど|độ ẩm|Thấp Độ
+湿気|しっけ|hơi ẩm|Thấp Khí
+梅雨|つゆ|mùa mưa|Mai Vũ
+かび||nấm mốc|
+暖房|だんぼう|đồ sưởi, điều hòa nóng|Noãn Phòng
+生年月日|せいねんがっぴ|ngày tháng năm sinh|Sinh Niên Nguyệt Nhật
+誕生|たんじょう|sự ra đời|Đản Sinh
+失業|しつぎょう|thất nghiệp|Thất Nghiệp
+残業|ざんぎょう|làm thêm (giờ)|Tàn Nghiệp
+通勤|つうきん|đi làm|Thông Cần
+学歴|がくれき|bằng cấp|Học Lịch
+注文|ちゅうもん|đặt hàng; gọi món|Chú Văn
+貯金|ちょきん|tiết kiệm|Trữ Kim
+徹夜|てつや|thức trắng đêm|Triệt Dạ
+身長|しんちょう|chiều cao|Thân Trường
+体重|たいじゅう|cân nặng|Thể Trọng
+遠慮|えんりょ|ngại ngần; xin đừng, xin vui lòng không ~|Viễn Lự
+我慢|がまん|chịu đựng|Ngã Mạn
+化粧|けしょう|trang điểm|Hóa Trang
+面接|めんせつ|phỏng vấn|Diện Tiếp
+観光|かんこう|tham quan|Quan Quang
+帰宅|きたく|về nhà|Quy Trạch
+計算|けいさん|tính toán, phép tính|Kế Toán
+計画|けいかく|kế hoạch|Kế Hoạch
+成功|せいこう|thành công|Thành Công
+目的|もくてき|mục đích|Mục Đích
+約束|やくそく|lời hứa|Ước Thúc
+希望|きぼう|nguyện vọng|Hy Vọng
+失敗|しっぱい|thất bại; trượt (kỳ thi)|Thất Bại
+整理|せいり|chỉnh sửa; sắp xếp|Chỉnh Lý
+道路|どうろ|đường|Đạo Lộ
+おしゃべり||nói chuyện riêng|
+迷惑|めいわく|phiền phức|Mê Hoặc
+都市|とし|thành phố, đô thị|Đô Thị
+地方|ちほう|địa phương; vùng miền|Địa Phương
+東洋|とうよう|phương Đông|Đông Dương
+西洋|せいよう|phương Tây|Tây Dương
+国際|こくさい|quốc tế|Quốc Tế
+自然|しぜん|tự nhiên|Tự Nhiên
+景色|けしき|phong cảnh|Cảnh Sắc
+宗教|しゅうきょう|tôn giáo|Tông Giáo
+注目|ちゅうもく|chú ý; thu hút|Chú Mục
+通訳|つうやく|thông dịch; phiên dịch|Thông Dịch
+拍手|はくしゅ|tràng pháo tay, vỗ tay|Phách Thủ
+うわさ||lời đồn, tin đồn|
+宣伝|せんでん|tuyên truyền; quảng bá|Tuyên Truyền
+伝言|でんごん|sự truyền đạt, lời nhắn|Truyền Ngôn
+体力|たいりょく|thể lực|Thể Lực
+出場|しゅつじょう|tham dự|Xuất Trường
+
+## tt-danh-tu-4|Danh từ N3 · Phần 4|名詞 ④|📦|N
+記録|きろく|ghi chép, kỷ lục|Ký Lục
+状態|じょうたい|tình trạng; tình hình|Trạng Thái
+出来事|できごと|sự kiện, việc đã diễn ra|Xuất Lai Sự
+場面|ばめん|khung cảnh, tình huống, hiện trường|Trường Diện
+機会|きかい|cơ hội|Cơ Hội
+距離|きょり|khoảng cách|Cự Ly
+提案|ていあん|đề xuất; đề án|Đề Án
+申請|しんせい|đăng ký, nộp đơn xin|Thân Thỉnh
+本人|ほんにん|đương sự, chính chủ|Bản Nhân
+契約|けいやく|hợp đồng, giao kèo|Khế Ước
+証明|しょうめい|chứng minh|Chứng Minh
+変更|へんこう|thay đổi|Biến Canh
+保存|ほぞん|bảo quản; lưu|Bảo Tồn
+保護|ほご|bảo hộ, bảo vệ|Bảo Hộ
+環境|かんきょう|môi trường|Hoàn Cảnh
+資源|しげん|tài nguyên|Tư Nguyên
+知識|ちしき|tri thức, kiến thức|Tri Thức
+実力|じつりょく|thực lực, năng lực|Thực Lực
+手段|しゅだん|phương thức, phương tiện|Thủ Đoạn
+代表|だいひょう|đại biểu, đại diện; biểu tượng|Đại Biểu
+影響|えいきょう|ảnh hưởng|Ảnh Hưởng
+効果|こうか|hiệu quả|Hiệu Quả
+印象|いんしょう|ấn tượng|Ấn Tượng
+現代|げんだい|hiện nay, thời nay|Hiện Đại
+世紀|せいき|thế kỷ|Thế Kỷ
+文化|ぶんか|văn hóa|Văn Hóa
+戦争|せんそう|chiến tranh|Chiến Tranh
+平和|へいわ|hòa bình|Bình Hòa
+合図|あいず|ám hiệu, tín hiệu|Hợp Đồ
+共通|きょうつう|chung|Cộng Thông
+強調|きょうちょう|nhấn mạnh|Cường Điệu
+省略|しょうりゃく|lược bớt|Tỉnh Lược
+不足|ふそく|thiếu|Bất Túc
+平均|へいきん|trung bình|Bình Quân
+割合|わりあい|tỷ lệ|Cát Hợp
+挑戦|ちょうせん|thử thách, thách thức|Khiêu Chiến
+やる気|やるき|động lực|Khí
+勇気|ゆうき|dũng cảm, dũng khí|Dũng Khí
+礼儀|れいぎ|lễ nghĩa|Lễ Nghi
+文句|もんく|phàn nàn|Văn Cú
+表情|ひょうじょう|biểu cảm, nét mặt, vẻ mặt|Biểu Tình
+表面|ひょうめん|bề mặt|Biểu Diện
+禁煙|きんえん|cấm hút thuốc|Cấm Yên
+読書|どくしょ|đọc sách|Độc Thư
+演奏|えんそう|biểu diễn (nhạc cụ)|Diễn Tấu
+芸術|げいじゅつ|nghệ thuật|Nghệ Thuật
+一生|いっしょう|suốt đời|Nhất Sinh
+誤解|ごかい|hiểu nhầm|Ngộ Giải
+後悔|こうかい|hối hận|Hậu Hối
+予防|よぼう|phòng tránh|Dự Phòng
+栄養|えいよう|dinh dưỡng|Vinh Dưỡng
+手術|しゅじゅつ|phẫu thuật|Thủ Thuật
+死亡|しぼう|tử vong|Tử Vong
+検査|けんさ|kiểm tra|Kiểm Tra
+血液|けつえき|máu|Huyết Dịch
+治療|ちりょう|điều trị, trị liệu|Trị Liệu
+症状|しょうじょう|triệu chứng|Chứng Trạng
+生産|せいさん|sản xuất|Sinh Sản
+消費|しょうひ|tiêu dùng, tiêu thụ|Tiêu Phí
+物価|ぶっか|giá cả, vật giá|Vật Giá
+倒産|とうさん|phá sản|Đảo Sản
+商売|しょうばい|kinh doanh, buôn bán|Thương Mại
+商品|しょうひん|sản phẩm, hàng hóa|Thương Phẩm
+禁止|きんし|cấm|Cấm Chỉ
+
+## tt-danh-tu-5|Danh từ N3 · Phần 5|名詞 ⑤|📦|N
+完成|かんせい|hoàn thành|Hoàn Thành
+課題|かだい|vấn đề, bài tập|Khóa Đề
+例外|れいがい|ngoại lệ|Lệ Ngoại
+基本|きほん|cơ bản|Cơ Bản
+戻り|もどり|trở lại|Lệ
+別れ|わかれ|chia ly, chia tay|Biệt
+喜び|よろこび|sự vui mừng|Hỉ
+楽しみ|たのしみ|niềm vui, sự vui vẻ|Lạc
+笑い|わらい|cười, tiếng cười|Tiếu
+驚き|おどろき|sự ngạc nhiên|Kinh
+怒り|いかり|sự tức giận|Nộ
+悲しみ|かなしみ|nỗi buồn, đau thương|Bi
+飾り|かざり|đồ trang trí|Sức
+遊び|あそび|sự vui chơi|Du
+集まり|あつまり|buổi tập trung|Tập
+教え|おしえ|lời dạy|Giáo
+踊り|おどり|điệu nhảy|Dũng
+思い|おもい|suy nghĩ, cảm giác|Tư
+知らせ|しらせ|thông báo|Tri
+違い|ちがい|sự khác nhau|Vi
+片づけ|かたづけ|dọn dẹp|Phiến
+働き|はたらき|làm việc; chức năng|Động
+決まり|きまり|quy định, quyết định|Quyết
+騒ぎ|さわぎ|sự ồn ào|Tao
+考え|かんがえ|ý tưởng, suy nghĩ|Khảo
+頼み|たのみ|yêu cầu, lời nhờ vả|Lại
+疲れ|つかれ|sự mệt mỏi|Bì
+手伝い|てつだい|sự giúp đỡ|Thủ Truyền
+始め|はじめ|đầu tiên, mở đầu|Thủy
+続き|つづき|diễn biến tiếp theo; sự tiếp tục|Tục
+暮れ|くれ|cuối, hết|Mộ
+行き|いき|việc đi lại|Hành
+帰り|かえり|đi về, đường về|Quy
+急ぎ|いそぎ|khẩn cấp, vội|Cấp
+遅れ|おくれ|chậm, muộn|Trì
+貸し|かし|cho mượn|Thải
+借り|かり|vay, nợ, món nợ|Tá
+勝ち|かち|sự chiến thắng|Thắng
+負け|まけ|thua, thất bại|Phụ
+迎え|むかえ|đón|Nghênh
+始まり|はじまり|bắt đầu, khởi đầu|Thủy
+
+## tt-tinh-tu-i|Tính từ đuôi い N3|い形容詞|🌡️|Aい
+浅い|あさい|nông, cạn; ít ỏi|Thiển
+薄い|うすい|mỏng; nhạt|Bạc
+うまい||giỏi, đẹp, ngon; suôn sẻ, tốt đẹp|
+うらやましい||ghen tị (mong muốn được như người ta)|
+おかしい||không bình thường, kỳ quặc, lạ|
+かっこいい||ngầu, lôi cuốn, bảnh bao|
+固い/硬い|かたい|cứng|Cố / Ngạnh
+痒い|かゆい|ngứa|
+悔しい|くやしい|cay cú, bực dọc; tiếc nuối|Hối
+苦しい|くるしい|khó khăn; cực khổ|Khổ
+臭い|くさい|thối, có mùi hôi|Xú
+詳しい|くわしい|chi tiết; rành, sành sỏi|Tường
+濃い|こい|đậm, đặc|Nùng
+親しい|したしい|thân thiết|Thân
+もったいない||lãng phí|
+蒸し暑い|むしあつい|nóng nực, oi bức|Chưng Thử
+すごい||ghê, siêu|
+酸っぱい|すっぱい|chua|Toan
+ぬるい||hơi âm ấm, nguội; nửa vời|
+激しい|はげしい|mãnh liệt, dữ dội|Kích
+ひどい||tồi, tệ hại; (bệnh) nặng, (sốt) cao|
+細かい|こまかい|tiểu tiết, nhỏ bé|Tế
+まぶしい||chói chang|
+我慢強い|がまんづよい|giỏi chịu đựng|Ngã Mạn Cường
+大人しい|おとなしい|nhẹ nhàng; ngoan ngoãn|
+
+## tt-tinh-tu-na|Tính từ đuôi な N3|な形容詞|💎|Aな
+意外|いがい|ngoài dự tính; không ngờ tới|Ý Ngoại
+おしゃれ||sang chảnh; hợp thời trang, sành điệu|
+完全|かんぜん|hoàn toàn|Hoàn Toàn
+可能|かのう|có khả năng; khả thi, có thể|Khả Năng
+基本的|きほんてき|cơ bản|Cơ Bản Đích
+急|きゅう|đột xuất, đột nhiên, gấp|Cấp
+健康|けんこう|khỏe mạnh, sức khỏe tốt|Kiện Khang
+けち||keo kiệt|
+結構|けっこう|tốt, đủ|Kết Cấu
+国際的|こくさいてき|mang tính quốc tế|Quốc Tế Đích
+盛ん|さかん|thịnh hành, phát triển|Thịnh
+様々|さまざま|đa dạng, nhiều loại|Dạng
+失礼|しつれい|thất lễ, bất lịch sự|Thất Lễ
+消極的|しょうきょくてき|tiêu cực, thụ động|Tiêu Cực Đích
+正直|しょうじき|thành thực, thật lòng|Chính Trực
+新鮮|しんせん|tươi, trong lành|Tân Tiên
+積極的|せっきょくてき|tích cực, chủ động|Tích Cực Đích
+そっくり||y hệt, giống hệt|
+正確|せいかく|chính xác|Chính Xác
+清潔|せいけつ|sạch|Thanh Khiết
+退屈|たいくつ|chán, nhàm chán|Thoái Khuất
+夢中|むちゅう|say sưa, say mê|Mộng Trung
+面倒|めんどう|phiền phức|Diện Đảo
+豊か|ゆたか|giàu có, phong phú|Phong
+特別|とくべつ|đặc biệt|Đặc Biệt
+得意|とくい|sở trường, giỏi|Đắc Ý
+地味|じみ|giản dị|Địa Vị
+熱心|ねっしん|nhiệt tình|Nhiệt Tâm
+派手|はで|hào nhoáng, lòe loẹt|Phái Thủ
+必要|ひつよう|cần thiết|Tất Yếu
+不思議|ふしぎ|khó hiểu, kỳ lạ|Bất Tư Nghị
+不自由|ふじゆう|bất tiện; tàn tật|Bất Tự Do
+不注意|ふちゅうい|không chú ý, vô ý|Bất Chú Ý
+不満|ふまん|bất mãn|Bất Mãn
+不安|ふあん|bất an|Bất An
+不可能|ふかのう|bất khả thi|Bất Khả Năng
+平気|へいき|bình thản, không sao|Bình Khí
+まし||hơn, đỡ hơn|
+満足|まんぞく|thỏa mãn, hài lòng|Mãn Túc
+無駄|むだ|vô ích, lãng phí; (chuyện) phiếm|
+無理|むり|không thể, quá sức; vô lý|Vô Lý
+確か|たしか|chính xác, chắc chắn; đáng tin|Xác
+大変|たいへん|vất vả, nguy cấp; tồi tệ, kinh khủng|Đại Biến
+適当|てきとう|thích hợp; vô trách nhiệm, nửa vời|Thích Đương
+楽|らく|thoải mái, nhàn nhã|Lạc
+立派|りっぱ|tuyệt vời, lộng lẫy|Lập Phái
+わがまま||ngoan cố, ương bướng; ích kỷ|
+苦手|にがて|không thích; yếu, kém, không giỏi|Khổ Thủ
+重要|じゅうよう|quan trọng, chủ yếu|Trọng Yếu
+勝手|かって|tự tiện, tùy tiện, tùy ý|Thắng Thủ
+
+## tt-pho-tu-1|Phó từ, từ láy N3|副詞・擬態語|💨|PT
+いらいら||nóng ruột, khó chịu|
+わくわく||háo hức|
+どきどき||hồi hộp|
+ぎりぎり||gần, sát nút|
+にこにこ||tủm tỉm cười|
+びしょびしょ||ướt sũng|
+ぺこぺこ||khúm núm, cúi đầu; bụng sôi, cồn cào|
+めちゃめちゃ||bừa bộn, lộn xộn|
+めちゃくちゃ||rối tung rối mù; tan nát|
+ぐちゃぐちゃ||bừa bộn, bừa bãi, lộn xộn|
+がらがら||vắng tanh vắng ngắt; khản giọng|
+ぶらぶら||lang thang; thả lỏng|
+ふらふら||loạng choạng, lảo đảo; lang thang|
+ぶつぶつ||lẩm bẩm, lèm bèm|
+ばらばら||riêng lẻ; rời rạc, lung tung|
+ぼろぼろ||rách nát, te tua; nát tan|
+もちろん||tất nhiên|
+ほとんど||hầu như, gần như|
+かなり||khá, tương đối|
+ずいぶん||khá, đáng kể|
+もっと||hơn, thêm nữa|
+すっかり||toàn bộ, hoàn toàn|
+ぴったり||vừa vặn, đúng|
+うっかり||lơ đễnh, không để ý|
+ぐっすり||(ngủ) say, ngon|
+しっかり||chắc chắn, kỹ càng, chỉn chu, nghiêm túc|
+はっきり||rõ ràng|
+のんびり||thong thả|
+やはり||quả nhiên, vẫn, cuối cùng thì vẫn|
+つまり||nói cách khác, tóm lại|
+結構|けっこう|khá, tương đối|
+いっぱい||đầy|
+
+## tt-pho-tu-2|Phó từ, từ nối N3|副詞・接続詞|🔗|PT
+だいぶ||nhiều, rất, cực kỳ|
+たいてい||hầu như, thường|
+すぐに||ngay lập tức|
+もうすぐ||sắp|
+ずっと||suốt, nhiều|
+きっと||nhất định, chắc chắn|
+ぜひ||nhất định|
+なるべく||cố gắng, nếu có thể|
+つい||vô ý, lỡ|
+まさか||không thể ngờ, chẳng có lẽ|
+もしかすると/もしかしたら/もしかして||có lẽ, không chừng|
+ついに||cuối cùng, sau tất cả|
+ますます||càng ngày càng|
+やっと||cuối cùng (cũng được)|
+とうとう||sau cùng, cuối cùng|
+ほっと||thở phào, nhẹ nhõm|
+しばらく||chốc lát, một thời gian (dài)|
+それぞれ||mỗi, từng|
+どんなに||đến (thế nào), bao nhiêu|
+どうしても||dù thế nào|
+まるで||hoàn toàn; giống như, cứ như|
+たった||chỉ|
+ほんの||chỉ, đơn thuần|
+ちっとも||một chút cũng không|
+ただ||chỉ|
+それで||nên là, sau đó thì, vậy thì|
+そこで||do đó, vì thế|
+そのうえ||hơn nữa|
+また||ngoài ra, lại còn, thêm vào đó|
+または||hoặc|
+それとも||hay là|
+じっと||không cử động; cắn răng chịu đựng; nhìn chằm chằm|
+そっと||nhẹ nhàng; yên tĩnh, yên lặng|
+きちんと||tử tế, cẩn thận|
+とても||rất; thực sự không thể (khi đi với phủ định)|
+当たり前|あたりまえ|đương nhiên, tất nhiên|Đương Tiền
+当然|とうぜん|đương nhiên|Đương Nhiên
+大体|だいたい|đại khái, hầu hết|Đại Thể
+非常に|ひじょうに|vô cùng, cực kỳ|Phi Thường
+大変に|たいへんに|vô cùng, rất|Đại Biến
+突然|とつぜん|đột nhiên, đường đột|Đột Nhiên
+同時に|どうじに|ngay khi, cùng lúc|Đồng Thời
+前もって|まえもって|trước (chuẩn bị trước)|Tiền
+相変わらず|あいかわらず|như mọi khi, vẫn vậy|Tương Biến
+次々（に）|つぎつぎ（に）|lần lượt, liên tiếp|Thứ Thứ
+思わず|おもわず|không ngờ đến, bất giác|Tư
+案外|あんがい|không ngờ, bất ngờ|Án Ngoại
+実は|じつは|thực ra là, thực tế là|Thực
+あっという間に|あっというまに|loáng một cái, chớp mắt|Gian
+いつの間にか|いつのまにか|lúc nào không biết|Gian
+互いに|たがいに|lẫn nhau|Hỗ
+本当に|ほんとうに|thực sự, thật, thật lòng|Bản Đương
+特に|とくに|đặc biệt, nhất là|Đặc
+別に|べつに|(không) có gì; thực sự|Biệt
+別々に|べつべつに|riêng biệt|Biệt Biệt
+絶対（に）|ぜったい/ぜったいに|chắc chắn; tuyệt đối|Tuyệt Đối
+必ず|かならず|chắc chắn, nhất định|Tất
+一体|いったい|rốt cuộc|Nhất Thể
+全く|まったく|hoàn toàn (không)|Toàn
+決して|けっして|không bao giờ|Quyết
+直接|ちょくせつ|trực tiếp|Trực Tiếp
+
+## tt-katakana-1|Katakana N3 · Phần 1|カタカナ ①|🔤|N
+アップ||tăng lên, đăng tải|up / upload
+アマチュア||nghiệp dư|amateur
+アンケート||phiếu điều tra, khảo sát|
+アナウンス||thông báo|announcement
+アドバイス||lời khuyên|advice
+アイディア||ý tưởng|idea
+イメージ||hình ảnh|image
+インスタント||đồ ăn liền, ăn nhanh|instant
+インタビュー||phỏng vấn|interview
+インターネット||internet|internet
+ウイルス||virus|virus
+エネルギー||năng lượng|energy
+オフィス||văn phòng|office
+クラスメート||bạn cùng lớp|classmate
+バランス||cân bằng|balance
+コンテスト||cuộc thi|contest
+デザイン||thiết kế|design
+デジタル||kỹ thuật số|digital
+デザート||tráng miệng|dessert
+ペット||thú cưng|pet
+ショック||sốc, choáng|shock
+ストレス||căng thẳng, stress|stress
+ペンキ||sơn|paint
+ストーリー||câu chuyện|story
+スタイル||phong cách|style
+スピード||tốc độ|speed
+タイトル||tiêu đề|title
+タイプ||kiểu, loại|type
+チーム||đội, nhóm|team
+チャイム||chuông|chime
+テーマ||chủ đề|theme
+トレーニング||luyện tập|training
+トップ||top, hàng đầu|top
+セット||cài đặt; bộ, tập hợp|set
+データ||dữ liệu|data
+フルーツ||trái cây|fruits / fruit
+ヘルメット||mũ bảo hiểm|helmet
+マイナス||phép trừ, tiêu cực|minus
+マスコミ||truyền thông|mass media
+マナー||kiểu, thói; phép lịch sự|manners
+
+## tt-katakana-2|Katakana N3 · Phần 2|カタカナ ②|🔤|N
+マイク||micrô|microphone
+マッサージ||mát xa|massage
+ミス||lỗi|miss
+メッセージ||thông điệp|message
+ユーモア||hài hước, đùa|humor
+ラベル||nhãn|label
+ラッシュ||giờ cao điểm|rush hour
+リーダー||lãnh đạo|leader
+リサイクル||tái chế|recycle
+ルール||luật lệ, quy định|rule
+レシート||hóa đơn|receipt
+レジ||máy tính tiền, quầy thu ngân|cash register
+レンタル||thuê|rental
+レベル||trình độ, cấp độ|level
+ロボット||rô-bốt|robot
+ガラス||kính, thủy tinh|glass
+グループ||nhóm|group
+ダウン||giảm xuống, bị ngắt|down
+ファストフード||đồ ăn nhanh|fast food
+コミュニケーション||giao tiếp|communication
+コンタクトレンズ||kính áp tròng|contact lenses
+コンビニエンスストア||cửa hàng tiện lợi|convenience store
+スケジュール||lịch trình, kế hoạch|schedule
+バーゲンセール||đại hạ giá, giảm giá|bargain sale
+バイク||xe máy|motorbike
+ブレーキ||phanh|brake
+ブランド||thương hiệu|brand
+ベランダ||ban công|balcony
+ベンチ||ghế đá, ghế dài|bench
+ボランティア||tình nguyện|volunteer
+パンフレット||sách nhỏ quảng cáo, tờ giới thiệu|pamphlet
+チラシ||tờ rơi|flyer / leaflet
+パーセント||phần trăm|percent
+パート||làm thêm, công việc bán thời gian|part-time
+パートナー||đối tác, cộng sự, bạn đời|partner
+プラスチック||nhựa|plastic
+プラス||phép cộng, tác động tích cực|plus
+プライバシー||cá nhân, riêng tư|privacy
+プロフェッショナル||chuyên nghiệp|professional

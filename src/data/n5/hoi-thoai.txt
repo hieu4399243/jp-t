@@ -7,10 +7,21 @@
 #   Q|<câu hỏi tiếng Nhật>|<dịch>         một câu hỏi; các dòng A sau nó là câu trả lời mẫu
 #   A|<câu trả lời tiếng Nhật>|<dịch>
 #   N|<ghi chú>                           ghi chú cho dòng Q hoặc A ngay trên (chưa có câu nào thì là ghi chú của bài)
+#   M|<audio, video>|<nhãn>|<mã file Google Drive>|<nhóm, có thể bỏ>   bài nghe, video của giáo trình, phát ngay trong bài; đặt ngay dưới dòng ##
 # Furigana viết {漢字|かな}; dấu | bên trong {} không phải dấu ngăn cột.
 # Câu trả lời là câu mẫu của tài liệu; chỗ JP-T sửa so với tài liệu có ghi chú N ngay dưới.
 
 ## 1|Giới thiệu bản thân, nghề nghiệp, tuổi
+M|video|Video 会話 bài 1|1nKmVwl10oQObMHNqpogxss7TFBPiCJEJ
+M|audio|Từ vựng|1W-bzS_42pzUmoTG-tkGcxRFWsNb2LFUd
+M|audio|会話 (hội thoại)|1UrxJFJJun6btMKb6uLuhhK9_XsUCZWOD
+M|audio|問題 1|1QOQm99FuDgKLnInE5Xkg7afp-nzbPytF
+M|audio|問題 2|1j4qFLWHoJHzHVZkbdXBDP8A_sjCDmY4q
+M|audio|問題 3|1UCnDmkPuq0OFrwXIVp2d7jFeIcSNk7Rq
+M|audio|Bài nghe 1|1GQ_tahvEAkW8KOeSCT_b9j7MnKNsDPCG|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|1F5Op0EIXYmDDlSJd7Bz3aG5JQKoN_NPQ|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|19Rhz76Y7Ej0dL9g_Q0BqvjuQs-CvBMVB|Luyện nghe 聴解タスク
+M|audio|Bài nghe 4|1jeCKNFEJV9V2Y22iLOZIsavMj2X5UK5N|Luyện nghe 聴解タスク
 G|N1はN2です|N1 là N2
 G|N1はN2じゃありません|N1 không phải là N2
 G|N1はN2ですか|N1 có phải là N2 không?
@@ -79,6 +90,16 @@ Q|ミラーさんはIMCの{社員|しゃいん}ですか。|Anh Miller là nhân
 A|はい、IMCの{社員|しゃいん}です。|Vâng, anh ấy là nhân viên của IMC.
 
 ## 2|Đồ vật: cái này, cái đó, cái kia
+M|video|Video 会話 bài 2|1ayLb7owZ8eo4iJVJnRlt90EwvGD4ekIE
+M|audio|Từ vựng|19zD_1ubHLFHQEBb6-lfNleraAip3wMVT
+M|audio|会話 (hội thoại)|1_h28jlapgcMjYoBxzMH9ndimgh6I7-th
+M|audio|問題 1|1arfKpwW1ojBHby5wYAxQpRSb7P8UehQ3
+M|audio|問題 2|1p7CWSw3eNwgZAFpZ1fOmzKa_AvrXMVML
+M|audio|問題 3|1Bke7UAPwdkvkK-YAWaMx2D8I_UEoHLCz
+M|audio|Bài nghe 1|1q3_Z3-CPpcmr_wAfb3KKHaYGWsl4UpzP|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|1yA1b-E_AYr-tn-hKHJ4RicR3qPcj4KAR|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|1eMWSPiz39jEwPOsl75fvUkyxH5gKMzqy|Luyện nghe 聴解タスク
+M|audio|Bài nghe 4|1zpwO7SB8PHJz-xmKXxjTz-lwkD0D5gNw|Luyện nghe 聴解タスク
 G|これ・それ・あれ|Cái này, cái đó, cái kia
 G|この・その・あの + N|N này, N đó, N kia
 G|{何|なん}ですか / {誰|だれ}のですか|Là cái gì? / Của ai?
@@ -146,6 +167,15 @@ Q|この{筆箱|ふでばこ}は{誰|だれ}のですか。|Hộp bút này là 
 A|{私|わたし}のです。|Là của tôi.
 
 ## 3|Địa điểm, tầng mấy, giá tiền
+M|video|Video 会話 bài 3|1skk31sdrG7lokYLJgzdYQT974GCZX8JW
+M|audio|Từ vựng|19h0MBj8iu2ogh1LkZ9y82SehezU1OUDx
+M|audio|会話 (hội thoại)|1gdXoI1vHE8pnBYt9An3Y9a6EUlbInUQr
+M|audio|問題 1|1uJiTn1iRT4kTAIvGNZYmnhUrjIB1M_eD
+M|audio|問題 2|1M5wq6ASMiPoXJEU67wBpqE01xp19LQaK
+M|audio|Bài nghe 1|1oHk2mtRdSZD2yC43eszdeTdc98X0swAA|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|1JYPy1lcS4LxutF7tbg9YacagzyJMQHoP|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|1CaR9g7tGzALJfLBRZQewriVIUey9BAn4|Luyện nghe 聴解タスク
+M|audio|Bài nghe 4|1y93OYk-ZuKFYxkN5IJJiBmmJk7sfCQVy|Luyện nghe 聴解タスク
 G|ここ・そこ・あそこ|Chỗ này, chỗ đó, chỗ kia
 G|こちら・そちら・あちら|Phía này, phía đó, phía kia (lịch sự)
 G|Nはどこ / どちらですか|N ở đâu? (どちら lịch sự; cũng dùng hỏi nước, công ty nào)
@@ -214,6 +244,18 @@ Q|タム{先生|せんせい}の{会社|かいしゃ}はどちらですか。|C�
 A|さくら{会社|かいしゃ}です。|Là Công ty Sakura.
 
 ## 4|Giờ giấc, thứ trong tuần, sinh hoạt
+M|video|Video 会話 bài 4|1108MWY7ciqtBxJQJfzFBkdaK-CCZt83Q
+M|audio|Từ vựng|11-TMc7_s7RbWVk5c38SKq4GIrI6v6kHR
+M|audio|会話 (hội thoại)|1B21e19boMiSRqqE7JpTs9Phvo373uaAU
+M|audio|問題 1|1FnHtd16yVkVeC0s9beWsSqg5U8Q8lqo4
+M|audio|問題 2|10wWUwO4-TbafhssKyrDwx7pSoVV6MFfe
+M|audio|問題 3|1SqHkLoGbAa7-UZ0A0xoGV_uSMM5pqp0J
+M|audio|問題 4|1vytt3UD2FeNewFf6yE7jY6LMEUoULtKX
+M|audio|Bài nghe 1|1EynJMx1C7Pb_tPJfXVyaa_PGExwx6qLK|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|1K79DDxguTU1GJQJwQEFzGboOu0tQTArB|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|13bM0v6RX3GLjcTDe4cW1hcPAMAZ-iR76|Luyện nghe 聴解タスク
+M|audio|Bài nghe 4|12_5kn3EPJ7QCzYxzxBbfWp5cGkPu1lYx|Luyện nghe 聴解タスク
+M|audio|Bài nghe 5|15fwDYVdQr0-IkC8rWhkabuN-vijeo-q-|Luyện nghe 聴解タスク
 G|{今|いま}、{何時|なんじ}ですか|Bây giờ là mấy giờ?
 G|{何曜日|なんようび}ですか|Thứ mấy?
 G|～から～まで|Từ… đến…
@@ -282,6 +324,17 @@ Q|うちの{電話番号|でんわばんごう}は{何番|なんばん}ですか
 A|03-1234-5678です。|Là số 03-1234-5678.
 
 ## 5|Đi, đến, về; ngày tháng, phương tiện
+M|video|Video 会話 bài 5|1CniJ_G7BziamORI97XGA77G67dHz_w-c
+M|audio|Từ vựng|1_x3qpk1Nczr1UKA0LKWEy_VVLOqXIKN8
+M|audio|会話 (hội thoại)|1dOel8JL1314NtqAXf55hIoop76whQZBN
+M|audio|問題 1|1o0bDGaQJI6M0OHhXCVL0fBv1I5w4S17w
+M|audio|問題 2|19QnxBEwhSDvmY1UcwrbiJCGJa5zBY43V
+M|audio|問題 3|1zNsjFUiY0ZA_9ih0DI81yr5ab-7DNMRO
+M|audio|Bài nghe 1|1QlB0qL8zNhvUmRNoDVOxaxfKB1_53gWk|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|1wiU1wZgxOhb3z6szhUuPBBjM-OQZAqw2|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|1q3RS7YsJq9tHZoUCHHymxkpXffCnCWuV|Luyện nghe 聴解タスク
+M|audio|Bài nghe 4|1ARYW77lGNDRNBIuzK-wmu_Y8SeBEDr59|Luyện nghe 聴解タスク
+M|audio|Bài nghe 5|18NcMkd5O9hApv30z4j8AbrsQpPVpstM6|Luyện nghe 聴解タスク
 G|N({場所|ばしょ})へ{行|い}きます・{来|き}ます・{帰|かえ}ります|Đi / đến / về nơi nào
 G|N({乗|の}り{物|もの})で|Bằng phương tiện gì
 G|N({人|ひと})と / {一人|ひとり}で|Cùng với ai / một mình
@@ -349,6 +402,15 @@ Q|お{国|くに}はどちらですか。|Đất nước của bạn là nước
 A|ベトナムです。|Là Việt Nam.
 
 ## 6|Ăn uống, việc hằng ngày, rủ rê
+M|video|Video 会話 bài 6|1z6IKuY1uLhZfu3sJiYkfYvvFUz2mO0lW
+M|audio|Từ vựng|1Otd-IJsJdkFRI_GUPFoHezfSEj6Zylju
+M|audio|会話 (hội thoại)|1sSxp_NGY2VWIf-SqcuS4Z3Wuph0u9mFH
+M|audio|問題 1|1np5ZgK1chOYNxZzb9JnMUG6jy7ZvdhNY
+M|audio|問題 2|1vIGdJl5mLPy5NIAAFcVVBhkBKGHyo5iT
+M|audio|Bài nghe 1|1sXqvYrvnhwyie4fkMsCAtd8fZqFw2hSp|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|1wAsYY9jfxEkj2731X1lEBzioBlCgzsAs|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|1Vp_JoWJSRrm9Xtrp-A3liifQhGBos5ge|Luyện nghe 聴解タスク
+M|audio|Bài nghe 4|1dIatMGf20I8yxOdfQ0h5d5RKb3joL5lW|Luyện nghe 聴解タスク
 G|NをVます|Làm gì với N (を chỉ đối tượng của hành động)
 G|N({場所|ばしょ})でVます|Làm… ở đâu
 G|NとVます|Làm… cùng với ai
@@ -419,6 +481,16 @@ Q|{生年月日|せいねんがっぴ}はいつですか。|Ngày tháng năm si
 A|1995{年|ねん}8{月|がつ}28{日|にち}です。|Là ngày 28 tháng 8 năm 1995.
 
 ## 7|Bằng gì, tặng – nhận, đã… chưa
+M|video|Video 会話 bài 7|1RzPqK_3F7-ISdmTh8fRpCMYwa5OBdMCG
+M|audio|Từ vựng|1vjRKvSjknmcIy5jnuIiRdgNyKIRGuVGg
+M|audio|会話 (hội thoại)|1jmBIZ2nPCQUaI4qI_bPu8aqhubLwM4An
+M|audio|問題 1|1YWepNzTfw5ltU7nkkEM_ToPwi5v2KB65
+M|audio|問題 2|19xN7WxndMtrwYdBRbDd0Owh63BJZR3Dp
+M|audio|問題 3|1YMn7tOifJdSZxpZ75_HGfFSbU3iVzbWa
+M|audio|Bài nghe 1|18BzxSmC9mu8ir2NFjgl8HYZHLiWMIdEt|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|1eMaxLj1QVpv06JlF4YxQfsqdZQFQP_Zr|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|1-DivK8hbaVUe1b2EUZJZP7J2eTpDACuN|Luyện nghe 聴解タスク
+M|audio|Bài nghe 4|1ApuwtwONurlD3bvxOSOCDCxHVHfsUc7T|Luyện nghe 聴解タスク
 G|N({道具|どうぐ})でVます|Làm… bằng dụng cụ, phương tiện gì
 G|「～」は{日本語|にほんご}で{何|なん}ですか|"…" trong tiếng Nhật là gì?
 G|N({人|ひと})に{物|もの}をあげます・{貸|か}します・{書|か}きます|Tặng / cho mượn / viết cho ai
@@ -486,6 +558,16 @@ Q|もう{第|だい}7{課|か}の{宿題|しゅくだい}をしましたか。|B
 A|いいえ、まだです。|Chưa, tôi vẫn chưa làm.
 
 ## 8|Tính từ: khó, vui, đẹp, rẻ
+M|video|Video 会話 bài 8|1Dea8h9I0lq9ePZFQSUyPD4sI0-is_xx7
+M|audio|Từ vựng|1QVZvy0KKp6xAKYxAvD1x9Y3TEMs-jAEF
+M|audio|会話 (hội thoại)|1tqyDzbnhjHh1EIq0WeLwuD_W4BNM9Lr_
+M|audio|問題 1|1TwzHyLC1bns7EeL2e1a3Ay_omD7SuLSf
+M|audio|問題 2|179olUOm0ztF8cHJX7d46bLPOq4T_Gg4K
+M|audio|問題 3|1TAvAduBxDy1zjTni85bPmjc730mhsQGs
+M|audio|Bài nghe 1|19lPF4oQ_eIwMoJmUOmD8Po8XlbYSkgRE|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|1IMi2v_UGx-NJQg63DL9bajyiueZrOXSE|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|1P9USJpv-zcNd-WFOvoSs8pdYuJ0NWRGl|Luyện nghe 聴解タスク
+M|audio|Bài nghe 4|1TCZXndZKVTNUvpu_nTlUl7Z1zQIN6mkj|Luyện nghe 聴解タスク
 G|Nは Aい / Aな です|N thì… (câu khẳng định của tính từ)
 G|Aい → Aくないです / Aな → Aじゃありません|Không…
 G|とても～ / あまり～ない|Rất… / không… lắm
@@ -554,6 +636,15 @@ Q|あなたの{寮|りょう}はどうですか。|Ký túc xá của bạn th�
 A|{古|ふる}いですが、{便利|べんり}です。|Cũ nhưng tiện lợi.
 
 ## 9|Sở thích, giỏi – kém, lý do
+M|video|Video 会話 bài 9|1BbkBn2m3MTnYzWKDcRusJw6dnGY9fZHT
+M|audio|Từ vựng|1GAgLbub6BLV5kFJ5iD93O1mH0othOj82
+M|audio|会話 (hội thoại)|1HWhRWDQjEGumPF4Ivf3-ZpucUt939Ufw
+M|audio|問題 1|1qP4xmOUECUARy-9E4DnUdQES__ig-Xb-
+M|audio|問題 2|1c2e9ritBdwyMUvXwkDtlPTl_0_GVA56-
+M|audio|Bài nghe 1|1XYxcdKTkGiw1IY7_B6pD321UxGiTd8jR|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|13Y5LkVJxopfcKKF8fZc0AYdNDPjKWnKf|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|1ze4SKZkULB2mYXjB18KDkAuyktZ-Ptao|Luyện nghe 聴解タスク
+M|audio|Bài nghe 4|1DPwUgShn2g_Oj5lHBV9k_qamLfuqlX7e|Luyện nghe 聴解タスク
 G|Nが{好|す}き / {嫌|きら}いです|Thích / ghét N
 G|Nが{上手|じょうず} / {下手|へた}です|Giỏi / kém N
 G|Nが{分|わ}かります|Hiểu N (だいたい đại khái, {少|すこ}し một chút, {全然|ぜんぜん}～ない hoàn toàn không)
@@ -622,6 +713,16 @@ Q|どうして{日本|にほん}へ{行|い}きますか。|Tại sao bạn đi 
 A|{日本料理|にほんりょうり}を{勉強|べんきょう}しますから。|Vì tôi học ẩm thực Nhật.
 
 ## 10|Có ở đâu: người, vật, vị trí
+M|video|Video 会話 bài 10|1ezgjlj_saGr3e04ta6j0y9MBw55iJfO1
+M|audio|Từ vựng|1IIqozxAKV3Y19OzofA38QpDHrVlGOnXS
+M|audio|会話 (hội thoại)|1H5WMVD-K12wH8qmUeGWN44eiZJuJGoyK
+M|audio|問題 1|1PVShXIdJBQzEyRRh_QkPNjvIMauXaQ2D
+M|audio|問題 2|1SJgJ6S5PZXkY65IStLP6waQA10936P8f
+M|audio|問題 3|14tbS4il8Q-qV5CQINIgUVw-8Sb0gZdAe
+M|audio|Bài nghe 1|1SYcucIJeCZama5KLAbOuSpRMXZyrLIvw|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|1QooqcXacGL9KLh-qY74WfIHQomOkmATK|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|1KZ3lHCa-dbNZOypkIfLBG-4MsKCNKpHt|Luyện nghe 聴解タスク
+M|audio|Bài nghe 4|1qF1izI55baDFu_Fa37BSVw4AbeE4sDNP|Luyện nghe 聴解タスク
 G|N({場所|ばしょ})に{物|もの}があります|Ở… có (đồ vật, cây cối)
 G|N({場所|ばしょ})に{人|ひと}・{動物|どうぶつ}がいます|Ở… có (người, con vật)
 G|Nは{場所|ばしょ}にあります / います|N ở…
@@ -689,6 +790,16 @@ Q|トイレはどこにありますか。|Nhà vệ sinh ở đâu?
 A|{階段|かいだん}の{隣|となり}にあります。|Ở cạnh cầu thang.
 
 ## 11|Số lượng, số lần, bao lâu
+M|video|Video 会話 bài 11|1CrKyVhkfHEcyjOvflzQqbQa5r1lpycBn
+M|audio|Từ vựng|1SAgYTztm4Wi46r7C5V6_N2QvvGs9EfdN
+M|audio|会話 (hội thoại)|1CjcFSljrIkmGXAcTuXqJ1aSrqhDAWG6g
+M|audio|問題 1|1v1XaMonvXzV_u2Nrsmx1KGU_VuRmjN5r
+M|audio|問題 2|17M-1x5K-rqKzXRrrNSU0znz3nKQaXTdt
+M|audio|問題 3|1mmSwI1y_Xf94Zp_wAOU4SMBuOH4eOmy2
+M|audio|Bài nghe 1|1CsFyoaafMFOp8Xm_Gw0p3rPT43z9n__T|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|1diPw_tl5_brLx4bChyoRdJTOwr9DTvNO|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|1jancPpaoaP_f6dRHAuiq8WKLP67pKwKN|Luyện nghe 聴解タスク
+M|audio|Bài nghe 4|1nZTS1mvvffpzuPcG2fIn8NrGTbMpvugH|Luyện nghe 聴解タスク
 G|{一|ひと}つ・{二|ふた}つ… / いくつ|Một cái, hai cái… / mấy cái
 G|～{人|にん}・～{台|だい}・～{枚|まい}・～{冊|さつ}・～{匹|ひき}・～{回|かい}|Từ đếm: người, máy móc – xe cộ, vật mỏng, sách vở, con vật nhỏ, số lần
 G|{期間|きかん}に～{回|かい}|Bao nhiêu lần trong (một tuần, một tháng…)
@@ -759,6 +870,15 @@ Q|{教室|きょうしつ}に{女|おんな}の{人|ひと}が6{人|にん}い�
 A|{十一人|じゅういちにん}です。|Có mười một người.
 
 ## 12|Quá khứ của tính từ, so sánh hơn – nhất
+M|video|Video 会話 bài 12|1hGeA1i14Pr5B-oGswcu4Iw52hmux6BCU
+M|audio|Từ vựng|1OrIfumvIaDmpgNsyYUISdJQY5vb2tEX3
+M|audio|会話 (hội thoại)|1pIDpDCRJxDGuTCU7PfXf6UyB2VGuh3oi
+M|audio|問題 1|14esU5VDZwssQuh0v9M3fV-UuFy75a5Sl
+M|audio|問題 2|1Mw6O8ZaImm5nm2r9RIijfBsQDZzfkZy0
+M|audio|Bài nghe 1|1UXeDpFpXziRGdyR7Gqymq_EHRbKMoyVX|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|1ngG4jSMRGCrrq1idhmtcfWvyddM0AtuM|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|12ZsczyStb94-SK8S9XGJJhp7pwb6vkQE|Luyện nghe 聴解タスク
+M|audio|Bài nghe 4|1BuEjcA92esaX5UWsVgSVljLTF2-UkzQT|Luyện nghe 聴解タスク
 G|Nでした / Aかったです / Aなでした|Quá khứ khẳng định của danh từ, tính từ い, tính từ な
 G|N1はN2より～|N1… hơn N2
 G|N1とN2とどちらが～か → ～のほうが|N1 và N2, bên nào… hơn? → … hơn
@@ -829,6 +949,15 @@ Q|{先週|せんしゅう}のパーティーはどうでしたか。|Buổi ti�
 A|とても{楽|たの}しかったです。|Buổi tiệc rất vui.
 
 ## 13|Muốn có, muốn làm, đi để làm gì
+M|video|Video 会話 bài 13|1jdgi3uJDzyDViZ-LzhDzMSfkuxJEQrdL
+M|audio|Từ vựng|1HIa6bIC78PJcqECDOxA34EJKHtpk1s4n
+M|audio|会話 (hội thoại)|1D8NyFHQ1FsjEn5YmTPDy7jjHTGlhOzll
+M|audio|問題 1|1ho5hlCfMoCG2xWPaYIcqzNUJRYzzdria
+M|audio|問題 2|1zZODary94-lEPKo8dZ0kJzC_yI8lCou_
+M|audio|Bài nghe 1|1chlBRB17LkbAeEI77YHzYUcRKzTtaCxV|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|1pmOKBfXfJQ4FWUnWwM4USmgrdCh6Ve9X|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|1k7TBudoQOuBqGPWuAd-0EFksgx4JWpqT|Luyện nghe 聴解タスク
+M|audio|Bài nghe 4|1LGi_DuOLy9VVYpILKqdAf0n8dks9y66g|Luyện nghe 聴解タスク
 G|Nが{欲|ほ}しいです|Muốn có N
 G|Vたいです|Muốn làm…
 G|N({場所|ばしょ})へ V~~ます~~ / N に{行|い}きます・{来|き}ます|Đi / đến đâu để làm gì
@@ -896,6 +1025,16 @@ Q|センターの{庭|にわ}でどんな{運動|うんどう}をしますか。
 A|サッカーをします。|Tôi chơi bóng đá.
 
 ## 14|Nhờ vả, đang làm, đề nghị giúp
+M|video|Video 会話 bài 14|1523XEzipcNk5ajhg6ez3pNJMOa8D96pE
+M|audio|Từ vựng|1VLMYE0wTs1_Dqm254o2Szrd7skbLiV1b
+M|audio|会話 (hội thoại)|1qmw0Lz66Tbm8DoJGTN-zN3nqJuZNehBo
+M|audio|問題 1|1Vhf-guykYN-zJitXXt7XFrCFRzpBgxYa
+M|audio|問題 2|1jGIC4rOvQDTGDx_uNbxf6-kiUZe4DDdD
+M|audio|問題 3|10UB5sVO12lyJ_qp-TN1lgnhOEs2RpACF
+M|audio|Bài nghe 1|1dCjD0vEYJRy1iHJFcP0gL6x5Ux2cLFUI|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|1RHgxgNHuGMDArGPCx23XKLICSXb0tJw6|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|19eYuhYLpWg0mlkpURm5NXAeel8PPQnq-|Luyện nghe 聴解タスク
+M|audio|Bài nghe 4|10hYmsyTR-fZkEOH1zZ_oGMOlEtAjqoam|Luyện nghe 聴解タスク
 G|Vてください|Hãy làm…, làm ơn…
 G|Vています|Đang làm…; làm đều đặn
 G|Vましょうか|Để tôi làm… nhé?
@@ -963,6 +1102,15 @@ Q|{今|いま}、{第何課|だいなんか}まで{勉強|べんきょう}して
 A|{今|いま}、{第|だい}14{課|か}まで{勉強|べんきょう}しています。|Bây giờ tôi đã học đến Bài 14.
 
 ## 15|Xin phép, cấm đoán, trạng thái
+M|video|Video 会話 bài 15|1aFm88nY5Y_9Ywla7avQyHzxLJn09DkEC
+M|audio|Từ vựng|1Lr6HzEhs27Q4crlG16UxUGSgJwxyw2tV
+M|audio|会話 (hội thoại)|1u0OMNFcVIlBNunE5Rs6U6zaR5CM4YJIk
+M|audio|問題 1|1tBXex6Ega4RtPBUKIev06QRnFsTD9j-w
+M|audio|問題 2|13D9CnpllBGWUV36EGS0wshdVLRRJFAPR
+M|audio|Bài nghe 1|1szE3MSRtGpKWUx2mvM55rsU3ET5kmAvt|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|19kF9WuHfGIUc4fJwlUi_iukvZ2Y7iYnB|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|1apDrB5OL8BnHa7g0d2aqyxtXLTyps5el|Luyện nghe 聴解タスク
+M|audio|Bài nghe 4|1dJeS6lKMXdoXiHhaqIJowj5Z3ax3NbsK|Luyện nghe 聴解タスク
 G|Vてもいいですか|Tôi làm… có được không?
 G|Vてはいけません|Không được làm…
 G|Vています|Trạng thái đang kéo dài, nghề nghiệp ({結婚|けっこん}しています, {持|も}っています, {働|はたら}いています)
@@ -1029,6 +1177,16 @@ Q|{佐藤|さとう}さんのお{父|とう}さんはどんな{仕事|しごと}
 A|{銀行|ぎんこう}で{働|はたら}いています。|Ông ấy đang làm việc tại ngân hàng.
 
 ## 16|Nối câu, sau khi làm, tính cách
+M|video|Video 会話 bài 16|14LmIZ2PTzKSFNYRx6sch1X_Zhb2YHt9b
+M|audio|Từ vựng|19wvmKaV3ObnnUqhZW2Xi2vzsz7YaWIsF
+M|audio|会話 (hội thoại)|1eE98SsmYuYzzJJEE2Di_4vgm5g0VV10d
+M|audio|問題 1|1Xi2Wy3FC37bckUqiveXwLkp50nyZr8DR
+M|audio|問題 2|1_Zsn0Bn_W3OxAaJIaHoGUYNHYAAAdjdo
+M|audio|問題 3|150auh7ncQMVuu6LqVgZY-5v8u_QUKSLe
+M|audio|Bài nghe 1|1VTAis2qXZzJVFVWhIkNX59pOdQo-R3lV|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|1UHeymPdtAH8dSDEF3f0ylRHp7nNJrr1m|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|1-M80Jrec62Rh-jgj8c0vaLFKWpuvgRC2|Luyện nghe 聴解タスク
+M|audio|Bài nghe 4|1sNh7N0_24BSwbKge4otsVbWAkR-qq39W|Luyện nghe 聴解タスク
 G|Vて、Vて、～|Làm… rồi làm… (theo thứ tự)
 G|Aくて、～ / Aなで、～|Vừa… vừa… (nối tính từ)
 G|Vてから、～|Sau khi làm…
@@ -1096,6 +1254,15 @@ Q|{日本語|にほんご}の{勉強|べんきょう}はどうですか。|Việ
 A|{難|むずか}しいですが、おもしろいです。|Khó nhưng thú vị.
 
 ## 17|Phải làm, không cần làm, đừng làm
+M|video|Video 会話 bài 17|1UoHTXJCl1pCDt3KVs9gob71koSLBdaaI
+M|audio|Từ vựng|1S7RqcBvam28q331bRU5oxBq_GU7WZKPz
+M|audio|会話 (hội thoại)|1OYhWRCjzOLAuesWtu6wJtiOMtLUhL124
+M|audio|問題 1|1-aYmJtdnsJuxgsrda6TxcsxsT4eReIeT
+M|audio|問題 2|1vFK0azbBC4tY8ZWAWVJxYvwjvyaZK6a6
+M|audio|Bài nghe 1|1Bth8I8jKTgBirVVLWJliuNELtTKgC7Pb|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|1KfRk3VJZFnhuUvMA_hZTQpJTv69Y3cDw|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|1wIe1a5e0nlstG8wJee-PB_IVYrcavTmB|Luyện nghe 聴解タスク
+M|audio|Bài nghe 4|1_3k7NQId8okX9Y697cau84S3eNyYZrJ7|Luyện nghe 聴解タスク
 G|Vないでください|Xin đừng làm…
 G|Vなければなりません / Vないといけません|Phải làm…
 G|Vなくてもいいです|Không làm… cũng được
@@ -1163,6 +1330,15 @@ Q|{何時|なんじ}まで{勉強|べんきょう}しなければなりません
 A|{午後|ごご}{9時|くじ}まで{勉強|べんきょう}しなければなりません。|Phải học đến 9 giờ tối.
 
 ## 18|Có thể làm, sở thích, trước khi
+M|video|Video 会話 bài 18|1XXXua4rnlCr62eEr0C_kozdQ1OnJYHDy
+M|audio|Từ vựng|1gf0BQFbcczdwk4JO-4g6SdwYT7GvZft6
+M|audio|会話 (hội thoại)|1wrmERy5U05_A_JSDTWrJWxzQvqTmRwkc
+M|audio|問題 1|1cxLSCd2AcPxE4Ig3q2EBfVZLAZju0Pw_
+M|audio|問題 2|1Cy8nBc-t-C8brNv43g7V8cCisFB2VCU_
+M|audio|Bài nghe 1|1oddiJeokWvkozWtAFEN3w6dmERKo4rzO|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|13eNYHc8-jvqctVXNWYZyK9Ye7HY17eVi|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|1F0-vUvaaLPJxmfwg-UlbsQnxZ9PaXE2X|Luyện nghe 聴解タスク
+M|audio|Bài nghe 4|1C1OQw6YVDYLBdqHns7OFOtYT7u0POtc6|Luyện nghe 聴解タスク
 G|Nができます / V{辞書形|じしょけい} + ことができます|Có thể (biết, được phép) làm…
 G|{趣味|しゅみ}は～ことです|Sở thích là…
 G|V{辞書形|じしょけい} + {前|まえ}に、～|Trước khi làm…
@@ -1230,6 +1406,14 @@ Q|カードで{払|はら}うことができますか。|Có thể thanh toán b
 A|はい、カードで{払|はら}うことができます。|Vâng, có thể thanh toán bằng thẻ.
 
 ## 19|Đã từng, làm cái này cái kia, trở nên
+M|video|Video 会話 bài 19|1UZr1jN2kW8Z7idGas1t7mFAxtWxOUcit
+M|audio|Từ vựng|1HwiJ4mj2vnSrzFgqviCEriuSb9GDjEea
+M|audio|会話 (hội thoại)|1x_JUEDpqrO2JqL1Rgf-1uIkCnjDV_UCj
+M|audio|問題 1|1ed3CtSvWfL_UHV3BdE0uJhL2b5HlXmI7
+M|audio|問題 2|1eu7uD4Ez_YAziTUWdHi50MbujFOkpFtc
+M|audio|Bài nghe 1|1Jenv6jPCC221FBWAWtOQ0xILIGyUq98B|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|1_8v2v1CGjN0vse7FAekUgnOwOnkspTun|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|1ANmmTvqgpvfDMV9-Clh0wF62nTyIvBxW|Luyện nghe 聴解タスク
 G|Vたことがあります|Đã từng làm… ({一度|いちど}もVたことがありません: chưa từng lần nào)
 G|Vたり、Vたりします|Lúc thì làm… lúc thì làm…, làm những việc như…
 G|Aくなります / Aなになります / Nになります|Trở nên…, trở thành…
@@ -1297,6 +1481,15 @@ Q|{服|ふく}が{安|やす}くなりました。{買|か}いたいですか。
 A|はい、{安|やす}くなりましたから、{買|か}いたいです。|Vâng, vì đã rẻ hơn nên tôi muốn mua.
 
 ## 20|Thể thường: nói chuyện với bạn bè
+M|video|Video 会話 bài 20|19bYj1FxoULCgKFoBsbghFFbplA68tLv1
+M|audio|Từ vựng|1nTjN0d_-8JAsxyu8uU0vcQ05Xo0cXv0D
+M|audio|会話 (hội thoại)|1mw6Wl34RKEJRBS59GhP7p8JzntDzUK8s
+M|audio|問題 1|1o1N_DTL5oOwmNOxle9M03Ey6mu8FkQmP
+M|audio|問題 2|1usZDX8jVBlgPW8cj8I4mtJkBMHnzpriB
+M|audio|Bài nghe 1|1t0_UR3-76202l-14A625khXBrU--awhi|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|1_CF1nrWbiUJv10EVdY8PnRV43XOApqHV|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|1fZUpqQzuJcV7aHxOpdAdGGYtc6gOgtVS|Luyện nghe 聴解タスク
+M|audio|Bài nghe 4|1LD_Hxy78oWO5xfs5LgH-c3G1z5jZUcpr|Luyện nghe 聴解タスク
 G|Vます → Vる / Vません → Vない|Hiện tại, tương lai: làm / không làm
 G|Vました → Vた / Vませんでした → Vなかった|Quá khứ: đã làm / đã không làm
 G|N・Aなです → だ / でした → だった|Danh từ, tính từ な ở thể thường
@@ -1402,6 +1595,15 @@ Q|{今|いま}までどのくらい{日本語|にほんご}を{勉強|べんき�
 A|{6|ろっ}か{月|げつ}ぐらい{勉強|べんきょう}したよ。|Mình đã học khoảng sáu tháng.
 
 ## 21|Ý kiến, dự đoán, trích lời nói
+M|video|Video 会話 bài 21|1PDVfwRixLqY400oSp6feG6VA0QtJtu89
+M|audio|Từ vựng|1WMeo1aELOzsMpD7uDSKpJF3aSI_0NqGf
+M|audio|会話 (hội thoại)|1vgqRrs2FFtLNKbrXCePCYEzEjH0IrrHX
+M|audio|問題 1|1f8LKBHPnz8W3swBr7_O6D3jZdMM60hWM
+M|audio|問題 2|1R2yX4V7sheuwKEuz92md-wIr9dmyCIIO
+M|audio|Bài nghe 1|1Ze0gs3mPa3j-2FTDNvt82py6O-V6VZGt|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|1SWj_jAh1L0GbZjI13mGNSExd7CLgAkyr|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|1HkPnmzS7R5rtlk8Vl-Wwm8H5kWCtXt-e|Luyện nghe 聴解タスク
+M|audio|Bài nghe 4|1Rnn0WC2ccu56tVZaUndhS-A21N1B4KnJ|Luyện nghe 聴解タスク
 G|{普通形|ふつうけい} + と{思|おも}います|Tôi nghĩ rằng…
 G|「～」と{言|い}います|Nói là "…"
 G|～でしょう|Chắc là… / …nhỉ?
@@ -1469,6 +1671,15 @@ Q|{家族|かぞく}はあなたが{日本|にほん}へ{行|い}くことにつ
 A|{家族|かぞく}は「いい{経験|けいけん}になる」と{思|おも}っています。|Gia đình nghĩ đó sẽ là một trải nghiệm tốt.
 
 ## 22|Mệnh đề bổ nghĩa cho danh từ
+M|video|Video 会話 bài 22|15Q6J2qexEzEW0zD9VBywKKpmNsb6bDMr
+M|audio|Từ vựng|1sL6xH3wzJv0c0i3zxltla1VPLC2xXNqB
+M|audio|会話 (hội thoại)|1xm9p4s7E3heMD7_j56dsMMANBzuqdaj2
+M|audio|問題 1|1A6T_iTHsIeqIm7FHk7t5BQy5Hfbw3vtm
+M|audio|問題 2|1BU6z0ZB36mpFyk4P8qDF28IMsfDb8p8P
+M|audio|Bài nghe 1|15FgU74TLHPikFuOQwWwQEgwnI4r_LFVy|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|11bU63MO2dWj5OLExnBNV2NHugVW7_DU5|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|1BMwF0fIeKrPLugFcu_hdOF4nBX-1uYrI|Luyện nghe 聴解タスク
+M|audio|Bài nghe 4|1FayGICr7LLWLQkLhz4w-ljzZraHD-QLj|Luyện nghe 聴解タスク
 G|V{普通形|ふつうけい} + N|N mà…: Vる + N (làm, sẽ làm), Vない + N (không làm)
 G|Vた + N|N đã… ({習|なら}った{日本語|にほんご}: tiếng Nhật đã học)
 G|Vている + N|N đang… ({眼鏡|めがね}をかけている{人|ひと}: người đeo kính)
@@ -1543,6 +1754,16 @@ Q|お{母|かあ}さんが{作|つく}る{料理|りょうり}の{中|なか}で
 A|{母|はは}が{作|つく}る{料理|りょうり}の{中|なか}で、フォーが{一番|いちばん}おいしいです。|Trong những món mẹ nấu, phở là ngon nhất.
 
 ## 23|Khi…, hễ… thì…
+M|video|Video 会話 bài 23|1nZ9_Magirkz7gfZD7UENkLffUTLd6cgI
+M|audio|Từ vựng|1_b6f7G93ZnBVkH3MQLArYiq7OoUdqUOZ
+M|audio|会話 (hội thoại)|107xRpVKMt5tXrVVXuIJPuVybNUt1XhEi
+M|audio|問題 1|135wM-o8nvQVngGKqWhgkk4iPFRn6tuRJ
+M|audio|問題 2|1-jH1y0h6TRLKDE4eaMRxs8SiADet_Fb5
+M|audio|問題 3|1QnD9TmDc3MYqX7YhYH9YXX1LyN6esguD
+M|audio|Bài nghe 1|10Uoi3a6RPelUsvpzmWCqH4phXQIzUJUv|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|1S6mw7zyp7Am_OVWLIdhtUCUh_-NFt-Yh|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|1wDu9Furf2eWro3pqzF97A3HwU3ziEL8F|Luyện nghe 聴解タスク
+M|audio|Bài nghe 4|1e6RO8QmSeMOcReealTI8Sj58Zau-_bMD|Luyện nghe 聴解タスク
 G|Vる / Vない + とき、～|Khi (sắp, đang) làm… / khi không…
 G|Vた + とき、～|Khi đã làm… (việc trước đã xong)
 G|Aい + とき / Aな + とき / Nの + とき|Khi (tính từ, danh từ)…
@@ -1622,6 +1843,15 @@ Q|{日本語|にほんご}が{上手|じょうず}になると、ベトナムで
 A|{日本|にほん}の{会社|かいしゃ}で{働|はたら}くことができます。|Mình có thể làm việc tại công ty Nhật.
 
 ## 24|Cho và nhận hành động
+M|video|Video 会話 bài 24|13-_k6kocm6JM66zmsVpJf3VV07HpKPI9
+M|audio|Từ vựng|1O8obzy6FNFD5eHWGxwqXoDxIIUR_Zr-h
+M|audio|会話 (hội thoại)|1xHG57Fdzsy_T0xBGjyGfCHGdHZhliBPv
+M|audio|問題 1|1jGEid0FIeeowMOJuzxeLgrWHSFWcCCK_
+M|audio|問題 2|1NtZ5Ea8SMe7iuahGW_Oo-orXv6VvAwu-
+M|audio|Bài nghe 1|1ZFUJVZhjHdBwRGzGsxlJuA4FJQYZtZD8|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|1vVnD-VtL5nqu_kiF7qdaqWAI1WVknsUx|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|1ogzK-9N-xGqjZqXsP8IpYBMKLNCdQ-Jb|Luyện nghe 聴解タスク
+M|audio|Bài nghe 4|1vSK6M7loXX_1SclXV1_lOEqbNJ6Kkj_p|Luyện nghe 聴解タスク
 G|{人|ひと}が{私|わたし}にVてくれます|Ai đó làm… cho tôi
 G|{私|わたし}は{人|ひと}にVてもらいます|Tôi được (nhờ) ai làm… cho
 G|{私|わたし}は{人|ひと}にVてあげます|Tôi làm… cho ai (tránh nói với người trên)
@@ -1689,6 +1919,14 @@ Q|{日本|にほん}へ{行|い}く{前|まえ}、{友達|ともだち}は{何|�
 A|{空港|くうこう}まで{送|おく}ってくれると{思|おも}います。|Mình nghĩ bạn bè sẽ tiễn mình đến sân bay.
 
 ## 25|Nếu…, dù… cũng
+M|video|Video 会話 bài 25|1w9z261OLxRLjZiTgf6af3upMBm6HhYh8
+M|audio|Từ vựng|1nMGmKUH8XABfvTBxsX-qYxG_FyXz-Ado
+M|audio|会話 (hội thoại)|1_J68VAofuagygbz6fRxKEewNHxCz0Xnv
+M|audio|問題 1|1VQoS7BARpS-pI9JoLSqVvDEIy34Lvn_J
+M|audio|問題 2|1fNJTHdjLvmvu63avgOHk_SMTQFA7wWcm
+M|audio|Bài nghe 1|1dZaUNycv_emM9l2WmqhU0u-4NFGVtd3c|Luyện nghe 聴解タスク
+M|audio|Bài nghe 2|1DPElTSV5MxsFFqQV_jF67fUH0lyHOtV5|Luyện nghe 聴解タスク
+M|audio|Bài nghe 3|1ORePCJLmIv3t6wTILvLaEK5knOaHIV_c|Luyện nghe 聴解タスク
 N|File PDF chỉ có 6 trên 7 trang của bài này, dừng ở câu 22; các câu ở trang 7 chưa có.
 G|～たら、～|Nếu…; khi (việc đó xong) thì…
 G|～ても / ～くても / ～でも、～|Dù… cũng…

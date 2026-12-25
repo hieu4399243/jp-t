@@ -3085,24 +3085,34 @@ button.chip {
   }
 }
 
-/* Nhãn "Tài liệu" ẩn sớm hơn nhãn "Sổ tay" để header không tràn dòng */
-@media (max-width: 480px) {
-  .docs-label {
+/* Ẩn dần nhãn "Tra cứu", "Tài liệu", "Sổ tay" để header không tràn dòng */
+@media (max-width: 640px) {
+  .search-label {
     display: none;
   }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 560px) {
+  .docs-label {
+    display: none;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+}
+
+@media (max-width: 480px) {
   .notebook-label {
     display: none;
   }
 
   .header-actions .notebook-link {
-    padding-inline: 10px;
+    padding-inline: 9px;
   }
 }
 
-@media (max-width: 340px) {
+@media (max-width: 420px) {
   .brand-text {
     display: none;
   }
@@ -5275,6 +5285,53 @@ button.tab:disabled {
 }
 
 /* ===== Hội thoại ===== */
+.media-card {
+  margin-bottom: 16px;
+}
+
+.media-card h2 {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+  color: var(--indigo);
+}
+
+.media-group + .media-group {
+  margin-top: 14px;
+}
+
+.media-group h3 {
+  margin: 0 0 8px;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.media-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.media-frame {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 12px;
+  background: #1f1f1f;
+}
+
+.media-audio {
+  height: 180px;
+}
+
+.media-video {
+  aspect-ratio: 16 / 9;
+}
+
+.media-card .media-note {
+  margin: 8px 0 0;
+}
+
 .kaiwa-grammar h2 {
   margin: 0 0 6px;
   font-size: 1.05rem;
@@ -5521,4 +5578,122 @@ button.tab:disabled {
 
 .kaiwa .flashcard .kaiwa-note {
   text-align: left;
+}
+
+/* ===== Tra cứu: tìm từ, dịch câu ===== */
+.lookup-form {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.lookup-form input,
+.lookup-form textarea {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.05rem;
+  resize: vertical;
+}
+
+.lookup-examples {
+  display: grid;
+  gap: 8px;
+}
+
+.lookup-examples .chip {
+  text-align: left;
+}
+
+.grammar-hits,
+.similar-list,
+.tokens {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grammar-hits .card,
+.similar-list .card {
+  margin-bottom: 10px;
+  padding: 14px 18px;
+}
+
+.grammar-hit-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+.grammar-hit-head .tag,
+.grammar-level .tag {
+  margin-left: 0;
+}
+
+.grammar-level {
+  margin: 16px 0 8px;
+}
+
+.translation .group-title {
+  margin-top: 0;
+}
+
+.translation-text {
+  margin-bottom: 14px;
+}
+
+.translation-text p {
+  margin: 0 0 2px;
+  font-size: 1.2rem;
+}
+
+.machine-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sentence-line {
+  margin-bottom: 12px;
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.tokens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.token {
+  display: flex;
+  flex-direction: column;
+  max-width: 220px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.token.is-role {
+  background: var(--surface-2);
+}
+
+.token-text {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .lookup-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
 }

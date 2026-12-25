@@ -9,6 +9,7 @@ import { BASIC_LEVEL, movedSets } from './migrate';
  *   ?so-tay&cap=n5                        sổ tay từ khó (chung mọi cấp); cap là cấp đang học lúc mở, để quay về đúng chỗ
  *   ?tai-lieu&cap=n5                      tài liệu PDF (chung mọi cấp, cap như sổ tay)
  *   ?tai-lieu=<tài liệu>                  xem thử một tài liệu trước khi tải
+ *   ?tra-cuu=<từ hoặc câu>&che-do=cau&cap=n5   tra từ mọi cấp (mặc định), hoặc dịch và phân tích cả câu
  *   ?cap=n5&muc=co-ban | chu-han | tu-vung | ngu-phap | doc-hieu | hoi-thoai | phan-tich   (&bang=katakana ở mục cơ bản)
  *   ?cap=n5&tv=<bộ từ vựng>&che-do=danh-sach|flashcard|trac-nghiem
  *   ?cap=n5&tv=chua-thuoc&che-do=...     các từ chưa thuộc của cả cấp, gom từ mọi bộ
@@ -38,6 +39,9 @@ export type KaiwaMode = 'danh-sach' | 'tu-tra-loi' | 'flashcard';
 /** Phần học trong một ngày của lộ trình */
 export type PlanPart = 'tu-vung' | 'chu-han' | 'ngu-phap';
 
+/** Trang Tra cứu: tìm từ, hoặc dịch và phân tích cả câu */
+export type SearchMode = 'tu' | 'cau';
+
 export type LevelRoute =
   | { page: 'hub'; level: string; tab: HubTab; script: Script }
   | { page: 'vocab'; level: string; slug: string; mode: VocabMode }
@@ -49,11 +53,12 @@ export type LevelRoute =
   | { page: 'kaiwa'; level: string; id: string; mode: KaiwaMode }
   | { page: 'plan'; level: string; day?: number; part?: PlanPart; mode?: VocabMode };
 
-/** Sổ tay, tài liệu chung cho mọi cấp; `level` là cấp đang học lúc mở (để header và đường dẫn quay về đúng cấp). */
+/** Sổ tay, tài liệu, tra cứu chung cho mọi cấp; `level` là cấp đang học lúc mở (để header và đường dẫn quay về đúng cấp). */
 export type Route =
   | { page: 'home' }
   | { page: 'notebook'; level?: string }
   | { page: 'docs'; level?: string; slug?: string }
+  | { page: 'search'; level?: string; mode: SearchMode; query?: string }
   | LevelRoute;
 
 export const hubTabs: HubTab[] = ['co-ban', 'chu-han', 'tu-vung', 'ngu-phap', 'doc-hieu', 'hoi-thoai', 'phan-tich'];
@@ -96,6 +101,13 @@ export function parseRoute(search: string): Route {
     const route: Route = { page: 'docs' };
     const slug = q.get('tai-lieu')?.trim();
     if (slug) route.slug = slug;
+    if (cap) route.level = cap;
+    return route;
+  }
+  if (q.has('tra-cuu')) {
+    const route: Route = { page: 'search', mode: q.get('che-do') === 'cau' ? 'cau' : 'tu' };
+    const query = q.get('tra-cuu')?.trim();
+    if (query) route.query = query;
     if (cap) route.level = cap;
     return route;
   }
@@ -149,6 +161,12 @@ export function routeToSearch(route: Route): string {
   const q = new URLSearchParams();
   if (route.page === 'docs') {
     q.set('tai-lieu', route.slug ?? '');
+    if (route.level) q.set('cap', route.level);
+    return `?${q.toString().replace(/=(?=&|$)/g, '')}`;
+  }
+  if (route.page === 'search') {
+    q.set('tra-cuu', route.query ?? '');
+    if (route.mode === 'cau') q.set('che-do', 'cau');
     if (route.level) q.set('cap', route.level);
     return `?${q.toString().replace(/=(?=&|$)/g, '')}`;
   }

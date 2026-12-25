@@ -19,6 +19,7 @@ import { PlanPage } from './pages/PlanPage';
 import { RadicalsPage } from './pages/RadicalsPage';
 import { ReadingPage } from './pages/ReadingPage';
 import { UnknownWordsPage } from './pages/UnknownWordsPage';
+import { SearchPage } from './pages/SearchPage';
 import { VocabSetPage } from './pages/VocabSetPage';
 
 const SITE = 'JP-T Góc học tiếng Nhật';
@@ -66,6 +67,7 @@ function titleFor(route: Route, level: Level | undefined): string {
     if (route.slug) return `${doc?.title ?? 'Không tìm thấy'} · Tài liệu · ${SITE}`;
     return `Tài liệu · ${SITE}`;
   }
+  if (route.page === 'search') return `${route.query ? `${route.query} · ` : ''}Tra cứu · ${SITE}`;
   if (!level) return `Không tìm thấy · ${SITE}`;
   const title = pageTitle(route, level);
   return route.page === 'hub' ? `${title} · ${SITE}` : `${title} · ${level.label} · ${SITE}`;
@@ -113,7 +115,7 @@ export function App() {
   const level =
     route.page === 'home'
       ? undefined
-      : route.page === 'notebook' || route.page === 'docs'
+      : route.page === 'notebook' || route.page === 'docs' || route.page === 'search'
         ? route.level
           ? findLevel(route.level)
           : undefined
@@ -131,6 +133,8 @@ export function App() {
         <NotebookPage level={level} />
       ) : route.page === 'docs' ? (
         <DocsPage level={level} slug={route.slug} />
+      ) : route.page === 'search' ? (
+        <SearchPage level={level} mode={route.mode} query={route.query ?? ''} />
       ) : level ? (
         <LevelPage route={route} level={level} />
       ) : (

@@ -43,6 +43,7 @@ import { toRomaji } from '../lib/romaji';
 import { movedId } from '../lib/migrate';
 import type { NoteEntry } from '../lib/notebook';
 import { migrateMoved, migrateV1, normalizeProgress } from '../lib/progress';
+import { baseForms, buildCorpus, buildDictionary, findGrammar, loadRules, similarSentences, tokenize } from '../lib/analyze';
 import { parseRoute, routeToSearch, type Route } from '../lib/router';
 import { bestMatch, kaiwaId, matchAnswer } from '../lib/kaiwa';
 import { speechText } from '../lib/speech';
@@ -259,6 +260,23 @@ describe('trắc nghiệm chữ Hán, bộ thủ, ngữ pháp, kana', () => {
           expect(q.options[q.answer]).toBe(patternLabel(s, p));
         }
       }
+    }
+  });
+
+  it('bảng ôn ngữ pháp không có câu ví dụ: chỉ hỏi Mẫu → Nghĩa', () => {
+    const { sections } = n3.grammarReview!;
+    expect(grammarModesFor(sections[5]).map((m) => m.id)).toEqual(['mau-nghia']);
+    const qs = buildGrammarQuestions(sections[5], sections, 'mau-nghia', 1000, seeded(4));
+    expect(qs).toHaveLength(13);
+    for (const q of qs) expect(new Set(q.options).size, q.prompt).toBe(4);
+  });
+
+  it('từ trọng tâm: không lấy nghĩa khác của chính từ đó làm đáp án nhiễu', () => {
+    const set = findSetIn(n3, 'tt-dong-tu-1')!;
+    for (const q of buildVocabQuestions(set.words, [...set.words, ...n3.words], 'jp-vi', 1000, seeded(5))) {
+      const own = n3.words.find((w) => w.id === q.key)?.meaning;
+      const right = q.options[q.answer];
+      if (own && own !== right) expect(q.options, q.prompt).not.toContain(own);
     }
   });
 
@@ -566,6 +584,7 @@ describe('đọc dữ liệu', () => {
     );
     expect(l).toEqual({
       id: '36.2',
+      media: [],
       title: 'Đã có thể: ～ようになりました',
       grammar: [{ pattern: 'V{辞書形|じしょけい} + ようになりました', meaning: 'Đã có thể…' }],
       notes: ['ghi chú của bài'],
@@ -659,6 +678,9 @@ describe('định tuyến', () => {
     { page: 'plan', level: 'n5', day: 12 },
     { page: 'plan', level: 'n5', day: 3, part: 'chu-han', mode: 'flashcard' },
     { page: 'plan', level: 'n5', day: 3, part: 'ngu-phap' },
+    { page: 'search', mode: 'tu' },
+    { page: 'search', mode: 'tu', query: '食べる', level: 'n4' },
+    { page: 'search', mode: 'cau', query: 'A=B & 薬を飲む？' },
   ];
 
   it.each(routes.map((r) => [routeToSearch(r) || '(trang chủ)', r] as const))('%s tạo và đọc lại khớp nhau', (_search, r) => {
@@ -1199,5 +1221,46 @@ describe('lộ trình học', () => {
         for (const q of questions) expect(new Set(q.options).size, `${level.id} ${q.key}`).toBe(q.options.length);
       }
     }
+  });
+});
+
+describe('tra cứu: phân tích câu', () => {
+  const rules = loadRules(levels);
+  const dict = buildDictionary(levels);
+  const names = (s: string) => findGrammar(s, rules).flatMap((h) => h.refs.map((r) => `${r.level}:${r.pattern.no}`));
+
+  it('nhận diện: mỗi quy tắc bắt được ít nhất một câu ví dụ của mẫu', () => {
+    const missed = rules.flatMap((r) =>
+      r.refs
+        .filter(({ pattern: p }) => p.examples.length > 0 && ![...p.examples, ...(p.practice ?? [])].some((e) => e.jp.match(r.regex)))
+        .map((x) => `${r.level} ${x.section}/${x.pattern.no}`),
+    );
+    expect(missed).toEqual([]);
+  });
+
+  it('tìm mẫu theo cấp, bỏ mẫu nằm trong mẫu dài hơn', () => {
+    expect(names('毎日勉強しなければなりません。')).toEqual(['n5:26']);
+    expect(names('彼は忙しいにもかかわらず、来た。')).toContain('n2:4');
+    expect(names('薬を飲んだほうがいいですよ。')).toContain('n4:081');
+  });
+
+  it('đưa từ đã chia về thể từ điển', () => {
+    const cases = { 飲んだ: '飲む', 食べました: '食べる', 書いて: '書く', 行って: '行く', 高くない: '高い', 話せる: '話す', 勉強して: '勉強する' };
+    for (const [from, to] of Object.entries(cases)) expect(baseForms(from), from).toContain(to);
+  });
+
+  it('tách câu, không làm mất chữ', () => {
+    const s = '日本へ来てから、毎日日本語を勉強しています。';
+    const tokens = tokenize(s, dict);
+    expect(tokens.map((t) => t.text).join('')).toBe(s);
+    expect(tokens.find((t) => t.text === '日本語')?.words[0]).toBeDefined();
+    expect(tokens.find((t) => t.text === 'を')?.role).toBeDefined();
+  });
+
+  it('câu có sẵn trong bài thì trả về bản dịch của bài', () => {
+    const corpus = buildCorpus(levels);
+    const c = corpus.find((x) => x.jp.length > 12)!;
+    expect(similarSentences(c.jp, corpus)[0]).toMatchObject({ exact: true, sentence: { jp: c.jp, vi: c.vi } });
+    expect(similarSentences('あ', corpus)).toEqual([]);
   });
 });

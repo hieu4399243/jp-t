@@ -35,8 +35,8 @@ export interface Word {
   moreExamples?: Example[];
 }
 
-/** Phần trong sách: Kiến thức cơ bản, Từ vựng theo chủ đề, theo từ loại, số đếm, thời gian, theo bài (N4, N3, N2) */
-export type VocabPart = 'co-ban' | 'chu-de' | 'tu-loai' | 'so-dem' | 'thoi-gian' | 'bai-hoc';
+/** Phần trong sách: Kiến thức cơ bản, Từ vựng theo chủ đề, theo từ loại, số đếm, thời gian, theo bài (N4, N3, N2), từ trọng tâm JLPT (N3) */
+export type VocabPart = 'co-ban' | 'chu-de' | 'tu-loai' | 'so-dem' | 'thoi-gian' | 'bai-hoc' | 'trong-tam';
 
 export interface VocabSet {
   slug: string;
@@ -49,6 +49,8 @@ export interface VocabSet {
   readingOnly?: boolean;
   /** Bộ gom lại từ các bộ theo bài (theo loại từ, theo chủ đề): từ đã nằm trong bộ khác, không tính thêm lần nữa */
   grouped?: boolean;
+  /** Bộ gom có thêm từ riêng (từ trọng tâm): những từ trong `words` chỉ có ở bộ này */
+  extra?: Word[];
   words: Word[];
 }
 
@@ -232,6 +234,16 @@ export interface KaiwaItem {
   notes: string[];
 }
 
+/** Bài nghe hoặc video của giáo trình, phát trong trang qua trình xem của Google Drive (web không chứa file). */
+export interface KaiwaMedia {
+  kind: 'audio' | 'video';
+  label: string;
+  /** Mã file trên Google Drive */
+  drive: string;
+  /** Tên nhóm nút; bỏ trống là phần của giáo trình chính */
+  group?: string;
+}
+
 /** Một bài hội thoại (kaiwa) theo giáo trình Minna no Nihongo. */
 export interface KaiwaLesson {
   /** Số bài, dùng trong URL: "26", "36.2" */
@@ -242,6 +254,7 @@ export interface KaiwaLesson {
   /** Ghi chú chung của bài */
   notes: string[];
   items: KaiwaItem[];
+  media: KaiwaMedia[];
 }
 
 export interface GrammarPartInfo {
@@ -272,6 +285,8 @@ export interface Level {
   kanjiSets: KanjiSet[];
   grammarParts: GrammarPartInfo[];
   grammarSections: GrammarSection[];
+  /** Bảng ôn nhanh ngữ pháp từ nguồn khác sách chính (N3): không tính vào số mẫu của cấp, không vào lộ trình */
+  grammarReview?: { title: string; description: string; sections: GrammarSection[] };
   analyses: Analysis[];
   /** Đọc hiểu theo chương (N3, N2); cấp không có thì bỏ trống */
   reading?: ReadingChapter[];

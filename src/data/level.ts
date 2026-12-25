@@ -10,9 +10,12 @@ export function findSet(level: Level, slug: string): VocabSet | undefined {
   return level.vocabSets.find((s) => s.slug === slug);
 }
 
-/** Các bộ gốc của cấp, mỗi từ nằm đúng một bộ (bỏ các bộ gom lại theo loại từ, chủ đề). */
+/**
+ * Các bộ gốc của cấp, mỗi từ nằm đúng một bộ (bỏ các bộ gom lại theo loại từ, chủ đề).
+ * Bộ từ trọng tâm chỉ giữ những từ không có ở bộ nào khác.
+ */
 export function ownSets(level: Level): VocabSet[] {
-  return level.vocabSets.filter((s) => !s.grouped);
+  return level.vocabSets.flatMap((s) => (!s.grouped ? [s] : s.extra?.length ? [{ ...s, words: s.extra }] : []));
 }
 
 /** Bộ gốc chứa từ (bộ theo bài ở N4, không phải bộ gom lại). */
@@ -34,7 +37,7 @@ export function kanjiSetOf(level: Level, id: string): KanjiSet | undefined {
 }
 
 export function findSection(level: Level, id: string): GrammarSection | undefined {
-  return level.grammarSections.find((s) => s.id === id);
+  return [...level.grammarSections, ...(level.grammarReview?.sections ?? [])].find((s) => s.id === id);
 }
 
 export function sectionsOf(level: Level, part: GrammarPart): GrammarSection[] {

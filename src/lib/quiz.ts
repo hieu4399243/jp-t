@@ -100,11 +100,12 @@ export function buildVocabQuestions(
       return { ...base, prompt: w.word, promptJp: true, optionsJp: true, ...choice(w.kana, distractors(w, readingPool, (x) => x.kana, rand), rand) };
     }
     if (mode === 'vi-jp') {
-      const wrong = distractors(w, [setWords, pool], wordLabel, rand, (x) => x.meaning === w.meaning);
+      // Cùng mã là cùng một từ: bộ từ trọng tâm ghi nghĩa và cách viết khác bộ theo bài.
+      const wrong = distractors(w, [setWords, pool], wordLabel, rand, (x) => x.id === w.id || x.meaning === w.meaning);
       return { ...base, prompt: w.meaning, optionsJp: true, ...choice(wordLabel(w), wrong, rand) };
     }
     // Bỏ từ trùng cách viết (jp-vi) hoặc trùng cách đọc (nghe: 紙/髪 đều là かみ) để không có hai đáp án đúng.
-    const same = mode === 'nghe' ? (x: Word) => x.kana === w.kana : (x: Word) => x.word === w.word;
+    const same = mode === 'nghe' ? (x: Word) => x.id === w.id || x.kana === w.kana : (x: Word) => x.id === w.id || x.word === w.word;
     const meaning = choice(w.meaning, distractors(w, [setWords, pool], (x) => x.meaning, rand, same), rand);
     if (mode === 'jp-vi') return { ...base, prompt: w.word, promptJp: true, hint, ...meaning };
     return { ...base, prompt: w.word, promptJp: true, hint, listening: true, ...meaning };
@@ -222,11 +223,15 @@ export function grammarSentences(p: GrammarPattern): Example[] {
 
 /**
  * Các kiểu bài dùng được cho một phần: trợ từ không có "Mẫu → Nghĩa" vì mẫu trùng nhau;
- * không có câu nào kèm nghĩa tiếng Việt thì bỏ "Dịch câu".
+ * không có câu nào kèm nghĩa tiếng Việt thì bỏ "Dịch câu"; không có câu nào (bảng ôn nhanh) thì chỉ còn "Mẫu → Nghĩa".
  */
 export function grammarModesFor(section: GrammarSection) {
+  const hasSentence = section.patterns.some((p) => grammarSentences(p).length > 0);
   const hasVi = section.patterns.some((p) => grammarSentences(p).some((e) => e.vi));
-  return grammarQuizModes.filter((m) => !(m.id === 'mau-nghia' && section.part === 'tro-tu') && !(m.id === 'dich-cau' && !hasVi));
+  return grammarQuizModes.filter((m) => {
+    if (m.id === 'mau-nghia') return section.part !== 'tro-tu' && section.patterns.length > 0;
+    return m.id === 'dich-cau' ? hasVi : hasSentence;
+  });
 }
 
 export function buildGrammarQuestions(

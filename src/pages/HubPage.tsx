@@ -9,7 +9,7 @@ import { WordList } from '../components/WordList';
 import type { Script } from '../data/kana';
 import { titleHanviet } from '../data/kanji-info';
 import { defaultTab, levelTabs, patternCount, sectionsOf, setOfWord, setsOf } from '../data/level';
-import type { KanjiSet, Level, VocabPart, VocabSet } from '../data/types';
+import type { GrammarSection, KanjiSet, Level, VocabPart, VocabSet } from '../data/types';
 import { normalizeRomaji } from '../lib/answer';
 import { kaiwaId } from '../lib/kaiwa';
 import { planAvailable } from '../lib/plan';
@@ -416,6 +416,20 @@ function VocabHub({ level }: { level: Level }) {
               </div>
             </>
           )}
+          {setsOf(level, 'trong-tam').length > 0 && (
+            <>
+              <h3 className="group-title">Từ trọng tâm JLPT {level.label}</h3>
+              <p className="muted small group-note">
+                Từ hay gặp trong đề thi, chia theo loại từ; nguồn: tài liệu của Phương Dung (Học từ Gốc). Từ nào đã có trong bài, hoặc ở cấp dưới, thì
+                dùng chung tiến độ với từ đó.
+              </p>
+              <div className="grid">
+                {setsOf(level, 'trong-tam').map((s) => (
+                  <SetCard key={s.slug} level={level} set={s} progress={progress} />
+                ))}
+              </div>
+            </>
+          )}
           {['chu-de', 'so-dem', 'thoi-gian'].some((p) => setsOf(level, p as VocabPart).length > 0) && (
             <>
               <h3 className="group-title">{byLesson ? 'Từ vựng theo chủ đề' : 'Phần 1: Từ vựng theo chủ đề'}</h3>
@@ -561,33 +575,47 @@ function GrammarHub({ level }: { level: Level }) {
         <div key={part.id} className="grammar-part">
           <h3 className="group-title">{part.title}</h3>
           <p className="muted small">{part.description}</p>
-          <ol className="lesson-list">
-            {sectionsOf(level, part.id).map((s) => {
-              const best = progress.best[scoreKey(level.id, 'np', s.id)];
-              return (
-                <li key={s.id}>
-                  <Link to={{ page: 'grammar', level: level.id, id: s.id }} className="card lesson-card">
-                    <span className="lesson-no jp">{s.tag}</span>
-                    <div className="lesson-info">
-                      <strong>{s.title}</strong>
-                      <div className="muted small">
-                        {s.patterns.length > 0 ? `${s.patterns.length} mẫu` : 'Lý thuyết'}
-                        {s.tables.length > 0 && ` · ${s.tables.length} bảng chia`}
-                      </div>
-                    </div>
-                    {best !== undefined ? (
-                      <span className={`tag ${best === 100 ? 'tag-ok' : ''}`}>{best}%</span>
-                    ) : (
-                      s.patterns.length > 0 && <span className="tag">Chưa làm</span>
-                    )}
-                  </Link>
-                </li>
-              );
-            })}
-          </ol>
+          <SectionList level={level} sections={sectionsOf(level, part.id)} progress={progress} />
         </div>
       ))}
+      {level.grammarReview && (
+        <div className="grammar-part">
+          <h3 className="group-title">{level.grammarReview.title}</h3>
+          <p className="muted small">{level.grammarReview.description}</p>
+          <SectionList level={level} sections={level.grammarReview.sections} progress={progress} />
+        </div>
+      )}
     </section>
+  );
+}
+
+/** Danh sách bài của một phần ngữ pháp. */
+function SectionList({ level, sections, progress }: { level: Level; sections: GrammarSection[]; progress: Progress }) {
+  return (
+    <ol className="lesson-list">
+      {sections.map((s) => {
+        const best = progress.best[scoreKey(level.id, 'np', s.id)];
+        return (
+          <li key={s.id}>
+            <Link to={{ page: 'grammar', level: level.id, id: s.id }} className="card lesson-card">
+              <span className="lesson-no jp">{s.tag}</span>
+              <div className="lesson-info">
+                <strong>{s.title}</strong>
+                <div className="muted small">
+                  {s.patterns.length > 0 ? `${s.patterns.length} mẫu` : 'Lý thuyết'}
+                  {s.tables.length > 0 && ` · ${s.tables.length} bảng chia`}
+                </div>
+              </div>
+              {best !== undefined ? (
+                <span className={`tag ${best === 100 ? 'tag-ok' : ''}`}>{best}%</span>
+              ) : (
+                s.patterns.length > 0 && <span className="tag">Chưa làm</span>
+              )}
+            </Link>
+          </li>
+        );
+      })}
+    </ol>
   );
 }
 
@@ -657,7 +685,11 @@ function KaiwaHub({ level }: { level: Level }) {
                 <span className="lesson-no">Bài {l.id}</span>
                 <div className="lesson-info">
                   <strong>{l.title}</strong>
-                  <div className="muted small">{l.items.length} câu</div>
+                  <div className="muted small">
+                    {l.items.length} câu
+                    {l.media.some((m) => m.kind === 'video') && ' · 🎬 video'}
+                    {l.media.some((m) => m.kind === 'audio') && ' · 🎧 bài nghe'}
+                  </div>
                 </div>
                 {known > 0 && (
                   <span className={`tag ${known === l.items.length ? 'tag-ok' : ''}`}>

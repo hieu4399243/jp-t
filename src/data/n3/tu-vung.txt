@@ -2180,7 +2180,7 @@
 思い込む|おもいこむ|tin chắc, đinh ninh, cho rằng||子供の頃は、大人が言うことは正しいと思い込んでいた。|Hồi còn nhỏ, tôi cứ đinh ninh những gì người lớn nói là đúng.|V|Tư
 + 父は、一度思い込むと、なかなか考えを変えない。|Bố tôi một khi đã tin chắc điều gì rồi thì rất khó thay đổi suy nghĩ.
 振り込む|ふりこむ|chuyển khoản||大家さんの銀行口座に家賃を振り込んだ。|Tôi đã chuyển tiền thuê nhà vào tài khoản ngân hàng của chủ nhà.|V|Chấn
-+ 別べの口座に誤ってお金を振り込んでしまった。|Tôi chuyển nhầm tiền sang tài khoản khác mất rồi.
++ 別の口座に誤ってお金を振り込んでしまった。|Tôi chuyển nhầm tiền sang tài khoản khác mất rồi.
 間違える|まちがえる|nhầm, mắc lỗi||父はよく人の名前を間違える。|Bố tôi hay nhầm tên người khác.|V|Gian Vi
 + 道を間違えて、迷子になってしまった。|Tôi nhầm đường nên bị lạc mất rồi.
 すれ違う|すれちがう|lướt qua nhau, đi ngang qua nhau||この道は狭くて、自動車同士がすれ違うことはできません。|Con đường này hẹp nên ô tô không thể tránh nhau được.|V|Vi
@@ -2325,7 +2325,7 @@
 + AI技術は、この数年で急速に発達した。|Công nghệ AI đã phát triển nhanh chóng trong vài năm gần đây.
 保存|ほぞん|bảo quản, bảo tồn; lưu trữ||この建物は歴史的な価値があるので、大切に保存されている。|Tòa nhà này có giá trị lịch sử nên được bảo tồn cẩn thận.|N/Nする|Bảo Tồn
 + スマホで撮った写真をパソコンに保存する。|Tôi lưu ảnh chụp bằng điện thoại vào máy tính.
-+ 作った料理は冷凍保存して、別べの日に食べている。|Tôi cấp đông món ăn đã nấu để ăn vào ngày khác.
++ 作った料理は冷凍保存して、別の日に食べている。|Tôi cấp đông món ăn đã nấu để ăn vào ngày khác.
 現存|げんぞん|hiện hữu, hiện có||このお城は、現存する最古の日本のお城です。|Lâu đài này là lâu đài cổ nhất của Nhật Bản hiện còn tồn tại.|N/Nする|Hiện Tồn
 歓迎|かんげい|hoan nghênh, chào đón||夫の両親が家に来てくれたので歓迎した。|Vì có bố mẹ chồng đến nên tôi đón tiếp nồng nhiệt.|N/Nする|Hoan Nghênh
 + 新しい社員のために、歓迎会を開く。|Mở tiệc tiếp đón dành cho nhân viên mới.
@@ -2347,7 +2347,7 @@
 + 難しい問題が出てきて頭が混乱した。|Vấn đề khó xuất hiện khiến tôi rối trí.
 合計|ごうけい|tổng cộng||かかった費用を合計すると、全部で120万円になる。|Tổng tất cả chi phí đã tốn là 1.2 triệu yên.|N/Nする|Hợp Kế
 + 今日買い物に使った金額の合計は38000円だった。|Tổng số tiền tôi đã tiêu cho việc mua sắm hôm nay là 38.000 yên.
-合同|ごうどう|kết hợp, tổ chức chung, liên kết||別べのクラスと合同で授業を受けた。|Chúng tôi đã tham gia một tiết học chung với một lớp khác.|N/Nする|Hợp Đồng
+合同|ごうどう|kết hợp, tổ chức chung, liên kết||別のクラスと合同で授業を受けた。|Chúng tôi đã tham gia một tiết học chung với một lớp khác.|N/Nする|Hợp Đồng
 下書き|したがき|bản nháp (thư từ, bài viết, email, văn bản)||作文の下書きをする。|Tôi viết bản nháp cho bài văn.|N/Nする|Hạ Thư
 # trang 57
 縮小|しゅくしょう|thu nhỏ, giảm bớt||予算を縮小した。|Chúng tôi đã cắt giảm ngân sách.|N/Nする|Súc Tiểu
@@ -2467,7 +2467,7 @@
 + この村の古い建物を旅館に変えて、観光客の増加に繋げたい。|Tôi muốn chuyển đổi những toà nhà cổ ở ngôi làng này thành nhà trọ để thu hút thêm khách du lịch.
 愛する|あいする|yêu thương||私は日本料理を誰よりも愛しています。|Tôi yêu ẩm thực Nhật Bản hơn bất kỳ ai.|V|Ái
 記念|きねん|kỷ niệm||初めて富士山に登った記念に、写真を撮った。|Tôi đã chụp ảnh kỷ niệm lần đầu tiên leo núi Phú Sĩ.|N/Nする|Kí Niệm
-+ オリンピック開催を記念して、特別べな切手が発行された。|Người ta đã phát hành một loại tem đặc biệt để kỷ niệm Thế vận hội Olympic.
++ オリンピック開催を記念して、特別な切手が発行された。|Người ta đã phát hành một loại tem đặc biệt để kỷ niệm Thế vận hội Olympic.
 乗車|じょうしゃ|lên/ đang trên tàu, xe||新幹線に乗車中に、地震があった。|Đang trên tàu shinkansen thì có động đất.|N/Nする|Thừa Xa
 + 席の番号は乗車券に書いてあります。|Số ghế được ghi trên vé tàu.
 記入|きにゅう|ghi vào, điền vào||こちらの用紙にお名前をご記入ください。|Vui lòng điền tên vào mẫu đơn này.|N/Nする|Kí Nhập
@@ -2894,7 +2894,7 @@
 広げる|ひろげる|mở rộng, trải ra||この道路を広げる計画があるらしい。|Nghe nói có kế hoạch mở rộng con đường này.|V|Quảng
 + 売り上げがいいので、商売を広げようと思っている。|Vì doanh thu tốt nên tôi định mở rộng việc kinh doanh.
 + 彼女は、机の上にノートと教科書を広げて勉強している。|Cô ấy đang mở vở và sách giáo khoa ra bàn để học.
-含める|ふくめる|ba goồm||このクラスには、私を含めて5人のベトナム人がいる。|Trong lớp này có 5 người Việt, tính cả tôi.|V|Hàm
+含める|ふくめる|bao gồm||このクラスには、私を含めて5人のベトナム人がいる。|Trong lớp này có 5 người Việt, tính cả tôi.|V|Hàm
 + この19800円というのは、食事代も含めた料金ですか。|Số tiền 19.800 yên này đã bao gồm tiền ăn chưa?
 防ぐ|ふせぐ|phòng tránh, ngăn ngừa||事故を防ぐために、必ずルールを守ってください。|Để phòng tránh tai nạn, xin hãy nhất định tuân thủ các quy định.|V|Phòng
 + マスクをすることで、病気の拡散を防ぐことができる。|Đeo khẩu trang có thể ngăn chặn sự lây lan của bệnh tật.
@@ -3273,7 +3273,7 @@
 バッグ||túi xách (bag)||彼女は新しいバッグを欲しがっている。|Cô ấy đang muốn có một chiếc túi mới.|N|
 ハンドバッグ||túi xách tay (handbag)||ハンドバッグを持ってパーティーに行く。|Tôi mang theo túi xách tay và đi dự tiệc.|N|
 アレルギー||dịứng (allergy)||私は卵アレルギーがあるので、卵を使った食べ物が食べられない。|Tôi bị dị ứng trứng nên không thể ăn đồ có trứng.|N|
-ケース||trường hợp; đồ đựng, vỏ bọc, ốp (case)||予約できなかったケースを考えて、別べの店も調べた。|Sau khi suy nghĩ tới trường hợp không đặt được chỗ, tôi cũng đã tìm hiểu một cửa hàng khác.|N|
+ケース||trường hợp; đồ đựng, vỏ bọc, ốp (case)||予約できなかったケースを考えて、別の店も調べた。|Sau khi suy nghĩ tới trường hợp không đặt được chỗ, tôi cũng đã tìm hiểu một cửa hàng khác.|N|
 + このスマホケースは頑丈だ。|Cái ốp điện thoại này bền lắm.
 # trang 10
 アンテナ||ăng-ten (antenna)||ラジオのアンテナを伸ばす。|Tôi kéo dài ăng-ten của radio ra.|N|

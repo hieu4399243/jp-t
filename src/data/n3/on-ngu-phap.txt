@@ -1,0 +1,142 @@
+# Ôn nhanh 110 mẫu ngữ pháp N3 theo giáo trình 耳から覚える (Mimikara Oboeru) N3.
+# Nguồn: bảng "110 ngữ pháp 耳から覚える N3" của Phương Dung (Học từ Gốc). Chỉ có mẫu và nghĩa ngắn, không có câu ví dụ.
+# Định dạng như ngu-phap.txt: === id|tên|nhãn|phần, rồi P số|mẫu|nghĩa|ghi chú (cách đọc chữ Hán, chỗ sửa).
+# Đã sửa so với tài liệu: mẫu 19 in nhầm lại "おかげで／おかげだ" (nghĩa "Tại vì") → せいで／せいだ.
+
+=== on-1|Bài 1: Mẫu 1–8|1|on-tap
+P 1|～ことにしている|Tự đặt ra và duy trì thành thói quen
+P 2|～ことになっている|Được quy định, được quyết định sẵn
+P 3|～ようになっている|Được thiết kế, cấu tạo sao cho…
+P 4|～ような／ように|Giống như, như là…
+P 5|～みたいだ|Giống như, có vẻ như…
+P 6|～らしい|Có vẻ, nghe nói, đúng chất…
+P 7|～つもり|Cứ nghĩ rằng là, coi như, định…
+P 8|～てくる|Dần trở nên, thay đổi đến hiện tại
+
+=== on-2|Bài 2: Mẫu 9–15|2|on-tap
+T Các dạng rút gọn trong văn nói (mẫu 15)
+| Dạng đầy đủ | Dạng rút gọn
+| ている | てる
+| でいる | でる
+| ておく | とく
+| でおく | どく
+| なければ | なきゃ
+| なくては | なくちゃ
+P 9|～てほしい／てもらいたい|Muốn người khác làm gì cho mình
+P 10|～ば・たら・と … たい・のに・よかった|Mong ước, giá mà, nếu… thì tốt biết mấy
+P 11|使役形を使った表現|Cách diễn đạt sử dụng thể sai khiến|しえきけいをつかったひょうげん
+P 12|自動詞を使った表現|Các cách diễn đạt sử dụng tự động từ|じどうしをつかったひょうげん
+P 13|～み|Danh từ hóa, biểu thị đặc tính hoặc cảm nhận
+P 14|～のではないだろうか／のではないかと思う|Phải chăng, tôi nghĩ có lẽ
+P 15|縮約形|Thể rút gọn trong văn nói|しゅくやくけい. Xem bảng ở đầu bài.
+
+=== on-3|Bài 3: Mẫu 16–28|3|on-tap
+P 16|～から～にかけて|Từ ~ đến khoảng ~
+P 17|～だらけ|Đầy ~, toàn là ~|Thường mang nghĩa tiêu cực.
+P 18|～おかげで／おかげだ|Nhờ vào ~
+P 19|～せいで／せいだ|Tại vì ~, có lẽ do ~|Tài liệu in nhầm mẫu này thành おかげで／おかげだ, JP-T sửa theo nghĩa.
+P 20|～とおりに／どおりに|Đúng như, theo như ~
+P 21|～について／につき|Về, liên quan đến ~
+P 22|～に関して|Liên quan đến ~, về vấn đề ~|にかんして
+P 23|～に比べて|So với ~|にくらべて
+P 24|～に加えて|Thêm vào đó, ngoài ~ ra còn ~|にくわえて
+P 25|～に対して ①|Đối với, hướng tới đối tượng ~|にたいして
+P 26|～たびに|Mỗi khi, cứ mỗi lần ~
+P 27|たとえ～ても|Cho dù ~ đi chăng nữa
+P 28|～って|Nghe nói, rằng, cái gọi là|Văn nói.
+
+=== on-4|Bài 4: Mẫu 29–38|4|on-tap
+P 29|～くらい／ぐらい|Đến mức, cỡ như ~
+P 30|～くらいなら／ぐらいなら|Nếu đến mức phải ~ thì thà ~ còn hơn
+P 31|～うちに|Trong khi còn ~, tranh thủ lúc ~
+P 32|～を中心に|Lấy ~ làm trung tâm, chủ yếu là ~|をちゅうしんに
+P 33|～をはじめ|Tiêu biểu là, đứng đầu là ~
+P 34|～に対して ②|Trái lại, trong khi ~|にたいして. Dùng để đối lập, so sánh.
+P 35|～において|Tại, trong, ở lĩnh vực ~
+P 36|～にわたって／にわたり|Suốt, trải rộng trên phạm vi ~
+P 37|～にとって|Đối với… (xét từ lập trường)
+P 38|～による／により／によって／によっては|Do, bởi, bằng, tùy theo ~
+
+=== on-5|Bài 5: Mẫu 39–50|5|on-tap
+P 39|～に違いない|Chắc chắn là ~, nhất định là ~|にちがいない
+P 40|～とは／というのは|Cái gọi là ~, có nghĩa là ~
+P 41|～たとたんに|Ngay khi ~, thì đột nhiên ~
+P 42|～につれて|Cùng với sự thay đổi của ~
+P 43|～に従って|Theo, cùng với sự thay đổi của ~|にしたがって
+P 44|～最中に|Đúng lúc đang ~|さいちゅうに
+P 45|～てからでないと／てからでなければ|Nếu chưa V1 thì không thể V2
+P 46|～て以来|Kể từ khi ~ đến nay ~|ていらい
+P 47|～一方だ|Ngày càng ~, cứ tiếp tục theo một chiều hướng|いっぽうだ
+P 48|～しかない／ほかない／よりない|Không còn cách nào khác ngoài ~
+P 49|～はもちろん／はもとより|~ thì đương nhiên, ngoài ra còn ~
+P 50|～ついでに|Nhân tiện, tiện thể ~
+
+=== on-6|Bài 6: Mẫu 51–63|6|on-tap
+P 51|～ということだ|Nghe nói rằng, có nghĩa là ~
+P 52|～ことはない|Không cần phải ~
+P 53|～こと|Phải, không được… (chỉ thị, quy định)
+P 54|～ないことはない／ないこともない|Không phải là không ~, cũng có thể ~
+P 55|～もの／もん|Bởi vì ~ (giải thích, biện minh)
+P 56|～ものだから／もので|Bởi vì ~, do ~ (giải thích hoàn cảnh)
+P 57|～ものか|Đời nào ~, nhất định không ~
+P 58|～たところ|Sau khi thử ~ thì nhận được kết quả ~
+P 59|～ところに／ところへ／ところを／ところで|Đúng lúc, đúng vào thời điểm ~
+P 60|～ところだった|Suýt nữa thì ~
+P 61|～ほど ①|Đến mức ~, đến độ ~
+P 62|～ば～ほど|Càng ~ càng ~
+P 63|～ほど ②|Những đối tượng càng có đặc điểm A thì càng B
+
+=== on-7|Bài 7: Mẫu 64–75|7|on-tap
+P 64|～など／なんか／なんて|Những thứ như ~, chẳng hạn như ~
+P 65|～などと／なんて言う・思う|Nói rằng ~, nghĩ rằng ~|Có thể kèm thái độ đánh giá.
+P 66|～わりには|So với ~ thì lại ~ (khác với dự đoán)
+P 67|～切る|Làm hết, làm hoàn toàn, làm đến cùng|きる
+P 68|～気味|Hơi có dấu hiệu, có vẻ hơi ~|ぎみ
+P 69|～がち|Thường hay, có xu hướng ~
+P 70|～向き|Phù hợp với, thích hợp với ~|むき
+P 71|～向け|Dành riêng cho, hướng đến đối tượng ~|むけ
+P 72|～を通じて／を通して|Thông qua ~, trong suốt ~|をつうじて／をとおして
+P 73|～っぽい|Có vẻ, mang tính chất ~, dễ ~
+P 74|～とともに|Cùng với ~, đồng thời ~
+P 75|～に伴って／に伴い|Kéo theo, đi kèm với sự thay đổi của ~|にともなって／にともない
+
+=== on-8|Bài 8: Mẫu 76–85|8|on-tap
+P 76|～に決まっている|Chắc chắn là ~, đương nhiên là ~|にきまっている
+P 77|～っけ|~ nhỉ? (xác nhận lại điều đã quên)
+P 78|～ように|Mong sao ~, cầu mong rằng ~
+P 79|～ようがない|Không có cách nào để ~
+P 80|～はずだ|Theo lý thì ~, đáng lẽ phải ~
+P 81|～わけだ|Thảo nào ~, hóa ra là ~, có nghĩa là ~
+P 82|～わけがない|Không thể nào ~, làm gì có chuyện ~
+P 83|～わけではない|Không hẳn là ~, không có nghĩa là ~
+P 84|～わけにはいかない|Không thể làm ~ (vì lý do, hoàn cảnh)
+P 85|～ないわけにはいかない|Không thể không…, đành phải…|Diễn tả sự bắt buộc về mặt trách nhiệm, đạo đức, lời hứa hay mối quan hệ khiến bạn không thể làm khác được.
+
+=== on-9|Bài 9: Mẫu 86–98|9|on-tap
+P 86|～代わりに|Thay vì ~, đổi lại ~|かわりに
+P 87|～に代わって／に代わり|Thay thế cho ~, thay mặt cho ~|にかわって／にかわり
+P 88|～こそ|Chính vì ~, chính là ~
+P 89|～さえ|Ngay cả ~, đến cả ~, chỉ cần ~
+P 90|～として|Với tư cách là ~, dưới vai trò ~
+P 91|～からといって|Không thể chỉ vì ~ mà ~
+P 92|～に反して|Trái ngược, ngược lại với ~|にはんして
+P 93|～に基づいて／に基づき|Căn cứ vào ~, dựa trên ~|にもとづいて／にもとづき
+P 94|～をもとにして|Lấy ~ làm cơ sở, chất liệu để ~
+P 95|～反面／半面|Mặt khác ~, trái lại ~|はんめん
+P 96|～れる／られる|Tự nhiên cảm thấy ~, nhớ đến ~, nghĩ đến ~
+P 97|～てたまらない|~ vô cùng, đến mức không chịu nổi
+P 98|～てならない|Không khỏi ~, cảm xúc tự nhiên mạnh mẽ
+
+=== on-10|Bài 10: Mẫu 99–110|10|on-tap
+P 99|～とか|Nghe nói rằng ~
+P 100|～だけ|Đến mức mong muốn, trong mức có thể
+P 101|～ばかりでなく|Không chỉ ~ mà còn ~
+P 102|～かけ／かける|Đang làm dở ~, mới bắt đầu làm ~
+P 103|～を込めて|Gửi gắm, chứa đựng tình cảm ~|をこめて
+P 104|～わりに（は）|So với ~ thì lại ~, không tương xứng với ~
+P 105|～くせに|Mặc dù ~ vậy mà ~ (trách móc, phê phán)
+P 106|～てみせる|Nhất định sẽ làm được ~, làm cho thấy ~
+P 107|～をきっかけに／にして／として|Lấy ~ làm cơ duyên, bước ngoặt, động lực khởi đầu
+P 108|～とする／としたら／とすれば／とすると／としても|Giả sử ~, nếu giả định rằng ~, cho dù ~
+P 109|～際に／際には|Khi ~, vào dịp ~|さいに／さいには
+P 110|～恐れがある|Có nguy cơ, e rằng sẽ xảy ra ~|おそれがある

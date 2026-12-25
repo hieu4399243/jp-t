@@ -6,7 +6,7 @@ import { hubRoute, type Route } from '../lib/router';
 import { AccountMenu } from './AccountMenu';
 import { Link } from './Link';
 
-/** Khung trang: logo (về trang chủ), nhãn cấp độ đang học, nút tài liệu, nút sổ tay, nút tài khoản. */
+/** Khung trang: logo (về trang chủ), nhãn cấp độ đang học, nút tra cứu, nút tài liệu, nút sổ tay, nút tài khoản. */
 export function Layout({ route, level, children }: { route: Route; level?: Level; children: ReactNode }) {
   const notes = useNotebook().length;
   return (
@@ -33,6 +33,14 @@ export function Layout({ route, level, children }: { route: Route; level?: Level
             )}
           </div>
           <div className="header-actions">
+            <Link
+              to={{ page: 'search', level: level?.id, mode: 'tu' }}
+              className={`notebook-link ${route.page === 'search' ? 'active' : ''}`}
+              aria-label="Tra cứu từ và dịch câu"
+              aria-current={route.page === 'search' ? 'page' : undefined}
+            >
+              <span aria-hidden="true">🔍</span> <span className="notebook-label search-label">Tra cứu</span>
+            </Link>
             <Link
               to={{ page: 'docs', level: level?.id }}
               className={`notebook-link ${route.page === 'docs' ? 'active' : ''}`}

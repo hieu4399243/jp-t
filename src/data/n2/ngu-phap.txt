@@ -204,7 +204,7 @@ E[①] そのハンバーガーショップは昼夜を問わずいつでも開�
 E[②] インターネットがあれば場所を問わずに、仕事ができる。
 E[③] その服は性別を問わず誰でも着用できる。
 Q[①] Nghe nói sự kiện ngày mai sẽ được tổ chức bất kể thời tiết có như thế nào. | 明日のイベントは天候を問わず行うそうですよ。
-Q[②] Chúng tôi đang tuyển nhân viên chính thức không phân biệt tuổi tác, học vấn, quốc tịch hay giới tính. | 正社員スタッフを年齢や学歴・国籍・性別べを問わず募集しております。
+Q[②] Chúng tôi đang tuyển nhân viên chính thức không phân biệt tuổi tác, học vấn, quốc tịch hay giới tính. | 正社員スタッフを年齢や学歴・国籍・性別を問わず募集しております。
 Q[③] Thương hiệu thời trang này đang thu hút sự chú ý bất kể nam hay nữ. | このファッションブランドは男女を問わず注目を浴びている。
 T Bảng so sánh を問わず・に関わらず
 | を問わず | に関わらず
@@ -217,10 +217,10 @@ S N + によらず
 - Có 1 số cách nói với によらず mang tính quán dụng, có ý nghĩa là "khác với...".
 - Ví dụ :「見かけによらず」 : khác với ấn tượng bề ngoài/ vẻ bề ngoài.例 彼は見かけによらず、怖がりだ。
 E[①] 何事によらず、暴力はダメだ！
-E[②] 選挙には、性別べや経験した職業によらず出ることができる。
+E[②] 選挙には、性別や経験した職業によらず出ることができる。
 E[③] 私は支払いのときは金額によらず、いつもカードで払っている。
 Q[①] Bất kể là giờ giấc nào thì khu vực này cũng ồn ào. | 時によらず、この辺はうるさいです。
-Q[②] Công ty này tìm kiếm những người có năng lực, không phân biệt tuổi tác hay giới tính. | この会社は、年齢や性別べによらず、能力のある人を求めている。
+Q[②] Công ty này tìm kiếm những người có năng lực, không phân biệt tuổi tác hay giới tính. | この会社は、年齢や性別によらず、能力のある人を求めている。
 Q[③] Bất kể tình trạng kinh tế thế nào, chúng tôi sẽ vẫn hỗ trợ để trẻ em có thể tiếp tục học lên cao. | 経済的状況によらず、子どもが進学できるように支援する。
 
 === c2-bai-1 | Bài 1: ～つつ, ～つつ（も）, ～ながら（も）, ～にもかかわらず, ～だけ, ～に過ぎない | 2·1 | c2
@@ -567,16 +567,16 @@ P 5 | ～は別として/～は別にして | ❶ Không tính đến... thì...
 S N + は別として/は別にして
 S ～かどうか + は別として/は別にして
 - **❷ Trừ N ra thì...**
-- ❶ Đưa ra 1 đánh giá, nhận định mà không bàn đến sự vật, sự việc được nêu ra ở trước別べ として / 別 にして.
+- ❶ Đưa ra 1 đánh giá, nhận định mà không bàn đến sự vật, sự việc được nêu ra ở trước別 として / 別 にして.
 - ❷ Đưa ra 1 ngoại lệ nào đó.
 - ☆ Cách nói này khá tương đồng vớ i「～はともかくとして」.
-- ☆ Tuy nhiên,「～は別べ として」còn có nét nghĩa biểu thị sự “ngoại lệ”.例 結果は｛別べ として / ともかくとして｝ 、よく頑張ったよ。クラシックは｛別べ として / △ともかくとして｝ 、音楽は大体何でも好きだ。
-E[①] 弟は、海老は別べにして、魚介類全般が苦手だ。
-E[②] 自分の好きなチームが勝つかどうかは別べにして、スポーツを見るのは楽しい。
-E[③] 体にいいかどうかは別べにして、私はこのお菓子がとても好きだ。
-Q[①] Không xét đến hương vị thì nhà hàng đó có cách phục vụ khách quá tệ! | あの店は、味は別べとして、接客が悪すぎる。
-Q[②] Trừ tiền lương ra thì tôi không có gì bất mãn về công việc hiện tại. | 給料は別べとして、今の仕事に不満はない。
-Q[③] Cửa hàng này trừ đồ ăn cắp ăn trộm ra thì thứ gì cũng thu mua lại hết. | この店では、盗難品は別べとして、何でも買い取ってくれる。
+- ☆ Tuy nhiên,「～は別 として」còn có nét nghĩa biểu thị sự “ngoại lệ”.例 結果は｛別 として / ともかくとして｝ 、よく頑張ったよ。クラシックは｛別 として / △ともかくとして｝ 、音楽は大体何でも好きだ。
+E[①] 弟は、海老は別にして、魚介類全般が苦手だ。
+E[②] 自分の好きなチームが勝つかどうかは別にして、スポーツを見るのは楽しい。
+E[③] 体にいいかどうかは別にして、私はこのお菓子がとても好きだ。
+Q[①] Không xét đến hương vị thì nhà hàng đó có cách phục vụ khách quá tệ! | あの店は、味は別として、接客が悪すぎる。
+Q[②] Trừ tiền lương ra thì tôi không có gì bất mãn về công việc hiện tại. | 給料は別として、今の仕事に不満はない。
+Q[③] Cửa hàng này trừ đồ ăn cắp ăn trộm ra thì thứ gì cũng thu mua lại hết. | この店では、盗難品は別として、何でも買い取ってくれる。
 
 P 6 | ～はもとより | N là đương nhiên,… cũng |
 S Ｎ + はもとより
@@ -1770,7 +1770,7 @@ S N + からして
 E[①] 彼の性格からして、事件の犯人ではないと思います。
 E[②] 彼女の悲しそうな顔からして、失恋していると思う。
 E[③] 山田さんは話し方からしてかなり教養がありそうですね。
-Q[①] Người đó đúng là giàu có, ngay từ thiết kế quần áo mặc cũng đặc biệt. | あの人はお金持ちなだけあって、着ている服のデザインからして特別べです。
+Q[①] Người đó đúng là giàu có, ngay từ thiết kế quần áo mặc cũng đặc biệt. | あの人はお金持ちなだけあって、着ている服のデザインからして特別です。
 Q[②] Người làm diễn viên thì nhìn vào khí chất thôi cũng đã khác chúng ta rồi. | 俳優をやっている人は、雰囲気からして私たちと違う。
 Q[③] Nhìn vào chiếc xe đang đi thì chắc chắn người đó là người giàu có. | 乗っている車からして、あの人はお金持ちに違いない。
 
